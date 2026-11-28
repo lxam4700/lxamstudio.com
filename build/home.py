@@ -131,7 +131,7 @@ TN_QUOTES = [
     "Tiêu chuẩn là thứ bạn giữ khi <em>không ai nhìn</em>.",
     "Chi tiết nhỏ là nơi người ta <em>tin</em> hay không tin.",
 ]
-BIG_QUOTE = ("Khi ai đó bảo bạn không làm được, họ đang nói về <em>giới hạn</em> của họ, không phải của bạn.")
+BIG_QUOTE = ("True creativity<br>begins where<br><em>limits end.</em>")
 
 SLIDES = [  # ("p", tieu de, the loai, anh, link) hoac ("q", ma quote)
     ("p", "Chivas Regal 18", "Dựng chai XVIII", "slide-chivas18-chai.webp", "du-an-chivas-18-chai-xviii.html"),
@@ -899,11 +899,17 @@ def quote_band():
         '<div>%s<p class="qt-q">%s</p></div></article>' % (i + 2, MARK, q)
         for i, q in enumerate(TN_QUOTES))
     return """
+<style>
+  /* Cau tuyen ngon tieng Anh: dung font sport BrownSport */
+  #tuyen-ngon .qt-band .qt-q{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;letter-spacing:0;line-height:.98;
+                             font-size:clamp(40px,7.4vw,112px);}
+  #tuyen-ngon .qt-band .qt-q em{font-style:italic;}
+</style>
 <section id="tuyen-ngon" class="tn" aria-label="Tuyên ngôn LXAM Studio">
   <div class="qt qt-band">
     <div class="qt-top"><span>Tuyên ngôn</span><span></span></div>
     <div class="qt-in">%s<p class="qt-q">%s</p></div>
-    <div class="qt-bot"><span>LXAM Studio</span><span>Điều chúng tôi tin</span></div>
+    <div class="qt-bot"><span>LXAM Studio</span><span>3D Visual Studio</span></div>
   </div>
 </section>""" % (MARK, BIG_QUOTE)
 
