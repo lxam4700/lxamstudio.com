@@ -1331,6 +1331,17 @@ def contact_min(no="05", head="Bắt đầu một <em>dự án</em>.", mail_subj
 </section>""" % (no, head, mail_subject)
 
 
+KH_HERO_CSS = """
+<style>
+  @font-face{font-family:'BrownSport';src:url("assets/brown-italic.woff2") format('woff2');font-style:italic;font-weight:400;font-display:swap;}
+  /* Tieu de tieng Anh trang Khoa hoc: font sport BrownSport */
+  .subh .kh-en{display:block;font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;
+               letter-spacing:0;line-height:.95;font-size:clamp(42px,8vw,120px);}
+  .subh .kh-en em{font-style:italic;}
+</style>
+"""
+
+
 def sub_hero(k, title, lead):
     return """
 <header class="subh">
@@ -1788,8 +1799,8 @@ if __name__ == "__main__":
                               title="Dịch vụ 3D visual: TVC, key visual, phối cảnh | LXAM Studio",
                               desc="Dịch vụ của studio 3D tại Việt Nam: TVC và animation 3D, key visual và render sản phẩm, phối cảnh sự kiện dựng trước, visual kỹ thuật từ file CAD.",
                               url=URL + "dich-vu.html", home=False)),
-        ("khoa-hoc.html", page(sub_hero("LXAM Academy / Khoá học", "Khoá học <em>Blender 3D</em>",
-                                        "Hai hệ đào tạo theo đúng quy trình studio làm nghề, từ con số 0 tới TVC hoàn chỉnh.")
+        ("khoa-hoc.html", page(KH_HERO_CSS + sub_hero("LXAM Academy / Khoá học", '<span class="kh-en">Blender <em>Master Course</em></span>',
+                                        "Khoá đào tạo coaching thực chiến 1 kèm 1. Từ con số 0 tới TVC hoàn chỉnh, theo đúng quy trình studio làm nghề.")
                                + academy() + chung_nhan() + CERT_CSS
                                + contact_min("03", "Chưa biết bắt đầu <em>từ đâu</em>?", "Tu%20van%20khoa%20hoc%20Blender"),
                                title="Khoá học Blender 3D online và tại TPHCM | LXAM Academy",
