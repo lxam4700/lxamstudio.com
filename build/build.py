@@ -6679,7 +6679,7 @@ def main():
           + HOCVIEN_BODY + FOOTER)
 
     # sitemap
-    P9 = ["cam-nang.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
+    P9 = ["cam-nang.html", "doc-thu-cam-nang-blender.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
     P8 = ["dich-vu.html", "khoa-hoc.html", "du-an-event.html", "du-an-chivas-18.html", "du-an-chivas-18-chai-xviii.html", "du-an-chivas-15-trung-bay.html", "du-an-trien-lam-axe.html",
           "du-an-automotive.html", "du-an-mercedes-g63-tvc.html", "du-an-porsche-911.html",
           "du-an-mclaren-765lt.html", "du-an-aston-martin-dbx.html", "du-an-volvo-s90.html",
