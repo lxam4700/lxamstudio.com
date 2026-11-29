@@ -442,3 +442,13 @@
 
 @font-face{font-family:'Space Age';src:url("spaceage.woff2") format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'SFU Futura';src:url("futurabook.woff2") format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+
+/* Font so dong bo toan site: chu so trong Unbounded (tieu de, gia, so lieu) ve BrownSport */
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+@font-face{font-family:'Unbounded';src:url("brown.woff2") format('woff2');font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
