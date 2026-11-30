@@ -321,6 +321,13 @@
     border:1px solid rgba(255,122,26,.4);border-radius:4px;padding:30px;
     background:rgba(255,122,26,.06);text-align:center;
   }
+  .reg-pre{margin:0 0 18px;padding:12px 15px;border-radius:6px;font-size:13.5px;line-height:1.5;
+    background:rgba(255,122,26,.09);border:1px solid rgba(255,122,26,.3);color:#f0dcc6;}
+  .reg-mess{display:block;margin-top:18px;padding:14px 20px;border-radius:999px;text-align:center;
+    background:#0a7cff;color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+    transition:transform .25s,background .25s;}
+  .reg-mess:hover{background:#0668d6;transform:translateY(-2px);}
+
   @media (max-width:900px){
     .price-grid{grid-template-columns:1fr;}
     .reg{grid-template-columns:1fr;}
@@ -739,6 +746,8 @@
           <h2 style="margin-bottom:12px;">Giữ chỗ hệ 3D × A.I</h2>
           <p style="font-size:14.5px;color:#9a8f84;margin:0 0 26px;">Để lại thông tin, tôi gọi tư vấn trong 24h, trước khi bạn đóng bất kỳ khoản nào.</p>
 
+          <p id="lx-pre" class="reg-pre" hidden></p>
+
           <div id="lx-done" class="reg-done" hidden>
             <div style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:8px;">Đã gửi ✓</div>
             <p style="font-size:14px;color:#bdb3a8;margin:0;line-height:1.55;">Cảm ơn bạn. LXAM Studio sẽ liên hệ sớm để xác nhận chỗ và hướng dẫn thanh toán.</p>
@@ -750,8 +759,8 @@
               <div class="pills" id="lx-he" role="group"><button type="button" class="pill" data-v="Hệ 3D Automotive" aria-pressed="false">Hệ 3D Automotive</button><button type="button" class="pill" data-v="Hệ 3D × A.I" aria-pressed="true">Hệ 3D × A.I</button><button type="button" class="pill" data-v="Chưa quyết" aria-pressed="false">Chưa quyết, cần tư vấn</button></div>
             </div>
             <div class="reg-field">
-              <label>Cách học bạn muốn</label>
-              <div class="pills" id="lx-goi" role="group"><button type="button" class="pill" data-k="tuhoc" data-v="Basic quay sẵn · 2,5tr" aria-pressed="false">Basic quay sẵn · 2,5tr</button><button type="button" class="pill" data-k="lop8tuan" data-v="Lớp 8 tuần · 12tr" aria-pressed="false">Lớp 8 tuần · 12tr</button><button type="button" class="pill" data-k="kemrieng" data-v="Coaching 1:1 · từ 15tr" aria-pressed="false">Coaching 1:1 · từ 15tr</button><button type="button" class="pill" data-k="tuvan" data-v="Chưa chọn, cần tư vấn" aria-pressed="false">Cần tư vấn</button></div>
+              <label>Thẻ hội viên</label>
+              <div class="pills" id="lx-goi" role="group"><button type="button" class="pill" data-k="bronze" data-v="Bronze · 1 tháng · 5tr" aria-pressed="false">Bronze · 1 tháng · 5tr</button><button type="button" class="pill" data-k="silver" data-v="Silver · 2 tháng · 9tr" aria-pressed="false">Silver · 2 tháng · 9tr</button><button type="button" class="pill" data-k="gold" data-v="Gold · 4 tháng · 16tr" aria-pressed="false">Gold · 4 tháng · 16tr</button><button type="button" class="pill" data-k="diamond" data-v="Diamond · 6 tháng · 20tr" aria-pressed="false">Diamond · 6 tháng · 20tr</button><button type="button" class="pill" data-k="centurion" data-v="Centurion · trọn đời · 30tr" aria-pressed="false">Centurion · trọn đời · 30tr</button><button type="button" class="pill" data-k="tuvan" data-v="Chưa chọn, cần tư vấn" aria-pressed="false">Cần tư vấn</button></div>
             </div>
             <div class="reg-field">
               <label for="lx-name">Họ và tên</label>
@@ -763,7 +772,7 @@
                 <input id="lx-phone" data-f="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx">
               </div>
               <div>
-                <label for="lx-email">Email</label>
+                <label for="lx-email">Email (không bắt buộc)</label>
                 <input id="lx-email" data-f="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ban@email.com">
               </div>
             </div>
@@ -788,6 +797,8 @@
             <span style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;color:#fff;">5.000.000<span style="font-size:16px;color:var(--ac);">đ</span></span>
           </div>
           <div style="margin-top:6px;font-size:12px;color:var(--faint);">Nội dung CK: <span style="color:#cfc6bd;">[Họ tên] giu cho LXAMStudio</span></div>
+          <a class="reg-mess" href="https://m.me/lxamstudio" target="_blank" rel="noopener">Đã chuyển cọc, báo qua Messenger</a>
+          <div style="margin-top:8px;font-size:12px;color:var(--faint);line-height:1.5;">Nhắn kèm ảnh chụp giao dịch, chúng tôi xác nhận chỗ trong ngày.</div>
         </div>
       </div>
     </div>
@@ -908,6 +919,21 @@
     });
   });
 
+  // ---- mo tu the hoi vien: ?the=gold -> tu chon san goi do ----
+  (function(){
+    var m = /[?&]the=([a-z]+)/i.exec(location.search);
+    if(!m) return;
+    var key = m[1].toLowerCase();
+    pick(group('lx-goi'), key, true);
+    var g = group('lx-goi');
+    var b = g ? g.querySelector('.pill[aria-pressed="true"]') : null;
+    var note = document.getElementById('lx-pre');
+    if(b && note){
+      note.textContent = 'Đã chọn sẵn ' + b.textContent + '. Bạn chỉ cần điền tên và số điện thoại.';
+      note.hidden = false;
+    }
+  })();
+
   document.addEventListener('click', function(ev){
     var a = ev.target.closest ? ev.target.closest('a[data-he]') : null;
     if(!a) return;
@@ -929,7 +955,7 @@
     var name = val('name'), phone = val('phone'), email = val('email');
     if(!name) return fail('Bạn điền giúp tên nhé.');
     if(phone.replace(/[^0-9]/g,'').length < 9) return fail('Số điện thoại trông chưa đúng.');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Email trông chưa đúng, kiểm tra lại giúp mình.');
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Email trông chưa đúng, bỏ trống cũng được.');
 
     var btn = document.getElementById('lx-submit');
     if(btn){ btn.disabled = true; btn.textContent = 'Đang gửi…'; }
