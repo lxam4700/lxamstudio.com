@@ -506,7 +506,35 @@
   .mb-bronze{--mbg:linear-gradient(152deg,#f7e5d0 0%,#dfae7e 34%,#f2d9bd 52%,#c88d55 100%);}
   .mb-silver{--mbg:linear-gradient(152deg,#fbfcfd 0%,#c3c9d1 34%,#eef0f3 52%,#9ba3ad 100%);}
   .mb-gold{--mbg:linear-gradient(152deg,#fdf1cb 0%,#e6c468 34%,#fbeec4 52%,#c49a36 100%);}
-  .mb-diamond{--mbg:linear-gradient(152deg,#6d5bd6 0%,#2a2470 32%,#4f7ed0 54%,#141139 100%);--arto:.3;--artbl:screen;}
+  .mb-diamond{--arto:.24;--artbl:overlay;color:#231e3f;
+        --mbg:conic-gradient(from 196deg at 50% 116%,
+              rgba(255,255,255,.72) 0deg,rgba(255,255,255,.72) 11deg,
+              rgba(169,175,223,.4) 11deg,rgba(169,175,223,.4) 24deg,
+              rgba(255,255,255,.66) 24deg,rgba(255,255,255,.66) 39deg,
+              rgba(150,158,216,.46) 39deg,rgba(150,158,216,.46) 53deg,
+              rgba(255,255,255,.74) 53deg,rgba(255,255,255,.74) 68deg,
+              rgba(180,184,229,.34) 68deg,rgba(180,184,229,.34) 85deg,
+              rgba(255,255,255,.6) 85deg,rgba(255,255,255,.6) 102deg,
+              rgba(143,151,211,.48) 102deg,rgba(143,151,211,.48) 118deg,
+              rgba(255,255,255,.7) 118deg,rgba(255,255,255,.7) 134deg,
+              rgba(164,170,221,.4) 134deg,rgba(164,170,221,.4) 150deg,
+              rgba(255,255,255,.64) 150deg,rgba(255,255,255,.64) 168deg,
+              rgba(155,162,215,.44) 168deg,rgba(155,162,215,.44) 262deg,
+              rgba(255,255,255,.68) 262deg,rgba(255,255,255,.68) 300deg,
+              rgba(172,178,224,.38) 300deg,rgba(172,178,224,.38) 334deg,
+              rgba(255,255,255,.72) 334deg,rgba(255,255,255,.72) 360deg),
+             linear-gradient(152deg,#f8f6ff 0%,#d2d5f4 32%,#f0efff 52%,#abb1e5 100%);}
+  .mb-diamond .mb-n{color:#241a4d;text-shadow:0 1px 0 rgba(255,255,255,.65);}
+  .mb-diamond .mb-tm{color:rgba(35,30,63,.62);}
+  .mb-diamond .mb-hr{background:linear-gradient(90deg,transparent,rgba(60,52,120,.34),transparent);}
+  .mb-diamond .mb-u{color:rgba(35,30,63,.92);}
+  .mb-diamond .mb-u li::before{color:#3b3184;}
+  .mb-diamond .mb-u li.mb-key{color:#191338;}
+  .mb-diamond .mb-p{color:#161038;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+  .mb-diamond .mb-pm{color:rgba(35,30,63,.72);}
+  .mb-diamond .mb-sv{background:rgba(40,32,100,.13);color:#241a4d;border-color:rgba(40,32,100,.24);}
+  .mb-diamond .mb-b{background:#1b1640;color:#efecff;}
+  .mb-diamond .mb-b:hover{background:#0f0c2b;}
 
   .mb-cen{position:relative;overflow:hidden;margin:clamp(22px,2.4vw,32px) 0 0;border-radius:16px;
         padding:clamp(30px,3.2vw,44px) clamp(28px,3.2vw,46px);
@@ -519,7 +547,7 @@
         border:1px solid rgba(216,181,106,.26);}
   .mb-cen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
         background:linear-gradient(118deg,rgba(255,236,196,0) 41%,rgba(255,236,196,.055) 50%,rgba(255,236,196,0) 59%);}
-  .mb-cen .mb-art{--arto:.13;--artbl:screen;object-position:30% 50%;
+  .mb-cen .mb-art{--arto:.2;--artbl:screen;object-position:30% 50%;
         -webkit-mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);
         mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);}
   .mb-cen>*:not(.mb-art){position:relative;z-index:2;}
@@ -669,7 +697,7 @@
         </div>
       </div>
 
-      <div class="mb-c mb-diamond mb-dark">
+      <div class="mb-c mb-diamond">
         <img class="mb-art" src="assets/art-diamond.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="388">
         <div>
           <p class="mb-n">DIAMOND</p>
