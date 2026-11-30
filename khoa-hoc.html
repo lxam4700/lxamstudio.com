@@ -484,10 +484,10 @@
   .mb-b:hover{background:#000;transform:translateY(-2px);}
 
   .mb-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-        opacity:var(--arto,.22);mix-blend-mode:var(--artbl,overlay);
-        filter:grayscale(1) contrast(.92);pointer-events:none;
-        -webkit-mask-image:radial-gradient(120% 95% at 50% 118%,#000 12%,rgba(0,0,0,.45) 52%,transparent 86%);
-        mask-image:radial-gradient(120% 95% at 50% 118%,#000 12%,rgba(0,0,0,.45) 52%,transparent 86%);}
+        opacity:var(--arto,.3);mix-blend-mode:var(--artbl,normal);
+        filter:grayscale(.45) contrast(1.04);pointer-events:none;
+        -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 26%,rgba(0,0,0,.6) 56%,#000 100%);
+        mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 26%,rgba(0,0,0,.6) 56%,#000 100%);}
 
   /* The nen toi: Diamond */
   .mb-c.mb-dark{color:#eceaf8;}
@@ -503,27 +503,13 @@
   .mb-c.mb-dark .mb-b{background:#f1eeff;color:#201a3a;}
   .mb-c.mb-dark .mb-b:hover{background:#fff;}
 
-  .mb-bronze{--mbg:linear-gradient(152deg,#f7e5d0 0%,#dfae7e 34%,#f2d9bd 52%,#c88d55 100%);}
-  .mb-silver{--mbg:linear-gradient(152deg,#fbfcfd 0%,#c3c9d1 34%,#eef0f3 52%,#9ba3ad 100%);}
-  .mb-gold{--mbg:linear-gradient(152deg,#fdf1cb 0%,#e6c468 34%,#fbeec4 52%,#c49a36 100%);}
-  .mb-diamond{--arto:.24;--artbl:overlay;color:#231e3f;
-        --mbg:conic-gradient(from 196deg at 50% 116%,
-              rgba(255,255,255,.72) 0deg,rgba(255,255,255,.72) 11deg,
-              rgba(169,175,223,.4) 11deg,rgba(169,175,223,.4) 24deg,
-              rgba(255,255,255,.66) 24deg,rgba(255,255,255,.66) 39deg,
-              rgba(150,158,216,.46) 39deg,rgba(150,158,216,.46) 53deg,
-              rgba(255,255,255,.74) 53deg,rgba(255,255,255,.74) 68deg,
-              rgba(180,184,229,.34) 68deg,rgba(180,184,229,.34) 85deg,
-              rgba(255,255,255,.6) 85deg,rgba(255,255,255,.6) 102deg,
-              rgba(143,151,211,.48) 102deg,rgba(143,151,211,.48) 118deg,
-              rgba(255,255,255,.7) 118deg,rgba(255,255,255,.7) 134deg,
-              rgba(164,170,221,.4) 134deg,rgba(164,170,221,.4) 150deg,
-              rgba(255,255,255,.64) 150deg,rgba(255,255,255,.64) 168deg,
-              rgba(155,162,215,.44) 168deg,rgba(155,162,215,.44) 262deg,
-              rgba(255,255,255,.68) 262deg,rgba(255,255,255,.68) 300deg,
-              rgba(172,178,224,.38) 300deg,rgba(172,178,224,.38) 334deg,
-              rgba(255,255,255,.72) 334deg,rgba(255,255,255,.72) 360deg),
-             linear-gradient(152deg,#f8f6ff 0%,#d2d5f4 32%,#f0efff 52%,#abb1e5 100%);}
+  .mb-bronze{--arto:.24;--mbg:linear-gradient(152deg,#f7e5d0 0%,#dfae7e 34%,#f2d9bd 52%,#c88d55 100%);}
+  .mb-silver{--arto:.3;--mbg:linear-gradient(152deg,#fbfcfd 0%,#c3c9d1 34%,#eef0f3 52%,#9ba3ad 100%);}
+  .mb-gold{--arto:.3;--mbg:linear-gradient(152deg,#fdf1cb 0%,#e6c468 34%,#fbeec4 52%,#c49a36 100%);}
+  .mb-diamond{--arto:.46;--artbl:normal;color:#231e3f;
+        --mbg:linear-gradient(152deg,rgba(250,249,255,.6) 0%,rgba(203,207,243,.46) 34%,
+              rgba(243,242,255,.56) 54%,rgba(164,171,228,.54) 100%),
+             url("assets/tex-diamond.webp") center/cover;}
   .mb-diamond .mb-n{color:#241a4d;text-shadow:0 1px 0 rgba(255,255,255,.65);}
   .mb-diamond .mb-tm{color:rgba(35,30,63,.62);}
   .mb-diamond .mb-hr{background:linear-gradient(90deg,transparent,rgba(60,52,120,.34),transparent);}
@@ -536,6 +522,11 @@
   .mb-diamond .mb-b{background:#1b1640;color:#efecff;}
   .mb-diamond .mb-b:hover{background:#0f0c2b;}
 
+  .mb-silver .mb-art{object-position:52% 46%;}
+  .mb-bronze .mb-art{object-position:50% 58%;}
+  .mb-gold .mb-art{object-position:62% 45%;}
+  .mb-diamond .mb-art{object-position:50% 62%;}
+
   .mb-cen{position:relative;overflow:hidden;margin:clamp(22px,2.4vw,32px) 0 0;border-radius:16px;
         padding:clamp(30px,3.2vw,44px) clamp(28px,3.2vw,46px);
         border:1.5px solid transparent;
@@ -547,9 +538,9 @@
         border:1px solid rgba(216,181,106,.26);}
   .mb-cen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
         background:linear-gradient(118deg,rgba(255,236,196,0) 41%,rgba(255,236,196,.055) 50%,rgba(255,236,196,0) 59%);}
-  .mb-cen .mb-art{--arto:.2;--artbl:screen;object-position:30% 50%;
-        -webkit-mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);
-        mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);}
+  .mb-cen .mb-art{--arto:.5;--artbl:normal;object-position:58% 50%;object-position:30% 50%;
+        -webkit-mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,.18) 56%,transparent 76%);
+        mask-image:linear-gradient(100deg,#000 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,.18) 56%,transparent 76%);}
   .mb-cen>*:not(.mb-art){position:relative;z-index:2;}
   .mb-cl{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#d8b56a;margin:0 0 10px;}
   .mb-cn{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);
@@ -576,6 +567,9 @@
         display:flex;flex-wrap:wrap;gap:9px 24px;font-size:13.5px;color:#d9cfc5;list-style:none;}
   .mb-all li::before{content:"✓";color:var(--ac);font-weight:700;margin-right:7px;}
   .mb-all .mb-h{width:100%;margin-bottom:2px;color:var(--muted);font-size:11px;letter-spacing:1.9px;text-transform:uppercase;}
+  .mb-all .mb-h2{width:100%;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);
+        color:var(--muted);font-size:12.5px;line-height:1.5;}
+  .mb-all .mb-h2::before{content:none;}
   .mb-all .mb-h::before{content:none;}
 
   @media (max-width:1080px){
@@ -709,6 +703,7 @@
           <li>Có Gold, cộng file gốc các dự án thật của studio</li>
           <li>Hệ 3D Automotive từ Basic lên Master</li>
           <li>Dựng và render một TVC ô tô hoàn chỉnh</li>
+          <li class="mb-key">Bảo hành kiến thức trọn đời, takecare và bảo lưu</li>
         </ul>
         <div class="mb-ft">
           <span class="mb-sv">Rẻ hơn 33%</span>
@@ -730,6 +725,7 @@
           <li>Studio tài trợ tài nguyên suốt quá trình bạn làm nghề: asset, HDRI, texture, file gốc dự án thật</li>
           <li>Kèm 1 kèm 1 không giới hạn thời gian, cả hai hệ, tới lúc bạn giỏi thì thôi</li>
           <li>Cần asset cho một job đang chạy thì nhắn, không phải mua ngoài</li>
+          <li>Bảo hành kiến thức trọn đời, takecare trọn đời và bảo lưu không giới hạn</li>
         </ul>
       </div>
       <div class="mb-cr">
@@ -743,11 +739,9 @@
     <ul class="mb-all">
       <li class="mb-h">Thẻ nào cũng có</li>
       <li>Giữ trọn đời phần tài nguyên đã mở</li>
-      <li>Bảo hành kiến thức trọn đời</li>
-      <li>Takecare trọn đời sau khoá</li>
-      <li>Bảo lưu khi bận việc hoặc sức khoẻ</li>
       <li>Chứng nhận có mã riêng</li>
       <li>Tư vấn miễn phí trước khi đóng tiền</li>
+      <li class="mb-h2">Bảo hành kiến thức trọn đời, takecare và bảo lưu chỉ có ở Diamond và Centurion</li>
     </ul>
 
     <div class="ak-cta">
