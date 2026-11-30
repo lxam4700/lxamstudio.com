@@ -102,9 +102,10 @@ FAQ = [
      "Được. Hệ 3D Automotive bắt đầu từ con số 0, đi từ công cụ dựng hình cơ bản tới bản render sản phẩm "
      "đầu tiên. Mỗi tuần có người chữa bài, nên bạn không phải tự đoán mình đang sai ở đâu.", None),
     ("Hình thức học thế nào?",
-     "Chọn hệ trước, rồi chọn thẻ hội viên theo thời gian bạn muốn được kèm: Bronze 1 tháng, Silver 2 tháng, "
+     "Chọn thẻ hội viên theo thời gian bạn muốn được kèm: Bronze 1 tháng, Silver 2 tháng, "
      "Gold 4 tháng, Diamond 6 tháng và Centurion trọn đời. Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. "
-     "Thẻ dài hơn thì rẻ hơn tính theo tháng và mở nhiều tài nguyên hơn, phần đã mở thì giữ trọn đời.", None),
+     "Bronze và Silver đi một hệ bạn chọn. Từ Gold trở lên bạn học tuỳ ý các hệ trong hệ sinh thái LXAM Studio, "
+     "khác nhau ở thời lượng được kèm. Centurion thêm coaching sâu hơn và có buổi gặp riêng.", None),
     ("Học xong có làm được việc không?",
      "Đầu ra của mỗi hệ là sản phẩm portfolio do bạn tự làm, theo đúng quy trình studio dùng để giao hàng cho "
      "khách. Nhận được việc hay không phụ thuộc vào chính portfolio đó, nên phần lớn thời gian sửa bài dồn vào "
@@ -1416,7 +1417,7 @@ def course_picker():
     </div>
 
     <div class="ak-st"><span>Step 02</span><h3>Chọn thẻ hội viên</h3></div>
-    <p class="mb-sub">Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. Thẻ càng dài càng rẻ tính theo tháng, và mở càng nhiều tài nguyên. Phần đã mở thì giữ trọn đời, kể cả khi bạn ngừng học.</p>
+    <p class="mb-sub">Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. Bronze và Silver đi một hệ bạn chọn. Từ Gold trở lên, bạn học tuỳ ý các hệ đào tạo trong hệ sinh thái LXAM Studio, khác nhau ở thời lượng được kèm. Thẻ càng dài càng rẻ tính theo tháng.</p>
 
     <div class="mb-g">
 
@@ -1471,16 +1472,16 @@ def course_picker():
         </div>
         <div class="mb-hr"></div>
         <ul class="mb-u">
-          <li class="mb-key">Mở trọn thư viện asset studio, dùng được cho job thật</li>
-          <li>Có Silver, cộng asset, HDRI và texture của xưởng</li>
-          <li>Trọn hệ 3D × A.I, đúng bốn tháng của lộ trình</li>
-          <li>Ra bộ hình và nhân biến thể bằng AI</li>
+          <li class="mb-key">Học tuỳ ý các hệ trong hệ sinh thái LXAM</li>
+          <li>Không khoá vào một hướng, ghép nhiều hệ trong cùng một thẻ</li>
+          <li>Có Silver, cộng trọn thư viện asset, HDRI và texture của xưởng</li>
+          <li>Bốn tháng kèm đều, đủ đi hết một hệ từ đầu tới cuối</li>
         </ul>
         <div class="mb-ft">
           <span class="mb-sv">Rẻ hơn 25%</span>
           <span class="mb-p">15tr</span>
           <span class="mb-pm">3,75tr mỗi tháng</span>
-          <a class="mb-b" href="lo-trinh-3d-ai.html">Xem lộ trình 4 tháng</a>
+          <a class="mb-b" href="lo-trinh.html#dangky">Giữ chỗ Gold</a>
         </div>
       </div>
 
@@ -1492,17 +1493,17 @@ def course_picker():
         </div>
         <div class="mb-hr"></div>
         <ul class="mb-u">
-          <li class="mb-key">Mở cả hai hệ, không giới hạn ở hệ đã chọn</li>
+          <li class="mb-key">Như Gold, nhưng sáu tháng kèm thay vì bốn</li>
+          <li>Học tuỳ ý các hệ trong hệ sinh thái LXAM</li>
           <li>Có Gold, cộng file gốc các dự án thật của studio</li>
-          <li>Hệ 3D Automotive từ Basic lên Master</li>
-          <li>Dựng và render một TVC ô tô hoàn chỉnh</li>
+          <li>Đủ dài để đi sâu một hệ tới mức Master, hoặc đi hai hệ</li>
           <li class="mb-key">Bảo hành kiến thức trọn đời, takecare và bảo lưu</li>
         </ul>
         <div class="mb-ft">
           <span class="mb-sv">Rẻ hơn 33%</span>
           <span class="mb-p">20tr</span>
           <span class="mb-pm">3,3tr mỗi tháng</span>
-          <a class="mb-b" href="lo-trinh-3d-automotive.html">Xem lộ trình 6 tháng</a>
+          <a class="mb-b" href="lo-trinh.html#dangky">Giữ chỗ Diamond</a>
         </div>
       </div>
 
@@ -1514,9 +1515,10 @@ def course_picker():
         <p class="mb-cl">Thẻ cao nhất</p>
         <p class="mb-cn">CENTURION</p>
         <ul class="mb-cu">
-          <li>Mở khoá vĩnh viễn toàn bộ tài nguyên, gồm cả nội dung và hệ ra sau này</li>
+          <li>Học tuỳ ý mọi hệ trong hệ sinh thái LXAM, gồm cả hệ mở ra sau này, không giới hạn thời gian</li>
+          <li>Coaching sâu hơn mọi bậc dưới, có buổi gặp riêng chứ không chỉ kèm qua màn hình</li>
+          <li>Mở khoá vĩnh viễn toàn bộ tài nguyên của studio</li>
           <li>Studio tài trợ tài nguyên suốt quá trình bạn làm nghề: asset, HDRI, texture, file gốc dự án thật</li>
-          <li>Kèm 1 kèm 1 không giới hạn thời gian, cả hai hệ, tới lúc bạn giỏi thì thôi</li>
           <li>Cần asset cho một job đang chạy thì nhắn, không phải mua ngoài</li>
           <li>Bảo hành kiến thức trọn đời, takecare trọn đời và bảo lưu không giới hạn</li>
         </ul>
