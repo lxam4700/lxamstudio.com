@@ -103,7 +103,7 @@ FAQ = [
      "đầu tiên. Mỗi tuần có người chữa bài, nên bạn không phải tự đoán mình đang sai ở đâu.", None),
     ("Hình thức học thế nào?",
      "Chọn hệ trước, rồi chọn thẻ hội viên theo thời gian bạn muốn được kèm: Bronze 1 tháng, Silver 2 tháng, "
-     "Gold 4 tháng, Platinum 6 tháng và Centurion trọn đời. Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. "
+     "Gold 4 tháng, Diamond 6 tháng và Centurion trọn đời. Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. "
      "Thẻ dài hơn thì rẻ hơn tính theo tháng và mở nhiều tài nguyên hơn, phần đã mở thì giữ trọn đời.", None),
     ("Học xong có làm được việc không?",
      "Đầu ra của mỗi hệ là sản phẩm portfolio do bạn tự làm, theo đúng quy trình studio dùng để giao hàng cho "
@@ -1242,7 +1242,7 @@ def course_picker():
         transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;}
   .mb-c::after{content:"";position:absolute;inset:0;pointer-events:none;
         background:linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.4) 48%,rgba(255,255,255,0) 58%);}
-  .mb-c>*{position:relative;z-index:2;}
+  .mb-c>*:not(.mb-art):not(.mb-rib){position:relative;z-index:2;}
   .mb-c:hover{transform:translateY(-6px);box-shadow:0 30px 56px -24px rgba(0,0,0,.9);}
   .mb-c.hot{transform:translateY(-14px);}
   .mb-c.hot:hover{transform:translateY(-20px);}
@@ -1276,34 +1276,66 @@ def course_picker():
         transition:background .25s,transform .25s;}
   .mb-b:hover{background:#000;transform:translateY(-2px);}
 
+  .mb-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+        opacity:var(--arto,.22);mix-blend-mode:var(--artbl,overlay);
+        filter:grayscale(1) contrast(.92);pointer-events:none;
+        -webkit-mask-image:radial-gradient(120% 95% at 50% 118%,#000 12%,rgba(0,0,0,.45) 52%,transparent 86%);
+        mask-image:radial-gradient(120% 95% at 50% 118%,#000 12%,rgba(0,0,0,.45) 52%,transparent 86%);}
+
+  /* The nen toi: Diamond */
+  .mb-c.mb-dark{color:#eceaf8;}
+  .mb-c.mb-dark .mb-n{color:#f3f0ff;text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .mb-c.mb-dark .mb-tm{color:rgba(236,234,248,.66);}
+  .mb-c.mb-dark .mb-hr{background:linear-gradient(90deg,transparent,rgba(190,180,255,.45),transparent);}
+  .mb-c.mb-dark .mb-u{color:rgba(236,234,248,.9);}
+  .mb-c.mb-dark .mb-u li::before{color:#a9c4ff;}
+  .mb-c.mb-dark .mb-u li.mb-key{color:#fff;}
+  .mb-c.mb-dark .mb-p{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);}
+  .mb-c.mb-dark .mb-pm{color:rgba(236,234,248,.72);}
+  .mb-c.mb-dark .mb-sv{background:rgba(255,255,255,.14);color:#e9e5ff;border-color:rgba(255,255,255,.26);}
+  .mb-c.mb-dark .mb-b{background:#f1eeff;color:#201a3a;}
+  .mb-c.mb-dark .mb-b:hover{background:#fff;}
+
   .mb-bronze{--mbg:linear-gradient(152deg,#f7e5d0 0%,#dfae7e 34%,#f2d9bd 52%,#c88d55 100%);}
   .mb-silver{--mbg:linear-gradient(152deg,#fbfcfd 0%,#c3c9d1 34%,#eef0f3 52%,#9ba3ad 100%);}
   .mb-gold{--mbg:linear-gradient(152deg,#fdf1cb 0%,#e6c468 34%,#fbeec4 52%,#c49a36 100%);}
-  .mb-plat{--mbg:linear-gradient(152deg,#ffffff 0%,#d5e4ef 34%,#f4f9fc 52%,#a3b7c6 100%);}
+  .mb-diamond{--mbg:linear-gradient(152deg,#6d5bd6 0%,#2a2470 32%,#4f7ed0 54%,#141139 100%);--arto:.3;--artbl:screen;}
 
   .mb-cen{position:relative;overflow:hidden;margin:clamp(22px,2.4vw,32px) 0 0;border-radius:16px;
-        padding:clamp(26px,3vw,40px) clamp(24px,3vw,42px);
-        background:linear-gradient(152deg,#3c3c3c 0%,#131313 32%,#2b2521 52%,#050505 100%);
-        border:1px solid rgba(255,122,26,.32);box-shadow:0 26px 54px -28px rgba(0,0,0,.95);
-        display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,2.6vw,40px);align-items:center;}
-  .mb-cen::after{content:"";position:absolute;inset:0;pointer-events:none;
-        background:linear-gradient(118deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.075) 49%,rgba(255,255,255,0) 58%),
-                   radial-gradient(85% 120% at 88% 50%,rgba(255,122,26,.15),transparent 70%);}
-  .mb-cen>*{position:relative;z-index:2;}
-  .mb-cl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);margin:0 0 10px;}
+        padding:clamp(30px,3.2vw,44px) clamp(28px,3.2vw,46px);
+        border:1.5px solid transparent;
+        background:linear-gradient(#000,#000) padding-box,
+                   linear-gradient(135deg,#7a5c25 0%,#d8b56a 22%,#fdf0c6 42%,#c99f45 58%,#8a6a2c 78%,#e3c27d 100%) border-box;
+        box-shadow:0 30px 60px -28px rgba(0,0,0,1),0 0 0 1px rgba(0,0,0,.6) inset;
+        display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,2.6vw,42px);align-items:center;}
+  .mb-cen::before{content:"";position:absolute;inset:9px;border-radius:9px;pointer-events:none;z-index:1;
+        border:1px solid rgba(216,181,106,.26);}
+  .mb-cen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+        background:linear-gradient(118deg,rgba(255,236,196,0) 41%,rgba(255,236,196,.055) 50%,rgba(255,236,196,0) 59%);}
+  .mb-cen .mb-art{--arto:.13;--artbl:screen;object-position:30% 50%;
+        -webkit-mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);
+        mask-image:radial-gradient(62% 110% at 16% 52%,#000 6%,rgba(0,0,0,.32) 40%,transparent 72%);}
+  .mb-cen>*:not(.mb-art){position:relative;z-index:2;}
+  .mb-cl{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#d8b56a;margin:0 0 10px;}
   .mb-cn{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);
         letter-spacing:.12em;margin:0 0 12px;
-        background:linear-gradient(100deg,#5f5f5f 0%,#d6d6d6 40%,#ffffff 50%,#d6d6d6 60%,#5f5f5f 100%);
-        -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ddd;}
-  .mb-cu{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:14px;line-height:1.55;color:#ddd4ca;}
+        background:linear-gradient(100deg,#8a6a2c 0%,#d8b56a 34%,#fff6dc 50%,#d8b56a 66%,#8a6a2c 100%);
+        -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#d8b56a;}
+  .mb-cu{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:14px;line-height:1.55;color:#ded7cb;}
   .mb-cu li{display:flex;gap:10px;}
-  .mb-cu li::before{content:"✓";color:var(--ac);font-weight:700;flex:0 0 auto;}
+  .mb-cu li::before{content:"✓";color:#d8b56a;font-weight:700;flex:0 0 auto;}
   .mb-cr{display:flex;flex-direction:column;gap:14px;align-items:flex-start;}
   .mb-cp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
   .mb-cp b{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(36px,3.8vw,50px);line-height:1;color:#fff;}
   .mb-cp span{font-size:13.5px;color:var(--muted);}
   .mb-note{font-size:13px;line-height:1.6;color:var(--muted);margin:0;}
-  .mb-note b{color:#fff;font-weight:600;}
+  .mb-note b{color:#f0dcae;font-weight:600;}
+  .mb-cbt{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:999px;
+        background:linear-gradient(135deg,#8a6a2c,#e3c27d 28%,#fff6dc 50%,#d8b56a 72%,#8a6a2c);
+        color:#140f04;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.01em;
+        box-shadow:0 12px 30px -14px rgba(216,181,106,.6);transition:transform .25s,filter .25s;}
+  .mb-cbt:hover{transform:translateY(-2px);filter:brightness(1.08);}
+  .mb-cbt i{font-style:normal;}
 
   .mb-all{margin:clamp(18px,2vw,26px) 0 0;padding:16px 20px;border-radius:8px;border:1px dashed var(--line);
         display:flex;flex-wrap:wrap;gap:9px 24px;font-size:13.5px;color:#d9cfc5;list-style:none;}
@@ -1367,6 +1399,7 @@ def course_picker():
     <div class="mb-g">
 
       <div class="mb-c mb-bronze">
+        <img class="mb-art" src="assets/art-bronze.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="388">
         <div>
           <p class="mb-n">BRONZE</p>
           <span class="mb-tm">1 tháng</span>
@@ -1387,6 +1420,7 @@ def course_picker():
       </div>
 
       <div class="mb-c mb-silver">
+        <img class="mb-art" src="assets/art-silver.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="388">
         <div>
           <p class="mb-n">SILVER</p>
           <span class="mb-tm">2 tháng</span>
@@ -1408,6 +1442,7 @@ def course_picker():
 
       <div class="mb-c mb-gold hot">
         <span class="mb-rib">Phổ biến nhất</span>
+        <img class="mb-art" src="assets/art-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="388">
         <div>
           <p class="mb-n">GOLD</p>
           <span class="mb-tm">4 tháng</span>
@@ -1427,9 +1462,10 @@ def course_picker():
         </div>
       </div>
 
-      <div class="mb-c mb-plat">
+      <div class="mb-c mb-diamond mb-dark">
+        <img class="mb-art" src="assets/art-diamond.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="388">
         <div>
-          <p class="mb-n">PLATINUM</p>
+          <p class="mb-n">DIAMOND</p>
           <span class="mb-tm">6 tháng</span>
         </div>
         <div class="mb-hr"></div>
@@ -1450,6 +1486,7 @@ def course_picker():
     </div>
 
     <div class="mb-cen">
+      <img class="mb-art" src="assets/art-centurion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="620" height="349">
       <div>
         <p class="mb-cl">Thẻ cao nhất</p>
         <p class="mb-cn">CENTURION</p>
@@ -1462,9 +1499,9 @@ def course_picker():
       </div>
       <div class="mb-cr">
         <div class="mb-cp"><b>30tr</b><span>trọn đời, đóng một lần</span></div>
-        <p class="mb-note">So với gia hạn Platinum ở mức 3,3tr mỗi tháng, thẻ này <b>hoà vốn ở tháng thứ chín</b>. Phần lớn người đi tới mức nhận được job đều học lâu hơn chín tháng, nên từ đó trở đi là phần lời, chưa tính tài nguyên được tài trợ về sau.</p>
+        <p class="mb-note">So với gia hạn Diamond ở mức 3,3tr mỗi tháng, thẻ này <b>hoà vốn ở tháng thứ chín</b>. Phần lớn người đi tới mức nhận được job đều học lâu hơn chín tháng, nên từ đó trở đi là phần lời, chưa tính tài nguyên được tài trợ về sau.</p>
         <p class="mb-note">Nói thẳng mặt bất lợi: nếu bạn chỉ định học cho biết rồi dừng, thẻ này đắt hơn Bronze hay Silver rất nhiều. Chỉ lấy khi đã xác định làm nghề.</p>
-        <a class="ak-b" href="lo-trinh.html#dangky">Giữ chỗ Centurion <i>→</i></a>
+        <a class="mb-cbt" href="lo-trinh.html#dangky">Giữ chỗ Centurion <i>→</i></a>
       </div>
     </div>
 
