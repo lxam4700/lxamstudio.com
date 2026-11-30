@@ -67,7 +67,7 @@
   bar.innerHTML =
     '<div class="lxui-txt">' +
     '<div class="lxui-t1">Khoá Blender 3D tại LXAM</div>' +
-    '<div class="lxui-t2">Ba cách học, xem học phí rồi ghi danh</div>' +
+    '<div class="lxui-t2">Năm thẻ hội viên, từ 5tr tới trọn đời 30tr</div>' +
     '</div>' +
     '<a class="lxui-cta" href="' + (onPage ? '#dangky' : 'lo-trinh.html#dangky') + '">Đăng ký →</a>';
 
