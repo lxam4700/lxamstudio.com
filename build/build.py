@@ -475,7 +475,7 @@ POSTS = [
 
 <p>Thứ tự quan trọng hơn công cụ, vì công cụ năm sau sẽ khác công cụ năm nay, còn thứ tự thì không đổi.</p>
 
-<p>Bước một, dựng hình đúng tỉ lệ. Không có bước này thì bạn không phân biệt được hình AI đúng và hình AI trông đúng.</p>
+<p>Bước một, dựng hình đúng tỉ lệ. Không có bước này thì bạn không phân biệt được hình AI đúng và hình AI trông đúng. Nếu bạn chưa đi qua bước này, bốn mốc tám tuần trong bài <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a> là thứ tự nên bám theo trước khi nghĩ tới AI.</p>
 
 <p>Bước hai, ánh sáng và chất liệu. Đây là phần quyết định hình trông đắt hay rẻ, và cũng là phần giúp bạn ra lệnh cho AI bằng ngôn ngữ của người làm hình thay vì bằng tính từ chung chung. Hai cỗ máy kết xuất và việc nào dùng cái nào nằm trong bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a>.</p>
 
@@ -2667,11 +2667,13 @@ POSTS = [
     {
         "slug": "khoa-hoc-blender-3d-cho-nguoi-moi",
         "title": "Khoá học Blender 3D cho người mới nên có những gì",
-        "desc": "Khoá học Blender 3D cho người mới nên dạy gì trong tám tuần đầu, học online hay tại TPHCM, học phí gồm những khoản nào và sáu câu cần hỏi trước khi đóng tiền.",
+        "desc": "Khoá học Blender 3D cho người mới nên dạy gì trong tám tuần đầu, học phí gồm khoản nào, sáu câu cần hỏi và bảng tự chấm xem bạn đã cần lớp chưa.",
         "tag": "Định hướng",
         "date": "2026-09-28",
         "date_vn": "28/09/2026",
-        "read": "9 phút đọc",
+        "updated": "2026-12-01",
+        "updated_vn": "01/12/2026",
+        "read": "12 phút đọc",
         "thumb": "assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp",
         "faq": [
             ("Khoá học Blender 3D cho người mới nên kéo dài bao lâu?",
@@ -2682,6 +2684,8 @@ POSTS = [
              "Không kém nếu khoá online có buổi sửa bài trực tiếp và ghi hình lại. Thứ quyết định kết quả là tần suất được nhận xét, không phải bạn ngồi ở phòng học hay ở nhà."),
             ("Học phí khoá học Blender thường gồm những gì?",
              "Thường gồm buổi học, tài liệu và số lần sửa bài. Nên hỏi rõ ba khoản hay bị bỏ ngoài báo giá: số lần sửa bài tối đa, thời hạn xem lại bài giảng, và có được hỗ trợ sau khi kết thúc khoá hay không."),
+            ("Mỗi tuần cần bao nhiêu giờ để theo được khoá nền?",
+             "Ước lượng từ các lớp chúng tôi đang chữa bài: khoảng sáu tới mười giờ mỗi tuần, trong đó buổi học chỉ chiếm một phần nhỏ, phần còn lại là tự làm bài. Dưới bốn giờ mỗi tuần thì bạn vẫn theo được bài giảng nhưng bài nộp sẽ luôn trễ, và phần sửa bài, tức phần đắt nhất của khoá học, sẽ bị bỏ."),
         ],
         "body": """
 <p class="lead">Một khoá học Blender 3D cho người mới tử tế hay không, bạn biết được sau hai tuần. Nếu tới cuối tuần thứ hai bạn đã render xong một vật thật và nói được vì sao nó trông như vậy, khoá đó ổn. Còn nếu hai tuần đầu vẫn đang giới thiệu giao diện, bạn đang trả tiền cho phần YouTube cho không.</p>
@@ -2783,6 +2787,47 @@ POSTS = [
 <li><strong style="color:#fff;">Chỉ dạy phần mềm, không dạy cách nhìn.</strong> Nút bấm tra được, mắt nhìn ánh sáng thì phải có người chỉ.</li>
 </ul>
 
+
+<h2>Tự chấm trước khi đóng tiền: bạn đang ở mức nào</h2>
+
+<p>Phần lớn người nhắn hỏi khoá nào phù hợp thật ra chưa trả lời được câu dễ hơn: hiện tại tôi làm được tới đâu. Mười dòng dưới đây để bạn tự đánh dấu, mất khoảng hai phút.</p>
+
+<p>Đúng dưới ba dòng thì bạn đang ở vạch xuất phát, một khoá nền là hợp lý. Đúng từ bảy dòng trở lên thì bạn không cần khoá cho người mới nữa, bạn cần người sửa bài.</p>
+
+<ul>
+<li>Dựng được một khối hộp, xoay, phóng to và canh lại gốc toạ độ mà không phải tra hướng dẫn.</li>
+<li>Biết file của mình đang nặng vì cái gì, và xoá bớt được mà không làm hỏng cảnh.</li>
+<li>Đặt được một đèn và nói được vì sao đặt ở hướng đó, thay vì chỉnh tới khi thấy sáng là thôi.</li>
+<li>Phân biệt được kim loại trông như kim loại và kim loại trông như nhựa, chỉ bằng mắt.</li>
+<li>Render ra một tấm, nhìn lại và chỉ được ba chỗ mình chưa hài lòng.</li>
+<li>Sửa lại một tấm cũ theo góp ý, thay vì làm tấm mới từ đầu cho dễ.</li>
+<li>Xuất file đúng tỉ lệ khung bên nhận yêu cầu, không phải cắt lại bằng tay.</li>
+<li>Đã đi trọn một shot từ khối thô tới hình cuối, ít nhất một lần.</li>
+<li>Giữ được nhịp ngồi máy đều đặn hằng tuần trong một tháng liền.</li>
+<li>Nói được mình muốn làm mảng nào: sản phẩm, kiến trúc, automotive hay sự kiện.</li>
+</ul>
+
+<p>Đúng dưới ba dòng thì đừng vội tìm lớp. Tải <a href="cam-nang.html">cẩm nang Blender 3D tiếng Việt</a>, làm hết phần bài tập đầu rồi chấm lại, bạn mất ba tuần và không mất đồng nào. Đúng từ bảy dòng trở lên thì một lớp cho người mới sẽ khiến bạn sốt ruột vì phải chờ cả lớp, lúc đó <a href="blog-hoc-kem-3d.html">học kèm 3D</a> theo giờ gọn hơn, vì bạn chỉ trả tiền cho đúng chỗ mình đang mắc.</p>
+
+<h2>Xong tám tuần nền rồi đi tiếp hướng nào</h2>
+
+<p>Đây là chỗ nhiều người dừng lại dù đã học xong. Hết khoá là hết lịch nộp bài, và mốc tiếp theo thì mờ. Ba hướng dưới đây là ba hướng thực tế nhất. Chọn một rồi đi hết ba tháng, đừng chọn cả ba.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Hướng đi</th><th>Việc cần làm trong ba tháng</th><th>Dấu hiệu đi đúng</th></tr></thead>
+<tbody>
+<tr><td>Làm ảnh sản phẩm</td><td>Bốn tới sáu shot, mỗi shot một chất liệu khó khác nhau</td><td>Người xem hiểu ngay đó là sản phẩm gì, không cần bạn giải thích</td></tr>
+<tr><td>Dựng portfolio để xin việc</td><td>Ba dự án hoàn chỉnh, có mô tả quy trình và hình trước sau</td><td>Có người chủ động hỏi bạn có nhận job ngoài không</td></tr>
+<tr><td>Nhận việc tự do sớm</td><td>Một hai shot nhỏ cho người quen, có hạn giao thật</td><td>Bạn giao đúng hạn và sửa lại hai ba lần mà không mất bình tĩnh</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Hướng nào thì thứ người ta đánh giá cũng là bộ hình bạn cầm đi. Trước khi chọn, xem <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> để biết người tuyển đang nhìn cái gì, và <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a> để đặt kỳ vọng đúng cho mười hai tháng đầu. Nếu bạn ở Sài Gòn và tính học tiếp bằng lớp trực tiếp, bài <a href="blog-khoa-hoc-3d-tai-tphcm.html">khoá học 3D tại TPHCM</a> đối chiếu thời gian đi lại với số giờ luyện tập bị mất.</p>
+
+<p>Một thứ nên tập ngay từ giai đoạn nền thay vì đợi thành thạo: cách ghép công cụ AI vào khâu tìm tham chiếu và hậu kỳ. Nó không dựng hình thay bạn, nhưng rút ngắn phần thử bố cục. Bài <a href="blog-ai-ket-hop-3d-quy-trinh-lam-hinh.html">AI kết hợp 3D trong quy trình làm hình</a> chỉ rõ bảy khâu và chỗ nào AI vào được mà không làm hỏng hình.</p>
+
 <h2>Hỏi đáp nhanh</h2>
 
 <p class="faq-q">Khoá học Blender 3D cho người mới nên kéo dài bao lâu?</p>
@@ -2794,12 +2839,15 @@ POSTS = [
 <p class="faq-q">Không biết vẽ thì sao?</p>
 <p>Không sao. Mảng 3D sản phẩm, hard-surface và kiến trúc không đòi hỏi vẽ tay. Nếu tò mò công việc thật trông thế nào, xem qua vài shot bên trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> để hình dung đích đến.</p>
 
+<p class="faq-q">Mỗi tuần cần bao nhiêu giờ để theo được khoá nền?</p>
+<p>Ước lượng từ các lớp chúng tôi đang chữa bài: khoảng sáu tới mười giờ mỗi tuần. Buổi học chỉ chiếm một phần nhỏ trong số đó, phần còn lại là tự làm bài. Dưới bốn giờ mỗi tuần thì bạn vẫn theo được bài giảng nhưng bài nộp sẽ luôn trễ, và phần sửa bài, tức phần đắt nhất của khoá học, bị bỏ không dùng.</p>
+
 <p class="faq-q">Học xong khoá cho người mới thì bước tiếp theo là gì?</p>
 <p>Làm trọn một dự án cá nhân từ đầu tới cuối, rồi mới tính chuyện chuyên sâu theo hướng sản phẩm, automotive hay sự kiện. Chọn hướng quá sớm khi chưa hoàn thành cái gì trọn vẹn là lỗi phổ biến nhất ở giai đoạn này. Nếu phần bạn còn yếu là dựng hình chứ không phải ánh sáng, bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a> mô tả ba giai đoạn nên đi qua theo đúng thứ tự.</p>
 
 <hr class="hr">
 
-<p>Nếu bạn đang tìm một khoá học Blender 3D cho người mới có lịch nộp bài rõ và người sửa bài thật, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>. Còn nếu muốn thử sức trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và làm hết phần bài tập trong đó, ba tuần sau bạn sẽ tự biết mình cần khoá hay chỉ cần thêm kỷ luật.</p>
+<p>Nếu bạn đang tìm một khoá học Blender 3D cho người mới có lịch nộp bài rõ và người sửa bài thật, mở trang <a href="khoa-hoc.html">khoá học Blender 3D</a> và so hai hệ đào tạo theo đúng bốn mốc tám tuần ở trên, chỗ nào thiếu thì hỏi lại. Còn nếu muốn thử sức trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và làm hết phần bài tập trong đó. Ba tuần sau, chấm lại mười dòng tự kiểm tra ở phần giữa bài, bạn sẽ tự biết mình cần một khoá nền hay chỉ cần thêm kỷ luật.</p>
 """,
     },    {
         "slug": "khoa-hoc-render",
@@ -5690,7 +5738,7 @@ POSTS = [
 
 <p>Phần này đi ngược lợi ích của một nơi vừa dạy vừa nhận kèm riêng như chúng tôi, nhưng nói trước thì bạn đỡ mất tiền.</p>
 
-<p>Nếu bạn chưa mở phần mềm lần nào, hãy dành hai tuần tự làm quen trước. Tải <a href="cam-nang.html">cẩm nang Blender</a> và làm hết phần bài tập trong đó. Hai tuần này không tốn đồng nào và nó quyết định việc bạn có thật sự thích công việc này hay không.</p>
+<p>Nếu bạn chưa mở phần mềm lần nào, hãy dành hai tuần tự làm quen trước. Tải <a href="cam-nang.html">cẩm nang Blender</a> và làm hết phần bài tập trong đó. Hai tuần này không tốn đồng nào và nó quyết định việc bạn có thật sự thích công việc này hay không. Sau hai tuần, nếu bạn thấy cần một lịch học đàng hoàng hơn là người gỡ rối theo giờ, phần nền tám tuần của một <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a> hợp hơn kèm riêng, vì giai đoạn này bạn cần đường đi chứ chưa cần người sửa lỗi.</p>
 
 <p>Nếu bạn cần một môi trường có người cùng học để không bỏ cuộc, lớp mới là thứ bạn cần chứ không phải kèm riêng. Hình thức học từ xa có chữa bài theo tuần được mô tả trong bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a>, còn nếu bạn ở miền Nam và muốn ngồi cùng phòng thì phần so sánh trực tiếp và trực tuyến nằm ở bài <a href="blog-khoa-hoc-3d-tai-tphcm.html">khoá học 3D tại TPHCM</a>.</p>
 
