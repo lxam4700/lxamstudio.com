@@ -677,7 +677,7 @@ POSTS = [
         "body": """
 <p class="lead">Thứ tự đúng của một lộ trình tự học Blender là: modeling, vật liệu, ánh sáng, render, hard-surface, chuyển động, hậu kỳ. Học đảo thứ tự là lý do phổ biến nhất khiến người mới dừng lại ở tháng thứ ba, chứ không phải vì phần mềm khó. Dưới đây là đủ bảy bước, kèm mốc thời gian ước lượng và dấu hiệu để tự biết mình đã qua bước nào.</p>
 
-<p>Blender là phần mềm hiếm hoi làm được gần như mọi khâu trong một pipeline 3D. Đó vừa là điểm mạnh vừa là cái bẫy: người mới mở lên, thấy hai chục tab, và bắt đầu học theo thứ tự ngẫu nhiên của video được đề xuất. Ba tháng sau họ biết dựng một cái ghế, biết bấm nút render, nhưng không giải thích được vì sao ảnh của mình trông rẻ tiền.</p>
+<p>Blender là phần mềm hiếm hoi làm được gần như mọi khâu trong một pipeline 3D. Đó vừa là điểm mạnh vừa là cái bẫy: người mới mở lên, thấy hai chục tab, và bắt đầu học theo thứ tự ngẫu nhiên của video được đề xuất. Ba tháng sau họ biết dựng một cái ghế, biết bấm nút render, nhưng không giải thích được vì sao ảnh của mình trông rẻ tiền. Nếu bạn đang học bằng tài nguyên không mất tiền, bài <a href="blog-khoa-hoc-blender-mien-phi.html">khoá học Blender miễn phí</a> nói rõ phần nào trong số đó dạy được và phần nào không.</p>
 
 <h2>Vì sao thứ tự quan trọng</h2>
 
@@ -1997,7 +1997,7 @@ POSTS = [
 
 <h2>Tự học được gì</h2>
 
-<p>Blender là phần mềm miễn phí có cộng đồng dạy học tốt nhất trong ngành 3D. Tài nguyên chất lượng cao, miễn phí, nhiều tới mức không xem hết. Riêng khoản tài liệu, bạn không thiếu gì.</p>
+<p>Blender là phần mềm miễn phí có cộng đồng dạy học tốt nhất trong ngành 3D. Tài nguyên chất lượng cao, miễn phí, nhiều tới mức không xem hết. Riêng khoản tài liệu, bạn không thiếu gì. Muốn biết phần không mất tiền đưa bạn tới đâu rồi dừng lại, bài <a href="blog-khoa-hoc-blender-mien-phi.html">khoá học Blender miễn phí</a> vạch rõ ranh giới đó kèm lộ trình tám tuần.</p>
 
 <p>Nếu bạn nghiêng về phía có người kèm, bước tiếp theo không phải chọn chỗ mà chọn hình thức: bài <a href="blog-hoc-kem-3d.html">học kèm 3D</a> tách năm hình thức đang phổ biến kèm danh sách kiểm tra trước khi đóng tiền buổi đầu.</p>
 
@@ -3444,7 +3444,7 @@ POSTS = [
 
 <h2>Vì sao học phí khoá học Blender chênh nhau quá xa</h2>
 
-<p>Blender miễn phí, nên toàn bộ tiền bạn trả là tiền mua thời gian của người dạy và cơ chế phản hồi. Ba mô hình dưới đây có cấu trúc chi phí hoàn toàn khác nhau, và đó là nguồn gốc của mọi khoảng cách giá.</p>
+<p>Blender miễn phí, nên toàn bộ tiền bạn trả là tiền mua thời gian của người dạy và cơ chế phản hồi. Trước khi tính tới học phí, nên đi hết phần không mất đồng nào: bài <a href="blog-khoa-hoc-blender-mien-phi.html">khoá học Blender miễn phí</a> tách năm loại tài nguyên và chỗ mỗi loại hết tác dụng. Ba mô hình dưới đây có cấu trúc chi phí hoàn toàn khác nhau, và đó là nguồn gốc của mọi khoảng cách giá.</p>
 
 <h3>Lớp phát video, hỏi đáp chung</h3>
 <p>Chi phí biên gần như bằng không, thêm một học viên không làm người dạy mất thêm giờ nào. Giá rẻ là hợp lý. Đổi lại, không ai xem cụ thể file của bạn.</p>
@@ -6417,6 +6417,177 @@ POSTS = [
 <hr class="hr">
 
 <p>Nếu bạn muốn rút ngắn quãng bốn tuần đó bằng cách có người soi bài từng tuần thay vì tự mò, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì. Còn nếu bạn muốn tự đi trước một đoạn, tải <a href="cam-nang.html">cẩm nang Blender</a> và làm phần bài tập dựng hình trong đó bằng Blender, coi như bài tuần một.</p>
+""",
+    },
+    {
+        "slug": "khoa-hoc-blender-mien-phi",
+        "title": "Khoá học Blender miễn phí: học được tới đâu",
+        "desc": "Khoá học Blender miễn phí đưa bạn tới mức nào, thiếu gì so với lớp có người kèm, kèm lộ trình tám tuần và danh sách kiểm tra trước khi tin một khoá miễn phí.",
+        "tag": "Định hướng",
+        "date": "2026-12-02",
+        "date_vn": "02/12/2026",
+        "read": "10 phút đọc",
+        "thumb": "assets/insta360-gimbal-hoc-vien-loc.jpg",
+        "faq": [
+            ('Khoá học Blender miễn phí có đủ để đi làm không?',
+             'Đủ để làm ra ảnh đầu tiên và đủ để biết mình có hợp nghề này không. Chưa đủ để đi làm, vì phần thiếu không nằm ở kiến thức mà nằm ở phản hồi: không ai nói cho bạn biết lưới của bạn sai ở đâu, ánh sáng của bạn rẻ tiền ở chỗ nào, và hồ sơ của bạn thiếu món gì so với mức khách chịu trả tiền. Người tự học tới mức đi làm được thường là người tự tìm được nguồn phản hồi, qua cộng đồng hoặc qua một người đi trước.'),
+            ('Blender có thật sự miễn phí cả khi làm việc kiếm tiền không?',
+             'Có. Blender là phần mềm nguồn mở, không thu phí bản quyền, và bạn được dùng cho công việc thương mại mà không phải mua giấy phép. Đây là điểm khác biệt lớn so với phần mềm thuê bao theo năm. Thứ tốn tiền trong nghề này không phải phần mềm, mà là máy, thời gian học và đôi khi là tài nguyên như thư viện chất liệu hoặc add-on.'),
+            ('Học Blender miễn phí trên YouTube bao lâu thì ra được ảnh đầu tiên?',
+             'Nếu bạn theo một series có đầu có cuối và làm theo từng bước, ước lượng thường gặp là khoảng hai tới bốn tuần để có ảnh đầu tiên trông tạm được, tính theo vài buổi mỗi tuần. Vấn đề hay gặp hơn là ảnh thứ hai: khi không còn ai cầm tay nữa, nhiều người đứng lại vì không biết nên dựng gì tiếp theo.'),
+            ('Tài liệu miễn phí nào nên đọc trước nhất?',
+             'Tài liệu hướng dẫn chính thức của Blender là nơi tra cứu đáng tin nhất khi bạn cần hiểu một công cụ làm gì, nhưng nó không phải là khoá học và không dạy theo thứ tự. Cách dùng hợp lý là theo một series video có lộ trình để làm xong một vật trọn vẹn, rồi dùng tài liệu chính thức để tra mỗi khi gặp nút lạ.'),
+            ('Khi nào thì nên chuyển từ học miễn phí sang trả tiền?',
+             'Khi bạn đã làm xong vài bài mà vẫn không biết bài của mình sai ở đâu, hoặc khi bạn dừng lại quá ba tuần vì không biết học tiếp cái gì. Hai dấu hiệu đó cho thấy thứ bạn thiếu là phản hồi và thứ tự, và đó đúng là hai thứ tiền mua được. Còn nếu bạn vẫn đang tiến đều và vẫn thấy vui, chưa cần vội trả tiền cho ai cả.'),
+        ],
+        "body": """
+<p class="lead">Khoá học Blender miễn phí đưa bạn đi được xa hơn nhiều người nghĩ: đủ để dựng xong vật đầu tiên, đủ để ra một ảnh render sạch, và đủ để biết mình có hợp với nghề này hay không. Thứ nó gần như không cho được là phản hồi đúng lúc, thứ tự học và chuẩn nghề. Bài này nói rõ ranh giới đó, kèm lộ trình tám tuần để bạn đi hết phần miễn phí trước khi nghĩ tới chuyện trả tiền cho bất cứ ai.</p>
+
+<p>Trước hết, một điều cần nói cho sòng phẳng: bản thân Blender miễn phí thật, không phải bản dùng thử, không giới hạn tính năng, và dùng cho công việc kiếm tiền cũng không phải mua giấy phép. Vì vậy câu hỏi đúng không phải là học miễn phí có được không, mà là học miễn phí tới đâu thì hết đường, và lúc đó nên làm gì tiếp.</p>
+
+<h2>Khoá học Blender miễn phí gồm những loại nào</h2>
+
+<p>Gọi chung là miễn phí nhưng thực ra có năm loại rất khác nhau, mỗi loại giải quyết một việc. Nhầm loại là lý do phổ biến khiến người mới xem rất nhiều mà vẫn không dựng nổi một vật hoàn chỉnh.</p>
+
+<table>
+<thead><tr><th>Loại</th><th>Làm tốt việc gì</th><th>Thiếu gì</th></tr></thead>
+<tbody>
+<tr><td>Tài liệu hướng dẫn chính thức của Blender</td><td>Tra cứu một công cụ làm gì, thông số nghĩa là gì</td><td>Không có thứ tự học, không có bài tập, không ai chấm</td></tr>
+<tr><td>Series video có đầu có cuối</td><td>Đưa người mới đi hết một vật trọn vẹn, từ khối tới ảnh cuối</td><td>Làm theo thì ra, tự làm vật khác thì đứng lại</td></tr>
+<tr><td>Video mẹo rời rạc</td><td>Gỡ đúng một chỗ kẹt, học một thủ thuật nhỏ</td><td>Xem nhiều thành ảo giác đã biết, thực ra chưa làm lần nào</td></tr>
+<tr><td>File sản xuất và phim nguồn mở</td><td>Mở ra xem người làm nghề tổ chức cảnh ra sao</td><td>Quá nặng với người mới, dễ nản trong ba mươi phút đầu</td></tr>
+<tr><td>Tài liệu và cẩm nang tải về</td><td>Cho một bản đồ tổng thể để biết mình đang ở đâu</td><td>Vẫn là một chiều, không ai nhìn file của bạn</td></tr>
+</tbody>
+</table>
+
+<p>Cách ghép hợp lý nhất cho ba tháng đầu: chọn một series có lộ trình làm xương sống, dùng tài liệu chính thức để tra mỗi khi gặp nút lạ, và giữ một bản đồ tổng thể bên cạnh để biết khâu mình đang học nằm ở đâu trong cả nghề. Nếu bạn chưa có bản đồ đó, bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a> xếp bảy kỹ năng theo đúng thứ tự nên học, và đó cũng là thứ tự mà phần lớn video miễn phí không nói ra.</p>
+
+<h2>Học Blender miễn phí đưa bạn tới đâu, nói thẳng</h2>
+
+<p>Phần này quan trọng hơn danh sách tài nguyên, vì nó quyết định bạn có mất nửa năm vô ích hay không.</p>
+
+<h3>Ba thứ tài liệu miễn phí làm rất tốt</h3>
+
+<ul>
+  <li><strong>Thao tác và giao diện.</strong> Mọi phím tắt, mọi nút, mọi công cụ đều có người quay lại và giảng kỹ. Không có lý do gì phải trả tiền cho phần này.</li>
+  <li><strong>Bài đầu tiên.</strong> Một series tốt đưa bạn đi hết một vật từ khối thô tới ảnh cuối, và cảm giác làm xong vật đầu tiên là thứ giữ người ta ở lại với nghề.</li>
+  <li><strong>Thử xem mình có hợp không.</strong> Ba tuần đầu đủ để biết bạn thấy việc ngồi chỉnh một cạnh bo trong hai mươi phút là thú vị hay là tra tấn. Biết sớm điều này tiết kiệm cho bạn rất nhiều tiền.</li>
+</ul>
+
+<h3>Ba thứ tài liệu miễn phí gần như không làm được</h3>
+
+<ul>
+  <li><strong>Phản hồi vào đúng file của bạn.</strong> Video không biết lưới của bạn đang gãy ở đâu. Và phần lớn lỗi ở ảnh cuối bắt nguồn từ chỗ bạn không nhìn thấy.</li>
+  <li><strong>Thứ tự và điểm dừng.</strong> Không ai nói bạn đã đủ tốt ở khâu này, chuyển khâu khác đi. Người tự học thường học quá sâu một thứ và bỏ trống ba thứ khác.</li>
+  <li><strong>Chuẩn nghề.</strong> Mức nào là nộp được cho khách, mức nào còn là bài tập, đó là thứ chỉ người đã giao hàng thật mới nói được.</li>
+</ul>
+
+<blockquote><p>Tài liệu miễn phí dạy bạn bấm nút. Thứ bạn phải tự tìm hoặc trả tiền để có là một người nhìn vào file của bạn và nói đúng một câu về chỗ sai.</p></blockquote>
+
+<p>Nói cho công bằng, có người đi tới mức đi làm được hoàn toàn bằng tài nguyên miễn phí. Điểm chung của họ không phải là chăm hơn, mà là họ tự tạo ra được vòng phản hồi: đăng bài lên cộng đồng, nhờ người đi trước soi, hoặc so bài của mình với bài thật rồi tự tìm ra khác biệt. Nếu bạn đang cân nhắc giữa hai hướng, bài <a href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học kèm</a> so hai đường theo thời gian và tiền bạc chứ không theo cảm tính.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-04.webp" alt="Trang mục lục phần hai của cẩm nang Blender, nền đen chữ cam, liệt kê các chương render, hậu kỳ, chuyển động sản phẩm, portfolio và lộ trình sáu tháng" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Một trang mục lục của cẩm nang Blender mà LXAM Studio phát miễn phí.</strong> Thứ đáng lấy ở tài liệu dạng này không phải là từng chương, mà là bản đồ: nhìn một lượt là biết nghề có bao nhiêu khâu và mình đang đứng ở khâu nào.</figcaption>
+</figure>
+
+<h2>Lộ trình học Blender miễn phí tám tuần</h2>
+
+<p>Lộ trình dưới đây giả định bạn đi học hoặc đi làm, học được khoảng một tới hai giờ mỗi ngày, và chỉ dùng tài nguyên miễn phí. Nguyên tắc xuyên suốt: mỗi tuần phải có một file nộp được, không tính số video đã xem.</p>
+
+<table>
+<thead><tr><th>Tuần</th><th>Trọng tâm</th><th>Phải có gì cuối tuần</th></tr></thead>
+<tbody>
+<tr><td>Tuần 1</td><td>Điều hướng, phím tắt, chế độ chỉnh sửa, collection</td><td>Một vật đơn giản dựng bằng khối cơ bản, chưa cần chất liệu</td></tr>
+<tr><td>Tuần 2</td><td>Modifier, bevel, subdivision, cạnh sạch</td><td>Một vật nhìn gần không gãy cạnh</td></tr>
+<tr><td>Tuần 3</td><td>Ánh sáng ba hướng, phông nền, bố cục khung hình</td><td>Cùng vật tuần 2 nhưng chụp lại bằng ánh sáng tử tế</td></tr>
+<tr><td>Tuần 4</td><td>Vật liệu cơ bản: nhựa, kim loại, kính, gỗ</td><td>Một bộ năm vật liệu gốc lưu lại để dùng về sau</td></tr>
+<tr><td>Tuần 5</td><td>Render, khử nhiễu, độ phân giải, thời gian render</td><td>Một ảnh sạch không nhiễu, biết rõ máy mình mất bao lâu</td></tr>
+<tr><td>Tuần 6</td><td>Hậu kỳ nhẹ, màu sắc, xuất file</td><td>Bản trước và sau hậu kỳ đặt cạnh nhau</td></tr>
+<tr><td>Tuần 7</td><td>Dựng lại một sản phẩm thật từ ảnh chụp</td><td>Một vật thật, có tỉ lệ đúng, không chép theo video nào</td></tr>
+<tr><td>Tuần 8</td><td>Chọn lọc, bày bài, viết chú thích</td><td>Ba ảnh đầu tiên của hồ sơ, bày theo thứ tự</td></tr>
+</tbody>
+</table>
+
+<p>Tuần 7 là tuần phân loại. Dựng một vật thật từ ảnh chụp, không có ai cầm tay, là lúc bạn biết tám tuần vừa rồi có đọng lại gì không. Rất nhiều người xem hết hàng trăm video nhưng chưa bao giờ làm bước này, nên tưởng mình biết nhiều hơn thực tế. Sang tuần 8, nếu bạn muốn biết ba ảnh đó còn thiếu gì so với mức khách chịu nhìn, bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> liệt kê sáu món và cách bày.</p>
+
+<p>Nếu máy của bạn yếu và bạn lo không render nổi, đừng lấy đó làm lý do hoãn. Bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> nói rõ ngưỡng nào là học được và ngưỡng nào thì thật sự nên nâng, vì phần lớn bài tập tám tuần đầu không đòi máy mạnh.</p>
+
+<h2>So sánh khoá học Blender miễn phí và lớp có người kèm</h2>
+
+<p>Bảng này không nhằm chứng minh trả tiền thì tốt hơn. Nó nhằm cho bạn thấy mỗi bên mua được cái gì, để bạn chọn theo thứ mình đang thiếu.</p>
+
+<table>
+<thead><tr><th>Tiêu chí</th><th>Tài nguyên miễn phí</th><th>Lớp hoặc kèm có trả tiền</th></tr></thead>
+<tbody>
+<tr><td>Chi phí tiền mặt</td><td>Không</td><td>Có, khác nhau rất nhiều theo nơi</td></tr>
+<tr><td>Chi phí thời gian</td><td>Cao hơn, do phải tự dò thứ tự</td><td>Thấp hơn, nếu lộ trình được viết rõ</td></tr>
+<tr><td>Phản hồi vào file của bạn</td><td>Gần như không, trừ khi tự tìm cộng đồng</td><td>Đây là thứ chính bạn trả tiền để có</td></tr>
+<tr><td>Thứ tự học</td><td>Bạn tự xếp, dễ học lệch</td><td>Được xếp sẵn, nhưng chất lượng không đều giữa các nơi</td></tr>
+<tr><td>Kỷ luật và nhịp</td><td>Phụ thuộc hoàn toàn vào bạn</td><td>Có lịch và có người nhắc</td></tr>
+<tr><td>Chuẩn nghề</td><td>Khó biết mức nào là đủ</td><td>Có, nếu người dạy đang làm nghề thật</td></tr>
+<tr><td>Rủi ro</td><td>Mất thời gian</td><td>Mất cả tiền lẫn thời gian nếu chọn sai nơi</td></tr>
+</tbody>
+</table>
+
+<p>Nhìn cột cuối thì rõ: trả tiền không tự động an toàn hơn. Một lớp dở còn tốn hơn tự học, vì bạn mất thêm tiền và mất luôn niềm tin. Trước khi chuyển khoản ở bất cứ đâu, nên đọc cách tính trong bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>, và xem một lớp cho người mới cần có những gì trong bài <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a>.</p>
+
+<h2>Dấu hiệu bạn nên dừng học miễn phí</h2>
+
+<p>Không phải ai cũng cần chuyển. Nhưng nếu bạn thấy từ hai dấu hiệu trở lên trong danh sách này, phần miễn phí đã hết tác dụng với bạn rồi.</p>
+
+<ul>
+  <li>Bạn đã làm xong vài bài nhưng không biết bài của mình sai ở đâu, chỉ cảm thấy nó chưa giống hình của người khác.</li>
+  <li>Bạn dừng lại quá ba tuần vì không biết nên học tiếp cái gì.</li>
+  <li>Bạn xem video mới mỗi tối nhưng đã lâu không mở Blender ra làm.</li>
+  <li>Bạn làm đi làm lại một kiểu vật vì chỉ kiểu đó là bạn chắc tay.</li>
+  <li>Bạn có khách hỏi giá nhưng không dám nhận vì không ước lượng nổi thời gian.</li>
+  <li>Bạn cần một mốc thời gian cụ thể, ví dụ ba tháng nữa phải có hồ sơ đi xin việc.</li>
+</ul>
+
+<p>Dấu hiệu cuối đáng nói thêm. Học miễn phí hợp với người không gấp. Khi đã có hạn chót thật, thứ bạn mua không phải là kiến thức mà là việc cắt bớt thời gian dò đường. Muốn biết quãng đường đó dài bao nhiêu với số giờ học mỗi tuần của mình, xem các mốc trong bài <a href="blog-hoc-blender-3d-bao-lau.html">học Blender 3D bao lâu</a>.</p>
+
+<h2>Danh sách kiểm tra trước khi tin một khoá học Blender miễn phí</h2>
+
+<p>Miễn phí không có nghĩa là không mất gì. Bạn vẫn trả bằng thời gian, và thời gian học sai thứ tự là khoản đắt nhất trong nghề này. Trước khi theo một khoá miễn phí nào, soát qua sáu mục sau.</p>
+
+<ul>
+  <li>Khoá đó có đi hết một vật trọn vẹn không, hay chỉ dừng ở phần dựng hình rồi bỏ lửng khâu ánh sáng và render.</li>
+  <li>Người dạy có cho xem bài của chính họ hay của học viên họ không, hay chỉ có ảnh minh hoạ lấy từ nơi khác.</li>
+  <li>Phiên bản Blender trong video có còn gần với bản bạn đang dùng không, vì giao diện đổi khá nhiều qua các đời.</li>
+  <li>Có bài tập phải tự làm không, hay chỉ có phần làm theo từng bước.</li>
+  <li>Có chỗ nào để hỏi khi kẹt không, dù chỉ là phần bình luận còn người trả lời.</li>
+  <li>Khoá đó có nói thẳng phần nào nó không dạy không, hay hứa đủ thứ trong một video ba mươi phút.</li>
+</ul>
+
+<p>Mục cuối là mục lọc nhanh nhất. Tài liệu tử tế luôn ghi rõ nó dừng ở đâu. Thứ hứa biến bạn thành người làm nghề sau một buổi thì thường chỉ bán được đúng cái tiêu đề.</p>
+
+<h2>Khoá học Blender miễn phí có đáng theo không</h2>
+
+<p>Đáng, và nên bắt đầu từ đó. Không có lý do gì phải trả tiền cho tám tuần đầu tiên, vì toàn bộ phần thao tác, giao diện và bài tập mở đầu đều có sẵn, chất lượng tốt, và bạn còn chưa biết mình có hợp nghề hay không. Tiêu tiền trước khi biết điều đó là tiêu sớm.</p>
+
+<p>Chưa đủ, nếu mục tiêu của bạn là đi làm hoặc nhận việc trong một khoảng thời gian cụ thể. Lúc đó thứ chặn bạn lại không phải là kiến thức, mà là ba thứ tiền mua được: phản hồi vào đúng file của bạn, thứ tự học, và một chuẩn để biết khi nào là đủ. Cách hợp lý nhất là đi hết phần miễn phí cho tới khi bạn tự thấy mình đứng lại, rồi mới trả tiền cho đúng phần mình thiếu, thay vì mua một khoá dài khi còn chưa biết mình yếu ở khâu nào.</p>
+
+<h2>Hỏi đáp</h2>
+
+<p class="faq-q">Khoá học Blender miễn phí có đủ để đi làm không?</p>
+<p>Đủ để làm ra ảnh đầu tiên và đủ để biết mình có hợp nghề này không. Chưa đủ để đi làm, vì phần thiếu không nằm ở kiến thức mà nằm ở phản hồi: không ai nói cho bạn biết lưới của bạn sai ở đâu, ánh sáng của bạn rẻ tiền ở chỗ nào, và hồ sơ của bạn thiếu món gì so với mức khách chịu trả tiền. Người tự học tới mức đi làm được thường là người tự tìm được nguồn phản hồi, qua cộng đồng hoặc qua một người đi trước.</p>
+
+<p class="faq-q">Blender có thật sự miễn phí cả khi làm việc kiếm tiền không?</p>
+<p>Có. Blender là phần mềm nguồn mở, không thu phí bản quyền, và bạn được dùng cho công việc thương mại mà không phải mua giấy phép. Đây là điểm khác biệt lớn so với phần mềm thuê bao theo năm. Thứ tốn tiền trong nghề này không phải phần mềm, mà là máy, thời gian học và đôi khi là tài nguyên như thư viện chất liệu hoặc add-on.</p>
+
+<p class="faq-q">Học Blender miễn phí trên YouTube bao lâu thì ra được ảnh đầu tiên?</p>
+<p>Nếu bạn theo một series có đầu có cuối và làm theo từng bước, ước lượng thường gặp là khoảng hai tới bốn tuần để có ảnh đầu tiên trông tạm được, tính theo vài buổi mỗi tuần. Vấn đề hay gặp hơn là ảnh thứ hai: khi không còn ai cầm tay nữa, nhiều người đứng lại vì không biết nên dựng gì tiếp theo.</p>
+
+<p class="faq-q">Tài liệu miễn phí nào nên đọc trước nhất?</p>
+<p>Tài liệu hướng dẫn chính thức của Blender là nơi tra cứu đáng tin nhất khi bạn cần hiểu một công cụ làm gì, nhưng nó không phải là khoá học và không dạy theo thứ tự. Cách dùng hợp lý là theo một series video có lộ trình để làm xong một vật trọn vẹn, rồi dùng tài liệu chính thức để tra mỗi khi gặp nút lạ.</p>
+
+<p class="faq-q">Khi nào thì nên chuyển từ học miễn phí sang trả tiền?</p>
+<p>Khi bạn đã làm xong vài bài mà vẫn không biết bài của mình sai ở đâu, hoặc khi bạn dừng lại quá ba tuần vì không biết học tiếp cái gì. Hai dấu hiệu đó cho thấy thứ bạn thiếu là phản hồi và thứ tự, và đó đúng là hai thứ tiền mua được. Còn nếu bạn vẫn đang tiến đều và vẫn thấy vui, chưa cần vội trả tiền cho ai cả.</p>
+
+<hr class="hr">
+
+<p>Bước tiếp theo cụ thể nhất cho tuần này: tải <a href="cam-nang.html">cẩm nang Blender</a> và dùng phần mục lục của nó làm bản đồ cho tám tuần ở trên, đánh dấu những khâu bạn chưa đụng tới lần nào. Khi đi hết phần miễn phí mà vẫn muốn có người soi bài từng tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, để bạn so với lộ trình tự học của mình trước khi quyết định.</p>
 """,
     },
 ]
