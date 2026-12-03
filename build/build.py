@@ -3143,11 +3143,13 @@ POSTS = [
     {
         "slug": "khoa-hoc-modeling-3d",
         "title": "Khoá học modeling 3D: học gì, theo thứ tự nào",
-        "desc": "Khoá học modeling 3D nên dạy gì, học theo thứ tự nào, và sáu dấu hiệu nhận ra một khoá dựng hình sản phẩm làm được việc thay vì chỉ dạy nút bấm.",
+        "desc": "Khoá học modeling 3D nên dạy gì, theo thứ tự nào, bốn mảng dựng hình khác nhau ra sao, kèm bảng tự chấm file để biết bài của bạn đã đạt hay chưa.",
         "tag": "Định hướng",
         "date": "2026-10-02",
         "date_vn": "02/10/2026",
-        "read": "9 phút đọc",
+        "updated": "2026-12-03",
+        "updated_vn": "03/12/2026",
+        "read": "12 phút đọc",
         "thumb": "assets/vplas-ban-ve-kich-thuoc-3d.jpg",
         "faq": [
             ("Khoá học modeling 3D có cần biết vẽ tay không?",
@@ -3158,6 +3160,10 @@ POSTS = [
              "Ước lượng từ các nhóm học viên đã đi qua, khoảng hai tới bốn tháng làm đều để dựng gọn một món đồ gia dụng nhiều chi tiết. Con số này phụ thuộc số giờ thật sự ngồi dựng mỗi tuần nhiều hơn phụ thuộc khoá học."),
             ("Nên học modeling trước hay học render trước?",
              "Modeling trước, vì không có hình thì không có gì để chiếu sáng. Nhưng đừng đợi dựng thật giỏi mới học render. Khi bạn dựng xong được ba bốn món đồ đơn giản mà tỉ lệ đúng, đó là lúc hợp lý để bắt đầu học ánh sáng song song."),
+            ("Một khoá học modeling 3D thường kéo dài bao nhiêu buổi?",
+             "Các lớp dựng hình trên thị trường hay nằm trong khoảng tám tới mười sáu buổi, đây là ước lượng từ mô tả khoá chứ không phải con số chuẩn. Số buổi ít nói lên chất lượng. Thứ đáng hỏi là mỗi bài của bạn được sửa mấy vòng và có được mở file ra soi lưới hay chỉ xem ảnh kết quả."),
+            ("Học modeling bằng Blender rồi chuyển sang phần mềm khác có mất thời gian không?",
+             "Phần tư duy khối, dòng cạnh và tỉ lệ đi theo bạn nguyên vẹn, chỉ phần phím tắt và tên công cụ phải học lại, thường mất vài tuần làm quen. Người đã dựng chắc tay đổi phần mềm nhanh hơn người thuộc thao tác mà chưa hiểu vì sao làm vậy."),
         ],
         "body": """
 <p class="lead">Một khoá học modeling 3D làm được việc dạy bạn thứ tự dựng hình trước khi dạy nút bấm: đọc khối lớn của vật thật, dựng khối đó cho đúng tỉ lệ, rồi mới cắt chi tiết và chỉ chia nhỏ lưới ở chỗ bắt buộc. Khoá nào mở đầu bằng danh sách công cụ, bạn sẽ thuộc thao tác mà vẫn đứng hình khi gặp một món đồ chưa ai dựng mẫu sẵn.</p>
@@ -3196,6 +3202,29 @@ POSTS = [
   <figcaption><strong>Một hình tách rời linh kiện từ dự án khoá cửa thông minh.</strong> Kiểu hình này chỉ làm được khi từng bộ phận được dựng rời và đặt gốc toạ độ đúng ngay từ đầu. Dựng dính liền một khối thì tới bước này phải làm lại toàn bộ, và đó là lý do phần dọn file nên được dạy từ sớm chứ không để cuối khoá.</figcaption>
 </figure>
 
+<h2>Khoá học modeling 3D cho mảng nào, bốn hướng đi khác nhau</h2>
+
+<p>Cụm từ khoá học modeling 3D đang gom chung bốn nghề. Chúng dùng chung vài phím tắt, nhưng tiêu chuẩn chấm bài và thói quen làm việc thì khác hẳn nhau. Chọn nhầm mảng không làm bạn dốt đi, chỉ làm bạn mất thêm vài tháng đi vòng.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Mảng</th><th>Thứ phải giỏi nhất</th><th>Bài tập điển hình</th><th>Hợp với ai</th></tr></thead>
+<tbody>
+<tr><td>Sản phẩm và hard surface</td><td>Tỉ lệ đo được, dòng cạnh sạch, dọn file</td><td>Dựng lại một món đồ cầm trong tay theo số đo thật</td><td>Người thích sự chính xác, nhắm hướng hình quảng cáo</td></tr>
+<tr><td>Nhân vật và sinh vật</td><td>Giải phẫu, khối mềm, rút lưới sau điêu khắc</td><td>Tượng bán thân, sau đó đưa về lưới dùng được</td><td>Người có nền vẽ hoặc thích tạo hình</td></tr>
+<tr><td>Kiến trúc và nội thất</td><td>Đọc bản vẽ, dựng theo lớp, quản lý thư viện</td><td>Dựng một căn phòng đúng kích thước từ mặt bằng</td><td>Người đã quen bản vẽ kỹ thuật</td></tr>
+<tr><td>Automotive</td><td>Bề mặt liền mạch, phản chiếu không gãy</td><td>Dựng một mảng thân xe rồi soi bằng dải sọc phản chiếu</td><td>Người kiên nhẫn, chịu được việc dựng lại nhiều lần</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Mảng sản phẩm thường là chỗ vào dễ nhất, vì đề bài nằm ngay trong nhà bạn và đúng sai đo được bằng thước. Mảng automotive ngược lại, đẹp nhất nhìn từ ngoài và nản nhất khi ngồi vào, nên nếu bạn nhắm hướng này thì xem trước <a href="lo-trinh-3d-automotive.html">lộ trình 3D automotive</a> để biết mình sắp bước vào cái gì.</p>
+
+<figure>
+  <img src="assets/jhm-chi-tiet-lo-bat.webp" alt="Cận cảnh góc một chi tiết gá thép sơn đen dựng bằng Blender, thấy rõ lỗ bắt vít khoét chìm, rãnh dài và các cạnh gấp của tấm thép trên nền xám tối" loading="lazy" width="1800" height="1012">
+  <figcaption><strong>Một góc chi tiết gá thép trong dự án JHM.</strong> Ở cỡ cận này, mọi thứ đều lộ: lỗ khoét chìm có tròn đều không, cạnh gấp có dày đúng tôn không, dòng cạnh quanh lỗ có bị kéo méo khi bật làm mịn không. Đây là mức soi mà một khoá dựng hình sản phẩm nên tập cho bạn quen, vì khách duyệt hình cũng phóng to đúng kiểu này.</figcaption>
+</figure>
+
 <h2>Bốn kiểu khoá học modeling 3D trên thị trường</h2>
 
 <p>Chúng khác nhau chủ yếu ở chỗ bài của bạn được nhìn kỹ bao nhiêu lần, không phải ở số buổi.</p>
@@ -3231,6 +3260,34 @@ POSTS = [
 
 <p>Mục cuối đáng được nhấn thêm. Bạn có quyền xem sản phẩm của nơi dạy trước khi học, giống như xem vài shot bên trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> để biết mức hoàn thiện mà khách hàng thường yêu cầu, rồi tự đối chiếu với bài mẫu trong khoá.</p>
 
+<h2>Bảng tự chấm một file dựng hình trước khi nộp</h2>
+
+<p>Khoá nào cũng nói bài của bạn chưa đạt, nhưng ít khoá nói rõ đạt nghĩa là gì. Bảng dưới là thứ chúng tôi soi khi nhận một file từ học viên hoặc từ cộng tác viên. Bạn tự chấm được trước khi nộp, và nếu một khoá học không dạy tới sáu dòng này thì phần thiếu nằm ở đó chứ không nằm ở số buổi.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Hạng mục</th><th>Đạt</th><th>Chưa đạt</th></tr></thead>
+<tbody>
+<tr><td>Tỉ lệ</td><td>Khớp số đo thật trong sai số nhỏ, đo lại được</td><td>Nhìn thì giống, không ai kiểm tra được bằng số</td></tr>
+<tr><td>Dòng cạnh</td><td>Bật làm mịn vẫn giữ nguyên hình khối</td><td>Vỡ ở giao tuyến, phải tắt làm mịn mới chụp được</td></tr>
+<tr><td>Mật độ lưới</td><td>Chỉ chia nhỏ ở chỗ bắt buộc</td><td>Chia đều toàn bộ cho chắc ăn, file nặng vô ích</td></tr>
+<tr><td>Gốc toạ độ</td><td>Nằm đúng chỗ vật thật xoay quanh</td><td>Nằm ở gốc cảnh, không xoay hay ráp được</td></tr>
+<tr><td>Tên và nhóm</td><td>Người khác mở file là hiểu ngay bộ phận nào</td><td>Một dãy tên mặc định đánh số tới hàng chục</td></tr>
+<tr><td>Nhìn từ góc khác</td><td>Góc nào cũng đứng được</td><td>Chỉ đẹp ở đúng góc trong video bài mẫu</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Dòng cuối đáng để tự kiểm tra ngay hôm nay. Xoay file cũ của bạn sang một góc chưa từng chụp, nếu nó sụp thì thứ bạn đang thiếu là thói quen dựng đủ, không phải một khoá học mới. Cách đưa những file đã đạt vào một bộ hồ sơ có thứ tự nằm ở bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a>.</p>
+
+<h2>Nên đi hết phần miễn phí trước khi đóng tiền</h2>
+
+<p>Lời khuyên này đi ngược với lợi ích của nơi bán khoá học, nhưng nó đúng: phần đầu của modeling là phần được dạy miễn phí nhiều nhất và đầy đủ nhất. Dựng khối, cắt gọt cơ bản, đo đạc, bạn tìm được hết trên các kênh hướng dẫn công khai.</p>
+
+<p>Mức mà con đường miễn phí đưa bạn tới đâu, và chỗ nó dừng lại, chúng tôi viết riêng trong bài <a href="blog-khoa-hoc-blender-mien-phi.html">khoá học Blender miễn phí</a>. Tóm tắt một câu: nó cho bạn kiến thức, nó không cho bạn phản hồi và thứ tự. Khi nào nên chuyển sang trả tiền thì đọc thêm <a href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học kèm</a>, và phần tiền bạc nằm ở bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>.</p>
+
+<p>Dấu hiệu rõ nhất để biết mình đã hết phần miễn phí: bạn làm xong bài mà không biết nó sai ở đâu, hoặc bạn dừng quá ba tuần vì không biết dựng gì tiếp. Hai thứ đó tiền mua được, phần còn lại thì không.</p>
+
 <h2>Modeling xong rồi thì sao</h2>
 
 <p>Dựng hình chỉ là chặng đầu. Rất nhiều người dựng khá nhưng ảnh xuất ra vẫn nhìn rẻ, và họ tưởng mình cần học dựng thêm. Thực ra vấn đề đã chuyển sang ánh sáng, vật liệu và cách xử lý ảnh cuối.</p>
@@ -3258,6 +3315,12 @@ POSTS = [
 
 <p class="faq-q">Nên học modeling trước hay học render trước?</p>
 <p>Modeling trước, vì không có hình thì không có gì để chiếu sáng. Nhưng đừng đợi dựng thật giỏi mới học render. Khi bạn dựng xong được ba bốn món đồ đơn giản mà tỉ lệ đúng, đó là lúc hợp lý để bắt đầu học ánh sáng song song.</p>
+
+<p class="faq-q">Một khoá học modeling 3D thường kéo dài bao nhiêu buổi?</p>
+<p>Các lớp dựng hình trên thị trường hay nằm trong khoảng tám tới mười sáu buổi, đây là ước lượng từ mô tả khoá chứ không phải con số chuẩn. Số buổi ít nói lên chất lượng. Thứ đáng hỏi là mỗi bài của bạn được sửa mấy vòng, và người sửa có mở file ra soi lưới hay chỉ xem ảnh kết quả.</p>
+
+<p class="faq-q">Học modeling bằng Blender rồi chuyển sang phần mềm khác có mất thời gian không?</p>
+<p>Phần tư duy khối, dòng cạnh và tỉ lệ đi theo bạn nguyên vẹn, chỉ phím tắt và tên công cụ phải học lại, thường mất vài tuần làm quen. Chiều ngược lại cũng vậy, mình mô tả kỹ trong bài <a href="blog-chuyen-tu-3ds-max-sang-blender.html">chuyển từ 3ds Max sang Blender</a>.</p>
 
 <hr class="hr">
 
@@ -6303,7 +6366,7 @@ POSTS = [
 </tbody>
 </table>
 
-<p>Nhìn cột giữa thì thấy ngay: thứ bạn giữ được nhiều hơn thứ phải bỏ. Đây cũng là lý do người có nghề chuyển nhanh hơn người mới học từ đầu rất nhiều, kể cả khi tuần đầu họ thấy vụng về. Nếu bạn muốn so Cycles với Eevee trước khi chọn engine chính, bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a> chia theo từng loại việc chứ không chia theo thông số.</p>
+<p>Nhìn cột giữa thì thấy ngay: thứ bạn giữ được nhiều hơn thứ phải bỏ. Đây cũng là lý do người có nghề chuyển nhanh hơn người mới học từ đầu rất nhiều, kể cả khi tuần đầu họ thấy vụng về. Ngược lại, nếu phần tư duy khối của bạn vốn chưa chắc thì đổi phần mềm không chữa được chuyện đó, lúc ấy nên xem bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a> để biết một lớp dựng hình tử tế phải dạy gì và theo thứ tự nào. Nếu bạn muốn so Cycles với Eevee trước khi chọn engine chính, bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a> chia theo từng loại việc chứ không chia theo thông số.</p>
 
 <blockquote><p>Đổi phần mềm không làm mất nghề của bạn. Nó chỉ làm bạn chậm trong vài tuần, và phần lớn người bỏ cuộc là vì không chấp nhận nổi vài tuần đó.</p></blockquote>
 
@@ -6510,6 +6573,8 @@ POSTS = [
 </table>
 
 <p>Tuần 7 là tuần phân loại. Dựng một vật thật từ ảnh chụp, không có ai cầm tay, là lúc bạn biết tám tuần vừa rồi có đọng lại gì không. Rất nhiều người xem hết hàng trăm video nhưng chưa bao giờ làm bước này, nên tưởng mình biết nhiều hơn thực tế. Sang tuần 8, nếu bạn muốn biết ba ảnh đó còn thiếu gì so với mức khách chịu nhìn, bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> liệt kê sáu món và cách bày.</p>
+
+<p>Nếu tới tuần 7 bạn thấy chỗ vướng nằm ở phần dựng hình chứ không phải ánh sáng hay render, đọc bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a> trước khi bỏ tiền cho bất cứ lớp nào. Trong đó có bảng tự chấm file sáu dòng, bạn chấm bài tuần 7 của mình là biết ngay mình đang thiếu kiến thức hay chỉ thiếu số giờ ngồi dựng.</p>
 
 <p>Nếu máy của bạn yếu và bạn lo không render nổi, đừng lấy đó làm lý do hoãn. Bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> nói rõ ngưỡng nào là học được và ngưỡng nào thì thật sự nên nâng, vì phần lớn bài tập tám tuần đầu không đòi máy mạnh.</p>
 
