@@ -349,6 +349,13 @@ BODY = """
       <div class="rules">
         %s
       </div>
+      <p style="max-width:700px;margin-top:22px;font-size:15px;color:var(--muted);">Ba bài dưới đây
+      đi sâu hơn vào từng phần. Bài <a href="blog-portfolio-3d-can-co-gi.html" style="color:var(--ac);">portfolio
+      3D cần có gì</a> liệt kê sáu món và cách bày cho người chưa có job thật. Bài
+      <a href="blog-nghe-3d-artist-luong-bao-nhieu.html" style="color:var(--ac);">nghề 3D artist lương
+      bao nhiêu</a> nói theo khoảng và theo mốc kinh nghiệm, kèm cả phần bất lợi của nghề. Còn ai
+      muốn tự nhận việc thay vì vào studio thì đọc <a href="blog-hoc-blender-de-lam-freelancer.html" style="color:var(--ac);">học
+      Blender để làm freelancer</a> để biết cần gì trước khi nhận đồng đầu tiên.</p>
     </div>
   </section>
 

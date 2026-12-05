@@ -6152,6 +6152,7 @@ POSTS = [
         "title": "Học Blender để làm freelancer: cần gì, mất bao lâu",
         "desc": "Học Blender để làm freelancer cần kỹ năng nào, portfolio ra sao, bao lâu thì có job trả tiền và báo giá thế nào. Kèm bảng lộ trình và phần bất lợi ít ai nói.",
         "tag": "Nghề",
+        "updated": "2026-12-05",
         "date": "2026-11-25",
         "date_vn": "25/11/2026",
         "read": "12 phút đọc",
@@ -6282,7 +6283,7 @@ POSTS = [
 
 <h2>Học Blender để làm freelancer có đáng không</h2>
 
-<p>Đáng, với điều kiện bạn coi nó là một nghề chứ không phải một cách thoát khỏi công việc hiện tại. Phần kỹ thuật của Blender hoàn toàn học được bằng tài liệu miễn phí. Phần khó là giữ nhịp đủ lâu để đi hết đoạn từ hình đầu tiên tới khách thứ ba, và đoạn đó dài hơn vẻ ngoài của nó. Mức thu nhập tham khảo theo từng cấp độ nằm trong bài <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a>, đọc như khoảng ước lượng để tự đặt mục tiêu.</p>
+<p>Đáng, với điều kiện bạn coi nó là một nghề chứ không phải một cách thoát khỏi công việc hiện tại. Phần kỹ thuật của Blender hoàn toàn học được bằng tài liệu miễn phí. Phần khó là giữ nhịp đủ lâu để đi hết đoạn từ hình đầu tiên tới khách thứ ba, và đoạn đó dài hơn vẻ ngoài của nó. Mức thu nhập tham khảo theo từng cấp độ nằm trong bài <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a>, đọc như khoảng ước lượng để tự đặt mục tiêu. Nếu bạn vẫn đang cân giữa làm tự do và vào làm cố định, trang <a href="nghe-nghiep.html">nghề 3D artist</a> liệt kê các vị trí trong studio và việc thật ở từng vị trí để bạn so hai hướng cạnh nhau.</p>
 
 <p>Nếu bạn muốn rút ngắn đoạn giữa, thứ giúp nhiều nhất không phải thêm một khoá kỹ thuật mà là có người xem bài và nói thẳng bài đó thiếu gì so với mức khách chấp nhận được.</p>
 
