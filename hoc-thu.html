@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học thử miễn phí | LXAM Courses</title>
+<meta name="description" content="Học thử miễn phí khoá Blender 3D của LXAM Academy: bài giới thiệu khoá học và bài đầu tiên về Blender, không cần đăng nhập.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LXAM Studio">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Khu học viên | LXAM Studio">
+<meta property="og:description" content="Khu học viên LXAM Studio: bài giảng đã ghi, file .blend dự án gốc, thư viện asset dùng được cho job thật, khu nộp bài để được sửa và lịch buổi kèm 1 kèm 1.">
+<meta property="og:image" content="https://lxamstudio.com/assets/hero-p.jpg">
+<meta property="og:url" content="https://lxamstudio.com/hoc-thu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lxamstudio.com/hoc-thu.html">
+<link rel="stylesheet" href="assets/lx.css?v=den3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Khu học viên LXAM Studio", "description": "Tài nguyên dành cho học viên LXAM Studio", "url": "https://lxamstudio.com/hoc-thu.html", "inLanguage": "vi-VN", "publisher": {"@type": "Organization", "name": "LXAM Studio", "url": "https://lxamstudio.com/"}}</script>
+
+<style>
+@font-face{font-family:'BrownSport';src:url("assets/brown-italic.woff2") format('woff2');font-style:italic;font-weight:400;font-display:swap;}
+@font-face{font-family:'BrownSport';src:url("assets/brown.woff2") format('woff2');font-style:normal;font-weight:400;font-display:swap;}
+.num{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;}
+.mk{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);margin:0;}
+.mk b{color:var(--ac);font-weight:600;}
+.lc-hero{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,64px);align-items:center;}
+.lc-h{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:#fff;margin:0 0 20px;}
+.lc-h span{color:var(--ac);}
+.lc-tag{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#e2dad2;margin:0 0 12px;}
+.lc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#1c1611,#0b0b0b 70%);}
+.th svg.art{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);filter:blur(1.6px);}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));}
+.th .pl,.th .lk{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.th .pl{background:var(--ac);box-shadow:0 10px 40px rgba(255,122,26,.35);}
+.th .lk{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.45);color:#a39a91;}
+.th .tg{position:absolute;z-index:2;left:14px;top:12px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#140c06;background:var(--ac);border-radius:999px;padding:4px 10px;font-weight:600;}
+.th .lg{position:absolute;z-index:2;right:12px;bottom:10px;display:flex;align-items:center;gap:7px;}
+.th .lg img{width:18px;height:18px;display:block;}
+.th .lg b{display:block;font-family:'Space Age','Unbounded',sans-serif;font-weight:400;text-transform:lowercase;font-size:10px;letter-spacing:3.5px;color:#fff;line-height:1;}
+.th .lg i{display:block;font-style:normal;font-family:'SFU Futura',sans-serif;font-size:5.5px;letter-spacing:2.4px;color:#cfc6bd;margin-top:3px;line-height:1;}
+.th.off svg.art{filter:blur(2.5px) grayscale(1) brightness(.55);}
+.th.off .lg{opacity:.55;}
+.lc-big .th{border-radius:6px;}
+.lc-big .pl{width:76px;height:76px;}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+.lc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s;}
+a.lc:hover{border-color:rgba(255,122,26,.55);}
+.lc .tt{display:flex;align-items:baseline;gap:12px;padding:20px 22px;font-size:15px;font-weight:500;color:#fff;}
+.lc .tt .num{font-size:26px;line-height:1;color:var(--ac);}
+.lc.off{background:rgba(255,255,255,.015);border-color:rgba(255,255,255,.06);}
+.lc.off .tt{color:#6f665e;font-weight:400;}.lc.off .tt .num{color:#4d4741;}
+.lc.off .tt em{margin-left:auto;font-style:normal;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#5e5750;white-space:nowrap;}
+.shd{border-top:1px solid var(--line);padding-top:18px;margin-bottom:40px;}
+.shd .n{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.shd .n b{color:var(--ac);font-weight:600;}
+.shd h2{font-size:clamp(23px,2.6vw,32px);margin:0;}
+.lc-reg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:40px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.lc-reg p{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#fff;margin:0;max-width:34ch;}
+.mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.mq{display:flex;gap:18px;width:max-content;animation:lcmq 60s linear infinite;}
+.mq figure{margin:0;width:clamp(260px,30vw,440px);flex:none;}
+.mq img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block;}
+.mq figcaption{margin-top:12px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+@keyframes lcmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}}
+@media (max-width:860px){.lc-hero{grid-template-columns:1fr;}}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start;}
+.pv-v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0a0a0a;}
+.pv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.pv-l{background:var(--card);border:1px solid var(--line);border-radius:4px;}
+.pv-l .hd{padding:22px 24px;border-bottom:1px solid var(--line);}
+.pv-l a,.pv-l div.r{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:16px 24px 16px 22px;border-bottom:1px solid rgba(255,255,255,.06);border-left:2px solid transparent;text-decoration:none;color:#fff;font-size:14.5px;}
+.pv-l a.on{border-left-color:var(--ac);background:rgba(255,122,26,.06);font-weight:600;}
+.pv-l .num{font-size:22px;color:var(--ac);}
+.pv-l div.r{color:#6f665e;}.pv-l div.r .num{color:#4d4741;}
+.pv-l small{display:block;font-size:12px;color:#8b8178;margin-top:3px;font-weight:400;}
+.ac2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;border-radius:6px;padding:clamp(28px,4vw,44px);color:#140c06;background:radial-gradient(80% 120% at 100% 0%,#ffb070 0%,transparent 55%),linear-gradient(135deg,#ff7a1a 0%,#e5400c 100%);margin-top:40px;}
+.ac2 h2{font-weight:600;text-transform:none;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0;color:#140c06;}
+.ac2 a.b{display:inline-flex;gap:12px;padding:15px 24px;border-radius:999px;background:#000;color:#fff;font-weight:600;font-size:14px;text-decoration:none;}
+@media (max-width:980px){.pv{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="lxnav">
+  <a class="lxlogo" href="index.html" aria-label="LXAM Studio">
+    <img src="assets/logo-lxam.png" alt="LXAM" class="lxlogo-icon" width="256" height="256" decoding="async">
+    <div class="lxwordmark">
+      <div class="wm">LXAM</div>
+      <div class="wm-sub">3D ART STUDIO</div>
+    </div>
+  </a>
+  <div class="lxnav-links"><a href="ve-chung-toi.html">Về chúng tôi</a><a href="index.html#portfolio">Portfolio</a><a href="blog.html">Blog</a><a href="du-an-hoc-vien.html">Bài học viên</a><a href="hoc-vien.html" class="is-active">Khu học viên</a><a href="index.html#lienhe">Liên hệ</a><a href="khoa-hoc.html">Khóa học</a><a href="nghe-nghiep.html">Cơ hội nghề nghiệp</a></div>
+  <div class="lxnav-actions">
+    <a class="lxcta" href="lo-trinh.html#dangky">Giữ chỗ</a>
+    <button class="lxburger" id="lxburger" aria-label="Menu" aria-expanded="false">≡</button>
+  </div>
+</nav>
+<div class="lxdrawer" id="lxdrawer">
+  <a href="ve-chung-toi.html">Về chúng tôi</a><a href="index.html#portfolio">Portfolio</a><a href="blog.html">Blog</a><a href="du-an-hoc-vien.html">Bài học viên</a><a href="hoc-vien.html">Khu học viên</a><a href="index.html#lienhe">Liên hệ</a><a href="khoa-hoc.html">Khóa học</a><a href="nghe-nghiep.html">Cơ hội nghề nghiệp</a>
+  <a class="lxcta" href="lo-trinh.html#dangky">Giữ chỗ →</a>
+</div>
+
+
+<main>
+  <section style="padding-bottom:0;">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:32px;">
+        <p class="mk"><a href="hoc-vien.html" style="color:var(--muted);text-decoration:none;">← LXAMCourses</a> / <b>Học thử</b></p>
+        <span class="mk">Mở cho mọi người</span>
+      </div>
+      <div class="pv">
+        <div>
+          <div class="pv-v"><iframe id="pv" src="https://drive.google.com/file/d/1IKzwbfNBHs8jSm0FK4KfnpjWWNy5yKGk/preview" allow="autoplay; fullscreen" allowfullscreen title="Video bài học thử"></iframe></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;">
+            <span style="font-size:13px;color:var(--faint);">Video không phát? Mở thẳng trong Drive.</span>
+            <a class="lxcta-ghost" id="pvopen" href="https://drive.google.com/file/d/1IKzwbfNBHs8jSm0FK4KfnpjWWNy5yKGk/view" target="_blank" rel="noopener" style="padding:9px 16px;font-size:12.5px;">Mở trong Drive ↗</a>
+          </div>
+          <div style="margin-top:44px;padding-bottom:28px;border-bottom:1px solid var(--line);">
+            <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px;"><span class="num" id="pvnum" style="font-size:56px;line-height:1;color:var(--ac);">00</span><span class="mk">Bài học thử</span></div>
+            <h1 id="pvtitle" style="font-size:clamp(24px,2.6vw,34px);line-height:1.3;max-width:none;margin:0;">Giới thiệu khoá học</h1>
+          </div>
+          <div class="ac2"><h2>Học tiếp các bài sau?</h2><div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;"><a class="b" href="lo-trinh.html#dangky">Xem lộ trình &amp; học phí →</a><a href="hoc-vien.html#truy-cap" style="color:#fff;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px;text-decoration:none;">Đã là học viên?</a></div></div>
+        </div>
+        <aside class="pv-l">
+          <div class="hd"><p class="mk" style="margin-bottom:8px;"><b>Basic</b></p><div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:600;color:#fff;">Bài giảng Basic</div></div>
+          <a href="hoc-thu.html?bai=00" data-bai="00"><span class="num">00</span><span>Giới thiệu khoá học<small>Mở cho mọi người</small></span></a><div class="r"><span class="num">01</span><span>Giới thiệu về Blender và không gian làm việc<small>Cần đăng ký</small></span></div><div class="r"><span class="num">2.2</span><span>Hiểu về Cursor và Origin<small>Cần đăng ký</small></span></div><div class="r"><span class="num">3</span><span>Tạo và chỉnh sửa hình học cơ bản<small>Cần đăng ký</small></span></div><div class="r"><span class="num">3.3</span><span>Hiểu về lệnh trong Edit mode<small>Cần đăng ký</small></span></div><div class="r"><span class="num">3.5</span><span>Dựng bình siêu tốc<small>Cần đăng ký</small></span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var L={'00':['1IKzwbfNBHs8jSm0FK4KfnpjWWNy5yKGk','Giới thiệu khoá học']};
+  var k=new URLSearchParams(location.search).get('bai'); if(!L[k]) k='00';
+  var v=L[k];
+  document.getElementById('pv').src='https://drive.google.com/file/d/'+v[0]+'/preview';
+  document.getElementById('pvopen').href='https://drive.google.com/file/d/'+v[0]+'/view';
+  document.getElementById('pvnum').textContent=k;
+  document.getElementById('pvtitle').textContent=v[1];
+  document.title=v[1]+' | Học thử LXAM Courses';
+  var as=document.querySelectorAll('.pv-l a[data-bai]');
+  for(var i=0;i<as.length;i++){ if(as[i].getAttribute('data-bai')===k) as[i].className='on'; }
+})();
+</script>
+<footer class="lxfooter">
+  <div class="lxfoot">
+    <div>
+      <a class="lxlogo" href="index.html" style="margin-bottom:18px;">
+        <img src="assets/logo-lxam.png" alt="LXAM" width="40" height="40" loading="lazy" decoding="async" style="width:40px;height:40px;">
+        <div class="lxwordmark">
+          <div class="wm" style="font-size:26px;letter-spacing:9px;">LXAM</div>
+          <div class="wm-sub" style="font-size:9px;letter-spacing:4.3px;">3D ART STUDIO</div>
+        </div>
+      </a>
+      <p>Đào tạo 3D từ con số 0 đến TVC điện ảnh. Coaching 1:1 online, đồng hành trọn 1 năm cùng giảng viên 10 năm kinh nghiệm.</p>
+    </div>
+    <div>
+      <div class="col-head">Điều hướng</div>
+      <div class="links">
+        <a href="ve-chung-toi.html">Về chúng tôi</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="du-an-event.html">Dự án Event</a>
+        <a href="du-an-automotive.html">Dự án Automotive</a>
+        <a href="du-an-san-pham.html">Dự án sản phẩm</a>
+        <a href="du-an-hoc-vien.html">Bài học viên</a>
+        <a href="nghe-nghiep.html">Cơ hội nghề nghiệp</a>
+        <a href="blog.html">Blog</a>
+        <a href="lo-trinh.html">Lộ trình &amp; học phí</a>
+      </div>
+    </div>
+    <div>
+      <div class="col-head">Kết nối</div>
+      <div class="links">
+        <a href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener">Fanpage Studio ↗</a>
+        <a href="https://www.youtube.com/@LXAMStudios" target="_blank" rel="noopener">YouTube @LXAMStudios ↗</a>
+        <a href="https://www.instagram.com/lxamstudio/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="tel:0942890363">Hotline 0942 890 363</a>
+      </div>
+    </div>
+  </div>
+  <div class="lxfoot-base">
+    <span>© 2026 LXAM Studio. All rights reserved.</span>
+    <span>3D · Modeling · Lighting · Rendering · Animation · TVC</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('lxburger'), d=document.getElementById('lxdrawer');
+  if(!b||!d) return;
+  b.addEventListener('click', function(){
+    var open=d.classList.toggle('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+    b.textContent = open ? '✕' : '≡';
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  d.addEventListener('click', function(e){
+    if(e.target.tagName==='A'){ d.classList.remove('open'); b.textContent='≡'; document.body.style.overflow=''; }
+  });
+})();
+</script>
+<script src="assets/lx-ui.js?v=den2" defer></script>
+</body></html>
