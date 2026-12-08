@@ -1353,6 +1353,18 @@ POSTS = [
              "https://80.lv/articles/blender-studio-opens-overgrown-s-free-behind-the-scenes-archive"),
             ("Blender Studio, trang dự án chính thức", "https://studio.blender.org/"),
         ],
+        "faq": [
+            ("Kho hậu trường OVERGROWN còn miễn phí không?",
+             "Đợt mở của Blender Studio có giới hạn thời gian nên trạng thái có thể đã thay đổi. Kiểm tra trực tiếp trên trang dự án ở studio.blender.org trước khi sắp lịch xem. Cách học mô tả trong bài vẫn áp dụng được cho các nhật ký sản xuất khác."),
+            ("Chưa giỏi tiếng Anh thì xem được không?",
+             "Được, nhưng chậm hơn. Phần lớn giá trị nằm ở hình ảnh quá trình và thứ tự công việc, không nằm ở lời nói. Bật phụ đề, xem chậm, và tập trung vào cái họ làm trên màn hình hơn là nghe hết từng câu."),
+            ("Học Blender qua nhật ký sản xuất có thay được một khoá học không?",
+             "Không thay được phần chữa bài. Nhật ký cho bạn cách nghĩ của người có nghề, nhưng không ai nhìn file của bạn và chỉ ra lỗi. Nếu bạn tự đánh giá được bài của mình thì nó đủ, còn nếu chưa thì vẫn cần người sửa."),
+            ("Nên xem trước phần nào nếu chỉ có một buổi tối?",
+             "Xem phần ánh sáng. Đây là khâu tạo khác biệt lớn nhất trên ảnh cuối và cũng là khâu bạn áp dụng lại được ngay trong cảnh đang làm dở, không cần đổi cách dựng hình."),
+            ("Xem xong thì nên làm bài gì để không quên?",
+             "Chép lại đúng một shot trong vòng ba ngày kể từ lúc xem. Để lâu hơn thì phần quyết định sẽ mờ đi và bạn chỉ còn nhớ thao tác, tức là phần ít giá trị nhất."),
+        ],
         "body": """
 <p class="lead">Học Blender qua nhật ký sản xuất nghĩa là xem lại ghi chép của một ê-kíp làm phim thật thay vì xem tutorial. Blender Studio đã mở kho hậu trường của phim hoạt hình OVERGROWN theo dạng này, gồm nhiều nhật ký trải khắp pipeline. Bài này nói rõ nên xem khâu nào trước, cách bóc một shot ra để học, và khi nào cách học này chưa hợp với bạn.</p>
 
@@ -1802,18 +1814,18 @@ POSTS = [
         "read": "12 phút đọc",
         "thumb": "assets/vplas-render-san-pham-blender.jpg",
         "faq": [
-            ("Học Blender 3D bao lâu thì đi làm được?",
-             "Học đều 10-15 giờ mỗi tuần và có người sửa bài: khoảng 4-6 tháng để có portfolio nhận job nhỏ, 10-14 tháng để nhận job thương mại. Tự học hoàn toàn thường mất gấp hai tới gấp ba."),
             ("Không biết vẽ có học Blender được không?",
-             "Được. Mảng 3D thương mại như sản phẩm, hard-surface hay kiến trúc không đòi hỏi kỹ năng vẽ tay. Chỉ mảng character và concept stylized mới cần."),
+             "Được. 3D thương mại, từ sản phẩm, hard-surface tới kiến trúc, không đòi hỏi kỹ năng vẽ tay. Mảng cần vẽ là character và concept stylized, không phải hướng duy nhất của nghề."),
             ("Học Blender rồi có phải học thêm 3ds Max hay Maya không?",
-             "Không, trừ khi bạn nhắm vào studio bắt buộc dùng phần mềm đó. Blender làm được trọn pipeline sản phẩm và TVC."),
+             "Không, trừ khi bạn nhắm vào một studio bắt buộc dùng phần mềm đó. Blender làm được trọn pipeline sản phẩm và TVC. Nắm chắc một công cụ hơn là biết lõm bõm ba cái."),
             ("Trên 30 tuổi học Blender có muộn không?",
-             "Không. Khách hàng nhìn portfolio chứ không nhìn tuổi. Người chuyển ngành còn có lợi thế vì đã quen deadline và làm việc với khách."),
+             "Không. Khách hàng nhìn portfolio, không nhìn tuổi. Người đi làm chuyển ngành thường còn có lợi thế: đã quen deadline và làm việc với khách, hai thứ dân mới ra trường phải học lại từ đầu."),
             ("Học Blender bao lâu thì nên bỏ tiền đi học khoá?",
-             "Thường là sau một tới hai tháng tự đi, khi bạn bắt đầu thấy mình lặp lại cùng một lỗi. Lúc đó bạn đã đủ nền để tận dụng buổi chữa bài, nên so các nơi bằng số lần được chữa bài thay vì tổng học phí."),
+             "Thường là sau khi bạn đã tự đi được một tới hai tháng và bắt đầu thấy mình lặp lại cùng một lỗi. Lúc đó bạn đủ nền để tận dụng buổi chữa bài. Cách bóc tách học phí khoá học Blender theo số lần được chữa bài giúp bạn so các nơi bằng cùng một thước."),
             ("Học 3D online có chậm hơn học trực tiếp không?",
-             "Không chậm hơn đáng kể, miễn là bài của bạn vẫn được mở ra và sửa trực tiếp trên file. Cái quyết định là tần suất phản hồi chứ không phải việc ngồi cùng phòng."),
+             "Không chậm hơn đáng kể, miễn là bài của bạn vẫn được mở ra và sửa trực tiếp trên file. Cái quyết định là tần suất phản hồi chứ không phải ngồi cùng phòng. Chi tiết nằm ở bài khoá học 3D online."),
+            ("Cần máy mạnh để học Blender không?",
+             "Lúc bắt đầu thì không. Tôi có viết riêng một bài về cấu hình máy học Blender và khi nào thật sự cần nâng cấp."),
         ],
         "body": """
 <p class="lead">Học Blender 3D bao lâu thì nhận được job đầu tiên? Với người học đều 10 tới 15 giờ mỗi tuần và có người sửa bài, mốc thường thấy là 4 tới 6 tháng để có portfolio nhận job nhỏ, 10 tới 14 tháng để nhận job thương mại. Tự học một mình thường cộng thêm gấp hai tới gấp ba. Đây là khoảng ước lượng rút ra từ việc kèm học viên, không phải cam kết.</p>
@@ -1938,22 +1950,22 @@ POSTS = [
 
 <h2>Vài câu hỏi hay gặp</h2>
 
-<p class="faq-q">Không biết vẽ có học được không?</p>
+<p class="faq-q">Không biết vẽ có học Blender được không?</p>
 <p>Được. 3D thương mại, từ sản phẩm, hard-surface tới kiến trúc, không đòi hỏi kỹ năng vẽ tay. Mảng cần vẽ là character và concept stylized, không phải hướng duy nhất của nghề.</p>
 
-<p class="faq-q">Học Blender rồi có phải học thêm 3ds Max hay Maya?</p>
+<p class="faq-q">Học Blender rồi có phải học thêm 3ds Max hay Maya không?</p>
 <p>Không, trừ khi bạn nhắm vào một studio bắt buộc dùng phần mềm đó. Blender làm được trọn pipeline sản phẩm và TVC. Nắm chắc một công cụ hơn là biết lõm bõm ba cái.</p>
 
-<p class="faq-q">Trên 30 tuổi bắt đầu có muộn không?</p>
+<p class="faq-q">Trên 30 tuổi học Blender có muộn không?</p>
 <p>Không. Khách hàng nhìn portfolio, không nhìn tuổi. Người đi làm chuyển ngành thường còn có lợi thế: đã quen deadline và làm việc với khách, hai thứ dân mới ra trường phải học lại từ đầu.</p>
 
-<p class="faq-q">Học bao lâu thì nên bỏ tiền đi học khoá?</p>
+<p class="faq-q">Học Blender bao lâu thì nên bỏ tiền đi học khoá?</p>
 <p>Thường là sau khi bạn đã tự đi được một tới hai tháng và bắt đầu thấy mình lặp lại cùng một lỗi. Lúc đó bạn đủ nền để tận dụng buổi chữa bài. Cách bóc tách <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài giúp bạn so các nơi bằng cùng một thước.</p>
 
-<p class="faq-q">Học online có chậm hơn học trực tiếp không?</p>
+<p class="faq-q">Học 3D online có chậm hơn học trực tiếp không?</p>
 <p>Không chậm hơn đáng kể, miễn là bài của bạn vẫn được mở ra và sửa trực tiếp trên file. Cái quyết định là tần suất phản hồi chứ không phải ngồi cùng phòng. Chi tiết nằm ở bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a>.</p>
 
-<p class="faq-q">Cần máy mạnh không?</p>
+<p class="faq-q">Cần máy mạnh để học Blender không?</p>
 <p>Lúc bắt đầu thì không. Tôi có viết riêng một bài về <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> và khi nào thật sự cần nâng cấp.</p>
 
 <hr class="hr">
@@ -1971,8 +1983,8 @@ POSTS = [
         "date": "2026-09-07",
         "date_vn": "07/09/2026",
         "read": "11 phút đọc",
-        "updated": "2026-11-03",
-        "updated_vn": "03/11/2026",
+        "updated": "2026-12-08",
+        "updated_vn": "08/12/2026",
         "thumb": "assets/vplas-hieu-ung-plasma-blender.jpg",
         "faq": [
             ('Cấu hình máy học Blender tối thiểu là gì?',
@@ -2114,11 +2126,28 @@ POSTS = [
 
 <h2>Nâng máy hay nâng kỹ năng: so bằng cùng một đơn vị</h2>
 
-<p>Đây là phần hay bị bỏ qua. Một khoản tiền nâng card thường tương đương một chặng học có người sửa bài, nên hai phương án đó đáng được đặt cạnh nhau chứ không phải nằm ở hai ngăn khác nhau trong đầu.</p>
+<p>Đây là phần hay bị bỏ qua. Một khoản tiền nâng card thường tương đương một chặng học có người sửa bài, nên hai phương án đó đáng được đặt cạnh nhau chứ không phải nằm ở hai ngăn khác nhau trong đầu. Nếu bạn còn đang cân nhắc chặng học nào, bản tổng hợp cách <a href="blog-chon-khoa-hoc-3d-blender.html">chọn khoá học 3D Blender</a> đặt bốn trục so sánh cạnh nhau, trong đó có cả yêu cầu máy móc của từng mảng.</p>
 
 <p>Nguyên tắc đơn giản: nếu hình của bạn chưa đủ tốt để bán được, nâng kỹ năng trước. Nếu hình đã đủ tốt mà bạn không giao kịp hạn vì thời gian render, nâng máy trước. Cách bóc tách các khoản khi học nằm ở bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>.</p>
 
 <p>Khi đã nhận việc thật, máy chuyển từ chi phí sang biến số trong giá. Thời gian render là một dòng có thật trong <a href="blog-bao-gia-dung-3d-san-pham.html">báo giá dựng 3D sản phẩm</a>, vì nó quyết định bạn nhận được mấy việc trong một tháng. Đó cũng là lý do một <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> làm thường xuyên thì khoản đầu tư phần cứng hoàn lại nhanh hơn nhiều so với lúc còn học.</p>
+
+<h2>Hỏi đáp về cấu hình máy học Blender</h2>
+
+<p class="faq-q">Cấu hình máy học Blender tối thiểu là gì?</p>
+<p>Một máy có card rời bất kỳ từ 6GB VRAM, 16GB RAM và một ổ SSD là đủ để đi hết phần modeling, vật liệu và ánh sáng cơ bản, tức là khoảng nửa năm đầu học. Máy không có card rời vẫn mở và dựng hình được, chỉ chậm hơn ở viewport và render lâu hơn nhiều. Trong nửa năm đầu, thứ chặn bạn lại gần như luôn là kỹ năng chứ không phải phần cứng.</p>
+
+<p class="faq-q">Máy yếu có học Blender được không?</p>
+<p>Được, và đây là câu trả lời thật chứ không phải câu động viên. Toàn bộ phần dựng hình, UV, dựng vật liệu và căn ánh sáng đều làm được trên máy yếu nếu bạn chịu tắt subdivision khi làm việc, ẩn thứ chưa dùng và render nháp ở độ phân giải thấp. Chỗ máy yếu thật sự chặn bạn là render bản cuối của cảnh nặng, và chỗ đó tới muộn hơn bạn tưởng.</p>
+
+<p class="faq-q">Nên nâng GPU hay RAM trước?</p>
+<p>Nâng cái nào đầy trước. Mở cảnh nặng nhất bạn đang có, render một lần, rồi xem dung lượng bộ nhớ card và RAM hệ thống trong lúc render. Nếu bộ nhớ card tiến sát giới hạn thì nâng GPU trước, vì tràn VRAM làm thời gian render đội lên nhiều lần. Nếu RAM gần đầy mà card còn thừa thì nâng RAM trước, rẻ hơn nhiều. Nếu cả hai còn thừa mà render vẫn lâu thì vấn đề ở thiết lập render, không ở phần cứng.</p>
+
+<p class="faq-q">Laptop có làm được việc 3D thương mại không?</p>
+<p>Làm được, nhưng cùng tầm tiền thì máy để bàn mạnh hơn đáng kể và chịu được render dài. Laptop render lâu sẽ giảm xung để hạ nhiệt, nên con số trên trang thông số không phải con số bạn nhận được sau hai mươi phút render. Chọn laptop khi bạn thật sự cần di chuyển, và nếu chọn thì ưu tiên máy có VRAM cao hơn là máy có điểm chuẩn cao.</p>
+
+<p class="faq-q">Máy Mac học Blender có ổn không?</p>
+<p>Ổn cho học và cho việc sản phẩm vừa phải. Blender chạy Cycles trên chip Apple qua Metal, và bộ nhớ dùng chung của máy Mac là một lợi thế thật với cảnh nặng vì không có cái ngưỡng VRAM riêng để tràn. Mặt bất lợi là tốc độ render thuần thường còn sau card NVIDIA cùng tầm giá, và một số add-on cộng đồng vẫn ưu tiên Windows. Nếu bạn đã có máy Mac, cứ học trên đó, đừng đổi máy vì Blender.</p>
 
 <hr class="hr">
 
@@ -2319,13 +2348,13 @@ POSTS = [
         "thumb": "assets/mercedes-g63-canh-chay-no-phia-sau.webp",
         "faq": [
             ("Học phí khoá học Blender ở Việt Nam khoảng bao nhiêu?",
-             "Theo quan sát của chúng tôi, khoá quay sẵn thường ở mức vài triệu đồng, lớp nhóm có chữa bài hằng tuần ở mức vài chục triệu cho một chương trình dài, kèm riêng tính theo giờ và đắt nhất. Đây là ước lượng mặt bằng chung, mỗi nơi công bố một kiểu nên hãy hỏi số buổi và số lần chữa bài rồi chia ra để so sánh."),
+             "Theo quan sát của chúng tôi: khoá quay sẵn vài triệu, lớp nhóm có chữa bài vài chục triệu cho chương trình dài, kèm riêng tính theo giờ và đắt nhất. Đây là ước lượng. Hãy hỏi số buổi và số lần chữa bài rồi chia ra, con số đó mới so sánh được."),
             ("Khoá học 3D online có kém hơn học trực tiếp tại TPHCM không?",
-             "Với 3D thì không, vì toàn bộ công việc diễn ra trên màn hình và buổi học online có thể ghi hình lại để xem lại đoạn giảng viên sửa file của bạn. Học trực tiếp chỉ hơn ở chỗ bạn khó bỏ buổi khi có người ngồi cạnh."),
-            ("Nên học khoá tổng hợp hay khoá chuyên về render, modeling?",
-             "Người mới nên học khoá tổng hợp đi hết một quy trình từ dựng hình tới render, vì chưa đủ dữ kiện để biết mình hợp mảng nào. Khoá chuyên sâu về render hay modeling chỉ đáng tiền khi bạn đã làm xong vài shot và biết rõ mình đang yếu ở đâu."),
-            ("Chưa biết gì về 3D thì có nên đóng tiền học ngay không?",
-             "Nên dành một tháng tự học bằng tài liệu miễn phí trước. Sau một tháng bạn biết mình có chịu được việc ngồi hàng giờ chỉnh một khung hình hay không, và biết mình đang mắc ở đâu, lúc đó học phí mới mua được thứ đáng mua."),
+             "Với 3D thì không. Toàn bộ công việc diễn ra trên màn hình, và buổi học online ghi hình lại được. Học trực tiếp hơn ở kỷ luật và quan hệ nghề nghiệp, không hơn ở chất lượng dạy."),
+            ("Máy yếu có nên đợi nâng cấp rồi mới học Blender?",
+             "Không cần. Giai đoạn đầu bạn làm cảnh nhỏ, máy phổ thông chạy được. Chúng tôi có bài riêng về cấu hình máy học Blender và mốc nào thì nâng cấp mới đáng."),
+            ("Học xong một khoá là đủ để nhận job chưa?",
+             "Thường là chưa. Khoá học đưa bạn tới chỗ làm xong một shot có hướng dẫn. Job đầu tiên thường tới sau vài shot bạn tự làm từ đầu tới cuối, và sau khi bạn đã sửa lại chúng vài lần theo góp ý."),
         ],
         "body": """
 <p class="lead">Gõ "khoá học Blender 3D" bây giờ ra vài chục kết quả, cái nào cũng hứa đi làm được sau ba tháng. Câu trả lời ngắn: ở Việt Nam đang có bốn loại khoá, giá chênh nhau hàng chục lần, và thứ duy nhất đáng so sánh là số lần bài của bạn được người có nghề ngồi sửa. Bài này không kể tên ai. Nó đưa bạn bộ tiêu chí để tự chấm, và nói thẳng khi nào bạn chưa cần đóng tiền cho ai cả.</p>
@@ -2457,10 +2486,10 @@ POSTS = [
 <p class="faq-q">Học phí khoá học Blender ở Việt Nam khoảng bao nhiêu?</p>
 <p>Theo quan sát của chúng tôi: khoá quay sẵn vài triệu, lớp nhóm có chữa bài vài chục triệu cho chương trình dài, kèm riêng tính theo giờ và đắt nhất. Đây là ước lượng. Hãy hỏi số buổi và số lần chữa bài rồi chia ra, con số đó mới so sánh được.</p>
 
-<p class="faq-q">Khoá học 3D online có kém hơn học trực tiếp không?</p>
+<p class="faq-q">Khoá học 3D online có kém hơn học trực tiếp tại TPHCM không?</p>
 <p>Với 3D thì không. Toàn bộ công việc diễn ra trên màn hình, và buổi học online ghi hình lại được. Học trực tiếp hơn ở kỷ luật và quan hệ nghề nghiệp, không hơn ở chất lượng dạy.</p>
 
-<p class="faq-q">Máy yếu có nên đợi nâng cấp rồi mới học?</p>
+<p class="faq-q">Máy yếu có nên đợi nâng cấp rồi mới học Blender?</p>
 <p>Không cần. Giai đoạn đầu bạn làm cảnh nhỏ, máy phổ thông chạy được. Chúng tôi có bài riêng về <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> và mốc nào thì nâng cấp mới đáng.</p>
 
 <p class="faq-q">Học xong một khoá là đủ để nhận job chưa?</p>
@@ -2837,15 +2866,15 @@ POSTS = [
         "thumb": "assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp",
         "faq": [
             ("Khoá học Blender 3D cho người mới nên kéo dài bao lâu?",
-             "Tám tới mười hai tuần cho phần nền là đủ, với điều kiện tuần nào cũng có bài nộp và được sửa. Khoá ngắn hơn thường chỉ kịp dạy nút bấm, khoá dài hơn mà không có bài nộp thì độ dài không giúp được gì."),
+             "Tám tới mười hai tuần cho phần nền là hợp lý, với điều kiện tuần nào cũng có bài nộp và được sửa. Ngắn hơn thường chỉ kịp dạy nút bấm. Dài hơn mà không có bài nộp thì độ dài cũng không giúp được gì."),
             ("Chưa có máy mạnh thì học khoá Blender 3D cho người mới được không?",
-             "Được. Phần nền gồm dựng khối, bố cục, ánh sáng và vật liệu cơ bản chạy tốt trên máy phổ thông. Máy chỉ trở thành vấn đề khi bạn bắt đầu render cảnh lớn hoặc làm hoạt hình."),
-            ("Khoá học 3D online có kém lớp học trực tiếp tại TPHCM không?",
-             "Không kém nếu khoá online có buổi sửa bài trực tiếp và ghi hình lại. Thứ quyết định kết quả là tần suất được nhận xét, không phải bạn ngồi ở phòng học hay ở nhà."),
-            ("Học phí khoá học Blender thường gồm những gì?",
-             "Thường gồm buổi học, tài liệu và số lần sửa bài. Nên hỏi rõ ba khoản hay bị bỏ ngoài báo giá: số lần sửa bài tối đa, thời hạn xem lại bài giảng, và có được hỗ trợ sau khi kết thúc khoá hay không."),
+             "Được. Dựng khối, bố cục, ánh sáng và vật liệu cơ bản chạy tốt trên máy phổ thông. Máy chỉ thành vấn đề khi bạn render cảnh lớn hoặc làm hoạt hình, và lúc đó bạn đã đủ hiểu để biết mình cần nâng cấp cái gì."),
+            ("Không biết vẽ có học khoá Blender 3D cho người mới được không?",
+             "Không sao. Mảng 3D sản phẩm, hard-surface và kiến trúc không đòi hỏi vẽ tay. Nếu tò mò công việc thật trông thế nào, xem qua vài shot bên trang dịch vụ render 3D sản phẩm để hình dung đích đến."),
             ("Mỗi tuần cần bao nhiêu giờ để theo được khoá nền?",
-             "Ước lượng từ các lớp chúng tôi đang chữa bài: khoảng sáu tới mười giờ mỗi tuần, trong đó buổi học chỉ chiếm một phần nhỏ, phần còn lại là tự làm bài. Dưới bốn giờ mỗi tuần thì bạn vẫn theo được bài giảng nhưng bài nộp sẽ luôn trễ, và phần sửa bài, tức phần đắt nhất của khoá học, sẽ bị bỏ."),
+             "Ước lượng từ các lớp chúng tôi đang chữa bài: khoảng sáu tới mười giờ mỗi tuần. Buổi học chỉ chiếm một phần nhỏ trong số đó, phần còn lại là tự làm bài. Dưới bốn giờ mỗi tuần thì bạn vẫn theo được bài giảng nhưng bài nộp sẽ luôn trễ, và phần sửa bài, tức phần đắt nhất của khoá học, bị bỏ không dùng."),
+            ("Học xong khoá cho người mới thì bước tiếp theo là gì?",
+             "Làm trọn một dự án cá nhân từ đầu tới cuối, rồi mới tính chuyện chuyên sâu theo hướng sản phẩm, automotive hay sự kiện. Chọn hướng quá sớm khi chưa hoàn thành cái gì trọn vẹn là lỗi phổ biến nhất ở giai đoạn này. Nếu phần bạn còn yếu là dựng hình chứ không phải ánh sáng, bài khoá học modeling 3D mô tả ba giai đoạn nên đi qua theo đúng thứ tự."),
         ],
         "body": """
 <p class="lead">Một khoá học Blender 3D cho người mới tử tế hay không, bạn biết được sau hai tuần. Nếu tới cuối tuần thứ hai bạn đã render xong một vật thật và nói được vì sao nó trông như vậy, khoá đó ổn. Còn nếu hai tuần đầu vẫn đang giới thiệu giao diện, bạn đang trả tiền cho phần YouTube cho không.</p>
@@ -2993,10 +3022,10 @@ POSTS = [
 <p class="faq-q">Khoá học Blender 3D cho người mới nên kéo dài bao lâu?</p>
 <p>Tám tới mười hai tuần cho phần nền là hợp lý, với điều kiện tuần nào cũng có bài nộp và được sửa. Ngắn hơn thường chỉ kịp dạy nút bấm. Dài hơn mà không có bài nộp thì độ dài cũng không giúp được gì.</p>
 
-<p class="faq-q">Chưa có máy mạnh có học được không?</p>
+<p class="faq-q">Chưa có máy mạnh thì học khoá Blender 3D cho người mới được không?</p>
 <p>Được. Dựng khối, bố cục, ánh sáng và vật liệu cơ bản chạy tốt trên máy phổ thông. Máy chỉ thành vấn đề khi bạn render cảnh lớn hoặc làm hoạt hình, và lúc đó bạn đã đủ hiểu để biết mình cần nâng cấp cái gì.</p>
 
-<p class="faq-q">Không biết vẽ thì sao?</p>
+<p class="faq-q">Không biết vẽ có học khoá Blender 3D cho người mới được không?</p>
 <p>Không sao. Mảng 3D sản phẩm, hard-surface và kiến trúc không đòi hỏi vẽ tay. Nếu tò mò công việc thật trông thế nào, xem qua vài shot bên trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> để hình dung đích đến.</p>
 
 <p class="faq-q">Mỗi tuần cần bao nhiêu giờ để theo được khoá nền?</p>
@@ -3019,16 +3048,16 @@ POSTS = [
         "read": "9 phút đọc",
         "thumb": "assets/aston-dbx-goc-ben-dai-sang.webp",
         "faq": [
-            ("Khoá học render khác khoá modeling 3D ở chỗ nào?",
-             "Khoá modeling dạy bạn tạo ra hình khối đúng. Khoá học render dạy bạn quyết định ánh sáng, vật liệu, góc máy và hậu kỳ để hình khối đó trông thật và bán được. Hai kỹ năng này rời nhau, giỏi cái này không tự động kéo theo cái kia."),
-            ("Nên học Cycles hay Eevee trước?",
-             "Học Cycles trước. Cycles mô phỏng ánh sáng gần vật lý nên bạn học được nguyên lý, và nguyên lý đó mang sang Eevee vẫn dùng được. Làm ngược lại thì bạn quen với mẹo vặt của Eevee và sẽ lúng túng khi phải giải thích vì sao ảnh sai."),
-            ("Học phí khoá học Blender phần render thường gồm gì?",
-             "Thường gồm buổi học, file cảnh mẫu và số lần sửa bài. Nên hỏi rõ số lần được nhận xét trên cùng một bài, vì render là kỹ năng phải sửa đi sửa lại mới lên, một lần nhận xét rồi thôi gần như không đổi được gì."),
-            ("Máy yếu có học render được không?",
-             "Được, nhưng bạn phải chấp nhận render thử ở độ phân giải thấp và ít mẫu. Phần khó của render nằm ở quyết định ánh sáng và vật liệu, không nằm ở tốc độ máy. Máy chỉ trở thành rào cản khi bạn nhận job có deadline."),
+            ("Khoá học render khác khoá học modeling 3D ở chỗ nào?",
+             "Modeling dạy bạn tạo ra hình khối đúng. Render dạy bạn quyết định ánh sáng, vật liệu, góc máy và hậu kỳ để hình khối đó trông thật. Hai kỹ năng rời nhau, và người giỏi dựng hình vẫn có thể ra ảnh nhìn rẻ tiền nếu chưa học phần này."),
             ("Học render bao lâu thì ra ảnh xem được?",
-             "Ước lượng từ các nhóm học viên đã đi qua, khoảng sáu tới mười tuần nếu mỗi tuần bạn hoàn thành và nộp một shot. Ra ảnh xem được và ra ảnh đủ chuẩn giao khách là hai mốc khác nhau, mốc sau thường cần thêm vài tháng làm dự án thật."),
+             "Ước lượng khoảng sáu tới mười tuần nếu tuần nào bạn cũng hoàn thành và nộp một shot. Nhưng ra ảnh xem được và ra ảnh đủ chuẩn giao khách là hai mốc khác nhau, mốc sau thường cần thêm vài tháng làm dự án thật."),
+            ("Khoá học 3D online có học render hiệu quả không?",
+             "Có, nếu khoá đó có buổi sửa bài trực tiếp. Render đặc biệt hợp với hình thức online vì bài nộp là ảnh, gửi đi rất nhanh và người sửa nhìn ảnh là biết ngay vấn đề nằm ở đâu."),
+            ("Học render xong thì làm được việc gì?",
+             "Phổ biến nhất là ảnh sản phẩm, key visual cho chiến dịch, phối cảnh sự kiện và ảnh kiến trúc. Bạn có thể xem vài shot thật bên trang dịch vụ render 3D sản phẩm để hình dung mức hoàn thiện mà khách thường yêu cầu."),
+            ("Máy yếu có học render được không?",
+             "Được, nhưng bạn phải chấp nhận render thử ở độ phân giải thấp và ít mẫu. Phần khó của render nằm ở quyết định ánh sáng và vật liệu, không nằm ở tốc độ máy. Máy chỉ trở thành rào cản khi bạn nhận job có deadline, và lúc đó nên đọc bài cấu hình máy học Blender để biết nâng cái gì trước."),
         ],
         "body": """
 <p class="lead">Một khoá học render tử tế không dạy bạn bấm nút nào để ảnh đẹp hơn, vì không có nút đó. Nó dạy bạn nhìn ra vì sao tấm hình hiện tại chưa ổn, rồi sửa đúng chỗ. Nếu sau khoá học bạn vẫn phải thử ngẫu nhiên từng thông số cho tới lúc trông tạm được, khoá đó chưa làm xong việc của nó.</p>
@@ -3146,6 +3175,9 @@ POSTS = [
 <p class="faq-q">Học render xong thì làm được việc gì?</p>
 <p>Phổ biến nhất là ảnh sản phẩm, key visual cho chiến dịch, phối cảnh sự kiện và ảnh kiến trúc. Bạn có thể xem vài shot thật bên trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> để hình dung mức hoàn thiện mà khách thường yêu cầu.</p>
 
+<p class="faq-q">Máy yếu có học render được không?</p>
+<p>Được, nhưng bạn phải chấp nhận render thử ở độ phân giải thấp và ít mẫu. Phần khó của render nằm ở quyết định ánh sáng và vật liệu, không nằm ở tốc độ máy. Máy chỉ trở thành rào cản khi bạn nhận job có deadline, và lúc đó nên đọc bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> để biết nâng cái gì trước.</p>
+
 <hr class="hr">
 
 <p>Nếu bạn đang tìm một khoá học render có lịch nộp bài rõ và người sửa bài thật, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>. Còn nếu muốn tự thử trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a>, chọn một vật trong nhà và làm đủ ba phương án ánh sáng cho nó, bạn sẽ tự biết mình đang thiếu phần nào.</p>
@@ -3162,16 +3194,16 @@ POSTS = [
         "read": "10 phút đọc",
         "thumb": "assets/vplas-render-san-pham-blender.jpg",
         "faq": [
-            ("Khoá học 3D Blender phù hợp với ai?",
-             "Phù hợp với người muốn làm hình sản phẩm, quảng cáo, kiến trúc hoặc sự kiện và cần một lịch học có người sửa bài. Người chỉ muốn nghịch cho vui thì tài liệu miễn phí đã đủ, không cần đóng tiền."),
-            ("Nên chọn khoá học 3D online hay học trực tiếp tại TPHCM?",
-             "Online hợp với người đã có máy và biết tự ngồi vào bàn, vì bài nộp là file và ảnh nên gửi đi rất nhanh. Học trực tiếp hợp với người dễ bỏ giữa chừng và cần bị nhìn thấy mỗi tuần. Yếu tố quyết định là số lần bài của bạn được sửa, không phải hình thức lớp."),
-            ("Học phí khoá học Blender thường gồm những khoản gì?",
-             "Thường gồm buổi học, tài liệu và file mẫu, số lần sửa bài, và thời gian được hỏi sau khoá. Khoản dễ bị bỏ ngoài báo giá nhất là số vòng sửa trên cùng một bài, trong khi đó mới là phần quyết định bạn tiến bộ hay không."),
+            ("Khoá học 3D Blender có cần biết vẽ không?",
+             "Không, với mảng sản phẩm, hard-surface và kiến trúc. Vẽ tay chỉ thành lợi thế rõ rệt khi bạn làm nhân vật hoặc tạo hình sáng tạo. Phần lớn công việc thương mại ở Việt Nam hiện nay không đòi hỏi kỹ năng đó."),
+            ("Đang đi làm trái ngành, mỗi tuần được khoảng sáu tiếng, có theo nổi không?",
+             "Theo nổi, nhưng phải chấp nhận tiến độ chậm hơn lịch chuẩn. Sáu tiếng một tuần đủ để hoàn thành một bài nhỏ, không đủ để vừa học vừa làm dự án lớn. Nhóm này thường hợp với hình thức kèm riêng hơn, vì lịch linh hoạt và mỗi buổi đi thẳng vào bài của bạn, chi tiết trong bài học Blender kèm một kèm một."),
+            ("Học xong khoá là nhận được job luôn chứ?",
+             "Không nên kỳ vọng như vậy. Mốc thực tế là sau khoá bạn có quy trình làm việc và vài bài đủ tốt, rồi cần thêm một giai đoạn làm dự án tự đặt đề bài trước khi có khách trả tiền. Các mốc thời gian cụ thể mình viết trong bài học Blender 3D bao lâu thì nhận được job đầu tiên."),
+            ("Có nên học nhiều phần mềm cùng lúc cho chắc không?",
+             "Không. Học một phần mềm tới mức làm được việc rồi mới tính chuyện thứ hai. Người rải đều ba phần mềm trong năm đầu thường không dùng tốt cái nào, và thị trường tuyển người làm được việc chứ không tuyển người biết nhiều tên phần mềm."),
             ("Chưa có máy mạnh thì có nên đăng ký khoá học 3D Blender không?",
-             "Nên, nếu bạn bắt đầu từ dựng hình và bố cục. Hai phần đó chạy tốt trên máy phổ thông. Máy chỉ trở thành rào cản khi bạn render cảnh nặng hoặc làm hoạt hình, và lúc đó bạn đã đủ hiểu để biết cần nâng cấp cái gì."),
-            ("Học khoá 3D Blender bao lâu thì làm được việc?",
-             "Ước lượng từ các nhóm học viên đã đi qua, khoảng ba tới sáu tháng học đều để có bộ ảnh đủ đi xin việc hoặc nhận job nhỏ. Con số này phụ thuộc số giờ bạn thật sự ngồi làm mỗi tuần nhiều hơn là phụ thuộc khoá học."),
+             "Nên, nếu bạn bắt đầu từ dựng hình và bố cục. Hai phần đó chạy tốt trên máy phổ thông. Máy chỉ trở thành rào cản khi bạn render cảnh nặng hoặc làm hoạt hình, và lúc đó bạn đã đủ hiểu để biết cần nâng cấp cái gì. Phép thử mười phút để biết nên nâng GPU hay RAM trước nằm ở bài cấu hình máy học Blender."),
         ],
         "body": """
 <p class="lead">Khoá học 3D Blender ở Việt Nam hiện chia làm bốn kiểu, và chúng khác nhau ở một điểm duy nhất đáng quan tâm: bài của bạn được người trong nghề xem bao nhiêu lần. Mọi thứ còn lại, từ số buổi tới tên gọi lộ trình, đều là chi tiết phụ. Bài này là trang tổng hợp, dẫn bạn tới đúng bài hướng dẫn chi tiết theo tình trạng hiện tại của bạn.</p>
@@ -3294,6 +3326,9 @@ POSTS = [
 
 <p class="faq-q">Có nên học nhiều phần mềm cùng lúc cho chắc không?</p>
 <p>Không. Học một phần mềm tới mức làm được việc rồi mới tính chuyện thứ hai. Người rải đều ba phần mềm trong năm đầu thường không dùng tốt cái nào, và thị trường tuyển người làm được việc chứ không tuyển người biết nhiều tên phần mềm.</p>
+
+<p class="faq-q">Chưa có máy mạnh thì có nên đăng ký khoá học 3D Blender không?</p>
+<p>Nên, nếu bạn bắt đầu từ dựng hình và bố cục. Hai phần đó chạy tốt trên máy phổ thông. Máy chỉ trở thành rào cản khi bạn render cảnh nặng hoặc làm hoạt hình, và lúc đó bạn đã đủ hiểu để biết cần nâng cấp cái gì. Phép thử mười phút để biết nên nâng GPU hay RAM trước nằm ở bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a>.</p>
 
 <hr class="hr">
 
