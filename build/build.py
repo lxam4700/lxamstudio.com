@@ -366,6 +366,160 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "hoc-kem-3d-blender",
+        "title": "Học kèm 3D Blender: chọn người kèm thế nào",
+        "desc": "Học kèm 3D Blender chỉ đáng tiền khi chọn đúng người và chạy đúng cách. Năm tiêu chí chọn, cấu trúc một buổi kèm, bản đồ sáu bài và danh sách kiểm tra.",
+        "tag": "Định hướng",
+        "date": "2026-12-09",
+        "date_vn": "09/12/2026",
+        "read": "11 phút đọc",
+        "thumb": "assets/hydran-mu-bao-hiem-va-may-bang-tu.webp",
+        "faq": [
+            ('Học kèm 3D Blender khác gì học lớp đông?',
+             'Khác ở chỗ ai là trung tâm của buổi học. Lớp đông chạy theo giáo trình, bài của bạn chỉ được nhắc tới khi tới lượt. Buổi kèm chạy theo file của bạn: người kèm mở đúng cảnh bạn đang làm, chỉ chỗ sai và sửa ngay trước mặt bạn. Đổi lại, kèm đắt hơn trên mỗi giờ và không có bạn học để so bài, nên nhiều người chọn cách học lớp làm nền rồi mua vài buổi kèm vào đúng lúc kẹt.'),
+            ('Người mới hoàn toàn có nên học kèm 3D Blender ngay không?',
+             'Thường là chưa nên. Hai tới ba tuần đầu chỉ là làm quen giao diện và thao tác, phần đó tài liệu miễn phí dạy tốt và không đáng trả tiền theo giờ. Thời điểm kèm có giá trị nhất là khi bạn đã làm xong một hai bài, nhìn thấy nó chưa ổn nhưng không biết hỏng ở khâu nào. Lúc đó một buổi kèm tiết kiệm được nhiều tuần mò mẫm.'),
+            ('Một tuần nên học kèm mấy buổi?',
+             'Một buổi mỗi tuần là nhịp hợp lý với phần lớn người vừa đi học vừa đi làm, vì giữa hai buổi bạn cần thời gian làm bài để có cái mang đi chữa. Kèm hai ba buổi một tuần mà không kịp làm bài ở giữa thì buổi sau biến thành nghe giảng, đó là kiểu đốt tiền âm thầm nhất.'),
+            ('Học kèm bao nhiêu buổi thì đủ?',
+             'Không có con số chung, nhưng có một dấu hiệu dừng rõ ràng: khi bạn tự chỉ ra được lỗi của mình trước khi người kèm chỉ, và hai ba buổi liên tiếp không còn mở ra vấn đề mới. Lúc đó thứ bạn cần là làm nhiều bài hơn chứ không phải mua thêm giờ. Nhiều người quay lại kèm sau đó vài tháng, khi bước sang mảng mới và lại kẹt.'),
+            ('Học kèm online có kém hơn kèm trực tiếp không?',
+             'Với Blender thì gần như không, vì toàn bộ công việc nằm trong màn hình. Chia sẻ màn hình hai chiều cho phép người kèm nhìn thẳng vào file và thao tác mẫu, đôi khi còn rõ hơn ngồi cạnh nhau. Thứ online thua là không khí nhóm và việc nhìn người khác làm, nên ai cần áp lực đồng đội thì nên ghép thêm một lớp có bạn học.'),
+        ],
+        "body": """
+<p class="lead">Học kèm 3D Blender đáng tiền khi bạn đã có bài để mang đi chữa và biết mình đang kẹt; nó lãng phí khi bạn trả tiền theo giờ để nghe giảng lại thứ tài liệu miễn phí đã giảng kỹ. Người kèm tốt không phải người render đẹp nhất, mà là người mở file của bạn trong mười phút và chỉ đúng chỗ làm hỏng cả tấm hình. Bài này đưa bộ tiêu chí chọn người kèm, cấu trúc một buổi chạy đúng, và bản đồ sáu bài chi tiết trong chuỗi học kèm.</p>
+
+<p>Đây là trang tổng hợp của nhóm bài về kèm riêng. Nếu bạn còn đang cân nhắc giữa tự học và có người kèm, bài <a href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học kèm</a> so hai đường theo thời gian và tiền bạc trước đã, vì phần lớn người hỏi về kèm thực ra chưa cần tới nó.</p>
+
+<h2>Học kèm 3D Blender hợp với ai, không hợp với ai</h2>
+
+<p>Kèm riêng giải quyết rất tốt một loại vấn đề và gần như không giải quyết được loại còn lại. Phân biệt sớm hai loại đó tiết kiệm cho bạn cả tiền lẫn vài tháng.</p>
+
+<table>
+<thead><tr><th>Bạn đang ở đâu</th><th>Kèm riêng làm được gì</th><th>Thứ kèm không làm thay</th></tr></thead>
+<tbody>
+<tr><td>Chưa mở Blender lần nào</td><td>Rất ít, chủ yếu là dựng thói quen thao tác</td><td>Thời gian ngồi bấm phím cho quen tay, không ai bấm hộ</td></tr>
+<tr><td>Đã làm vài bài nhưng hình vẫn trông rẻ tiền</td><td>Chỉ đúng khâu hỏng, thường là ánh sáng hoặc chất liệu</td><td>Số lần bạn làm lại cho tới khi tay quen</td></tr>
+<tr><td>Biết làm nhưng không biết học tiếp gì</td><td>Xếp lại thứ tự học và chốt mục tiêu từng tháng</td><td>Động lực duy trì khi không có buổi học</td></tr>
+<tr><td>Cần hồ sơ để đi xin việc</td><td>Chọn món nào nên làm, bỏ món nào, chữa tới mức nộp được</td><td>Việc tự liên hệ và đi phỏng vấn</td></tr>
+<tr><td>Đã đi làm, cần nâng một kỹ năng hẹp</td><td>Đi thẳng vào đúng kỹ năng đó, bỏ hết phần đã biết</td><td>Kinh nghiệm làm job thật với khách thật</td></tr>
+</tbody>
+</table>
+
+<p>Nhìn bảng trên sẽ thấy một quy luật: kèm riêng mua được phản hồi và thứ tự, không mua được số giờ bạn ngồi làm. Ai kỳ vọng ngược lại thì buổi nào cũng thấy hụt. Năm hình thức kèm phổ biến và cách chọn giữa chúng được tách riêng trong bài <a href="blog-hoc-kem-3d.html">học kèm 3D</a>.</p>
+
+<h2>Năm tiêu chí chọn người kèm 3D Blender</h2>
+
+<p>Phần lớn người học chọn người kèm theo lượng người theo dõi hoặc theo một tấm hình đẹp trên trang cá nhân. Hai thứ đó nói rất ít về khả năng dạy. Năm tiêu chí dưới đây nói nhiều hơn.</p>
+
+<h3>Có sản phẩm đã giao cho khách, không chỉ có bài tập</h3>
+<p>Hình bài tập được làm trong điều kiện lý tưởng: không hạn chót, không khách sửa, không bản vẽ kỹ thuật phải bám. Người đã giao hàng thật biết chỗ nào trong quy trình hay vỡ và dạy bạn tránh từ đầu. Khi xem hồ sơ của người kèm, hỏi thẳng món nào là job thật và vòng sửa của nó diễn ra thế nào.</p>
+
+<h3>Nhận xét vào file, không nhận xét vào cảm giác</h3>
+<p>Nhận xét dùng được nghe như sau: lưới ở cạnh bo đang gãy vì thiếu một vòng cắt, phản xạ trên nắp chai bị bẩn vì đèn phụ đặt quá gần. Nhận xét không dùng được nghe như sau: hình chưa có hồn, cần tự nhiên hơn. Thử một buổi là đủ để phân biệt.</p>
+
+<h3>Nói được thứ tự học, kể cả phần bạn chưa cần</h3>
+<p>Người kèm tốt sẽ nói bạn tháng này bỏ qua phần nào. Nghe thì ngược đời vì họ đang bán giờ, nhưng đó chính là dấu hiệu đáng tin nhất. Thứ tự bảy kỹ năng của nghề được xếp sẵn trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, bạn có thể mang theo để đối chiếu với lộ trình mà người kèm đề xuất.</p>
+
+<h3>Dám nói bạn chưa cần kèm</h3>
+<p>Nếu bạn mới học hai tuần và người kèm đề nghị ngay gói dài hạn, đó là dấu hiệu nên chậm lại. Câu trả lời tử tế trong trường hợp đó là đi hết phần miễn phí trước đã, rồi quay lại khi có bài để chữa.</p>
+
+<h3>Có cách đo tiến bộ ngoài cảm giác</h3>
+<p>Buổi kèm nên kết thúc bằng một việc cụ thể phải làm xong trước buổi sau, và buổi sau mở ra bằng việc xem lại đúng việc đó. Không có vòng lặp này thì mọi buổi đều vui và không buổi nào dẫn tới đâu. Cách chọn gia sư theo từng mảng được nói kỹ hơn ở bài <a href="blog-gia-su-blender.html">gia sư Blender</a>.</p>
+
+<blockquote><p>Thứ bạn trả tiền trong một buổi kèm không phải là kiến thức. Kiến thức miễn phí và nhiều tới mức thừa. Thứ bạn trả tiền là một người nhìn đúng file của bạn và nói đúng một câu khiến bạn không mất thêm ba tuần nữa.</p></blockquote>
+
+<h2>Một buổi kèm chạy đúng trông như thế nào</h2>
+
+<p>Giả định buổi học kéo dài chín mươi phút, học trực tuyến, hai bên cùng mở Blender. Cấu trúc dưới đây là cấu trúc dễ kiểm chứng nhất, bạn có thể dùng nó để tự chấm buổi học của mình.</p>
+
+<table>
+<thead><tr><th>Phút</th><th>Việc diễn ra</th><th>Dấu hiệu buổi học đang trôi</th></tr></thead>
+<tbody>
+<tr><td>0 tới 10</td><td>Mở file bạn làm tuần trước, nghe bạn kể chỗ kẹt</td><td>Người kèm nói liên tục còn bạn chưa mở file nào</td></tr>
+<tr><td>10 tới 35</td><td>Soi bài: lưới, vật liệu, ánh sáng, bố cục, theo đúng thứ tự đó</td><td>Nhận xét chung chung, không chỉ được vào vùng nào trên màn hình</td></tr>
+<tr><td>35 tới 70</td><td>Bạn sửa trực tiếp, người kèm ngồi cạnh và chỉnh khi bạn lệch</td><td>Người kèm giành chuột và sửa hộ cho nhanh</td></tr>
+<tr><td>70 tới 85</td><td>Chốt một bài về nhà, nhỏ và làm được trong tuần</td><td>Bài về nhà to tới mức tuần sau bạn không mang gì tới</td></tr>
+<tr><td>85 tới 90</td><td>Ghi lại ba câu: sai gì, sửa gì, tuần sau xem lại gì</td><td>Buổi học kết thúc bằng một câu động viên chung chung</td></tr>
+</tbody>
+</table>
+
+<p>Điểm hay bị bỏ qua nhất là khoảng từ phút 35 tới 70. Người kèm sửa hộ thì hình đẹp lên ngay trong buổi, bạn thấy đáng tiền, nhưng tuần sau tay bạn vẫn không biết làm. Buổi kèm tốt thường kém vui hơn vì bạn phải tự làm phần khó trong khi có người nhìn.</p>
+
+<figure>
+  <img src="assets/hydran-mu-bao-hiem-va-may-bang-tu.webp" alt="Mũ bảo hiểm đua xe sờn vết xước đặt cạnh một máy ghi âm băng cối cũ trong căn phòng tối, ánh đèn vàng cam hắt từ bên phải làm nổi lớp bụi trên vỏ mũ" loading="lazy" width="1600" height="676">
+  <figcaption><strong>Một cảnh trong bài tốt nghiệp của học viên LXAM Academy.</strong> Phần khó nhất của cảnh này không phải mô hình chiếc mũ, mà là lượng bụi và vết xước vừa đủ để vật trông đã qua sử dụng mà không thành bẩn. Đây đúng là loại quyết định mà người học rất khó tự chấm, và là lý do nhiều người tìm tới kèm riêng ở giai đoạn này.</figcaption>
+</figure>
+
+<h2>Bản đồ sáu bài trong chuỗi học kèm 3D Blender</h2>
+
+<p>Sáu bài dưới đây giải quyết sáu tình huống khác nhau. Đọc đúng bài theo tình huống của bạn sẽ nhanh hơn đọc cả chuỗi.</p>
+
+<table>
+<thead><tr><th>Bạn đang hỏi gì</th><th>Bài nên đọc</th></tr></thead>
+<tbody>
+<tr><td>Kèm riêng có đáng tiền không, đáng vào lúc nào</td><td><a href="blog-hoc-blender-kem-1-1.html">học kèm 1 kèm 1 Blender</a></td></tr>
+<tr><td>Có những hình thức kèm nào, chọn ra sao</td><td><a href="blog-hoc-kem-3d.html">học kèm 3D và năm hình thức</a></td></tr>
+<tr><td>Mới vào đồ hoạ, chưa biết chọn nhánh nào</td><td><a href="blog-hoc-kem-1-1-do-hoa.html">học kèm 1 kèm 1 đồ hoạ</a></td></tr>
+<tr><td>Cần người đồng hành dài hạn theo từng tuần</td><td><a href="blog-gia-su-blender.html">gia sư Blender</a></td></tr>
+<tr><td>Muốn nhận việc dựng hình sản phẩm</td><td><a href="blog-kem-rieng-dung-hinh-san-pham.html">kèm riêng dựng hình sản phẩm</a></td></tr>
+<tr><td>Cần hồ sơ đủ món để đi xin việc</td><td><a href="blog-kem-1-1-lam-portfolio-3d.html">kèm 1 kèm 1 làm portfolio 3D</a></td></tr>
+</tbody>
+</table>
+
+<p>Nếu đọc xong vẫn thấy mình nghiêng về lớp có giáo trình hơn là kèm riêng, bản tổng hợp <a href="blog-chon-khoa-hoc-3d-blender.html">chọn khoá học 3D Blender</a> xếp các kiểu lớp theo bốn trục và dùng chung một cách so sánh với bài này.</p>
+
+<h2>Danh sách kiểm tra trước khi đóng tiền buổi kèm</h2>
+
+<p>Chạy qua danh sách này trước khi chuyển khoản. Thiếu hai mục trở lên thì nên hỏi lại cho rõ, đừng vội.</p>
+
+<ul>
+  <li>Bạn đã có ít nhất một file để mang tới buổi đầu, không phải tới tay không.</li>
+  <li>Bạn nói được trong một câu thứ mình muốn có sau tám buổi, ví dụ một hình sản phẩm nộp được cho khách.</li>
+  <li>Người kèm đã xem bài của bạn trước khi báo giá, thay vì báo giá trước rồi mới xem.</li>
+  <li>Hai bên thống nhất buổi học có ghi hình lại hay không, để bạn xem lại phần thao tác.</li>
+  <li>Có quy định rõ về dời buổi và hoàn tiền khi một bên bận đột xuất.</li>
+  <li>Bạn biết sau buổi một mình sẽ phải làm gì ở nhà, và việc đó vừa với quỹ thời gian thật của bạn.</li>
+  <li>Bạn đã quy học phí về một lần chữa bài để so với nơi khác, cách tính nằm trong bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>.</li>
+</ul>
+
+<h2>Mặt bất lợi của học kèm, nói thẳng</h2>
+
+<p>Chúng tôi có dạy kèm nên phần này càng phải nói rõ, nếu không bài viết chỉ là quảng cáo dài.</p>
+
+<ul>
+  <li><strong>Đắt trên mỗi giờ.</strong> Cùng một số tiền, lớp đông cho bạn nhiều giờ hơn nhiều. Kèm chỉ thắng khi bạn dùng đúng vào phần mình kẹt, dùng sai thì thua xa.</li>
+  <li><strong>Dễ sinh ỷ lại.</strong> Có người chờ tới buổi kèm mới chịu động vào file, và tiến bộ dừng lại ngay giữa hai buổi.</li>
+  <li><strong>Không có bạn học.</strong> Mất phần nhìn người khác làm và so bài, vốn là động lực lớn với nhiều người.</li>
+  <li><strong>Phụ thuộc vào một người.</strong> Bạn thừa hưởng cả điểm mạnh lẫn điểm mù của người kèm. Xem bài của vài người khác nhau để không bị đóng khung.</li>
+  <li><strong>Khó duy trì dài hạn.</strong> Học phí theo giờ cộng dồn nhanh. Nhiều người dùng kèm theo từng đợt ngắn vào lúc kẹt thay vì kèm liên tục cả năm, và đó thường là cách dùng tiền khôn hơn.</li>
+</ul>
+
+<p>Nói ngắn gọn, học kèm 3D Blender là công cụ sửa chỗ kẹt chứ không phải con đường chính. Con đường chính vẫn là số bài bạn làm xong. Nếu bạn muốn một bản đồ tổng thể để biết mình đang đứng ở khâu nào trước khi mua giờ kèm, phần mục lục của <a href="cam-nang.html">cẩm nang Blender</a> dùng được ngay cho việc đó.</p>
+
+<h2>Hỏi đáp</h2>
+
+<p class="faq-q">Học kèm 3D Blender khác gì học lớp đông?</p>
+<p>Khác ở chỗ ai là trung tâm của buổi học. Lớp đông chạy theo giáo trình, bài của bạn chỉ được nhắc tới khi tới lượt. Buổi kèm chạy theo file của bạn: người kèm mở đúng cảnh bạn đang làm, chỉ chỗ sai và sửa ngay trước mặt bạn. Đổi lại, kèm đắt hơn trên mỗi giờ và không có bạn học để so bài, nên nhiều người chọn cách học lớp làm nền rồi mua vài buổi kèm vào đúng lúc kẹt.</p>
+
+<p class="faq-q">Người mới hoàn toàn có nên học kèm 3D Blender ngay không?</p>
+<p>Thường là chưa nên. Hai tới ba tuần đầu chỉ là làm quen giao diện và thao tác, phần đó tài liệu miễn phí dạy tốt và không đáng trả tiền theo giờ. Thời điểm kèm có giá trị nhất là khi bạn đã làm xong một hai bài, nhìn thấy nó chưa ổn nhưng không biết hỏng ở khâu nào. Lúc đó một buổi kèm tiết kiệm được nhiều tuần mò mẫm.</p>
+
+<p class="faq-q">Một tuần nên học kèm mấy buổi?</p>
+<p>Một buổi mỗi tuần là nhịp hợp lý với phần lớn người vừa đi học vừa đi làm, vì giữa hai buổi bạn cần thời gian làm bài để có cái mang đi chữa. Kèm hai ba buổi một tuần mà không kịp làm bài ở giữa thì buổi sau biến thành nghe giảng, đó là kiểu đốt tiền âm thầm nhất.</p>
+
+<p class="faq-q">Học kèm bao nhiêu buổi thì đủ?</p>
+<p>Không có con số chung, nhưng có một dấu hiệu dừng rõ ràng: khi bạn tự chỉ ra được lỗi của mình trước khi người kèm chỉ, và hai ba buổi liên tiếp không còn mở ra vấn đề mới. Lúc đó thứ bạn cần là làm nhiều bài hơn chứ không phải mua thêm giờ. Nhiều người quay lại kèm sau đó vài tháng, khi bước sang mảng mới và lại kẹt.</p>
+
+<p class="faq-q">Học kèm online có kém hơn kèm trực tiếp không?</p>
+<p>Với Blender thì gần như không, vì toàn bộ công việc nằm trong màn hình. Chia sẻ màn hình hai chiều cho phép người kèm nhìn thẳng vào file và thao tác mẫu, đôi khi còn rõ hơn ngồi cạnh nhau. Thứ online thua là không khí nhóm và việc nhìn người khác làm, nên ai cần áp lực đồng đội thì nên ghép thêm một lớp có bạn học.</p>
+
+<hr class="hr">
+
+<p>Việc cụ thể nên làm trong tuần này: mở lại file gần nhất của bạn và viết ra một câu duy nhất về chỗ bạn nghĩ nó đang hỏng. Mang đúng câu đó đi hỏi, dù là hỏi người kèm, hỏi cộng đồng hay tự tra, bạn sẽ đi nhanh hơn hẳn so với việc mô tả chung chung rằng hình chưa đẹp. Nếu muốn xem cách hai hệ học của chúng tôi chia chặng và quy định mỗi chặng phải nộp được gì, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ từng mốc để bạn so với lộ trình của mình.</p>
+""",
+    },
+    {
         "slug": "chon-khoa-hoc-3d-blender",
         "title": "Chọn khoá học 3D Blender: tổng hợp đầy đủ",
         "desc": "Chọn khoá học 3D Blender theo bốn trục: mục tiêu nghề, hình thức học, số lần được chữa bài và học phí. Kèm bảng so sánh và bản đồ tám bài hướng dẫn.",
@@ -2655,7 +2809,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Bên mình nhận kèm riêng theo từng chặng, nội dung tuỳ mục tiêu của bạn. Xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>. Còn nếu muốn tự thử trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a>, chọn một bài cũ của bạn và tự soi nó theo danh sách sáu điểm phía trên, bạn sẽ biết mình cần người kèm ở chặng nào.</p>
+<p>Bên mình nhận kèm riêng theo từng chặng, nội dung tuỳ mục tiêu của bạn. Trước khi chọn người kèm, đọc năm tiêu chí trong bài <a href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a>. Xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>. Còn nếu muốn tự thử trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a>, chọn một bài cũ của bạn và tự soi nó theo danh sách sáu điểm phía trên, bạn sẽ biết mình cần người kèm ở chặng nào.</p>
 """,
     },
     {
@@ -4171,7 +4325,7 @@ POSTS = [
 
 <h2>Khi nào bạn thật sự cần một gia sư Blender</h2>
 
-<p>Bốn tình huống dưới đây là lúc kèm riêng cho hiệu quả rõ rệt nhất, dựa trên các nhóm chúng tôi đã làm việc cùng.</p>
+<p>Bốn tình huống dưới đây là lúc kèm riêng cho hiệu quả rõ rệt nhất, dựa trên các nhóm chúng tôi đã làm việc cùng. Bộ tiêu chí để kiểm tra một người kèm trước khi trả buổi đầu nằm trong bài <a href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a>.</p>
 
 <p><strong style="color:#fff;">Bạn làm xong một món nhưng nó trông vẫn rẻ tiền.</strong> Đây là tình huống phổ biến nhất. Lưới đúng, vật liệu có vẻ ổn, nhưng ảnh cuối cùng thiếu sức nặng. Nguyên nhân thường nằm ở ánh sáng và bố cục, hai thứ rất khó tự thấy. Một buổi kèm có thể tiết kiệm cho bạn cả tháng thử sai.</p>
 
@@ -4430,7 +4584,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Nếu bạn muốn biết bộ món hiện tại của mình còn thiếu gì, gửi cho chúng tôi ba bốn hình bạn đang có và một câu nói rõ bạn muốn nhận loại việc nào. Chúng tôi sẽ nói thẳng nên bỏ món nào và thêm món nào, kể cả khi câu trả lời là bạn chưa cần thuê kèm. Muốn xem cách hai hệ chia bài và chữa bài theo tuần, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ đầu ra từng tuần.</p>
+<p>Nếu bạn muốn biết bộ món hiện tại của mình còn thiếu gì, gửi cho chúng tôi ba bốn hình bạn đang có và một câu nói rõ bạn muốn nhận loại việc nào. Chúng tôi sẽ nói thẳng nên bỏ món nào và thêm món nào, kể cả khi câu trả lời là bạn chưa cần thuê kèm. Nếu bạn quyết định thuê, bản tổng hợp <a href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a> có danh sách kiểm tra trước khi đóng tiền buổi đầu. Muốn xem cách hai hệ chia bài và chữa bài theo tuần, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ đầu ra từng tuần.</p>
 """,
     },
     {
@@ -4577,7 +4731,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Nếu bạn chưa chắc mình nên vào nhánh nào, gửi cho chúng tôi hai ba món bạn đã làm và một câu nói rõ bạn muốn nhận loại việc gì. Chúng tôi sẽ nói thẳng bạn hợp nhánh nào và đang thiếu gì, kể cả khi câu trả lời là bạn chưa cần thuê kèm. Muốn xem cách một chương trình chia bài và chữa bài theo tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ đầu ra từng tuần.</p>
+<p>Nếu bạn chưa chắc mình nên vào nhánh nào, gửi cho chúng tôi hai ba món bạn đã làm và một câu nói rõ bạn muốn nhận loại việc gì. Chúng tôi sẽ nói thẳng bạn hợp nhánh nào và đang thiếu gì, kể cả khi câu trả lời là bạn chưa cần thuê kèm. Chọn xong nhánh thì phần chọn người kèm nằm ở bài <a href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a>. Muốn xem cách một chương trình chia bài và chữa bài theo tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ đầu ra từng tuần.</p>
 """,
     },
     {
@@ -5921,7 +6075,7 @@ POSTS = [
 
 <h2>Năm hình thức học kèm 3D đang phổ biến</h2>
 
-<p>Năm hình thức dưới đây là những gì chúng tôi gặp nhiều nhất khi người học tới hỏi. Chúng khác nhau ở đích đến, không chỉ ở số người trong buổi.</p>
+<p>Năm hình thức dưới đây là những gì chúng tôi gặp nhiều nhất khi người học tới hỏi. Chúng khác nhau ở đích đến, không chỉ ở số người trong buổi. Nếu bạn đã chốt là cần người kèm và chỉ còn vướng khâu chọn người, bản tổng hợp <a href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a> đưa năm tiêu chí chọn và cấu trúc một buổi kèm chạy đúng.</p>
 
 <h3>1. Gia sư một kèm một theo chỗ kẹt</h3>
 <p>Không có lộ trình dài, mỗi buổi gỡ một vấn đề. Hợp nhất khi bạn đã làm được món nhưng hình trông vẫn rẻ tiền, hoặc khi bạn chuyển từ phần mềm khác sang và chỉ cần ánh xạ thao tác. Cách kiểm tra người dạy và năm câu hỏi lọc trước buổi đầu nằm trong bài <a href="blog-gia-su-blender.html">gia sư Blender</a>.</p>
