@@ -6194,6 +6194,8 @@ POSTS = [
         "desc": "Portfolio 3D cần có gì để người xem dừng lại: sáu món bắt buộc, thứ tự ảnh trong từng món, lỗi làm mất điểm và bảng tự chấm trước khi gửi hồ sơ đi.",
         "tag": "Nghề",
         "date": "2026-11-13",
+        "updated": "2026-12-10",
+        "updated_vn": "10/12/2026",
         "date_vn": "13/11/2026",
         "read": "13 phút đọc",
         "thumb": "assets/mclaren-765lt-goc-truoc-ba-phan-tu.webp",
@@ -6206,6 +6208,8 @@ POSTS = [
              'Lấy một sản phẩm có thật đang bán, tự đặt cho mình một yêu cầu cụ thể như một ảnh trưng bày và một ảnh chi tiết, rồi làm đúng như đang nhận việc. Ghi rõ trong phần mô tả rằng đây là bài tự đặt, không phải việc đã giao. Cách này cho bạn đề bài gần với thực tế mà không phải nói sai về kinh nghiệm.'),
             ('Nên đăng portfolio 3D ở đâu, ArtStation hay trang riêng?',
              'Nơi đăng ít quan trọng hơn cách sắp xếp. Một trang có sẵn cộng đồng giúp bạn được nhìn thấy, một trang riêng giúp bạn kiểm soát thứ tự và phần chú thích. Nếu chỉ chọn một thì bắt đầu ở nơi có sẵn người xem, miễn là món mạnh nhất nằm ở ô đầu tiên và mỗi món đều có mô tả ngắn về vai trò của bạn.'),
+            ('Có nên đưa ảnh lưới vào portfolio 3D không?',
+             'Nên, nhưng đặt sau ảnh cuối chứ không đặt trước. Ảnh cuối quyết định người xem có dừng lại hay không, ảnh lưới quyết định họ có tin bạn tự làm hay không. Với hồ sơ gửi studio thì ảnh lưới gần như bắt buộc, vì người xem nghề muốn biết bạn tổ chức file ra sao. Với khách hàng trực tiếp thì phần lớn họ không quan tâm, để ở cuối hoặc bỏ cũng được. Một ví dụ bày đủ hai lớp này nằm ở bài dựng xe của học viên Anh Tuấn trong trang bài học viên.'),
             ('Portfolio 3D có cần đoạn chuyển động không hay ảnh tĩnh là đủ?',
              'Ảnh tĩnh đủ để xin việc dựng hình và kết xuất sản phẩm. Một đoạn quay quanh dài tám tới mười hai giây chủ yếu để chứng minh khối chịu được mọi góc nhìn, thứ mà một ảnh tĩnh chọn góc đẹp có thể che giấu. Nếu bạn nhắm mảng quảng cáo hoặc sự kiện thì đoạn chuyển động chuyển từ nên có thành bắt buộc.'),
         ],
@@ -6243,7 +6247,7 @@ POSTS = [
 
 <h2>Người tuyển ở studio và khách hàng trực tiếp tìm thứ khác nhau</h2>
 
-<p>Nhiều người làm một bộ hồ sơ rồi gửi cho cả hai nhóm. Hai nhóm này đọc hồ sơ theo hai cách khác hẳn, nên ít nhất bạn nên biết mình đang nhắm ai để xếp thứ tự món cho đúng.</p>
+<p>Nhiều người làm một bộ hồ sơ rồi gửi cho cả hai nhóm. Hai nhóm này đọc hồ sơ theo hai cách khác hẳn, nên ít nhất bạn nên biết mình đang nhắm ai để xếp thứ tự món cho đúng. Muốn biết mức hoàn thiện mà khách trả tiền thường yêu cầu, xem vài shot giao thật ở trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a>.</p>
 
 <div class="table-wrap">
 <table>
@@ -6263,7 +6267,7 @@ POSTS = [
 
 <h2>Trình bày một món: thứ tự ảnh quyết định ấn tượng</h2>
 
-<p>Cùng một món, cách bày khác nhau cho kết quả khác hẳn. Thứ tự dưới đây là thứ tự chúng tôi thấy hiệu quả nhất khi xem hồ sơ của người tới xin học và xin việc.</p>
+<p>Cùng một món, cách bày khác nhau cho kết quả khác hẳn. Thứ tự dưới đây là thứ tự chúng tôi thấy hiệu quả nhất khi xem hồ sơ của người tới xin học và xin việc. Nếu muốn xem một món thật được bày đủ lớp, <a href="du-an-hoc-vien.html#anh-tuan">bài dựng xe của học viên Anh Tuấn</a> đăng cả ảnh lưới, ảnh bàn làm việc trong Blender và ảnh cuối, đúng thứ tự nói ở đây.</p>
 
 <p>Ảnh đầu là ảnh mạnh nhất, cắt đúng khung, không viền, không chữ. Ảnh thứ hai và ba là góc khác và một ảnh chi tiết gần. Ảnh thứ tư là lưới hoặc bản tách rời. Ảnh thứ năm là bố trí đèn. Cuối cùng là ba tới bốn dòng mô tả: đề bài là gì, bạn làm phần nào, phần nào khó nhất và bạn giải ra sao.</p>
 
@@ -6326,6 +6330,9 @@ POSTS = [
 
 <p class="faq-q">Nên đăng portfolio 3D ở đâu, ArtStation hay trang riêng?</p>
 <p>Nơi đăng ít quan trọng hơn cách sắp xếp. Một trang có sẵn cộng đồng giúp bạn được nhìn thấy, một trang riêng giúp bạn kiểm soát thứ tự và phần chú thích. Nếu chỉ chọn một thì bắt đầu ở nơi có sẵn người xem, miễn là món mạnh nhất nằm ở ô đầu tiên và mỗi món đều có mô tả ngắn về vai trò của bạn.</p>
+
+<p class="faq-q">Có nên đưa ảnh lưới vào portfolio 3D không?</p>
+<p>Nên, nhưng đặt sau ảnh cuối chứ không đặt trước. Ảnh cuối quyết định người xem có dừng lại hay không, ảnh lưới quyết định họ có tin bạn tự làm hay không. Với hồ sơ gửi studio thì ảnh lưới gần như bắt buộc, vì người xem nghề muốn biết bạn tổ chức file ra sao. Với khách hàng trực tiếp thì phần lớn họ không quan tâm, để ở cuối hoặc bỏ cũng được. Một ví dụ bày đủ hai lớp này nằm ở <a href="du-an-hoc-vien.html#anh-tuan">bài dựng xe của học viên Anh Tuấn</a> trong trang bài học viên.</p>
 
 <p class="faq-q">Portfolio 3D có cần đoạn chuyển động không hay ảnh tĩnh là đủ?</p>
 <p>Ảnh tĩnh đủ để xin việc dựng hình và kết xuất sản phẩm. Một đoạn quay quanh dài tám tới mười hai giây chủ yếu để chứng minh khối chịu được mọi góc nhìn, thứ mà một ảnh tĩnh chọn góc đẹp có thể che giấu. Nếu bạn nhắm mảng quảng cáo hoặc sự kiện thì đoạn chuyển động chuyển từ nên có thành bắt buộc.</p>

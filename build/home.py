@@ -1757,6 +1757,92 @@ def hv_thang_than():
 </section>""" % section_head("03", "Nhận xét", "Nói thẳng chỗ được và chỗ chưa được")
 
 
+AT_CHANG = [
+    ("01", "Lưới trước, vật liệu tính sau",
+     "anh-tuan-sian-luoi-goc-truoc.webp",
+     "Lưới đa giác của một mẫu siêu xe hai cửa nhìn từ góc trước ba phần tư trong Blender, mỗi mảng vỏ một màu, các cạnh sắc đánh dấu màu xanh",
+     "Góc trước ba phần tư là góc lộ lỗi nhanh nhất, nên bài được kiểm ở đây trước khi đụng tới vật liệu. "
+     "Mỗi mảng vỏ là một vật thể riêng, đúng như cách xe thật được ghép, nhờ vậy khe hở giữa các mảng "
+     "có thật chứ không phải vẽ lên bề mặt. Các cạnh đánh dấu sắc chạy dọc theo đường gân thân xe."),
+    ("02", "Đuôi xe, chỗ nhiều mảng nhất",
+     "anh-tuan-sian-luoi-goc-sau.webp",
+     "Lưới đa giác của mẫu siêu xe nhìn từ góc sau cao xuống, thấy rõ nắp động cơ, cánh gió và các khe thoát gió",
+     "Phần đuôi gom nhiều thứ vào một chỗ hẹp: nắp khoang động cơ, các khe thoát gió, cánh gió và cụm "
+     "đèn. Đây là chỗ người mới hay làm lưới rối rồi phải dựng lại. Ở bài này các khe thoát giữ được "
+     "khoảng cách đều và không làm vỡ lưới của mảng vỏ xung quanh."),
+    ("03", "Toàn thân, kiểm tra tỉ lệ",
+     "anh-tuan-sian-luoi-toan-than.webp",
+     "Lưới đa giác của mẫu siêu xe nhìn ngang hơi chếch, thấy toàn bộ chiều dài thân xe và hai bánh",
+     "Góc ngang để soi tỉ lệ: chiều cao nắp capo so với vòm bánh, độ dài phần đuôi, khoảng hở bánh xe. "
+     "Dựng chi tiết trước khi chốt tỉ lệ là lỗi tốn thời gian nhất trong dựng hình xe, vì sửa tỉ lệ "
+     "muộn thì kéo theo sửa lại gần hết các mảng đã bo cạnh."),
+    ("04", "Vật liệu, ánh sáng và kết xuất trong cùng một file",
+     "anh-tuan-sian-ban-lam-viec-blender.webp",
+     "Giao diện Blender chia bốn khung: ảnh xe đỏ trong hầm đỗ sàn ướt, khung lưới ở chế độ chỉnh sửa, cây node vật liệu sơn xe và cây Geometry Nodes",
+     "Bàn làm việc thật của bài: khung xem ảnh kết xuất, khung lưới, cây node cho vật liệu sơn và một "
+     "cây Geometry Nodes. Cảnh đặt trong hầm đỗ, nguồn sáng chính là dải đèn dài trên trần, sàn ướt "
+     "làm nhiệm vụ trả lại phản chiếu. Chọn bối cảnh có nguồn sáng dài và sàn phản chiếu là cách "
+     "nhanh nhất để một khối xe đọc được hình, vì vệt sáng kéo dọc thân xe chỉ ra ngay chỗ nào cong "
+     "chỗ nào gãy."),
+    ("05", "Hiệu ứng tan rã bằng Geometry Nodes",
+     "anh-tuan-sian-hieu-ung-tan-ra.webp",
+     "Ảnh kết xuất chiếc xe màu đỏ trên mặt đường ướt, nửa đầu xe đang vỡ ra thành các mảnh nhỏ kéo thành vệt",
+     "Phần mở rộng ngoài yêu cầu của bài: tách thân xe thành mảnh và cho tan dần bằng Geometry Nodes. "
+     "Đây là chỗ học viên tự đi thêm, và cũng là chỗ còn thô nhất trong cả bài, nói kỹ hơn ở phần dưới."),
+]
+
+
+def hv_anh_tuan():
+    rows = []
+    for i, (no, tieu_de, anh, alt, van) in enumerate(AT_CHANG):
+        ben = "hv-r" if i % 2 else "hv-l"
+        rows.append(
+            '<article class="hv-step %s">'
+            '<figure><img src="assets/%s" alt="%s"%s loading="lazy" decoding="async"></figure>'
+            '<div class="hv-tx"><span class="hv-no">%s</span><h3>%s</h3><p>%s</p></div>'
+            '</article>' % (ben, anh, alt, _imgwh(anh), no, tieu_de, van))
+    return """
+<section id="anh-tuan">
+  <div class="wrap">
+    %s
+    <p class="hv-lead">Bài thứ hai trên trang này là bài dựng hình của học viên Anh Tuấn, hệ
+    <a class="lnk" href="lo-trinh-3d-automotive.html">3D Automotive</a> lớp Master Class. Khác bài phim ở trên,
+    phần lớn công sức ở đây nằm trong lưới: tách mảng vỏ, bo cạnh và giữ cho các khe hở đều nhau.
+    Ảnh đăng nguyên bản học viên nộp, kèm phần nói thẳng chỗ chưa được ở cuối.</p>
+    <div class="table-wrap" style="margin:0 0 42px;">
+    <table>
+      <tbody>
+        <tr><td>Học viên</td><td>Anh Tuấn</td></tr>
+        <tr><td>Chương trình</td><td>Master Class, hệ <a href="lo-trinh-3d-automotive.html">3D Automotive</a></td></tr>
+        <tr><td>Nội dung bài</td><td>Dựng lại một mẫu siêu xe có thật để luyện hard-surface, sau đó chiếu sáng và kết xuất</td></tr>
+        <tr><td>Phần mềm</td><td>Blender: dựng hình, vật liệu, ánh sáng và kết xuất trong cùng một file. Hiệu ứng tan rã làm bằng Geometry Nodes</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="hv-steps">%s</div>
+    <div class="hv-note" style="margin-top:56px;">
+      <p>Chỗ được: lưới sạch và chạy đúng theo đường gân của thân xe, không có mảng nào bị kéo méo để
+      lấp chỗ hở. Các mảng vỏ tách riêng nên khe hở là khe thật. Vành và lốp dựng riêng, đủ chi tiết
+      để chịu được góc gần. Ở ảnh kết xuất, cách chọn hầm đỗ có dải đèn dài trên trần là lựa chọn đúng
+      cho một khối xe: vệt sáng kéo dọc thân chỉ ra ngay chỗ nào cong đều, chỗ nào còn gãy.</p>
+      <p>Chỗ chưa được: vài mảng có mật độ lưới dày hơn mức cần, làm file nặng mà hình không đẹp thêm.
+      Hiệu ứng tan rã ở nửa đầu xe còn ra vệt kéo dài thô, chưa kiểm soát được hướng bay và kích thước
+      mảnh vỡ, nên nhìn giống lỗi kết xuất hơn là một hiệu ứng có chủ đích. Hậu cảnh hầm đỗ còn trống,
+      chưa có vật gì đặt ở lớp gần để tạo chiều sâu.</p>
+      <p>Cần nói rõ một điều: đây là bài tập dựng lại một mẫu xe có thật, mục đích là luyện tay
+      hard-surface và luyện đọc hình khối, không phải một thiết kế riêng của học viên. Kiểu bài này
+      dùng để học và để chứng minh tay nghề, không dùng để bán hay để nhận việc thay cho thiết kế gốc.</p>
+    </div>
+    <div class="hv-cta">
+      <a class="lxcta" href="khoa-hoc.html">Xem hai hệ đào tạo</a>
+      <a class="lnk" href="lo-trinh-3d-automotive.html">Lộ trình hệ Automotive →</a>
+      <a class="lnk" href="blog-hoc-kem-3d-blender.html">Học kèm 3D Blender →</a>
+      <a class="lnk" href="blog-portfolio-3d-can-co-gi.html">Portfolio 3D cần có gì →</a>
+    </div>
+  </div>
+</section>""" % (section_head("04", "Bài học viên", "Anh Tuấn · Master Class"), "".join(rows))
+
+
 HV_CSS = """<style>
 .hv-lead{max-width:60ch;color:#9a8f84;font-size:15px;line-height:1.75;margin:0 0 42px;}
 .hv-steps{display:flex;flex-direction:column;gap:62px;}
@@ -1807,7 +1893,7 @@ def chung_nhan():
         <p class="cn-note">Nói cho rõ: đây là chứng nhận của một studio tư nhân, không phải văn bằng
         do cơ quan giáo dục cấp. Thứ thuyết phục người tuyển dụng vẫn là bài trong hồ sơ năng lực.
         Chứng nhận chỉ là phần ghi lại bạn đã đi hết chương trình.
-        Xem <a href="du-an-hoc-vien.html">bài tốt nghiệp của học viên</a> để biết mức bài cuối khoá.</p>
+        Xem <a href="du-an-hoc-vien.html">bài tốt nghiệp của học viên</a> để biết mức bài cuối khoá, trong đó có <a href="du-an-hoc-vien.html#anh-tuan">bài dựng xe của học viên Anh Tuấn lớp Master Class</a> đăng kèm cả phần lưới.</p>
       </div>
     </div>
     <figure class="cn-wide">
@@ -2067,7 +2153,7 @@ if __name__ == "__main__":
                                title="Khoá học Blender 3D online và tại TPHCM | LXAM Academy",
                                desc="Khoá học Blender 3D với hai hệ đi theo đúng quy trình studio, có người chữa bài hằng tuần, học online hoặc tại TPHCM. Xem nội dung và đầu ra từng hệ.",
                                url=URL + "khoa-hoc.html", faq=True, home=False)),
-        ("du-an-hoc-vien.html", page(hv_hero() + hv_phim() + hv_quytrinh() + hv_thang_than() + HV_CSS,
+        ("du-an-hoc-vien.html", page(hv_hero() + hv_phim() + hv_quytrinh() + hv_thang_than() + hv_anh_tuan() + HV_CSS,
                                title="Bài tốt nghiệp của học viên | LXAM Academy",
                                desc="Phim tốt nghiệp của học viên khoá học Blender 3D tại LXAM Academy, đăng nguyên bản kèm phần đọc lại từng chặng dựng và nhận xét thẳng cả chỗ còn yếu.",
                                url=URL + "du-an-hoc-vien.html", home=False)),
