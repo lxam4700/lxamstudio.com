@@ -2117,7 +2117,7 @@ POSTS = [
 <p>Thường là sau khi bạn đã tự đi được một tới hai tháng và bắt đầu thấy mình lặp lại cùng một lỗi. Lúc đó bạn đủ nền để tận dụng buổi chữa bài. Cách bóc tách <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài giúp bạn so các nơi bằng cùng một thước.</p>
 
 <p class="faq-q">Học 3D online có chậm hơn học trực tiếp không?</p>
-<p>Không chậm hơn đáng kể, miễn là bài của bạn vẫn được mở ra và sửa trực tiếp trên file. Cái quyết định là tần suất phản hồi chứ không phải ngồi cùng phòng. Chi tiết nằm ở bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a>.</p>
+<p>Không chậm hơn đáng kể, miễn là bài của bạn vẫn được mở ra và sửa trực tiếp trên file. Cái quyết định là tần suất phản hồi chứ không phải ngồi cùng phòng. Chi tiết nằm ở bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a>, còn người vừa đi làm vừa học nên xem thêm bài <a href="blog-khoa-hoc-3d-blender-cho-nguoi-di-lam.html">khoá học 3D Blender cho người đi làm</a> để biết chỗ nào hay vỡ lịch.</p>
 
 <p class="faq-q">Cần máy mạnh để học Blender không?</p>
 <p>Lúc bắt đầu thì không. Tôi có viết riêng một bài về <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> và khi nào thật sự cần nâng cấp.</p>
@@ -3473,7 +3473,7 @@ POSTS = [
 <p>Không, với mảng sản phẩm, hard-surface và kiến trúc. Vẽ tay chỉ thành lợi thế rõ rệt khi bạn làm nhân vật hoặc tạo hình sáng tạo. Phần lớn công việc thương mại ở Việt Nam hiện nay không đòi hỏi kỹ năng đó.</p>
 
 <p class="faq-q">Đang đi làm trái ngành, mỗi tuần được khoảng sáu tiếng, có theo nổi không?</p>
-<p>Theo nổi, nhưng phải chấp nhận tiến độ chậm hơn lịch chuẩn. Sáu tiếng một tuần đủ để hoàn thành một bài nhỏ, không đủ để vừa học vừa làm dự án lớn. Nhóm này thường hợp với hình thức kèm riêng hơn, vì lịch linh hoạt và mỗi buổi đi thẳng vào bài của bạn, chi tiết trong bài <a href="blog-hoc-blender-kem-1-1.html">học Blender kèm một kèm một</a>.</p>
+<p>Theo nổi, nhưng phải chấp nhận tiến độ chậm hơn lịch chuẩn. Sáu tiếng một tuần đủ để hoàn thành một bài nhỏ, không đủ để vừa học vừa làm dự án lớn. Nhóm này thường hợp với hình thức kèm riêng hơn, vì lịch linh hoạt và mỗi buổi đi thẳng vào bài của bạn, chi tiết trong bài <a href="blog-hoc-blender-kem-1-1.html">học Blender kèm một kèm một</a>. Cách xếp sáu giờ đó vào một tuần đi làm, kèm phương án cho tuần bận, nằm ở bài <a href="blog-khoa-hoc-3d-blender-cho-nguoi-di-lam.html">khoá học 3D Blender cho người đi làm</a>.</p>
 
 <p class="faq-q">Học xong khoá là nhận được job luôn chứ?</p>
 <p>Không nên kỳ vọng như vậy. Mốc thực tế là sau khoá bạn có quy trình làm việc và vài bài đủ tốt, rồi cần thêm một giai đoạn làm dự án tự đặt đề bài trước khi có khách trả tiền. Các mốc thời gian cụ thể mình viết trong bài <a href="blog-hoc-blender-3d-bao-lau.html">học Blender 3D bao lâu thì nhận được job đầu tiên</a>.</p>
@@ -4096,7 +4096,7 @@ POSTS = [
 
 <p>Nếu bạn đã dựng được vài món nhưng không biết chúng yếu ở đâu, vấn đề là chẩn đoán chứ không phải bài giảng. Một lớp đại trà, dù online hay offline, sẽ dạy lại thứ bạn đã biết. Hình thức <a href="blog-hoc-blender-kem-1-1.html">học kèm 1 kèm 1 Blender</a> hợp hơn và thường kết thúc nhanh hơn.</p>
 
-<p>Nếu tuần nào bạn cũng chỉ còn dưới ba giờ rảnh, hãy để dành tiền. Không có định dạng nào bù được việc không ngồi vào bàn. Trong lúc chờ giai đoạn đời sống dễ thở hơn, tải <a href="cam-nang.html">cẩm nang Blender miễn phí</a> và làm phần bài tập trong đó là đủ để giữ tay.</p>
+<p>Nếu tuần nào bạn cũng chỉ còn dưới ba giờ rảnh, hãy để dành tiền. Không có định dạng nào bù được việc không ngồi vào bàn. Trong lúc chờ giai đoạn đời sống dễ thở hơn, tải <a href="cam-nang.html">cẩm nang Blender miễn phí</a> và làm phần bài tập trong đó là đủ để giữ tay. Còn nếu bạn có được năm tới sáu giờ nhưng lịch làm thất thường, bài <a href="blog-khoa-hoc-3d-blender-cho-nguoi-di-lam.html">khoá học 3D Blender cho người đi làm</a> có bảng quy đổi số giờ mỗi tuần ra tiến độ sau mười hai tuần.</p>
 
 <h2>Khoá học 3D online hợp lý khi bạn biết mình đang mua gì</h2>
 
@@ -7012,6 +7012,157 @@ POSTS = [
 <hr class="hr">
 
 <p>Bước tiếp theo cụ thể nhất cho tuần này: tải <a href="cam-nang.html">cẩm nang Blender</a> và dùng phần mục lục của nó làm bản đồ cho tám tuần ở trên, đánh dấu những khâu bạn chưa đụng tới lần nào. Khi đi hết phần miễn phí mà vẫn muốn có người soi bài từng tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, để bạn so với lộ trình tự học của mình trước khi quyết định.</p>
+""",
+    },
+    {
+        "slug": "khoa-hoc-3d-blender-cho-nguoi-di-lam",
+        "title": "Khoá học 3D Blender cho người đi làm: xếp lịch sao",
+        "desc": "Khoá học 3D Blender cho người đi làm sống hay chết là ở nhịp tuần, không phải ở nội dung. Bài này bóc cách xếp sáu giờ mỗi tuần và chỗ hay vỡ lịch.",
+        "tag": "Định hướng",
+        "date": "2026-12-11",
+        "date_vn": "11/12/2026",
+        "read": "11 phút đọc",
+        "thumb": "assets/anh-tuan-sian-luoi-goc-truoc.webp",
+        "faq": [
+            ('Đi làm toàn thời gian thì mỗi tuần cần bao nhiêu giờ cho khoá học 3D Blender?',
+             'Mức thấp nhất còn tiến được là khoảng năm tới sáu giờ một tuần, chia thành ba buổi. Dưới mức đó bạn vẫn học được, nhưng phần lớn thời gian sẽ dùng để nhớ lại buổi trước chứ không phải để làm thêm cái mới. Đây là ước lượng theo cách chúng tôi quan sát học viên đang đi làm, không phải con số chuẩn cho mọi người.'),
+            ('Nên học lớp trực tiếp buổi tối hay lớp quay sẵn?',
+             'Nếu lịch làm của bạn ổn định và bạn cần áp lực bên ngoài để ngồi vào bàn, lớp trực tiếp buổi tối hợp hơn. Nếu bạn hay đi công tác hoặc tăng ca thất thường, lớp quay sẵn kèm buổi sửa bài định kỳ an toàn hơn, vì bỏ một tuần không làm bạn mất mạch cả lớp.'),
+            ('Bỏ lỡ hai tuần liên tiếp thì có nên học tiếp không?',
+             'Nên, nhưng phải hạ mục tiêu của tuần quay lại. Đừng cố đuổi cho kịp hai bài đã trôi qua. Chọn một bài duy nhất, làm bản rút gọn, nộp đúng hạn tuần đó, rồi mới tính chuyện bù. Người bỏ cuộc thường không phải vì nghỉ hai tuần, mà vì tuần thứ ba cố làm ba bài một lúc rồi đuối.'),
+            ('Máy công ty hoặc laptop mỏng có đủ học không?',
+             'Đủ cho phần dựng hình và phần lớn bài tập đầu, nhưng sẽ chậm rõ ở khâu render. Cách chữa thường dùng là làm bài ở độ phân giải thấp, chỉ render bản cuối qua đêm. Phần cấu hình nên mua theo giai đoạn nào được bóc kỹ trong bài về máy học Blender.'),
+            ('Học xong có kịp nhận việc ngoài giờ không?',
+             'Có người làm được, nhưng hiếm khi ngay sau khoá đầu. Thứ quyết định không phải chứng nhận mà là ba tới sáu món hoàn chỉnh trong portfolio, và mỗi món tử tế thường ngốn vài tuần cuối tuần. Hãy tính thêm một quãng sau khoá học để hoàn thiện portfolio trước khi báo giá cho ai đó.'),
+        ],
+        "body": """
+<p class="lead">Khoá học 3D Blender cho người đi làm không thất bại vì nội dung dạy thiếu, mà vì nhịp học không khớp với một tuần đã kín. Thứ bạn cần kiểm tra trước khi đóng tiền là ba thứ: khối lượng bài mỗi tuần có vừa sáu tới tám giờ không, có cơ chế học bù khi bạn tăng ca không, và phản hồi bài có đến trong vòng vài ngày không.</p>
+
+<p>Bài này viết cho người đang đi làm toàn thời gian và muốn học 3D nghiêm túc chứ không phải xem cho vui. Chúng tôi nói về cách bóc quỹ thời gian thật, ba kiểu lớp và kiểu nào hợp với lịch nào, cách xếp mười hai tuần không vỡ, và bốn chỗ người đi làm hay bỏ cuộc. Các con số thời gian ở đây là ước lượng theo những gì chúng tôi quan sát được, không phải cam kết.</p>
+
+<h2>Khoá học 3D Blender cho người đi làm khác lớp toàn thời gian ở đâu</h2>
+
+<p>Khác biệt không nằm ở chỗ dạy dễ hơn hay ít kiến thức hơn. Nó nằm ở chỗ mọi thứ phải chịu được việc bị ngắt quãng.</p>
+
+<h3>Quỹ thời gian là ràng buộc cứng, không phải biến số</h3>
+<p>Một người học toàn thời gian có hai mươi lăm tới ba mươi giờ một tuần. Người đi làm có năm tới tám giờ, và những giờ đó là giờ mệt nhất trong ngày. Một lớp thiết kế cho nhóm đầu mà đem dạy cho nhóm sau thì đến tuần thứ tư là bài tồn đọng nhiều hơn bài nộp.</p>
+
+<h3>Bài tập phải chia nhỏ tới mức một buổi làm xong một phần</h3>
+<p>Bài kiểu dựng trọn một căn phòng trong một tuần là bài dành cho người rảnh. Với người đi làm, cùng nội dung đó nên cắt thành bốn phần: khối lớn, chi tiết, vật liệu, ánh sáng. Mỗi phần nộp được riêng, hỏng phần nào sửa phần đó, không phải làm lại từ đầu.</p>
+
+<h3>Phản hồi phải đến khi bạn còn nhớ mình đã làm gì</h3>
+<p>Sửa bài sau mười ngày gần như vô dụng, vì bạn không còn nhớ lúc đó mình nghĩ gì. Hỏi thẳng nơi bạn định học: bài nộp tối thứ ba thì bao giờ có nhận xét. Câu trả lời mơ hồ ở chỗ này là dấu hiệu đáng ngại hơn nhiều so với học phí cao.</p>
+
+<h2>Một tuần sáu giờ thật sự đi được tới đâu</h2>
+
+<p>Đây là phần hay bị nói tránh. Người đi làm vẫn học được 3D, nhưng mốc thời gian dài hơn hẳn và cần biết trước để không tự trách mình ở tuần thứ sáu.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Giờ học mỗi tuần</th><th>Cách chia thực tế</th><th>Sau mười hai tuần, ước lượng</th><th>Rủi ro chính</th></tr></thead>
+<tbody>
+<tr><td>3 tới 4 giờ</td><td>Hai buổi tối ngắn</td><td>Thạo thao tác cơ bản, một món đơn giản</td><td>Quên nhiều hơn học, dễ nản</td></tr>
+<tr><td>5 tới 6 giờ</td><td>Ba buổi tối, mỗi buổi khoảng hai giờ</td><td>Hai tới ba món hoàn chỉnh mức cơ bản</td><td>Vỡ lịch khi có một tuần bận</td></tr>
+<tr><td>8 tới 10 giờ</td><td>Hai buổi tối cộng một buổi cuối tuần</td><td>Ba tới bốn món, bắt đầu có phong cách riêng</td><td>Hụt sức nếu giữ nhịp này quá lâu</td></tr>
+<tr><td>12 giờ trở lên</td><td>Buổi tối đều cộng cả ngày cuối tuần</td><td>Gần sát nhóm học toàn thời gian</td><td>Ảnh hưởng công việc chính và sức khoẻ</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Dòng giữa là dòng đáng nhắm nhất cho phần lớn người đi làm. Dòng cuối trông hấp dẫn nhưng hiếm ai giữ được quá sáu tuần, và khi gãy thì thường gãy hẳn. Cách quy đổi số giờ mỗi tuần ra mốc nhận việc đầu tiên được bóc kỹ hơn trong bài <a href="blog-hoc-blender-3d-bao-lau.html">học Blender 3D bao lâu</a>, còn thứ tự bảy kỹ năng nên học trước sau nằm ở bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>.</p>
+
+<figure>
+  <img src="assets/anh-tuan-sian-ban-lam-viec-blender.webp" alt="Bàn làm việc Blender chia bốn khung: khung render chiếc Lamborghini Sian trong hầm xe, khung lưới đa giác của cùng chiếc xe và hai khung node ở dưới" loading="lazy" width="880" height="515">
+  <figcaption><strong>Một buổi tối hai giờ chỉ đủ cho một trong bốn khung này.</strong> Chia bài theo khung làm việc là cách giữ nhịp khi quỹ thời gian ngắn. Bài của học viên trong ảnh nằm ở trang <a href="du-an-hoc-vien.html">dự án học viên LXAM</a>.</figcaption>
+</figure>
+
+<h2>Ba kiểu lớp và kiểu nào hợp lịch của bạn</h2>
+
+<p>Đừng chọn theo kiểu lớp nào nghe hay hơn. Chọn theo mức ổn định của lịch làm việc, vì đó mới là thứ quyết định bạn có đi hết khoá hay không.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kiểu lớp</th><th>Hợp với ai</th><th>Điểm mạnh</th><th>Điểm yếu cần biết</th></tr></thead>
+<tbody>
+<tr><td>Lớp trực tiếp buổi tối theo lịch cố định</td><td>Lịch làm ổn định, cần áp lực bên ngoài</td><td>Có nhịp, có bạn học, khó trì hoãn</td><td>Nghỉ một buổi là tụt lại, khó bù</td></tr>
+<tr><td>Video quay sẵn cộng buổi sửa bài định kỳ</td><td>Hay tăng ca, hay đi công tác</td><td>Học lúc nào cũng được, xem lại được</td><td>Phải tự giữ kỷ luật, dễ tồn bài</td></tr>
+<tr><td>Kèm riêng theo buổi hẹn</td><td>Đã có nền, cần gỡ đúng chỗ tắc</td><td>Đi thẳng vào vấn đề của bạn</td><td>Chi phí mỗi giờ cao hơn rõ</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Trong thực tế, nhiều người đi làm chạy kiểu lai: học theo video quay sẵn cho phần nền, rồi mua vài buổi kèm khi tắc. Cách tính xem buổi kèm có đáng tiền không nằm trong bài <a href="blog-hoc-blender-kem-1-1.html">học kèm 1 kèm 1 Blender</a>, phần so sánh năm hình thức kèm nằm ở bài <a href="blog-hoc-kem-3d.html">học kèm 3D</a>, và nếu bạn đang cân nhắc học từ xa thay vì tới lớp thì bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a> nói rõ chỗ dễ rơi rụng nhất.</p>
+
+<blockquote><p>Người đi làm không thiếu động lực. Họ thiếu một tuần mà trong đó việc học có chỗ cố định, giống như cuộc họp không ai dời được.</p></blockquote>
+
+<h2>Cách xếp mười hai tuần không vỡ</h2>
+
+<p>Lịch học của người đi làm cần được thiết kế để chịu được tuần xấu, chứ không phải để chạy đẹp trong tuần lý tưởng.</p>
+
+<h3>Tuần bình thường</h3>
+<p>Ba buổi, mỗi buổi khoảng hai giờ, đặt cố định vào cùng khung giờ các ngày trong tuần. Hai buổi làm bài mới, một buổi dành riêng cho việc sửa theo nhận xét. Buổi sửa thường bị bỏ đầu tiên, và đó là buổi có giá trị nhất.</p>
+
+<h3>Tuần bận</h3>
+<p>Hạ xuống một buổi duy nhất, chín mươi phút, và chỉ làm phần nhỏ nhất của bài. Mục tiêu của tuần bận không phải tiến bộ, mà là không đứt mạch. Một buổi ngắn vẫn giữ được trí nhớ thao tác, còn bỏ trắng cả tuần thì buổi quay lại mất gần một giờ chỉ để nhớ lại.</p>
+
+<h3>Quy tắc quay lại sau khi nghỉ</h3>
+<p>Không đuổi bài. Chọn một bài, làm bản rút gọn, nộp đúng hạn tuần hiện tại, và coi các bài đã trôi là bài tham khảo. Nếu nơi bạn học không cho phép cách này, hãy hỏi trước khi đóng tiền xem chính sách học bù của họ cụ thể là gì.</p>
+
+<h3>Việc cần làm ở tuần thứ tám</h3>
+<p>Tuần tám là lúc nên dừng một buổi để dọn: chọn hai bài tốt nhất, làm lại phần ánh sáng, xuất bản sạch. Đây là lúc portfolio bắt đầu hình thành, và tiêu chí cho từng món được liệt kê trong bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a>.</p>
+
+<h2>Danh sách kiểm tra trước khi đóng tiền</h2>
+
+<p>Hỏi đủ chín câu dưới đây trước khi chuyển khoản. Nơi dạy tử tế sẽ trả lời được bằng con số hoặc bằng một câu rõ ràng, không cần vòng vo.</p>
+
+<ul>
+<li>Mỗi tuần cần bao nhiêu giờ, tính cả thời gian render, và con số đó dựa trên đâu.</li>
+<li>Bài tập được chia thành mấy phần nộp được riêng, hay nộp một lần cuối tuần.</li>
+<li>Nộp bài hôm nay thì bao giờ có nhận xét, và nhận xét bằng chữ, bằng ảnh đánh dấu hay bằng video.</li>
+<li>Nghỉ hai tuần vì công việc thì học bù thế nào, có mất quyền sửa bài không.</li>
+<li>Buổi học trực tiếp có bản ghi lại không, lưu trong bao lâu.</li>
+<li>Lớp bao nhiêu người, và mỗi buổi có bao nhiêu phút thật sự dành cho bài của từng người.</li>
+<li>Hết khoá còn truy cập được tài liệu và nhóm hỏi đáp nữa không.</li>
+<li>Máy của bạn có chạy nổi bài cuối khoá không, nếu không thì phương án thay thế là gì.</li>
+<li>Học phí đã gồm những gì, và khoản nào có thể phát sinh về sau.</li>
+</ul>
+
+<p>Câu cuối nên hỏi thành văn bản. Cách bóc học phí theo giờ dạy, giờ sửa bài và tài nguyên đi kèm nằm trong bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>, còn nếu máy đang là chỗ bạn lo nhất thì bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> nói rõ cái gì nên nâng trước, cái gì chưa cần.</p>
+
+<h2>Bốn chỗ người đi làm hay bỏ cuộc</h2>
+
+<p>Chúng tôi nói thẳng phần này, vì biết trước thì tránh được phần lớn.</p>
+
+<p><strong style="color:#fff;">Tuần thứ ba, khi hào hứng hết và bài bắt đầu khó.</strong> Cách chữa là hạ mục tiêu tuần đó xuống còn một việc nhỏ và làm cho xong, thay vì cố làm đúng kế hoạch rồi bỏ dở.</p>
+
+<p><strong style="color:#fff;">Khi render chậm hơn mức chịu được.</strong> Nhiều người tưởng mình dốt trong khi thật ra đang chờ máy. Hạ độ phân giải lúc làm bài và chỉ render bản cuối qua đêm là đủ gỡ phần lớn trường hợp.</p>
+
+<p><strong style="color:#fff;">Khi bài không có ai xem.</strong> Học một mình mà không có người soi thì sai nhỏ tích lại thành thói quen. Đây là lúc vài buổi kèm rẻ hơn nhiều so với sáu tháng đi lệch.</p>
+
+<p><strong style="color:#fff;">Khi không biết học xong để làm gì.</strong> Hãy chốt một đích cụ thể ngay tuần đầu: ba món cho portfolio, hoặc một bộ ảnh cho chính sản phẩm công ty bạn đang bán. Đích mơ hồ là lý do phổ biến nhất khiến một khoá học tử tế vẫn bị bỏ giữa chừng.</p>
+
+<p>Nếu bạn ở Sài Gòn và còn phân vân giữa tới lớp hay học từ xa, bài <a href="blog-khoa-hoc-3d-tai-tphcm.html">khoá học 3D tại TPHCM</a> so hai hướng theo quãng đường đi lại và theo nhịp tuần, còn bản đồ tổng thể các lựa chọn nằm ở bài <a href="blog-khoa-hoc-3d-blender.html">khoá học 3D Blender</a>.</p>
+
+<h2>Câu hỏi thường gặp về khoá học 3D Blender cho người đi làm</h2>
+
+<p class="faq-q">Đi làm toàn thời gian thì mỗi tuần cần bao nhiêu giờ cho khoá học 3D Blender?</p>
+<p>Mức thấp nhất còn tiến được là khoảng năm tới sáu giờ một tuần, chia thành ba buổi. Dưới mức đó bạn vẫn học được, nhưng phần lớn thời gian sẽ dùng để nhớ lại buổi trước chứ không phải để làm thêm cái mới. Đây là ước lượng theo cách chúng tôi quan sát học viên đang đi làm, không phải con số chuẩn cho mọi người.</p>
+
+<p class="faq-q">Nên học lớp trực tiếp buổi tối hay lớp quay sẵn?</p>
+<p>Nếu lịch làm của bạn ổn định và bạn cần áp lực bên ngoài để ngồi vào bàn, lớp trực tiếp buổi tối hợp hơn. Nếu bạn hay đi công tác hoặc tăng ca thất thường, lớp quay sẵn kèm buổi sửa bài định kỳ an toàn hơn, vì bỏ một tuần không làm bạn mất mạch cả lớp.</p>
+
+<p class="faq-q">Bỏ lỡ hai tuần liên tiếp thì có nên học tiếp không?</p>
+<p>Nên, nhưng phải hạ mục tiêu của tuần quay lại. Đừng cố đuổi cho kịp hai bài đã trôi qua. Chọn một bài duy nhất, làm bản rút gọn, nộp đúng hạn tuần đó, rồi mới tính chuyện bù. Người bỏ cuộc thường không phải vì nghỉ hai tuần, mà vì tuần thứ ba cố làm ba bài một lúc rồi đuối.</p>
+
+<p class="faq-q">Máy công ty hoặc laptop mỏng có đủ học không?</p>
+<p>Đủ cho phần dựng hình và phần lớn bài tập đầu, nhưng sẽ chậm rõ ở khâu render. Cách chữa thường dùng là làm bài ở độ phân giải thấp, chỉ render bản cuối qua đêm. Phần cấu hình nên mua theo giai đoạn nào được bóc kỹ trong bài về máy học Blender.</p>
+
+<p class="faq-q">Học xong có kịp nhận việc ngoài giờ không?</p>
+<p>Có người làm được, nhưng hiếm khi ngay sau khoá đầu. Thứ quyết định không phải chứng nhận mà là ba tới sáu món hoàn chỉnh trong portfolio, và mỗi món tử tế thường ngốn vài tuần cuối tuần. Hãy tính thêm một quãng sau khoá học để hoàn thiện portfolio trước khi báo giá cho ai đó.</p>
+
+<hr class="hr">
+
+<p>Việc cụ thể cho tuần này: mở lịch của bạn ra, tìm ba khung hai giờ trống đều đặn và đặt tên cho chúng như một cuộc hẹn thật. Nếu không tìm nổi ba khung, hãy tìm hai và chấp nhận mốc thời gian dài hơn, vì như vậy vẫn tốt hơn một kế hoạch đẹp rồi bỏ. Sau đó, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi tuần bạn phải nộp được gì để bạn so với quỹ thời gian thật của mình, và <a href="cam-nang.html">cẩm nang học Blender</a> là thứ nên đọc trước khi quyết định, vì nó nói thật những việc một người mới làm được và chưa nên nhận.</p>
 """,
     },
 ]
