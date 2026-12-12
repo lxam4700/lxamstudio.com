@@ -7393,59 +7393,121 @@ def blog_index():
 
 
 # ---------------------------------------------------------------- STUDENT AREA
-HOCVIEN_BODY = f"""
+# CSS rieng cua khu hoc vien, truyen qua extra_css cua head()
+HOCVIEN_CSS = """
+<style>
+@font-face{font-family:'BrownSport';src:url("assets/brown-italic.woff2") format('woff2');font-style:italic;font-weight:400;font-display:swap;}
+@font-face{font-family:'BrownSport';src:url("assets/brown.woff2") format('woff2');font-style:normal;font-weight:400;font-display:swap;}
+.num{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;}
+.mk{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);margin:0;}
+.mk b{color:var(--ac);font-weight:600;}
+.lc-hero{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,64px);align-items:center;}
+.lc-h{text-transform:none;max-width:none;font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:#fff;margin:0 0 20px;}
+.lc-h span{color:var(--ac);}
+.lc-tag{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#e2dad2;margin:0 0 12px;}
+.lc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#1c1611,#0b0b0b 70%);}
+.th img.art{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none;object-fit:cover;filter:blur(1.6px);}
+.th img.art.sharp{filter:none;inset:0;width:100%;height:100%;}
+.th.off img.art{filter:blur(2.5px) grayscale(1) brightness(.55);}
+.th svg.art{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);filter:blur(1.6px);}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));}
+.th .pl,.th .lk{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.th .pl{background:var(--ac);box-shadow:0 10px 40px rgba(255,122,26,.35);}
+.th .lk{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.45);color:#a39a91;}
+.th .tg{position:absolute;z-index:2;left:14px;top:12px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#140c06;background:var(--ac);border-radius:999px;padding:4px 10px;font-weight:600;}
+.th .lg{position:absolute;z-index:2;right:12px;bottom:10px;display:flex;align-items:center;gap:7px;}
+.th .lg img{width:18px;height:18px;display:block;}
+.th .lg b{display:block;font-family:'Space Age','Unbounded',sans-serif;font-weight:400;text-transform:lowercase;font-size:10px;letter-spacing:3.5px;color:#fff;line-height:1;}
+.th .lg i{display:block;font-style:normal;font-family:'SFU Futura',sans-serif;font-size:5.5px;letter-spacing:2.4px;color:#cfc6bd;margin-top:3px;line-height:1;}
+.th.off svg.art{filter:blur(2.5px) grayscale(1) brightness(.55);}
+.th.off .lg{opacity:.55;}
+.lc-big{text-decoration:none;display:block;}.lc-big .th{border-radius:6px;}
+.lc-big .pl{width:76px;height:76px;}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+.lc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s;}
+a.lc:hover{border-color:rgba(255,122,26,.55);}
+.lc .tt{display:flex;align-items:baseline;gap:12px;padding:20px 22px;font-size:15px;font-weight:500;color:#fff;}
+.lc .tt .num{font-size:26px;line-height:1;color:var(--ac);}
+.lc.off{background:rgba(255,255,255,.015);border-color:rgba(255,255,255,.06);}
+.lc.off .tt{color:#6f665e;font-weight:400;}.lc.off .tt .num{color:#4d4741;}
+.lc.off .tt em{margin-left:auto;font-style:normal;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#5e5750;white-space:nowrap;}
+.shd{border-top:1px solid var(--line);padding-top:18px;margin-bottom:40px;}
+.shd .n{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.shd .n b{color:var(--ac);font-weight:600;}
+.shd h2{font-size:clamp(23px,2.6vw,32px);margin:0;}
+.lc-reg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:40px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.lc-reg p{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#fff;margin:0;max-width:34ch;}
+.mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.mq{display:flex;gap:18px;width:max-content;animation:lcmq 60s linear infinite;}
+.mq figure{margin:0;width:clamp(260px,30vw,440px);flex:none;}
+.mq img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block;}
+.mq figcaption{margin-top:12px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+@keyframes lcmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}}
+@media (max-width:860px){.lc-hero{grid-template-columns:1fr;}}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start;}
+.pv-v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0a0a0a;}
+.pv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.pv-l{background:var(--card);border:1px solid var(--line);border-radius:4px;}
+.pv-l .hd{padding:22px 24px;border-bottom:1px solid var(--line);}
+.pv-l a,.pv-l div.r{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:16px 24px 16px 22px;border-bottom:1px solid rgba(255,255,255,.06);border-left:2px solid transparent;text-decoration:none;color:#fff;font-size:14.5px;}
+.pv-l a.on{border-left-color:var(--ac);background:rgba(255,122,26,.06);font-weight:600;}
+.pv-l .num{font-size:22px;color:var(--ac);}
+.pv-l div.r{color:#6f665e;}.pv-l div.r .num{color:#4d4741;}
+.pv-l small{display:block;font-size:12px;color:#8b8178;margin-top:3px;font-weight:400;}
+.ac2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;border-radius:6px;padding:clamp(28px,4vw,44px);color:#140c06;background:radial-gradient(80% 120% at 100% 0%,#ffb070 0%,transparent 55%),linear-gradient(135deg,#ff7a1a 0%,#e5400c 100%);margin-top:40px;}
+.ac2 h2{font-weight:600;text-transform:none;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0;color:#140c06;}
+.ac2 a.b{display:inline-flex;gap:12px;padding:15px 24px;border-radius:999px;background:#000;color:#fff;font-weight:600;font-size:14px;text-decoration:none;}
+@media (max-width:980px){.pv{grid-template-columns:1fr;}}
+</style>"""
+
+# Than trang khu hoc vien. Dung chuoi thuong (khong phai f-string) de khong phai
+# thoat dau ngoac nhon cua CSS va JS ben trong. ENDPOINT chen qua __ENDPOINT__.
+HOCVIEN_BODY = """
 <main>
   <section style="padding-bottom:0;">
-    <div class="wrap">
-      <p class="eyebrow">Khu học viên</p>
-      <h1>Không gian riêng<br>của học viên LXAM</h1>
-      <p class="lead" style="max-width:720px;">Nơi tập trung toàn bộ tài nguyên đi kèm khoá học: bài giảng, file dự án, thư viện asset, lịch buổi kèm và khu nộp bài để được sửa.</p>
-      <div style="display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:11px 20px;border-radius:999px;border:1px dashed rgba(255,122,26,.4);background:rgba(255,122,26,.05);">
-        <span style="width:7px;height:7px;border-radius:50%;background:#ff7a1a;display:block;"></span>
-        <span style="font-size:13.5px;color:#e2dad2;">Hệ thống đăng nhập đang được hoàn thiện, học viên hiện tại nhận tài nguyên qua nhóm kín và email.</span>
+    <div class="wrap lc-hero">
+      <div>
+        <p class="eyebrow">Khu học viên</p>
+        <h1 class="lc-h">LXAM<span>Courses</span></h1>
+        <p class="lc-tag">Khơi dậy chất nghệ sĩ bên trong bạn</p>
+        <p class="muted" style="font-size:14.5px;margin:0;">Xem trước buổi giới thiệu miễn phí, không cần đăng nhập.</p>
+        <div class="lc-btns"><a class="lxcta" href="hoc-thu.html?bai=00" style="padding:15px 28px;font-size:14px;">Học thử miễn phí →</a><a class="lxcta-ghost" href="vao-hoc.html" style="padding:15px 26px;font-size:14px;">Đã có mã · Vào học</a></div>
       </div>
+      <a class="lc-big" href="hoc-thu.html?bai=00" aria-label="Xem bài giới thiệu khoá học"><span class="th"><img class="art sharp" src="assets/card-mercedes-g63.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#140c06" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="tg">Học thử miễn phí</span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span>
+        <span style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;text-decoration:none;"><span style="font-size:15px;color:#fff;font-weight:500;"><span class="num" style="color:var(--ac);font-size:20px;margin-right:10px;">00</span>Giới thiệu khoá học</span><span style="font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);">Không cần đăng nhập →</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="hoc-thu">
+    <div class="wrap">
+      <div class="shd"><div class="n"><span><b>01</b> / Học thử</span><span>LXAM Studio</span></div><h2>Xem trước buổi giới thiệu</h2></div>
+      <div class="ls">
+        <a class="lc" href="hoc-thu.html?bai=00"><span class="th"><img class="art sharp" src="assets/card-mercedes-g63.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#140c06" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="tg">Học thử</span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">00</span>Giới thiệu khoá học</span></a>
+        <a class="lc off" href="vao-hoc.html" aria-label="Bài 01 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-bai-01.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">01</span>Giới thiệu về Blender và không gian làm việc<em>Đã khoá</em></span></a>
+        <a class="lc off" href="vao-hoc.html" aria-label="Bài 2.2 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-bai-22.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">2.2</span>Hiểu về Cursor và Origin<em>Đã khoá</em></span></a>
+        <a class="lc off" href="vao-hoc.html" aria-label="Bài 4 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-bai-04.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">4</span>UV Mapping là gì<em>Đã khoá</em></span></a>
+        <a class="lc off" href="vao-hoc.html" aria-label="Bài 6 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-bai-06.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">6</span>Vật liệu và shading<em>Đã khoá</em></span></a>
+        <a class="lc off" href="vao-hoc.html" aria-label="Bài M1 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-veneno.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">M1</span>Master · Dựng Lamborghini Veneno<em>Đã khoá</em></span></a>
+      </div>
+      <div class="lc-reg"><p>Đăng ký để nâng cấp bản thân với những kỹ năng <span style="color:var(--ac);">đẳng cấp hơn</span>.</p><a class="lxcta" href="lo-trinh.html#dangky" style="padding:15px 28px;font-size:14px;">Đăng ký khoá học →</a></div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      <h2>Bên trong có gì</h2>
-      <div class="grid3" style="margin-top:32px;">
-        <div class="card">
-          <h3>Bài giảng đã ghi</h3>
-          <p style="margin:0;">Toàn bộ buổi học được ghi lại, chia theo từng kỹ năng trong lộ trình. Xem lại bất cứ lúc nào, không giới hạn số lần.</p>
-        </div>
-        <div class="card">
-          <h3>File dự án gốc</h3>
-          <p style="margin:0;">File .blend của các shot dùng trong bài giảng, mở ra xem trực tiếp cách setup đèn, node vật liệu và tổ chức scene.</p>
-        </div>
-        <div class="card">
-          <h3>Thư viện tài nguyên</h3>
-          <p style="margin:0;">HDRI, texture, preset render và các asset dùng chung, được chọn lọc để bạn không mất thời gian đi tìm.</p>
-        </div>
-        <div class="card">
-          <h3>Nộp bài &amp; nhận sửa</h3>
-          <p style="margin:0;">Khu nộp bài theo từng module. Mỗi bài được sửa kèm ảnh so sánh trước/sau và ghi chú cụ thể phải chỉnh gì.</p>
-        </div>
-        <div class="card">
-          <h3>Lịch buổi kèm 1:1</h3>
-          <p style="margin:0;">Xem lịch, đặt buổi và theo dõi số buổi còn lại trong gói của bạn.</p>
-        </div>
-        <div class="card">
-          <h3>Cẩm nang &amp; tài liệu</h3>
-          <p style="margin:0;">Cẩm nang Blender từ Basic lên Master cùng các bảng tra cứu dùng khi làm việc thật: checklist lighting, quy trình render, mẫu báo giá.</p>
-        </div>
-      </div>
-    </div>
+    <div class="wrap"><div class="shd"><div class="n"><span><b>02</b> / Bài tiêu biểu</span><span>LXAM Studio</span></div><h2>Học xong bạn sẽ làm được</h2></div></div>
+    <div class="mqw"><div class="mq"><figure><img src="assets/hydran-porsche-dan-dau-duong-dua.webp" alt="Hydran · Porsche dẫn đầu đường đua" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Porsche dẫn đầu đường đua</figcaption></figure><figure><img src="assets/slide-mclaren.webp" alt="McLaren 765LT · Key visual" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>McLaren 765LT · Key visual</figcaption></figure><figure><img src="assets/hydran-mu-bao-hiem-va-may-bang-tu.webp" alt="Hydran · Mũ bảo hiểm và máy băng" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Mũ bảo hiểm và máy băng</figcaption></figure><figure><img src="assets/slide-porsche-911.webp" alt="Porsche 911 · Key visual pit lane" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Porsche 911 · Key visual pit lane</figcaption></figure><figure><img src="assets/hydran-den-xuat-phat-duong-dua.webp" alt="Hydran · Đèn xuất phát" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Đèn xuất phát</figcaption></figure><figure><img src="assets/hydran-vach-dich-nhin-tu-tren.webp" alt="Hydran · Vạch đích nhìn từ trên" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Vạch đích nhìn từ trên</figcaption></figure><figure><img src="assets/hydran-goc-phong-anh-tu-lieu.webp" alt="Hydran · Căn phòng tư liệu" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Căn phòng tư liệu</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-porsche-dan-dau-duong-dua.webp" alt="Hydran · Porsche dẫn đầu đường đua" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Porsche dẫn đầu đường đua</figcaption></figure><figure aria-hidden="true"><img src="assets/slide-mclaren.webp" alt="McLaren 765LT · Key visual" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>McLaren 765LT · Key visual</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-mu-bao-hiem-va-may-bang-tu.webp" alt="Hydran · Mũ bảo hiểm và máy băng" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Mũ bảo hiểm và máy băng</figcaption></figure><figure aria-hidden="true"><img src="assets/slide-porsche-911.webp" alt="Porsche 911 · Key visual pit lane" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Porsche 911 · Key visual pit lane</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-den-xuat-phat-duong-dua.webp" alt="Hydran · Đèn xuất phát" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Đèn xuất phát</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-vach-dich-nhin-tu-tren.webp" alt="Hydran · Vạch đích nhìn từ trên" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Vạch đích nhìn từ trên</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-goc-phong-anh-tu-lieu.webp" alt="Hydran · Căn phòng tư liệu" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Căn phòng tư liệu</figcaption></figure></div></div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="grid2" style="gap:44px;align-items:start;">
+      <div class="grid2" id="truy-cap" style="gap:44px;align-items:start;">
         <div>
           <p class="eyebrow">Truy cập</p>
           <h2>Bạn đang là học viên?</h2>
-          <p>Điền form bên cạnh, tôi sẽ gửi lại đường dẫn nhóm kín và toàn bộ tài nguyên của gói bạn đang học, thường trong vòng 24 giờ.</p>
+          <p>Điền form bên cạnh, tôi gửi mã mở khoá 8 ký tự qua email, thường trong vòng 24 giờ. Có mã rồi thì vào <a href="vao-hoc.html" style="color:#ff7a1a;">trang Vào học</a> nhập mã là học được.</p>
           <p>Chưa học nhưng muốn tìm hiểu? Xem trước <a href="khoa-hoc.html" style="color:#ff7a1a;">các gói khoá học</a> hoặc đọc <a href="blog.html" style="color:#ff7a1a;">blog</a>, phần lớn kiến thức nền tôi để công khai.</p>
           <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px;">
             <a href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener" style="font-size:14px;color:#cfc6bd;text-decoration:none;">Fanpage Studio ↗</a>
@@ -7462,7 +7524,7 @@ HOCVIEN_BODY = f"""
             <input id="hv-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:18px;">
             <label for="hv-goi" style="display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9a8f84;margin-bottom:8px;">Bạn đang học gói nào</label>
             <select id="hv-goi" name="goi" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:24px;appearance:none;"><option value="" style="background:#0d0d0d;">Chọn gói</option><option style="background:#0d0d0d;">Tự học có chữa bài</option><option style="background:#0d0d0d;">Lớp 8 tuần</option><option style="background:#0d0d0d;">Kèm riêng 1:1</option><option style="background:#0d0d0d;">Chưa chắc</option></select>
-            <button type="submit" class="lxcta" style="width:100%;border:0;padding:15px;font-size:15px;font-family:inherit;cursor:pointer;">Gửi yêu cầu truy cập</button>
+            <button type="submit" class="lxcta" style="width:100%;border:0;padding:15px;font-size:15px;font-family:inherit;cursor:pointer;">Nhận mã mở khoá</button>
             <p id="hvmsg" style="display:none;margin:18px 0 0;font-size:14.5px;color:#ff7a1a;text-align:center;"></p>
           </form>
         </div>
@@ -7471,33 +7533,33 @@ HOCVIEN_BODY = f"""
   </section>
 </main>
 <script>
-(function(){{
-  var ENDPOINT='{ENDPOINT}';
+(function(){
+  var ENDPOINT='__ENDPOINT__';
   var f=document.getElementById('hvform'), msg=document.getElementById('hvmsg');
   if(!f) return;
-  f.addEventListener('submit', function(e){{
+  f.addEventListener('submit', function(e){
     e.preventDefault();
-    var g=function(n){{ var el=f.querySelector('[name="'+n+'"]'); return el?el.value.trim():''; }};
-    if(!g('name')||!g('email')||!g('phone')){{
+    var g=function(n){ var el=f.querySelector('[name="'+n+'"]'); return el?el.value.trim():''; };
+    if(!g('name')||!g('email')||!g('phone')){
       msg.style.display='block'; msg.style.color='#ff6b5a';
       msg.textContent='Bạn điền giúp mình tên, email và số điện thoại nhé.';
       return;
-    }}
+    }
     var d=new URLSearchParams();
     d.append('name',g('name')); d.append('email',g('email'));
     d.append('phone',g('phone')); d.append('fb','');
     d.append('pkg','Yêu cầu truy cập khu học viên · '+(g('goi')||'chưa chọn gói'));
     d.append('src',location.href);
     var sent=false;
-    try{{ if(navigator.sendBeacon) sent=navigator.sendBeacon(ENDPOINT,d); }}catch(err){{}}
-    if(!sent){{ try{{ fetch(ENDPOINT,{{method:'POST',mode:'no-cors',body:d,keepalive:true}}); }}catch(err){{}} }}
+    try{ if(navigator.sendBeacon) sent=navigator.sendBeacon(ENDPOINT,d); }catch(err){}
+    if(!sent){ try{ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d,keepalive:true}); }catch(err){} }
     f.reset();
     msg.style.display='block'; msg.style.color='#ff7a1a';
-    msg.textContent='Đã nhận. Mình sẽ gửi đường dẫn qua email trong vòng 24 giờ.';
-  }});
-}})();
+    msg.textContent='Đã nhận. Mình sẽ gửi mã mở khoá qua email trong vòng 24 giờ.';
+  });
+})();
 </script>
-"""
+""".replace("__ENDPOINT__", ENDPOINT)
 
 
 def sources_html(items):
@@ -7620,6 +7682,7 @@ def main():
           head("Khu học viên | LXAM Studio",
                "Khu học viên LXAM Studio: bài giảng đã ghi, file .blend dự án gốc, thư viện asset dùng được cho job thật, khu nộp bài để được sửa và lịch buổi kèm 1 kèm 1.",
                "hocvien",
+               extra_css=HOCVIEN_CSS,
                canonical="hoc-vien.html",
                jsonld=jsonld_simple("WebPage", "Khu học viên LXAM Studio",
                                     "Tài nguyên dành cho học viên LXAM Studio",
