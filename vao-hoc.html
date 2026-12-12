@@ -35,6 +35,9 @@
 .lc-tag{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#e2dad2;margin:0 0 12px;}
 .lc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
 .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#1c1611,#0b0b0b 70%);}
+.th img.art{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none;object-fit:cover;filter:blur(1.6px);}
+.th img.art.sharp{filter:none;inset:0;width:100%;height:100%;}
+.th.off img.art{filter:blur(2.5px) grayscale(1) brightness(.55);}
 .th svg.art{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);filter:blur(1.6px);}
 .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));}
 .th .pl,.th .lk{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
@@ -152,6 +155,14 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
         <button class="lxcta" type="submit" style="width:100%;border:0;margin-top:16px;padding:16px;font-size:15px;font-family:inherit;cursor:pointer;">Mở khoá</button>
         <p id="gmsg" style="display:none;margin:16px 0 0;font-size:14.5px;color:#ff6b5a;text-align:center;"></p>
       </form>
+      <form id="wf" style="display:none;margin-top:28px;" autocomplete="on">
+        <p style="font-size:15px;line-height:1.7;color:#cfc6bd;margin:0 0 18px;">Mã đúng rồi. Cho LXAM biết bạn là ai để theo dõi tiến độ và hỗ trợ bạn khi học.</p>
+        <label for="wn" class="mk" style="display:block;margin-bottom:8px;">Họ và tên</label>
+        <input id="wn" class="in" required autocomplete="name" style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:16px;">
+        <label for="we" class="mk" style="display:block;margin-bottom:8px;">Email</label>
+        <input id="we" type="email" required autocomplete="email" style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;">
+        <button class="lxcta" type="submit" style="width:100%;border:0;margin-top:18px;padding:16px;font-size:15px;font-family:inherit;cursor:pointer;">Vào học</button>
+      </form>
       <p class="muted" style="font-size:14px;margin-top:26px;">Chưa có mã? <a href="hoc-vien.html#truy-cap" style="color:var(--ac);">Gửi yêu cầu</a> hoặc <a href="hoc-thu.html" style="color:var(--ac);">học thử bài giới thiệu</a>.</p>
     </div>
   </section>
@@ -206,7 +217,20 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     }
     return null;
   }
-  var data=null, flat=[], cur=0;
+  var data=null, flat=[], cur=0, pendingData=null;
+  var EP='https://script.google.com/macros/s/AKfycbyxhiWlUEYx4x-grFV-DImPZyea2Ca1iz2JFl3XjcpLXY4abll4eW1Ht0Bn9CstVL3Oww/exec';
+  function who(){try{return JSON.parse(st.get('lx_who')||'null');}catch(e){return null;}}
+  function dev(){return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'dien-thoai':'may-tinh';}
+  function track(ev,l,min){
+    var w=who(); if(!w||!data) return;
+    var b=new URLSearchParams({type:'progress',email:w.e,name:w.n,pkg:data.pkg,ev:ev,n:l?l.n:'',t:l?l.t:'',min:min||'',dev:dev()});
+    try{ if(navigator.sendBeacon && navigator.sendBeacon(EP,b)) return; }catch(e){}
+    try{ fetch(EP,{method:'POST',mode:'no-cors',body:b,keepalive:true}); }catch(e){}
+  }
+  var acc=0, accLesson=null;
+  setInterval(function(){ if(document.visibilityState==='visible' && flat.length && accLesson!==null){ acc+=1; if(acc>=5){ track('dang-hoc',flat[accLesson],acc); acc=0; } } },60000);
+  function flushAcc(){ if(acc>0 && accLesson!==null){ track('dang-hoc',flat[accLesson],acc); acc=0; } }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') flushAcc(); });
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function isDone(id){return st.get('lx_done_'+id)==='1';}
   var CHEV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
@@ -244,6 +268,7 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     $('docs').style.display=docs.length?'':'none';
     $('docsh').textContent='Tài liệu bài học ('+docs.length+')';
     $('docsl').innerHTML=docs.map(function(x){return dLink(x,true);}).join('');
+    if(accLesson!==cur){ flushAcc(); accLesson=cur; track('mo-bai',l); }
     st.set('lx_last',String(cur)); renderList();
   }
   function open(d){
@@ -256,7 +281,7 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     var t=e.target.closest('.tog'); if(t){var i=t.getAttribute('data-t'); var r=t.closest('.row'); var o=!r.classList.contains('op'); r.classList.toggle('op',o); openRows[i]=o; return;}
     var a=e.target.closest('a[data-k]'); if(a){show(parseInt(a.getAttribute('data-k'),10)); window.scrollTo({top:0,behavior:'smooth'});}
   });
-  $('done').addEventListener('click',function(){var id=flat[cur].id; if(isDone(id)) st.del('lx_done_'+id); else st.set('lx_done_'+id,'1'); show(cur);});
+  $('done').addEventListener('click',function(){var id=flat[cur].id; if(isDone(id)) st.del('lx_done_'+id); else { st.set('lx_done_'+id,'1'); track('hoc-xong',flat[cur]); } show(cur);});
   $('prev').addEventListener('click',function(){show(cur-1);});
   $('next').addEventListener('click',function(){show(cur+1);});
   $('out').addEventListener('click',function(){st.del('lx_code'); location.reload();});
@@ -265,10 +290,15 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     e.preventDefault(); var c=$('code').value.trim().toUpperCase(), m=$('gmsg');
     if(c.length!==8){m.style.display='block';m.textContent='Mã gồm đúng 8 ký tự.';return;}
     m.style.display='block'; m.style.color='var(--muted)'; m.textContent='Đang mở khoá...';
-    try{ var d=await tryCode(c); if(d){st.set('lx_code',c); m.style.display='none'; open(d);} else { m.style.color='#ff6b5a'; m.textContent='Mã chưa đúng. Kiểm tra lại hoặc nhắn LXAM.'; } }
+    try{ var d=await tryCode(c); if(d){st.set('lx_code',c); m.style.display='none'; if(who()) { open(d); track('vao-hoc'); } else { pendingData=d; $('gf').style.display='none'; $('wf').style.display=''; $('wn').focus(); } } else { m.style.color='#ff6b5a'; m.textContent='Mã chưa đúng. Kiểm tra lại hoặc nhắn LXAM.'; } }
     catch(err){ m.style.color='#ff6b5a'; m.textContent='Trình duyệt này chưa hỗ trợ. Mở bằng Chrome hoặc Safari bản mới.'; }
   });
-  var saved=st.get('lx_code'); if(saved){ tryCode(saved).then(function(d){ if(d) open(d); }).catch(function(){}); }
+  $('wf').addEventListener('submit',function(e){
+    e.preventDefault(); var n=$('wn').value.trim(), em=$('we').value.trim();
+    if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $('we').focus(); return; }
+    st.set('lx_who',JSON.stringify({n:n,e:em})); open(pendingData); track('vao-hoc');
+  });
+  var saved=st.get('lx_code'); if(saved){ tryCode(saved).then(function(d){ if(!d) return; if(who()){ open(d); track('vao-hoc'); } else { pendingData=d; $('gf').style.display='none'; $('wf').style.display=''; } }).catch(function(){}); }
 })();
 </script>
 <footer class="lxfooter">
