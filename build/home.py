@@ -1548,6 +1548,7 @@ def course_picker():
       <div class="ak-bt">
         <a class="ak-b" href="lo-trinh.html#dangky">Giữ chỗ, nhận tư vấn <i>→</i></a>
         <a class="ak-l" href="cam-nang.html">Hoặc nhận cẩm nang miễn phí</a>
+        <a class="ak-l" href="hoc-thu.html">Hoặc học thử miễn phí một bài</a>
       </div>
     </div>
 """

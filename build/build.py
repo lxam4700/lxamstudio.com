@@ -2132,7 +2132,7 @@ POSTS = [
     {
         "slug": "cau-hinh-may-hoc-blender",
         "title": "Cấu hình máy học Blender 3D: máy yếu có học được?",
-        "desc": "Cấu hình máy học Blender 3D cần tới đâu, máy yếu kẹt lại ở khâu nào trước, nên nâng GPU hay RAM trước, và mốc nào thì nâng cấp mới thật sự đáng tiền.",
+        "desc": "Cấu hình máy học Blender 3D tối thiểu: card rời 6GB VRAM, 16GB RAM, một ổ SSD. Bài này nói rõ máy yếu kẹt ở khâu nào và khi nào nâng cấp mới đáng tiền.",
         "tag": "Thiết bị",
         "date": "2026-09-07",
         "date_vn": "07/09/2026",
@@ -7627,7 +7627,7 @@ def main():
           + HOCVIEN_BODY + FOOTER)
 
     # sitemap
-    P9 = ["cam-nang.html", "doc-thu-cam-nang-blender.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
+    P9 = ["cam-nang.html", "doc-thu-cam-nang-blender.html", "hoc-thu.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
     P8 = ["dich-vu.html", "khoa-hoc.html", "du-an-event.html", "du-an-chivas-18.html", "du-an-chivas-18-chai-xviii.html", "du-an-chivas-15-trung-bay.html", "du-an-trien-lam-axe.html",
           "du-an-automotive.html", "du-an-mercedes-g63-tvc.html", "du-an-porsche-911.html",
           "du-an-mclaren-765lt.html", "du-an-aston-martin-dbx.html", "du-an-volvo-s90.html",
