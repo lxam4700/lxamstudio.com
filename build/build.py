@@ -47,7 +47,7 @@ def head(title, desc, active, extra_css="", canonical="", og_image="", jsonld=""
 <meta property="og:url" content="{canonical_full}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canonical_full}">
-<link rel="stylesheet" href="assets/lx.css?v=g8">
+<link rel="stylesheet" href="assets/lx.css?v=h1">
 {jsonld}
 {extra_css}
 </head>
@@ -142,7 +142,7 @@ FOOTER = f"""<footer class="lxfooter">
   }});
 }})();
 </script>
-<script src="assets/lx-ui.js?v=g8" defer></script>
+<script src="assets/lx-ui.js?v=h1" defer></script>
 </body></html>
 """
 

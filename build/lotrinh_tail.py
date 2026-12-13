@@ -63,7 +63,7 @@ def head(title, desc, canonical, jsonld, og_image, active):
 <meta property="og:url" content="%s%s">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="%s%s">
-<link rel="stylesheet" href="assets/lx.css?v=g8">
+<link rel="stylesheet" href="assets/lx.css?v=h1">
 <script type="application/ld+json">%s</script>
 %s
 </head>

@@ -1959,7 +1959,7 @@ def page(body_html, title=TITLE, desc=DESC, url=URL, faq=False, home=True):
 <meta property="og:image" content="{URL}assets/card-mercedes-g63.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/hero-poster-1600.webp">
-<link rel="stylesheet" href="assets/lx.css?v=g8">
+<link rel="stylesheet" href="assets/lx.css?v=h1">
 {jsonld(faq)}
 {CSS}
 </head>
@@ -2127,7 +2127,7 @@ def page(body_html, title=TITLE, desc=DESC, url=URL, faq=False, home=True):
   }});
 }})();
 </script>
-<script src="assets/lx-ui.js?v=g8" defer></script>
+<script src="assets/lx-ui.js?v=h1" defer></script>
 </body></html>
 """
     out = head + body + foot
