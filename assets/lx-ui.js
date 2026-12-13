@@ -130,10 +130,11 @@
     'transition:transform .35s ' + SP + ',background .25s;}',
     '.lxm-fab:hover{background:rgba(255,122,26,.9);transform:scale(1.05);}.lxm-fab:active{transform:scale(.94);}',
     '.lxm-fab:focus-visible{outline:2px solid #fff;outline-offset:4px;}',
-    '.lxm-fab i,.lxm-fab i::after{position:absolute;left:50%;top:50%;width:16px;height:1.6px;margin:-.8px 0 0 -8px;background:#fff;border-radius:2px;content:"";}',
-    '.lxm-fab i::after{transform:rotate(90deg);left:0;top:0;margin:0;}',
-    '.lxm-fab i{transition:transform .5s ' + SP + ';}',
-    '.lxm-open .lxm-fab{background:rgba(255,122,26,.62);}.lxm-open .lxm-fab i{transform:rotate(135deg);}',
+    '.lxm-fab i{position:absolute;left:50%;top:50%;width:18px;height:1.8px;margin:-.9px 0 0 -9px;background:#fff;border-radius:2px;transition:transform .55s ' + SP + ',opacity .25s ease,width .35s ease;}',
+    '.lxm-fab i:nth-child(1){transform:translateY(-6px);}.lxm-fab i:nth-child(3){transform:translateY(6px);width:12px;}',
+    '.lxm-fab:hover i:nth-child(3){width:18px;}',
+    '.lxm-open .lxm-fab{background:rgba(255,122,26,.62);}',
+    '.lxm-open .lxm-fab i:nth-child(1){transform:rotate(45deg);}.lxm-open .lxm-fab i:nth-child(2){opacity:0;transform:scaleX(.2);}.lxm-open .lxm-fab i:nth-child(3){transform:rotate(-45deg);width:18px;}',
     /* lối tắt giữa thanh */
     '.lxm-quick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:clamp(18px,3vw,44px);}',
     '.lxm-q{position:relative;z-index:1;display:flex;align-items:center;height:40px;',
@@ -284,8 +285,8 @@
     var fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'lxm-fab';
     fab.setAttribute('aria-label', 'Open menu'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'lxm-panel');
-    fab.innerHTML = '<i></i>';
-    acts.appendChild(fab);
+    fab.innerHTML = '<i></i><i></i><i></i>';
+    nav.insertBefore(fab, nav.firstChild);
     var panel = document.createElement('div');
     panel.className = 'lxm-panel'; panel.id = 'lxm-panel'; panel.setAttribute('role', 'menu'); panel.setAttribute('aria-label', 'Menu');
     panel.innerHTML = html;
@@ -498,6 +499,15 @@
     var box = document.querySelector('.pv-v'), fr = document.getElementById('pv');
     if (!box || !fr) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    /* điện thoại: Drive tự đổi bố cục khi khung hẹp làm video lệch, nên dựng khung 640 rồi thu nhỏ cho vừa */
+    var BW = 640;
+    function fit() {
+      var w = box.clientWidth;
+      if (w && w < BW) { fr.style.cssText = 'position:absolute;left:0;top:0;border:0;width:' + BW + 'px;height:' + (BW * 9 / 16) + 'px;transform-origin:0 0;transform:scale(' + (w / BW) + ');'; }
+      else fr.style.cssText = '';
+    }
+    fit(); window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
     var bar = document.createElement('div'); bar.className = 'lxsw-bar';
     box.insertAdjacentElement('afterend', bar);
 
