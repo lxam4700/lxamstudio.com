@@ -398,3 +398,32 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Số quay như máy slot cho các ô số liệu (.stat, .sr-n) khi cuộn tới */
+(function () {
+  if (window.__lxnum) return;
+  window.__lxnum = 1;
+  function init() {
+    var els = [].slice.call(document.querySelectorAll('.stat,.sr-n')).filter(function (e) { return /\d/.test(e.textContent) && !e.children.length; });
+    if (!els.length) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    els.forEach(function (el) {
+      var txt = el.textContent.trim(), di = 0;
+      el.setAttribute('aria-label', txt);
+      el.innerHTML = txt.split('').map(function (ch) {
+        if (!/\d/.test(ch)) return '<span class="lxr-s" aria-hidden="true">' + ch + '</span>';
+        var loops = 2 + di++, target = loops * 10 + (+ch), h = '';
+        for (var k = 0; k <= target; k++) h += '<i>' + (k % 10) + '</i>';
+        return '<span class="lxr" aria-hidden="true" data-t="' + target + '" style="--d:' + (1.3 + di * .35) + 's"><span>' + h + '</span></span>';
+      }).join('');
+    });
+    function run(el) {
+      [].forEach.call(el.querySelectorAll('.lxr'), function (c) { c.firstChild.style.transform = 'translateY(' + (-c.dataset.t * 1.1) + 'em)'; });
+      el.classList.add('lxr-on');
+    }
+    if (calm || !('IntersectionObserver' in window)) { els.forEach(run); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }); }, { threshold: .6 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
