@@ -448,3 +448,86 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rv); else rv();
 })();
+
+/* Phòng học: công tắc kính (Tắt đèn, Đã học xong) + chuyển bài mượt */
+(function () {
+  if (window.__lxroom) return;
+  window.__lxroom = 1;
+  var CSS = [
+    '.lxsw{--p:0;position:relative;width:124px;height:44px;border:0;padding:0;background:none;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;}',
+    '.lxsw:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:6px;border-radius:999px;}',
+    '.lxsw .tr{position:absolute;inset:0;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,rgba(28,28,28,.92),rgba(8,8,8,.94));',
+    'box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 30px -12px rgba(0,0,0,.9);}',
+    '.lxsw .gl{position:absolute;top:50%;left:0;width:70px;height:48px;border-radius:50%;opacity:var(--p);filter:blur(3px);',
+    'transform:translate(calc(5px + var(--p)*80px - 18px),-50%);background:radial-gradient(closest-side,rgba(255,122,26,.95),rgba(255,122,26,.45) 45%,rgba(255,122,26,0));',
+    'transition:transform .75s cubic-bezier(.3,1.5,.45,1),opacity .5s ease;}',
+    '.lxsw .lb{position:absolute;top:50%;font:500 11px/1 "Google Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:opacity .35s ease,transform .55s cubic-bezier(.3,1.5,.45,1);}',
+    '.lxsw .on{left:16px;color:#ffd9bd;opacity:var(--p);transform:translate(calc((var(--p) - 1)*8px),-50%);}',
+    '.lxsw .off{right:15px;color:#8d8d8d;opacity:calc(1 - var(--p));transform:translate(calc(var(--p)*8px),-50%);}',
+    '.lxsw .kb{position:absolute;top:5px;left:0;width:34px;height:34px;border-radius:50%;transform:translateX(calc(5px + var(--p)*80px)) scale(var(--sx,1),var(--sy,1));',
+    'background:radial-gradient(70% 70% at 50% 40%,rgba(255,150,70,calc(var(--p)*.35)),rgba(255,122,26,calc(var(--p)*.08)) 70%),linear-gradient(180deg,rgba(40,40,40,.55),rgba(12,12,12,.55));',
+    '-webkit-backdrop-filter:blur(4px) brightness(1.15);backdrop-filter:var(--bf,blur(4px) brightness(1.15));',
+    'box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.3,1.5,.45,1);}',
+    '.lxsw .kb::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;',
+    'background:conic-gradient(from 200deg,rgba(255,255,255,.75),rgba(255,255,255,.04) 22%,rgba(255,255,255,.02) 45%,rgba(255,255,255,.55) 60%,rgba(255,255,255,.04) 80%,rgba(255,255,255,.75));',
+    '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}',
+    '.lxsw:active .kb{--sx:1.12;--sy:.92;transition-duration:.2s;}',
+    '.lxsw-row{display:inline-flex;align-items:center;gap:12px;font-size:13px;color:#cfc6bd;}',
+    '.lxsw-bar{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:16px;}',
+    /* tắt đèn */
+    '.lx-dim{position:fixed;inset:0;z-index:230;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;',
+    'transition:opacity .7s ease,visibility 0s .7s;pointer-events:none;}',
+    '.lx-dark .lx-dim{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s;}',
+    '.lx-dark .pv-v{position:relative;z-index:240;box-shadow:0 0 0 1px rgba(255,150,80,.35),0 40px 120px -20px rgba(255,122,26,.35);}',
+    '.lx-dark .lxsw-bar{position:relative;z-index:240;}',
+    '.pv-v{transition:box-shadow .7s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease;}',
+    '.pv-v.swap{transform:scale(.965);filter:blur(10px) saturate(.6);opacity:.35;transition-duration:.25s;}',
+    '@media (prefers-reduced-motion:reduce){.lxsw *,.pv-v,.lx-dim{transition:none!important;}}'
+  ].join('');
+
+  function sw(on, off, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'lxsw'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', label);
+    b.innerHTML = '<span class="tr"><span class="gl"></span><span class="lb on">' + on + '</span><span class="lb off">' + off + '</span></span><span class="kb"></span>';
+    b.set = function (v) { b.setAttribute('aria-checked', v); b.style.setProperty('--p', v ? 1 : 0); };
+    return b;
+  }
+  function row(btn, text) { var r = document.createElement('span'); r.className = 'lxsw-row'; r.appendChild(btn); r.appendChild(document.createTextNode(text)); return r; }
+
+  function init() {
+    var box = document.querySelector('.pv-v'), fr = document.getElementById('pv');
+    if (!box || !fr) return;
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.className = 'lxsw-bar';
+    box.insertAdjacentElement('afterend', bar);
+
+    /* Tắt đèn: tối hết mọi thứ trừ video */
+    var dim = document.createElement('div'); dim.className = 'lx-dim'; document.body.appendChild(dim);
+    var lamp = sw('On', 'Off', 'Tắt đèn');
+    function setDark(v) { lamp.set(v); document.documentElement.classList.toggle('lx-dark', v); try { localStorage.setItem('lx_dark', v ? '1' : '0'); } catch (e) {} }
+    lamp.addEventListener('click', function () { setDark(lamp.getAttribute('aria-checked') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('lx-dark')) setDark(false); });
+    bar.appendChild(row(lamp, 'Tắt đèn khi học'));
+    try { if (localStorage.getItem('lx_dark') === '1') setDark(true); } catch (e) {}
+
+    /* Đã học xong: công tắc thay cho nút cũ, vẫn dùng logic cũ của trang */
+    var done = document.getElementById('done');
+    if (done) {
+      var ds = sw('Xong', 'Chưa', 'Đã học xong bài này');
+      var sync = function () { ds.set(/\bon\b/.test(done.className)); };
+      ds.addEventListener('click', function () { done.click(); });
+      new MutationObserver(sync).observe(done, { attributes: true, attributeFilter: ['class'] });
+      done.style.display = 'none'; sync();
+      bar.appendChild(row(ds, 'Đã học xong bài này'));
+    }
+
+    /* Chuyển bài: video mờ đi rồi hiện lại mượt */
+    var t;
+    new MutationObserver(function () {
+      box.classList.add('swap'); clearTimeout(t);
+      var end = function () { box.classList.remove('swap'); };
+      fr.addEventListener('load', end, { once: true }); t = setTimeout(end, 900);
+    }).observe(fr, { attributes: true, attributeFilter: ['src'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
