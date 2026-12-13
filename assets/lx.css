@@ -22,7 +22,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }

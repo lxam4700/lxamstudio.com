@@ -16,7 +16,7 @@
     '.lxui-top:focus-visible{outline:2px solid #ff7a1a;outline-offset:3px;}',
     '.lxui-top svg{width:17px;height:17px;display:block;}',
 
-    '.lxui-bar,.lxui-top{font-family:\'Be Vietnam Pro\',system-ui,-apple-system,sans-serif;}',
+    '.lxui-bar,.lxui-top{font-family:\'Google Sans\',\'Be Vietnam Pro\',system-ui,-apple-system,sans-serif;}',
     '.lxui-bar{position:fixed;left:0;right:0;bottom:0;z-index:69;display:none;',
     'gap:10px;align-items:center;padding:10px clamp(12px,4vw,18px) calc(10px + env(safe-area-inset-bottom));',
     'background:#000000;box-shadow:0 -14px 30px rgba(0,0,0,.55);',
