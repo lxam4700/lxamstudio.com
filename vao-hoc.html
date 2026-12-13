@@ -176,10 +176,6 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
       <div class="pv">
         <div>
           <div class="pv-v"><iframe id="pv" allow="autoplay; fullscreen" allowfullscreen title="Video bài học"></iframe></div>
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;">
-            <span style="font-size:13px;color:var(--faint);">Video không phát? Mở thẳng trong Drive.</span>
-            <a class="lxcta-ghost" id="pvopen" target="_blank" rel="noopener" style="padding:9px 16px;font-size:12.5px;">Mở trong Drive ↗</a>
-          </div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:44px;padding-bottom:28px;border-bottom:1px solid var(--line);">
             <div style="flex:999 1 320px;min-width:0;">
               <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px;"><span class="num" id="pvnum" style="font-size:56px;line-height:1;color:var(--ac);">00</span><span class="mk" id="pvmod"></span></div>
@@ -260,7 +256,7 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     cur=Math.max(0,Math.min(flat.length-1,k));
     var l=flat[cur];
     $('pv').src='https://drive.google.com/file/d/'+l.id+'/preview';
-    $('pvopen').href='https://drive.google.com/file/d/'+l.id+'/view';
+    
     $('pvnum').textContent=l.n; $('pvmod').textContent=l.m; $('pvtitle').textContent=l.t;
     var d=isDone(l.id); $('done').className='dbtn'+(d?' on':''); $('done').textContent=d?'✓ Đã học xong':'✓ Đánh dấu đã học';
     $('prev').style.visibility=cur>0?'visible':'hidden'; $('next').style.visibility=cur<flat.length-1?'visible':'hidden';
@@ -357,5 +353,5 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
   });
 })();
 </script>
-<script src="assets/lx-ui.js?v=h1" defer></script>
+<script src="assets/lx-ui.js?v=h3" defer></script>
 </body></html>
