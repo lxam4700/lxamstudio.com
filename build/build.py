@@ -7679,7 +7679,7 @@ def main():
           + DIEUKHOAN_BODY + FOOTER)
 
     write("hoc-vien.html",
-          head("Khu học viên | LXAM Studio",
+          head("Khu học viên LXAM Academy: bài giảng và file gốc",
                "Khu học viên LXAM Studio: bài giảng đã ghi, file .blend dự án gốc, thư viện asset dùng được cho job thật, khu nộp bài để được sửa và lịch buổi kèm 1 kèm 1.",
                "hocvien",
                extra_css=HOCVIEN_CSS,

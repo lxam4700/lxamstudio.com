@@ -1375,13 +1375,30 @@ JSONLD_AI = json.dumps({"@context": "https://schema.org", "@graph": [
     crumbs("Hệ 3D × A.I", PAGES["ai"]),
 ]}, ensure_ascii=False)
 
-JSONLD_HUB = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
-    "name": "Hai hệ đào tạo tại LXAM Academy", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Hệ 3D Automotive",
-         "url": SITE_URL + PAGES["auto"]},
-        {"@type": "ListItem", "position": 2, "name": "Hệ 3D × A.I",
-         "url": SITE_URL + PAGES["ai"]},
-    ]}, ensure_ascii=False)
+JSONLD_HUB = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "ItemList", "name": "Hai hệ đào tạo tại LXAM Academy", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "item": course(
+            "The Blender Automotive Beginner",
+            "Modeling 2 tháng + Rendering 1 tháng. Dựng và render được sản phẩm, xe cơ bản trong Blender.",
+            PAGES["auto"], 3)},
+        {"@type": "ListItem", "position": 2, "item": course(
+            "The Blender Automotive Masterclass",
+            "Modeling nâng cao 2 tháng + TVC 1 tháng + Rendering 1 tháng. Hard-surface nâng cao, car modeling, rigging, animation, VFX, SFX.",
+            PAGES["auto"], 4)},
+        {"@type": "ListItem", "position": 3, "item": course(
+            "3D Basic: Blender Foundation",
+            "3 tháng nền tảng: modeling hard-surface, material & lighting, rendering, tư duy hình ảnh.",
+            PAGES["ai"], 3)},
+        {"@type": "ListItem", "position": 4, "item": course(
+            "A.I Advance: AI × Visual",
+            "1 tháng: tư duy prompt, góc máy và ánh sáng với AI, workflow 3D × AI, ứng dụng Nano Banana Pro, Seedance, Kling 3.0.",
+            PAGES["ai"], 1)},
+    ]},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE_URL},
+        {"@type": "ListItem", "position": 2, "name": "Lộ trình học", "item": SITE_URL + PAGES["hub"]},
+    ]},
+]}, ensure_ascii=False)
 
 
 import sys as _sys

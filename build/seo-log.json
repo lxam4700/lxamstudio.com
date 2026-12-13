@@ -1,0 +1,58 @@
+[
+  {
+    "tuan": "2026-W50",
+    "ngay_bao_cao": "2026-12-13",
+    "gsc_khoang_ngay": "2026-12-05 .. 2026-12-11",
+    "gsc": {
+      "luot_nhap": 14,
+      "luot_hien_thi": 377,
+      "ctr_phan_tram": 3.7,
+      "vi_tri_trung_binh": 8.6
+    },
+    "gsc_tuan_truoc": {
+      "khoang_ngay": "2026-11-28 .. 2026-12-04",
+      "luot_nhap": 14,
+      "luot_hien_thi": 291,
+      "ctr_phan_tram": 4.8,
+      "vi_tri_trung_binh_uoc_tinh": 13.4
+    },
+    "lap_chi_muc": {
+      "da_lap_chi_muc": 72,
+      "chua_lap_chi_muc": 5,
+      "ly_do": {
+        "trang_thay_the_co_the_chinh_tac": 2,
+        "khong_tim_thay_404": 1,
+        "da_phat_hien_chua_lap_chi_muc": 2
+      }
+    },
+    "clarity_7_ngay": {
+      "ghi_chu": "Clarity moi cai ngay 12/12, so lieu chua dung de danh gia",
+      "phien": 1,
+      "trang_moi_phien": 1,
+      "do_sau_cuon_phan_tram": 36,
+      "thoi_gian_hoat_dong_giay": 9,
+      "bam_gian_du": 0,
+      "bam_chet": 0
+    },
+    "trang_nhieu_luot_nhap_nhat": [
+      {"url": "cam-nang.html", "nhap": 8, "hien_thi": 43},
+      {"url": "/", "nhap": 3, "hien_thi": 8},
+      {"url": "blog-lo-trinh-tu-hoc-blender.html", "nhap": 1, "hien_thi": 48},
+      {"url": "blog-nghe-3d-artist-luong-bao-nhieu.html", "nhap": 1, "hien_thi": 45}
+    ],
+    "thu_hang_thu_cong": {
+      "khoa hoc blender": "khong thay trong trang 1",
+      "hoc blender online": "khong thay trong trang 1",
+      "LXAM Studio": "hang 1"
+    },
+    "bai_dang_trong_tuan": [
+      "blog-chon-khoa-hoc-3d-blender.html (trang tong hop, 07/12)",
+      "blog-hoc-kem-3d-blender.html (09/12)",
+      "blog-khoa-hoc-3d-blender-cho-nguoi-di-lam.html (11/12)"
+    ],
+    "bai_nang_cap_trong_tuan": [
+      "blog-cau-hinh-may-hoc-blender.html (08/12, FAQ schema + muc hoi dap)",
+      "blog-portfolio-3d-can-co-gi.html (10/12)"
+    ]
+  }
+]
