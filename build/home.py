@@ -170,7 +170,7 @@ CSS = """
   .hero-h{margin:0;max-width:none;}
   .hero-w{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));}
   .hero-s{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(16px,2.2vw,28px);
-    font-family:'Be Vietnam Pro',sans-serif;font-weight:500;font-size:clamp(12px,1.05vw,14px);letter-spacing:2.4px;
+    font-family:'Google Sans','Be Vietnam Pro',sans-serif;font-weight:500;font-size:clamp(12px,1.05vw,14px);letter-spacing:2.4px;
     text-transform:uppercase;color:#fff;}
   .hero-s b{font-weight:500;color:var(--ac);}
   .hero-l{font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:#e2dad2;max-width:560px;margin:0 0 8px;}
@@ -184,7 +184,7 @@ CSS = """
   .door-t{display:flex;align-items:center;justify-content:space-between;gap:16px;
           font-family:'Unbounded',sans-serif;font-weight:600;text-transform:uppercase;
           font-size:clamp(17px,2vw,26px);color:#fff;margin:12px 0 10px;padding-right:clamp(0px,3vw,44px);}
-  .door-t i{font-style:normal;font-family:'Be Vietnam Pro',sans-serif;font-weight:400;transition:transform .25s ease;}
+  .door-t i{font-style:normal;font-family:'Google Sans','Be Vietnam Pro',sans-serif;font-weight:400;transition:transform .25s ease;}
   .door:hover .door-t i{transform:translateX(8px);}
   .door:hover .door-t{color:var(--ac);}
   .door-d{font-size:14.5px;line-height:1.65;color:#b9b0a7;margin:0;max-width:42ch;}
@@ -555,7 +555,7 @@ def scroll_banner():
   @font-face{font-family:'BrownSport';src:url("assets/brown.woff2") format('woff2');
              font-style:normal;font-weight:400;font-display:swap;}
   .en{font-family:'BrownSport',sans-serif;}
-  .vi{font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+  .vi{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;}
 
   .vsc{position:relative;height:430svh;background:#000;padding:0;margin:0;}
   .vsc-stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;}
@@ -1116,8 +1116,8 @@ def showreel_min():
          padding:clamp(34px,4.6vw,64px) 0 0;}
   .sr-n{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;font-size:clamp(34px,3.6vw,52px);
         line-height:1;color:#fff;margin:0 0 8px;}
-  .sr-l{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0;}
-  .sr-p{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(18px,1.9vw,26px);line-height:1.45;font-weight:300;letter-spacing:-.005em;
+  .sr-l{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0;}
+  .sr-p{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(18px,1.9vw,26px);line-height:1.45;font-weight:300;letter-spacing:-.005em;
         color:var(--ink);margin:0;}
   .sr-p b{color:var(--ac);font-weight:600;}
 

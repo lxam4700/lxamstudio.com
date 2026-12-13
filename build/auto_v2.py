@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Trang he 3D Automotive ban gon (11/2026).
 Chi giu thu nguoi xem can de quyet: lo trinh 2 chang, 3 goi hoc phi, dieu khoan tom tat, form.
-Chu tieng Anh dung BrownSport, chu tieng Viet dung Be Vietnam Pro / Unbounded (co dau)."""
+Chu tieng Anh dung BrownSport, chu tieng Viet dung Google Sans / Unbounded (co dau)."""
 
 AV_CSS = """
 <style>
   @font-face{font-family:'BrownSport';src:url("assets/brown-italic.woff2") format('woff2');font-style:italic;font-weight:400;font-display:swap;}
   @font-face{font-family:'BrownSport';src:url("assets/brown.woff2") format('woff2');font-style:normal;font-weight:400;font-display:swap;}
-  .av{font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+  .av{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;}
   .av-en{font-family:'BrownSport',sans-serif;font-style:italic;font-weight:400;}
   .av-k{font-family:'BrownSport',sans-serif;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--ac);margin:0 0 14px;}
   .av-h2{font-family:'Unbounded',sans-serif;font-weight:500;text-transform:none;letter-spacing:-.01em;
