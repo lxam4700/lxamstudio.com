@@ -170,6 +170,7 @@
     '.lxm-item.on{color:#fff;}.lxm-item.on svg{color:#ff9a4d;}',
     '.lxm-item.cur{' + CUR + '}.lxm-item.cur svg{color:#ffb77f;}',
     '.lxm-item small{margin-left:auto;font-size:12px;color:#6f6862;}',
+    '.lxnav .lxnav-actions .lxcta{color:#fff;letter-spacing:.06em;}',
     '.lxm-sep{height:1px;margin:8px 14px;background:rgba(255,255,255,.07);}',
     '@media (prefers-reduced-motion:reduce){.lxm-panel,.lxm-item,.lxm-hl,.lxm-qhl,.lxm-fab i{transition:none!important;}}'
   ].join('');
@@ -202,7 +203,7 @@
     ];
     var QUICK = [['Courses','khoa-hoc.html','course'],['Portfolio',home + '#portfolio','image'],['Blog','blog.html','pen'],['Classroom','hoc-vien.html','play']];
     var li = nav.querySelector('.lxlogo-icon'); if (li && /logo-lxam\.png/.test(li.getAttribute('src') || '')) li.setAttribute('src', li.getAttribute('src').replace('logo-lxam.png', 'logo-mark.png'));
-    var bk = nav.querySelector('.lxnav-actions .lxcta'); if (bk) bk.textContent = 'Enroll';
+    var bk = nav.querySelector('.lxnav-actions .lxcta'); if (bk) bk.textContent = 'ĐĂNG KÝ';
     var cur = function (h) { return h === file || (file !== 'blog.html' && h === 'blog.html' && /^(blog-|bai-viet)/.test(file)); };
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
