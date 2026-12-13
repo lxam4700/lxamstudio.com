@@ -485,6 +485,22 @@
     'html.lx-guard .pv-v,html.lx-guard .pv-v *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}',
     '.pv-v{transition:box-shadow .7s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease;}',
     '.pv-v.swap{transform:scale(.965);filter:blur(10px) saturate(.6);opacity:.35;transition-duration:.25s;}',
+    /* toàn màn hình: dùng được cả trên iPhone (phủ kín màn hình) */
+    'html.lx-fs,html.lx-fs body{overflow:hidden!important;}',
+    'html.lx-fs .pv-v{position:fixed!important;inset:0!important;z-index:400!important;width:100vw!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:#000!important;transform:none!important;box-shadow:none!important;}',
+    '.pv-v:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:#000;}',
+    '.pv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}',
+    '.lx-fsx{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;display:none;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font:600 13px/1 inherit;color:#fff;background:rgba(18,18,18,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}',
+    'html.lx-fs .lx-fsx,.pv-v:fullscreen .lx-fsx{display:inline-flex;}',
+    '.lx-fsb{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:500 13px/1 inherit;color:#f4eee8;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.18);}',
+    '.lx-fsb:hover{box-shadow:inset 0 0 0 1px rgba(255,150,80,.6),0 0 24px -8px rgba(255,122,26,.8);}',
+    /* điện thoại: ảnh bìa + nút phát, chạm là mở toàn màn hình cho video hiện đúng */
+    '.lx-pst{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer;background:#0a0a0a center/cover no-repeat;}',
+    '.lx-pst::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55));}',
+    '.lx-pst i{position:relative;width:68px;height:68px;border-radius:50%;background:rgba(255,122,26,.85);box-shadow:inset 0 0 0 1px rgba(255,200,150,.5),0 10px 30px -8px rgba(255,122,26,.9);}',
+    '.lx-pst i::after{content:"";position:absolute;left:27px;top:21px;border-left:19px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;}',
+    '.lx-pst span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.85);}',
+    '@media (max-width:820px){.lx-mob .lx-pst{display:flex;}html.lx-fs .lx-pst{display:none!important;}}',
     '@media (prefers-reduced-motion:reduce){.lxsw *,.pv-v,.lx-dim{transition:none!important;}}'
   ].join('');
 
@@ -501,15 +517,6 @@
     var box = document.querySelector('.pv-v'), fr = document.getElementById('pv');
     if (!box || !fr) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    /* điện thoại: Drive tự đổi bố cục khi khung hẹp làm video lệch, nên dựng khung 640 rồi thu nhỏ cho vừa */
-    var BW = 640;
-    function fit() {
-      var w = box.clientWidth;
-      if (w && w < BW) { fr.style.cssText = 'position:absolute;left:0;top:0;border:0;width:' + BW + 'px;height:' + (BW * 9 / 16) + 'px;transform-origin:0 0;transform:scale(' + (w / BW) + ');'; }
-      else fr.style.cssText = '';
-    }
-    fit(); window.addEventListener('resize', fit);
-    if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
 
     /* BẢO VỆ VIDEO
        1. Che nút "mở cửa sổ mới" của Drive ở góc trên phải khung video (nút này lộ link gốc).
@@ -539,6 +546,45 @@
     var bar = document.createElement('div'); bar.className = 'lxsw-bar';
     box.insertAdjacentElement('afterend', bar);
 
+    /* TOÀN MÀN HÌNH */
+    var FSI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    var fsx = document.createElement('button'); fsx.type = 'button'; fsx.className = 'lx-fsx'; fsx.innerHTML = '✕ Thoát';
+    box.appendChild(fsx);
+    function inFs() { return document.documentElement.classList.contains('lx-fs') || document.fullscreenElement === box || document.webkitFullscreenElement === box; }
+    function enterFs() {
+      document.documentElement.classList.add('lx-fs');
+      var rq = box.requestFullscreen || box.webkitRequestFullscreen;
+      if (rq) { try { var pr = rq.call(box); if (pr && pr.then) pr.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }).catch(function () {}); } catch (e) {} }
+      fsb.lastChild.textContent = 'Thu nhỏ';
+    }
+    function exitFs() {
+      document.documentElement.classList.remove('lx-fs');
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if ((document.fullscreenElement || document.webkitFullscreenElement) && ex) { try { ex.call(document); } catch (e) {} }
+      fsb.lastChild.textContent = 'Toàn màn hình';
+    }
+    var fsb = document.createElement('button'); fsb.type = 'button'; fsb.className = 'lx-fsb'; fsb.innerHTML = FSI + '<span>Toàn màn hình</span>';
+    fsb.addEventListener('click', function () { inFs() ? exitFs() : enterFs(); });
+    fsx.addEventListener('click', exitFs);
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+      document.addEventListener(ev, function () { if (!(document.fullscreenElement || document.webkitFullscreenElement)) { document.documentElement.classList.remove('lx-fs'); fsb.lastChild.textContent = 'Toàn màn hình'; } });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inFs()) exitFs(); });
+
+    /* Điện thoại: ảnh bìa, chạm để xem toàn màn hình */
+    var mob = window.matchMedia('(max-width:820px)').matches && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    var pst = document.createElement('button'); pst.type = 'button'; pst.className = 'lx-pst'; pst.setAttribute('aria-label', 'Xem video toàn màn hình');
+    pst.innerHTML = '<i></i><span>CHẠM ĐỂ XEM TOÀN MÀN HÌNH</span>';
+    box.appendChild(pst);
+    function poster() {
+      var m = String(fr.getAttribute('src') || '').match(/\/d\/([\w-]{20,})/);
+      pst.style.backgroundImage = m ? 'url(https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1280)' : '';
+    }
+    if (mob) { box.classList.add('lx-mob'); poster(); new MutationObserver(poster).observe(fr, { attributes: true, attributeFilter: ['src'] }); }
+    pst.addEventListener('click', enterFs);
+
+
     /* Tắt đèn: tối hết mọi thứ trừ video */
     var dim = document.createElement('div'); dim.className = 'lx-dim'; document.body.appendChild(dim);
     var lamp = sw('On', 'Off', 'Tắt đèn');
@@ -546,6 +592,7 @@
     lamp.addEventListener('click', function () { setDark(lamp.getAttribute('aria-checked') !== 'true'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('lx-dark')) setDark(false); });
     bar.appendChild(row(lamp, 'Tắt đèn khi học'));
+    bar.appendChild(fsb);
     try { if (localStorage.getItem('lx_dark') === '1') setDark(true); } catch (e) {}
 
     /* Đã học xong: công tắc thay cho nút cũ, vẫn dùng logic cũ của trang */
