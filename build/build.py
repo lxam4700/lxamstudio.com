@@ -165,11 +165,20 @@ ABOUT_BODY = """
     </div>
   </section>
 
-  <section>
+  <section class="lxbig">
+    <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" loading="lazy" decoding="async"></figure>
     <div class="wrap">
-      <div class="grid4">
-        <div class="card"><p class="stat grad">10</p><p class="stat-label">Năm làm 3D &amp; Multimedia</p></div>
-        <div class="card"><p class="stat grad">7</p><p class="stat-label">Kỹ năng trong lộ trình</p></div>
+      <div class="lxbig-s">
+        <div class="lxbig-h"><span class="lxbig-p">+</span><p class="lxbig-l"><span>Năm</span><span>kinh nghiệm</span><span>3D &amp; Multimedia</span></p></div>
+        <p class="lxbig-n">10</p>
+        <p class="lxbig-sub"><b>Làm thật cho thương hiệu thật</b>, rồi đem đúng quy trình đó vào từng buổi học.</p>
+      </div>
+      <div class="lxbig-s">
+        <div class="lxbig-h"><span class="lxbig-p">+</span><p class="lxbig-l"><span>Dự án</span><span>trong và</span><span>ngoài nước</span></p></div>
+        <p class="lxbig-n">100</p>
+        <p class="lxbig-sub"><b>TVC, key visual, sự kiện</b> cho các nhãn hàng trong nước và đối tác nước ngoài.</p>
+      </div>
+      <div class="grid2 lxbig-mini">
         <div class="card"><p class="stat grad">1:1</p><p class="stat-label">Kèm trực tiếp, không lớp đông</p></div>
         <div class="card"><p class="stat grad">12</p><p class="stat-label">Tháng đồng hành sau khoá</p></div>
       </div>
@@ -7679,7 +7688,7 @@ def main():
           + DIEUKHOAN_BODY + FOOTER)
 
     write("hoc-vien.html",
-          head("Khu học viên LXAM Academy: bài giảng và file gốc",
+          head("Khu học viên | LXAM Studio",
                "Khu học viên LXAM Studio: bài giảng đã ghi, file .blend dự án gốc, thư viện asset dùng được cho job thật, khu nộp bài để được sửa và lịch buổi kèm 1 kèm 1.",
                "hocvien",
                extra_css=HOCVIEN_CSS,
