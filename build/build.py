@@ -200,7 +200,7 @@ ABOUT_BODY = """
       <figure class="ab-ph" data-rv><img class="founder-portrait" src="assets/founder-le-xuan-anh-minh.webp" alt="Chân dung Lê Xuân Anh Minh, founder LXAM Studio, ảnh đen trắng chụp nghiêng, đeo kính râm, mặc áo varsity, nền tối có dải sáng" width="1200" height="1500" loading="lazy" decoding="async"></figure>
       <div data-rv>
         <p class="eyebrow">Founder</p>
-        <h2 class="founder-name">Lê Xuân Anh Minh</h2>
+        <h2 class="founder-name" aria-label="Lê Xuân Anh Minh"><span>Lê Xuân</span> <span>Anh Minh</span></h2>
         <p class="ab-role">Founder &amp; Creative Director, LXAM Studio<br>Multimedia Director, tập đoàn trang sức KHP</p>
         <blockquote class="ab-say">Bạn không đang làm 3D. Bạn là đấng tạo hoá trong ngôi đền tâm trí của chính mình.</blockquote>
         <ol class="ab-tl">
