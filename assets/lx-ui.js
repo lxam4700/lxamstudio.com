@@ -351,3 +351,50 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Slide dự án: tự chạy phải sang trái, kéo/vuốt có quán tính như iOS */
+(function () {
+  if (window.__lxsl) return;
+  window.__lxsl = 1;
+  function init() {
+    var tr = document.getElementById('sl-track');
+    if (!tr) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = [].slice.call(tr.querySelectorAll('.sl-card'));
+    function center(i) { var c = cards[i]; return c.offsetLeft + c.offsetWidth / 2 - tr.clientWidth / 2; }
+    function nearest(x) { var b = 0, bd = 1e9; cards.forEach(function (c, i) { var d = Math.abs(center(i) - x); if (d < bd) { bd = d; b = i; } }); return b; }
+    function goTo(i) { tr.scrollTo({ left: center(i), behavior: calm ? 'auto' : 'smooth' }); }
+
+    /* quán tính khi kéo chuột: vuốt nhanh thì trượt xa hơn */
+    var down = false, lx = 0, lt = 0, v = 0;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; lx = e.clientX; lt = performance.now(); v = 0; });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return; var now = performance.now(), dt = Math.max(now - lt, 1);
+      v = .8 * ((e.clientX - lx) / dt) + .2 * v; lx = e.clientX; lt = now;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return; down = false;
+      if (performance.now() - lt > 120 || Math.abs(v) < .35) return;
+      var target = nearest(tr.scrollLeft - v * 320);
+      setTimeout(function () { goTo(target); }, 0);
+    });
+
+    /* tự chạy, dừng khi người xem đang rê, chạm hoặc kéo */
+    if (calm || cards.length < 2) return;
+    var hold = false, idle = 0, seen = true, timer;
+    var sl = tr.closest('.sl') || tr;
+    function pause(ms) { idle = performance.now() + (ms || 4000); }
+    sl.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
+    sl.addEventListener('pointerleave', function () { hold = false; pause(1500); });
+    tr.addEventListener('touchstart', function () { pause(6000); }, { passive: true });
+    tr.addEventListener('pointerdown', function () { pause(6000); });
+    tr.addEventListener('wheel', function () { pause(5000); }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .3 }).observe(tr);
+    timer = setInterval(function () {
+      if (hold || !seen || document.hidden || performance.now() < idle) return;
+      var i = nearest(tr.scrollLeft) + 1;
+      goTo(i >= cards.length ? 0 : i);
+    }, 3400);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

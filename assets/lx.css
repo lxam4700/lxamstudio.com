@@ -508,3 +508,21 @@ body .sl-go{background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:
 @media (prefers-reduced-motion:reduce){body .pk-it{transform:none!important;}}
 body .sl-card{border:1px solid rgba(255,255,255,calc(var(--b,.78)*.3));border-radius:24px;transition:filter .45s ease,box-shadow .45s ease;}
 body .sl-card:hover{border-color:rgba(255,170,110,.6);}
+/* slide dạng khung kính trong suốt, ảnh nằm lọt bên trong */
+body .sl-card:not(.qt){background:rgba(255,255,255,.025);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,calc(.18 + var(--b,.78)*.35));border-radius:26px;}
+body .sl-card:not(.qt) img,body .sl-card:not(.qt)::after{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:16px;}
+body .sl-card:not(.qt) .sl-m{padding:clamp(26px,2.8vw,38px);}
+body .sl-card.qt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.3);border-radius:26px;}
+/* thẻ dịch vụ studio + dự án con: khung kính trong suốt, ảnh lọt bên trong như thẻ slide */
+body .pk-c{background:rgba(255,255,255,.025) !important;border:1px solid rgba(255,255,255,.32) !important;border-radius:26px;}
+body .pk-c::after{display:none;}
+body .pk-im{margin:12px 12px 0;border-radius:16px;}
+body .pk-im::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.7) 100%);}
+body .pk-it{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 50px -28px rgba(0,0,0,.9);}
+body .pk-it img{width:calc(100% - 20px);margin:10px 10px 0;border-radius:14px;}
+body .pk-pin{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.18);border-radius:26px;}
+body .pk-ct a{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;}
+body .pk-b{background:rgba(255,122,26,.82);color:#fff;border:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,190,140,.5),inset 0 1px 0 rgba(255,225,200,.35),0 6px 18px -8px rgba(255,122,26,.6);transition:background .25s,transform .35s cubic-bezier(.32,1.42,.5,1);}
+body .pk-b:hover{background:rgba(255,122,26,.94);transform:scale(1.02);}
