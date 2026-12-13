@@ -157,12 +157,16 @@ def write(name, content):
 # ---------------------------------------------------------------- ABOUT
 ABOUT_BODY = """
 <main>
-  <section class="ab-hero">
+  <section class="ab-hero ab-hero2">
     <img class="ab-bg" src="assets/a26a7e39.jpg" alt="" aria-hidden="true" fetchpriority="high">
-    <div class="wrap">
-      <p class="eyebrow">Về chúng tôi</p>
-      <h1 class="ab-art">The Art of<br><em>Visualization</em></h1>
-      <p class="ab-lead">Studio visual 3D · Việt Nam</p>
+    <div class="ab-hud">
+      <div class="hx-tl"><span>LXAM Studio</span><span>3D Visual Art</span></div>
+      <div class="hx-tc"><span>Pushing the craft of 3D</span><span>until it stands as art</span></div>
+      <div class="hx-tr"><span>HCMC · Vietnam</span><span>Blender first</span></div>
+      <h1 class="ab-art" aria-label="LXAM Studio, the art of visualization">ART</h1>
+      <div class="hx-bl"><span>Mode 01</span><span>TVC · Key visual</span></div>
+      <div class="hx-bc"><span>Mode 02</span><span>Event · Product render</span></div>
+      <div class="hx-br"><span>10+ years</span><span>100+ projects</span></div>
     </div>
     <span class="ab-scroll" aria-hidden="true"></span>
   </section>
