@@ -500,7 +500,9 @@
     '.lx-pst i{position:relative;width:68px;height:68px;border-radius:50%;background:rgba(255,122,26,.85);box-shadow:inset 0 0 0 1px rgba(255,200,150,.5),0 10px 30px -8px rgba(255,122,26,.9);}',
     '.lx-pst i::after{content:"";position:absolute;left:27px;top:21px;border-left:19px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;}',
     '.lx-pst span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.85);}',
-    '@media (max-width:820px){.lx-mob .lx-pst{display:flex;}html.lx-fs .lx-pst{display:none!important;}}',
+    '@media (max-width:820px){.lx-mob .lx-pst{display:flex;}.lx-mob.lx-play .lx-pst,html.lx-fs .lx-pst{display:none!important;}}',
+    '.lx-fsi{position:absolute;left:10px;top:10px;z-index:5;width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(18,18,18,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.85;transition:opacity .3s,transform .3s;}',
+    '.lx-fsi:hover{opacity:1;transform:scale(1.06);}html.lx-fs .lx-fsi,.pv-v:fullscreen .lx-fsi{display:none;}',
     '@media (prefers-reduced-motion:reduce){.lxsw *,.pv-v,.lx-dim{transition:none!important;}}'
   ].join('');
 
@@ -574,15 +576,17 @@
 
     /* Điện thoại: ảnh bìa, chạm để xem toàn màn hình */
     var mob = window.matchMedia('(max-width:820px)').matches && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    var pst = document.createElement('button'); pst.type = 'button'; pst.className = 'lx-pst'; pst.setAttribute('aria-label', 'Xem video toàn màn hình');
-    pst.innerHTML = '<i></i><span>CHẠM ĐỂ XEM TOÀN MÀN HÌNH</span>';
+    var pst = document.createElement('button'); pst.type = 'button'; pst.className = 'lx-pst'; pst.setAttribute('aria-label', 'Xem video');
+    pst.innerHTML = '<i></i><span>CHẠM ĐỂ XEM</span>';
     box.appendChild(pst);
     function poster() {
       var m = String(fr.getAttribute('src') || '').match(/\/d\/([\w-]{20,})/);
       pst.style.backgroundImage = m ? 'url(https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1280)' : '';
     }
     if (mob) { box.classList.add('lx-mob'); poster(); new MutationObserver(poster).observe(fr, { attributes: true, attributeFilter: ['src'] }); }
-    pst.addEventListener('click', enterFs);
+    pst.addEventListener('click', function () { box.classList.add('lx-play'); });
+    var fsi = document.createElement('button'); fsi.type = 'button'; fsi.className = 'lx-fsi'; fsi.setAttribute('aria-label', 'Phóng to toàn màn hình'); fsi.innerHTML = FSI;
+    fsi.addEventListener('click', enterFs); box.appendChild(fsi);
 
 
     /* Tắt đèn: tối hết mọi thứ trừ video */
