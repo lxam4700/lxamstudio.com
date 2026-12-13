@@ -684,3 +684,25 @@ body .ab-hero2 h1.ab-art{grid-column:1/-1;align-self:center;margin:0;text-align:
   font-size:clamp(120px,27vw,470px);line-height:.9;letter-spacing:.02em;color:#fff;text-transform:uppercase;}
 @media (max-width:820px){.ab-hero2{margin-top:-118px;}.ab-hud{grid-template-columns:1fr 1fr;}.hx-tc,.hx-bc{display:none;}}
 .ab-hero2 .ab-scroll{display:none;}
+
+/* ---------- CHỮ HÀI HOÀ (12/2026) ----------
+   Hệ chữ: Space Age chỉ cho chữ ART, Unbounded cho tiêu đề, Google Sans cho mọi chữ còn lại.
+   Bỏ chấm sáng trước nhãn, bỏ phát sáng chữ. */
+body .eyebrow::before,body .price-eyebrow::before,body .founder-cap::before,body .slq-by::before{display:none;animation:none;}
+.ab-hud{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-size:12.5px;letter-spacing:.16em;color:rgba(242,235,228,.6);grid-template-columns:1fr 1fr;}
+.hx-tr{text-align:right;}
+.hx-sub{grid-column:1/-1;align-self:end;justify-self:center;margin:0;font-size:clamp(15px,1.3vw,18px);letter-spacing:.02em;text-transform:none;color:#d8d0c8;}
+body .ab-hero2 h1.ab-art{text-shadow:none;}
+.ab-r span{text-shadow:none;font-size:40px;}
+.ab-quote .eyebrow{display:none;}
+.ab-end .ab-pre{margin:0 0 18px;color:var(--muted);font-size:clamp(15px,1.3vw,18px);}
+.ab-end h2{font-size:clamp(30px,4.2vw,60px);line-height:1.08;max-width:none;}
+.ab-end em{font-style:normal;color:var(--ac);}
+.ab-say{font-family:'Google Sans','Be Vietnam Pro',sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.4;letter-spacing:-.005em;}
+.lxbig-sub,.ab-lead,.ab-q2,.ab-role,.ab-r p{font-family:'Google Sans','Be Vietnam Pro',sans-serif;}
+.lxbig-sub b{font-weight:500;}
+@media (max-width:820px){.ab-hud{grid-template-columns:1fr 1fr;}}
+/* chữ ART: nét mảnh, rộng, tiết chế (thay Space Age) */
+@font-face{font-family:'LXThin';font-weight:200;font-display:swap;src:url(lxthin-200.woff2) format('woff2');}
+body .ab-hero2 h1.ab-art{font-family:'LXThin','Unbounded',sans-serif;font-weight:200;letter-spacing:.06em;font-size:clamp(110px,22vw,380px);line-height:.95;color:rgba(255,255,255,.94);}
+.ab-quote h2{font-size:clamp(30px,4.6vw,72px);}
