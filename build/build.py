@@ -161,12 +161,9 @@ ABOUT_BODY = """
     <img class="ab-bg" src="assets/a26a7e39.jpg" alt="" aria-hidden="true" fetchpriority="high">
     <div class="ab-hud">
       <div class="hx-tl"><span>LXAM Studio</span><span>3D Visual Art</span></div>
-      <div class="hx-tc"><span>Pushing the craft of 3D</span><span>until it stands as art</span></div>
-      <div class="hx-tr"><span>HCMC · Vietnam</span><span>Blender first</span></div>
+      <div class="hx-tr"><span>10+ years</span><span>100+ projects</span></div>
       <h1 class="ab-art" aria-label="LXAM Studio, the art of visualization">ART</h1>
-      <div class="hx-bl"><span>Mode 01</span><span>TVC · Key visual</span></div>
-      <div class="hx-bc"><span>Mode 02</span><span>Event · Product render</span></div>
-      <div class="hx-br"><span>10+ years</span><span>100+ projects</span></div>
+      <p class="hx-sub">Nghệ thuật thị giác, dựng bằng 3D.</p>
     </div>
     <span class="ab-scroll" aria-hidden="true"></span>
   </section>
@@ -194,7 +191,6 @@ ABOUT_BODY = """
   <section class="ab-quote" data-rv>
     <img class="ab-bg" src="assets/4c9ff169.jpg" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap">
-      <p class="eyebrow">Thứ chúng tôi đuổi theo</p>
       <h2>Việt Nam không thiếu<br>người có mắt.</h2>
       <p class="ab-q2">Thiếu một chỗ để luyện con mắt đó thành nghề.</p>
     </div>
@@ -230,7 +226,6 @@ ABOUT_BODY = """
 
   <section class="ab-rules">
     <div class="wrap">
-      <p class="eyebrow">Hệ triết lý</p>
       <h2 data-rv>Bốn điều không đổi</h2>
       <div class="ab-rg">
         <div class="ab-r" data-rv><span>01</span><h3>Phần mềm chỉ là cái đục</h3><p>Thứ làm khung hình đứng được là thứ không có nút bấm.</p></div>
@@ -244,7 +239,6 @@ ABOUT_BODY = """
   <section class="ab-studio">
     <div class="wrap ab-sg">
       <div data-rv>
-        <p class="eyebrow">Studio làm gì</p>
         <h2>Job thật<br>nuôi bài giảng</h2>
         <p class="ab-lead">TVC, key visual, phối cảnh sự kiện. Học lighting là mổ xẻ đúng file của một shot đã lên sóng.</p>
         <a class="lxcta-ghost" href="index.html#portfolio">Xem portfolio studio →</a>
@@ -258,7 +252,8 @@ ABOUT_BODY = """
 
   <section class="ab-end" data-rv>
     <div class="wrap">
-      <h2>Một ngày có người ở Paris, Tokyo hay New York hỏi <em>ai làm shot này</em>.<br>Câu trả lời là một cái tên Việt Nam.</h2>
+      <p class="ab-pre">Paris, Tokyo hay New York hỏi ai làm shot này.</p>
+      <h2>Câu trả lời là<br><em>một cái tên Việt Nam.</em></h2>
       <div class="ab-btn"><a class="lxcta" href="lo-trinh.html#dangky">Đăng ký tư vấn</a><a class="lxcta-ghost" href="nghe-nghiep.html">Học xong làm gì</a></div>
     </div>
   </section>
