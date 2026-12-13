@@ -666,3 +666,7 @@ body .stat{line-height:1.1;font-size:clamp(40px,5vw,64px);}
 body .ab-hero h1.ab-art{font-family:'LXArt',Georgia,serif;font-weight:400;text-transform:none;letter-spacing:-.02em;font-size:clamp(64px,10vw,168px);line-height:.9;}
 body .ab-hero h1.ab-art em{font-style:italic;color:var(--ac);padding-right:.08em;}
 body .ab-hero .ab-lead{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#bdb4ab;margin-top:26px;}
+/* tiêu đề About: font sport hiện đại của web (Space Age), nền không đốm sáng */
+body .ab-hero h1.ab-art{font-family:'Space Age','Unbounded',sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(44px,7.4vw,120px);line-height:1.02;}
+body .ab-hero h1.ab-art em{font-style:normal;padding-right:0;}
+body .ab-hero .ab-bg{opacity:.6;object-position:50% 40%;}
