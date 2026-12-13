@@ -270,7 +270,7 @@ def head(title, desc, canonical, jsonld, og):
 <meta property="og:url" content="%s%s">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="%s%s">
-<link rel="stylesheet" href="assets/lx.css?v=den3">
+<link rel="stylesheet" href="assets/lx.css?v=g8">
 <script type="application/ld+json">%s</script>
 %s
 </head>
@@ -354,7 +354,7 @@ FOOTER = """<footer class="lxfooter">
   });
 })();
 </script>
-<script src="assets/lx-ui.js?v=den2" defer></script>
+<script src="assets/lx-ui.js?v=g8" defer></script>
 </body></html>
 """ % YEAR
 
