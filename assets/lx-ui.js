@@ -404,7 +404,7 @@
   if (window.__lxnum) return;
   window.__lxnum = 1;
   function init() {
-    var els = [].slice.call(document.querySelectorAll('.stat,.sr-n')).filter(function (e) { return /\d/.test(e.textContent) && !e.children.length; });
+    var els = [].slice.call(document.querySelectorAll('.stat,.sr-n,.lxbig-n')).filter(function (e) { return /\d/.test(e.textContent) && !e.children.length; });
     if (!els.length) return;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     els.forEach(function (el) {
