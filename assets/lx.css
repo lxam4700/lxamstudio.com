@@ -396,10 +396,6 @@ button,input,select,textarea,.lxcta,.lxcta-ghost,.lxnav-links a{font-family:'Goo
   .lxnav{padding:10px 12px 10px 16px !important;justify-content:space-between !important;}
   .lxlogo-icon{width:40px;height:40px;}
   .lxnav-actions{position:static !important;transform:none !important;}
-  .lxlogo{gap:10px !important;}
-  .lxwordmark{display:block !important;}
-  .lxwordmark .wm{font-size:17px;letter-spacing:6px;}
-  .lxwordmark .wm-sub{font-size:7px;letter-spacing:3px;}
 }
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
   border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:inherit;
@@ -435,3 +431,8 @@ body .slq-by::before{margin-right:12px;}
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.22) 30%,rgba(255,255,255,.08) 80%,transparent);}
 .post-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -28px rgba(0,0,0,.95),0 0 0 1px rgba(255,122,26,.25);}
 .post-card:hover::after{background:linear-gradient(150deg,rgba(255,190,140,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.25));}
+
+/* logo: chỉ biểu tượng, bỏ chữ */
+.lxwordmark{display:none !important;}
+.lxlogo{gap:0 !important;}
+.lxlogo-icon{content:url(logo-mark.png);width:38px !important;height:38px !important;}

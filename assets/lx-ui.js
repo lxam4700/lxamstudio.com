@@ -201,6 +201,7 @@
       ['Studio', [['Portfolio',home + '#portfolio','image'],['Student Work','du-an-hoc-vien.html','star'],['Blog','blog.html','pen'],['About','ve-chung-toi.html','user'],['Careers','nghe-nghiep.html','bag'],['Contact',home + '#lienhe','chat']]]
     ];
     var QUICK = [['Courses','khoa-hoc.html','course'],['Portfolio',home + '#portfolio','image'],['Blog','blog.html','pen'],['Classroom','hoc-vien.html','play']];
+    var li = nav.querySelector('.lxlogo-icon'); if (li && /logo-lxam\.png/.test(li.getAttribute('src') || '')) li.setAttribute('src', li.getAttribute('src').replace('logo-lxam.png', 'logo-mark.png'));
     var bk = nav.querySelector('.lxnav-actions .lxcta'); if (bk) bk.textContent = 'Enroll';
     var cur = function (h) { return h === file || (file !== 'blog.html' && h === 'blog.html' && /^(blog-|bai-viet)/.test(file)); };
 
