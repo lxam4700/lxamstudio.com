@@ -481,6 +481,8 @@
     '.lx-dark .lx-dim{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s;}',
     '.lx-dark .pv-v{position:relative;z-index:240;box-shadow:0 0 0 1px rgba(255,150,80,.35),0 40px 120px -20px rgba(255,122,26,.35);}',
     '.lx-dark .lxsw-bar{position:relative;z-index:240;}',
+    '.lx-shield{position:absolute;top:0;right:0;width:76px;height:76px;z-index:5;background:transparent;}',
+    'html.lx-guard .pv-v,html.lx-guard .pv-v *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}',
     '.pv-v{transition:box-shadow .7s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease,opacity .6s ease;}',
     '.pv-v.swap{transform:scale(.965);filter:blur(10px) saturate(.6);opacity:.35;transition-duration:.25s;}',
     '@media (prefers-reduced-motion:reduce){.lxsw *,.pv-v,.lx-dim{transition:none!important;}}'
@@ -508,6 +510,32 @@
     }
     fit(); window.addEventListener('resize', fit);
     if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+
+    /* BẢO VỆ VIDEO
+       1. Che nút "mở cửa sổ mới" của Drive ở góc trên phải khung video (nút này lộ link gốc).
+       2. Chặn chuột phải, kéo thả, bôi đen và phím tắt xem mã nguồn trong phòng học.
+       3. Tự gắn lại các lớp chặn nếu tiện ích trình duyệt gỡ chúng đi. */
+    var shield = document.createElement('div');
+    shield.className = 'lx-shield'; shield.setAttribute('aria-hidden', 'true');
+    box.appendChild(shield);
+    var stop = function (e) { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    var keyBlock = function (e) {
+      var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (c && (k === 'u' || k === 's' || k === 'p')) || (c && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) return stop(e);
+    };
+    function arm() {
+      window.addEventListener('contextmenu', stop, true);
+      document.addEventListener('contextmenu', stop, true);
+      window.addEventListener('keydown', keyBlock, true);
+      box.addEventListener('dragstart', stop, true);
+      box.addEventListener('selectstart', stop, true);
+      document.oncontextmenu = stop; document.body.oncontextmenu = stop; box.oncontextmenu = stop;
+      if (!shield.isConnected) box.appendChild(shield);
+      document.documentElement.classList.add('lx-guard');
+    }
+    arm();
+    setInterval(arm, 1200);
+    new MutationObserver(function () { if (!shield.isConnected) box.appendChild(shield); }).observe(box, { childList: true });
     var bar = document.createElement('div'); bar.className = 'lxsw-bar';
     box.insertAdjacentElement('afterend', bar);
 
