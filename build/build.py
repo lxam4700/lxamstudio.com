@@ -157,15 +157,17 @@ def write(name, content):
 # ---------------------------------------------------------------- ABOUT
 ABOUT_BODY = """
 <main>
-  <section style="padding-bottom:0;">
+  <section class="ab-hero">
+    <img class="ab-bg" src="assets/b64a4cd7.jpg" alt="" aria-hidden="true" fetchpriority="high">
     <div class="wrap">
       <p class="eyebrow">Về chúng tôi</p>
-      <h1>Chúng tôi làm 3D<br>như làm nghệ thuật thị giác</h1>
-      <p class="lead" style="max-width:780px;">LXAM Studio là một studio visual 3D ở Việt Nam. Chúng tôi làm TVC, render sản phẩm, phối cảnh sự kiện và animation kỹ thuật, rồi dạy lại đúng cái nghề đó. Mục tiêu dài hạn thì chỉ có một: đưa tên Việt Nam lên bản đồ 3D motion art thế giới.</p>
+      <h1>Làm 3D<br>như làm <em>nghệ thuật<br>thị giác</em></h1>
+      <p class="ab-lead">Studio visual 3D ở Việt Nam. Làm TVC, render sản phẩm, phối cảnh sự kiện, rồi dạy lại đúng cái nghề đó.</p>
     </div>
+    <span class="ab-scroll" aria-hidden="true"></span>
   </section>
 
-  <section class="lxbig">
+  <section class="lxbig" data-rv>
     <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" loading="lazy" decoding="async"></figure>
     <div class="wrap">
       <div class="lxbig-s">
@@ -185,186 +187,78 @@ ABOUT_BODY = """
     </div>
   </section>
 
-  <section>
+  <section class="ab-quote" data-rv>
+    <img class="ab-bg" src="assets/4c9ff169.jpg" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap">
-      <div class="grid2" style="gap:48px;align-items:start;">
-        <div>
-          <p class="eyebrow">Thứ chúng tôi đuổi theo</p>
-          <h2>Việt Nam không thiếu người có mắt</h2>
-        </div>
-        <div>
-          <p>Thiếu là một chỗ để luyện con mắt đó thành nghề. Và thiếu người đủ lì để không hạ chuẩn khi thị trường trả giá thấp, thứ làm hỏng nhiều người giỏi hơn cả sự thiếu tài năng.</p>
-          <p>Trong ngành hình ảnh, cái tên Việt Nam thường xuất hiện ở ô “nhân sự gia công”, hiếm khi ở ô tác giả. Không phải vì tay nghề, mà vì hiếm ai ở lại đủ lâu với một tiêu chuẩn để tạo ra thứ người khác phải nhìn hai lần.</p>
-          <p><strong style="color:#fff;">Chúng tôi muốn đổi cái ô đó.</strong> Không phải bằng khẩu hiệu, mà bằng cách làm từng shot đúng đến mức không cần hỏi nó được làm ở đâu, và bằng cách để lại cách làm đó cho lớp sau.</p>
-        </div>
-      </div>
+      <p class="eyebrow">Thứ chúng tôi đuổi theo</p>
+      <h2>Việt Nam không thiếu<br>người có mắt.</h2>
+      <p class="ab-q2">Thiếu một chỗ để luyện con mắt đó thành nghề.</p>
     </div>
   </section>
 
-  <section style="background:rgba(255,255,255,.014);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <p class="eyebrow">Quan điểm</p>
-      <h2 style="max-width:900px;">Phần mềm chỉ là cái đục</h2>
-      <div class="grid2" style="gap:48px;align-items:start;margin-top:22px;">
-        <div>
-          <p>Một người mới thường nghĩ nghề này là nghề học phần mềm. Học hết Blender là xong. Nhưng phần mềm chỉ làm được đúng một việc: biến ý định thành pixel. Nó không có ý kiến gì về việc ý định đó có đáng hay không.</p>
-          <p>Thứ quyết định một khung hình đứng được là những thứ không có nút bấm: ánh sáng đặt ở đâu, để lại bao nhiêu bóng tối, chuyển động chậm lại ở nhịp nào, và biết dừng lại đúng lúc. Bớt đi thường mạnh hơn thêm vào, nhưng phải làm hỏng vài chục lần mới tin được điều đó.</p>
-        </div>
-        <div>
-          <p>Vì vậy chúng tôi không tự gọi việc mình làm là “làm 3D”. Gọi đúng hơn là nghệ thuật thị giác: dùng hình để nói một điều gì đó, và dùng công cụ nào cũng được miễn nói được.</p>
-          <p>Cái đó khó dạy hơn phím tắt rất nhiều, và cũng là lý do duy nhất khiến việc mở lớp đáng làm. Phím tắt thì YouTube có sẵn, miễn phí, và dạy tốt hơn chúng tôi.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="founder" style="background:linear-gradient(180deg,rgba(255,122,26,.045),transparent 34%),rgba(255,255,255,.022);border-top:1px solid rgba(255,122,26,.22);border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <p class="eyebrow">Founder</p>
-
-      <div class="founder">
-        <div class="founder-media">
-          <img class="founder-portrait" src="assets/founder-le-xuan-anh-minh.webp" alt="Chân dung Lê Xuân Anh Minh, founder LXAM Studio, ảnh đen trắng chụp nghiêng, đeo kính râm, mặc áo varsity, nền tối có dải sáng" width="1200" height="1500" loading="lazy" decoding="async">
-          <p class="founder-cap">Lê Xuân Anh Minh &middot; TP. Hồ Chí Minh</p>
-        </div>
-
-        <div>
-          <h2 class="founder-name">Lê Xuân<br>Anh Minh</h2>
-          <p class="founder-role">Founder &amp; Creative Director &middot; LXAM Studio</p>
-
-          <p class="founder-say">Bạn đang không làm 3D, bạn đang là đấng tạo hoá toàn năng trong ngôi đền tâm trí của bạn.</p>
-
-          <p style="margin-top:28px;">Năm lớp 11 tôi đứng bét lớp. Không phải gần cuối, là cuối. Ở một tỉnh nghèo miền Trung, kết quả đó gần như đồng nghĩa với việc chỗ ngồi của bạn trong đời đã được xếp sẵn: một nghề tay chân, một thị trấn, và hết.</p>
-
+  <section class="ab-founder">
+    <div class="wrap ab-fg">
+      <figure class="ab-ph" data-rv><img class="founder-portrait" src="assets/founder-le-xuan-anh-minh.webp" alt="Chân dung Lê Xuân Anh Minh, founder LXAM Studio, ảnh đen trắng chụp nghiêng, đeo kính râm, mặc áo varsity, nền tối có dải sáng" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+      <div data-rv>
+        <p class="eyebrow">Founder</p>
+        <h2 class="founder-name">Lê Xuân Anh Minh</h2>
+        <p class="ab-role">Founder &amp; Creative Director, LXAM Studio<br>Multimedia Director, tập đoàn trang sức KHP</p>
+        <blockquote class="ab-say">Bạn không đang làm 3D. Bạn là đấng tạo hoá trong ngôi đền tâm trí của chính mình.</blockquote>
+        <ol class="ab-tl">
+          <li><b>Lớp 11</b><span>Đứng bét lớp</span></li>
+          <li><b>20.000đ/giờ</b><span>Ca bưng cà phê</span></li>
+          <li><b>Năm ba đại học</b><span>Job 3D đầu tiên</span></li>
+          <li><b>Hôm nay</b><span>Director &amp; Founder</span></li>
+        </ol>
+        <details class="ab-more">
+          <summary>Đọc câu chuyện đầy đủ</summary>
+          <p>Năm lớp 11 tôi đứng bét lớp. Không phải gần cuối, là cuối. Ở một tỉnh nghèo miền Trung, kết quả đó gần như đồng nghĩa với việc chỗ ngồi của bạn trong đời đã được xếp sẵn: một nghề tay chân, một thị trấn, và hết.</p>
           <p>Vài năm sau tôi bưng cà phê, hai mươi nghìn một giờ. Ca đứng liên tục, hết ca thì chân gần như không còn cảm giác. Giãn tĩnh mạch đến sớm hơn tuổi. Có những tối về phòng, việc đầu tiên làm được không phải là mở máy, mà là nằm gác chân lên tường chờ máu chảy ngược lại.</p>
-
           <p>Thứ giữ tôi lại không phải quyết tâm gì to tát. Là một cái máy cũ và Blender, phần mềm miễn phí nên không phải xin phép ai. Tôi muốn dựng một chiếc xe. Chỉ vậy thôi. Dựng hỏng, dựng lại, trong đúng những giờ lẽ ra phải ngủ.</p>
-
           <p>Vào nghề sớm hơn dự định, năm ba đại học, công cụ trong tay vẫn chỉ có Blender và vài phần mềm Adobe. Không studio đứng sau, không ai cầm tay chỉ việc. Mọi thứ học được đều đến từ việc nhận job, làm hỏng, sửa, rồi làm lại cho tới khi khách gật đầu.</p>
-
           <p>Hiện tại tôi là <strong style="color:#fff;">Multimedia Director của KHP</strong>, tập đoàn trang sức phân phối trực tiếp cho PNJ và xuất khẩu ra thị trường quốc tế, song song với việc vận hành LXAM Studio nhận các dự án TVC và hình ảnh thương mại. Hai vai trò đó nuôi nhau: con mắt của người duyệt bài cho biết một portfolio còn thiếu gì, còn việc trực tiếp làm job giữ cho bài giảng không dạy những thứ đã lỗi thời.</p>
-
           <p>Điều dẫn tới việc mở lớp không phải vì thiếu khoá học Blender trên mạng, có quá nhiều là đằng khác. Mà vì gần như không khoá nào trả lời được câu hỏi thật sự khó: <strong style="color:#fff;">làm sao đi từ chỗ biết dùng phần mềm đến chỗ có người trả tiền cho sản phẩm của bạn.</strong></p>
-
           <p>Tôi kể chuyện này không phải để ai thấy nó hay. Kể vì nó là bằng chứng cho một điều rất khô khan: điểm xuất phát quyết định ít hơn nhiều so với việc bạn có chịu làm lại lần thứ mười hay không. Thằng bé đứng bét lớp vẫn học được cái nghề này. Tôi là ví dụ, và tôi không phải ví dụ đặc biệt.</p>
-
-          <div class="founder-meta">
-            <span>Multimedia Director &middot; tập đoàn trang sức KHP</span>
-            <span>10 năm 3D &amp; Multimedia</span>
-            <span>Blender-first pipeline</span>
-            <span>TVC &middot; Sản phẩm &middot; Event</span>
-            <span>Kèm 1 kèm 1</span>
-          </div>
-
-          <div class="founder-sign">
-            <b>lxam</b>
-            <em>Founder, LXAM Studio</em>
-          </div>
-        </div>
-      </div>
-
-      <div class="arc">
-        <div class="arc-i"><p class="arc-k">Năm lớp 11</p><p class="arc-v">Đứng bét lớp</p></div>
-        <div class="arc-i"><p class="arc-k">20.000đ một giờ</p><p class="arc-v">Ca bưng cà phê</p></div>
-        <div class="arc-i"><p class="arc-k">Năm ba đại học</p><p class="arc-v">Job 3D đầu tiên</p></div>
-        <div class="arc-i"><p class="arc-k">Hôm nay</p><p class="arc-v">Multimedia Director &amp; Founder</p></div>
-      </div>
-
-      <div style="margin-top:clamp(56px,7vw,96px);">
-        <p class="eyebrow">Hệ triết lý</p>
-        <h2 style="max-width:900px;">Bốn điều đặt nền cho mọi thứ chúng tôi làm</h2>
-
-        <div class="tenets">
-          <div class="tenet">
-            <p class="tenet-n">01</p>
-            <div>
-              <h3>Phần mềm chỉ là cái đục</h3>
-              <p>Công cụ làm được đúng một việc: biến ý định thành pixel. Nó không có ý kiến gì về việc ý định đó có đáng hay không. Thứ quyết định một khung hình đứng được là những thứ không có nút bấm.</p>
-            </div>
-          </div>
-          <div class="tenet">
-            <p class="tenet-n">02</p>
-            <div>
-              <h3>Bớt đi thường mạnh hơn thêm vào</h3>
-              <p>Một nguồn sáng đặt đúng chỗ ăn đứt sáu nguồn đặt cho đủ. Nhưng phải làm hỏng vài chục lần mới thật sự tin được điều đó, nên nó là thứ phải luyện chứ không phải thứ để nghe.</p>
-            </div>
-          </div>
-          <div class="tenet">
-            <p class="tenet-n">03</p>
-            <div>
-              <h3>Không hạ chuẩn theo giá</h3>
-              <p>Thứ làm hỏng người giỏi trong ngành này hiếm khi là thiếu tài năng. Thường là quen tay với mức vừa đủ để khách duyệt. Một tiêu chuẩn chỉ có giá trị khi nó không đổi vào ngày ngân sách thấp.</p>
-            </div>
-          </div>
-          <div class="tenet">
-            <p class="tenet-n">04</p>
-            <div>
-              <h3>Dạy lại đúng cái nghề đang làm</h3>
-              <p>Bài giảng lấy chất liệu từ job đã lên sóng, kèm cả phương án bị khách gạt đi và lý do. Không dạy quy trình trong sách, vì quy trình trong sách không có đoạn khách đổi ý ở phút cuối.</p>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="ab-rules">
     <div class="wrap">
-      <p class="eyebrow">Cách chúng tôi dạy</p>
-      <h2>Bốn nguyên tắc, không thoả hiệp</h2>
-      <div class="grid2" style="margin-top:36px;">
-        <div class="card">
-          <h3>Học bằng dự án, không học bằng nút bấm</h3>
-          <p style="margin:0;">Mỗi kỹ năng gắn với một sản phẩm cụ thể bạn phải hoàn thành. Bạn không xem tôi làm rồi gật đầu. Bạn làm, tôi sửa, bạn làm lại. Kết thúc lộ trình bạn cầm về portfolio, không phải một xấp file bài tập.</p>
-        </div>
-        <div class="card">
-          <h3>Sửa bài đến nơi đến chốn</h3>
-          <p style="margin:0;">Feedback không dừng ở "đẹp rồi" hay "chưa ổn". Mỗi lần sửa là chỉ rõ sai ở đâu, vì sao sai, và sửa thế nào, kèm file so sánh trước/sau để bạn thấy được sự khác biệt bằng mắt chứ không phải bằng lời.</p>
-        </div>
-        <div class="card">
-          <h3>Blender thuần: chi phí phần mềm bằng 0</h3>
-          <p style="margin:0;">Toàn bộ lộ trình chạy trên Blender, phần mềm miễn phí và mã nguồn mở. Bạn không cần license vài chục triệu để bắt đầu. Khi cần, chúng tôi bổ sung công cụ hậu kỳ, nhưng lõi nghề nằm ở tư duy, không nằm ở giá phần mềm.</p>
-        </div>
-        <div class="card">
-          <h3>Dạy cả phần không ai dạy</h3>
-          <p style="margin:0;">Báo giá thế nào, nhận brief ra sao, xử lý khi khách đổi ý ở phút cuối, cách trình bày một shot để người duyệt hiểu ngay. Đây là phần quyết định bạn sống được với nghề hay không, và gần như không có trên YouTube.</p>
-        </div>
+      <p class="eyebrow">Hệ triết lý</p>
+      <h2 data-rv>Bốn điều không đổi</h2>
+      <div class="ab-rg">
+        <div class="ab-r" data-rv><span>01</span><h3>Phần mềm chỉ là cái đục</h3><p>Thứ làm khung hình đứng được là thứ không có nút bấm.</p></div>
+        <div class="ab-r" data-rv><span>02</span><h3>Bớt đi mạnh hơn thêm vào</h3><p>Một nguồn sáng đúng chỗ ăn đứt sáu nguồn đặt cho đủ.</p></div>
+        <div class="ab-r" data-rv><span>03</span><h3>Không hạ chuẩn theo giá</h3><p>Tiêu chuẩn chỉ có giá trị khi nó không đổi vào ngày ngân sách thấp.</p></div>
+        <div class="ab-r" data-rv><span>04</span><h3>Dạy đúng nghề đang làm</h3><p>Bài giảng lấy từ job đã lên sóng, kèm cả phương án bị khách gạt đi.</p></div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="grid2" style="gap:48px;align-items:start;">
-        <div>
-          <p class="eyebrow">Studio làm gì</p>
-          <h2>Job thật nuôi bài giảng</h2>
-          <p>LXAM Studio nhận dự án hình ảnh và TVC thương mại: dựng sản phẩm hard-surface, lighting và rendering, animation, phối cảnh sự kiện, hậu kỳ. Những dự án này không nằm ngoài lớp học, chúng chính là chất liệu của bài giảng.</p>
-          <p>Khi bạn học lighting, cái bạn mổ xẻ là file lighting của một shot đã lên sóng, kèm cả những phương án bị khách gạt đi và lý do. Đó là thứ một khoá học đóng gói sẵn không có.</p>
-          <a class="lxcta" href="index.html#portfolio" style="margin-top:8px;">Xem portfolio studio</a>
-        </div>
-        <div class="grid2" style="gap:14px;">
-          <img src="assets/a26a7e39.jpg" alt="Shot TVC ô tô dựng bằng Blender cho dự án thương mại của LXAM Studio" width="1920" height="1080" loading="lazy" style="border-radius:4px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;">
-          <img src="assets/card-chivas18.webp" alt="Phối cảnh 3D khu trung tâm triển lãm Chivas Regal 18 do LXAM Studio dựng" width="1600" height="1000" loading="lazy" style="border-radius:4px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;">
-          <img src="assets/b64a4cd7.jpg" alt="Shot hard-surface sản phẩm kỹ thuật dựng bằng Blender" width="1920" height="810" loading="lazy" style="border-radius:4px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;">
-          <img src="assets/4c9ff169.jpg" alt="Shot render thương mại trong portfolio LXAM Studio" width="1920" height="810" loading="lazy" style="border-radius:4px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;">
-        </div>
+  <section class="ab-studio">
+    <div class="wrap ab-sg">
+      <div data-rv>
+        <p class="eyebrow">Studio làm gì</p>
+        <h2>Job thật<br>nuôi bài giảng</h2>
+        <p class="ab-lead">TVC, key visual, phối cảnh sự kiện. Học lighting là mổ xẻ đúng file của một shot đã lên sóng.</p>
+        <a class="lxcta-ghost" href="index.html#portfolio">Xem portfolio studio →</a>
+      </div>
+      <div class="ab-pics">
+        <figure data-rv><img src="assets/a26a7e39.jpg" alt="Render Porsche 911 tại pit lane, dự án LXAM Studio" loading="lazy" decoding="async"></figure>
+        <figure data-rv><img src="assets/card-chivas18.webp" alt="Phối cảnh sự kiện Chivas Regal 18, dự án LXAM Studio" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0;">
+  <section class="ab-end" data-rv>
     <div class="wrap">
-      <div style="border-top:1px solid var(--line);padding-top:clamp(34px,5vw,60px);">
-        <h2 style="max-width:1000px;line-height:1.3;">Một ngày nào đó có người ở Paris, Tokyo hay New York mở một shot lên và hỏi <span class="grad">ai làm cái này</span>, câu trả lời là một cái tên Việt Nam.</h2>
-        <p style="max-width:640px;margin-top:20px;">Chúng tôi làm việc cho ngày đó. Từng shot một, từng học viên một. Nếu bạn muốn đi cùng, cứ để lại thông tin, tôi sẽ xem qua và nói thẳng bạn nên bắt đầu từ đâu, kể cả khi câu trả lời là “chưa cần học vội”.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;">
-          <a class="lxcta" href="lo-trinh.html#dangky" style="padding:15px 30px;font-size:15px;">Đăng ký tư vấn</a>
-          <a class="lxcta-ghost" href="nghe-nghiep.html">Học xong làm gì</a>
-        </div>
-      </div>
+      <h2>Một ngày có người ở Paris, Tokyo hay New York hỏi <em>ai làm shot này</em>.<br>Câu trả lời là một cái tên Việt Nam.</h2>
+      <div class="ab-btn"><a class="lxcta" href="lo-trinh.html#dangky">Đăng ký tư vấn</a><a class="lxcta-ghost" href="nghe-nghiep.html">Học xong làm gì</a></div>
     </div>
   </section>
+
 </main>
 """
 
