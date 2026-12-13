@@ -325,3 +325,29 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
+
+/* Dự án: nghiêng nhẹ theo chuột, bấm thì sáng lên rồi mới chuyển trang */
+(function () {
+  if (window.__lxproj) return;
+  window.__lxproj = 1;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function init() {
+    if (!calm && window.matchMedia('(hover:hover)').matches) {
+      [].forEach.call(document.querySelectorAll('.pk-it'), function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          el.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 4).toFixed(2) + 'deg');
+        });
+        el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.sl-card,a.pk-it');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button || a.target === '_blank') return;
+      e.preventDefault();
+      a.classList.add('lx-go');
+      setTimeout(function () { location.href = a.href; }, calm ? 0 : 260);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
