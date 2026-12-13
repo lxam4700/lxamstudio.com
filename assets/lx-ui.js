@@ -427,3 +427,17 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Hiện dần khi cuộn tới: phần tử có data-rv */
+(function () {
+  function rv() {
+  var els = document.querySelectorAll('[data-rv]');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { [].forEach.call(els, function (e) { e.classList.add('rv-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e, k) { if (e.isIntersecting) { var t = e.target; setTimeout(function () { t.classList.add('rv-in'); }, k * 90); io.unobserve(t); } });
+  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  [].forEach.call(els, function (e) { io.observe(e); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rv); else rv();
+})();
