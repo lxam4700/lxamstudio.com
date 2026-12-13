@@ -411,3 +411,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
 input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,select:focus,textarea:focus{
   outline:none;border-color:rgba(255,122,26,.6);box-shadow:0 0 0 4px rgba(255,122,26,.12);}
 ::selection{background:rgba(255,122,26,.35);color:#fff;}
+/* nhãn nhỏ: thay gạch ngang bằng chấm sáng cam */
+body .eyebrow::before,body .price-eyebrow::before,body .founder-cap::before,body .slq-by::before{
+  content:"";display:inline-block;flex:0 0 auto;width:6px;height:6px;border-radius:50%;opacity:1;
+  background:#ff7a1a;box-shadow:0 0 0 3px rgba(255,122,26,.16),0 0 10px rgba(255,122,26,.7);
+  vertical-align:middle;animation:lxdot 2.4s ease-in-out infinite;}
+body .slq-by::before{margin-right:12px;}
+@keyframes lxdot{50%{box-shadow:0 0 0 5px rgba(255,122,26,.06),0 0 14px rgba(255,122,26,.9);}}
+@media (prefers-reduced-motion:reduce){body .eyebrow::before{animation:none;}}
