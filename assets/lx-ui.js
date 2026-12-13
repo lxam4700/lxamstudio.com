@@ -135,21 +135,20 @@
     '.lxm-fab i{transition:transform .5s ' + SP + ';}',
     '.lxm-open .lxm-fab{background:rgba(255,122,26,.62);}.lxm-open .lxm-fab i{transform:rotate(135deg);}',
     /* lối tắt giữa thanh */
-    '.lxm-quick{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;margin:0 auto;',
-    'background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);}',
-    '.lxm-q{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 12px;border-radius:999px;',
-    'font-size:13.5px;font-weight:500;color:#cfc6bd;text-decoration:none;white-space:nowrap;transition:color .2s,background .3s,box-shadow .3s;}',
-    '.lxm-q svg{width:18px;height:18px;flex:none;}',
+    '.lxm-quick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:clamp(18px,3vw,44px);}',
+    '.lxm-q{position:relative;z-index:1;display:flex;align-items:center;height:40px;',
+    'font-size:13.5px;font-weight:500;letter-spacing:.02em;color:rgba(242,235,228,.62);text-decoration:none;white-space:nowrap;transition:color .25s;}',
+    '.lxm-q svg{display:none;}',
     '.lxm-q:hover{color:#fff;}',
     '.lxm-q.cur{color:#fff;}',
-    '.lxm-qcur{position:absolute;z-index:0;top:4px;left:0;height:38px;border-radius:999px;pointer-events:none;opacity:0;' + CUR,
+    '.lxm-qcur{position:absolute;z-index:0;bottom:2px;left:0;height:2px;border-radius:2px;pointer-events:none;opacity:0;background:#ff7a1a;box-shadow:0 0 12px rgba(255,122,26,.9),0 0 3px rgba(255,122,26,1);',
     'transition:transform .55s ' + SP + ',width .55s ' + SP + ',opacity .2s;}',
-    '.lxm-qhl{position:absolute;z-index:0;top:4px;left:0;height:38px;border-radius:999px;pointer-events:none;opacity:0;',
-    'background:rgba(255,255,255,.07);transition:transform .45s ' + SP + ',width .45s ' + SP + ',opacity .2s;}',
-    '@media (max-width:1080px){.lxm-q span{display:none;}.lxm-q{padding:0 11px;}}',
+    '.lxm-qhl{position:absolute;z-index:0;bottom:2px;left:0;height:1px;pointer-events:none;opacity:0;',
+    'background:rgba(255,255,255,.35);transition:transform .45s ' + SP + ',width .45s ' + SP + ',opacity .2s;}',
+    '@media (max-width:980px){.lxm-quick{gap:18px;}.lxm-q{font-size:12.5px;}}',
     '@media (max-width:820px){.lxm-quick{display:none;}}',
     /* bảng xổ ra */
-    '.lxm-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,calc(100vw - 24px));padding:10px;border-radius:28px;z-index:210;',
+    '.lxm-panel{position:absolute;top:calc(100% + 6px);right:var(--pad,24px);width:min(360px,calc(100vw - 24px));padding:10px;border-radius:28px;z-index:210;',
     'font-family:\'Google Sans\',\'Be Vietnam Pro\',system-ui,sans-serif;text-align:left;',
     'background:rgba(20,20,20,.95);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);',
     'box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -24px rgba(0,0,0,.9);',
@@ -198,10 +197,11 @@
     if (file === 'vao-hoc.html' || file === 'hoc-thu.html') file = 'hoc-vien.html';
     var home = file === 'index.html' ? '' : 'index.html';
     var MENU = [
-      ['Học', [['Khóa học','khoa-hoc.html','course'],['Lộ trình & học phí','lo-trinh.html','path'],['Khu học viên','hoc-vien.html','play','Vào học'],['Cẩm nang Blender','cam-nang.html','book']]],
-      ['Studio', [['Portfolio',home + '#portfolio','image'],['Bài học viên','du-an-hoc-vien.html','star'],['Blog','blog.html','pen'],['Về chúng tôi','ve-chung-toi.html','user'],['Cơ hội nghề nghiệp','nghe-nghiep.html','bag'],['Liên hệ',home + '#lienhe','chat']]]
+      ['Learn', [['Courses','khoa-hoc.html','course'],['Pricing','lo-trinh.html','path'],['Classroom','hoc-vien.html','play','Enter'],['Handbook','cam-nang.html','book']]],
+      ['Studio', [['Portfolio',home + '#portfolio','image'],['Student Work','du-an-hoc-vien.html','star'],['Blog','blog.html','pen'],['About','ve-chung-toi.html','user'],['Careers','nghe-nghiep.html','bag'],['Contact',home + '#lienhe','chat']]]
     ];
-    var QUICK = [['Khóa học','khoa-hoc.html','course'],['Portfolio',home + '#portfolio','image'],['Blog','blog.html','pen'],['Khu học viên','hoc-vien.html','play']];
+    var QUICK = [['Courses','khoa-hoc.html','course'],['Portfolio',home + '#portfolio','image'],['Blog','blog.html','pen'],['Classroom','hoc-vien.html','play']];
+    var bk = nav.querySelector('.lxnav-actions .lxcta'); if (bk) bk.textContent = 'Enroll';
     var cur = function (h) { return h === file || (file !== 'blog.html' && h === 'blog.html' && /^(blog-|bai-viet)/.test(file)); };
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -249,6 +249,9 @@
       });
     });
     sync();
+    /* thanh trong suốt ở đầu trang, cuộn xuống thì thành kính */
+    var onS = function () { nav.classList.toggle('lxm-s', (window.pageYOffset || 0) > 24); };
+    onS(); window.addEventListener('scroll', onS, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var c = q.querySelector('.lxm-q.cur'); if (c) place(c, false); });
     window.addEventListener('resize', function () { var c = q.querySelector('.lxm-q.cur'); if (c) place(c, false); });
     [].forEach.call(q.querySelectorAll('.lxm-q'), function (a) {
@@ -274,7 +277,7 @@
     });
     var fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'lxm-fab';
-    fab.setAttribute('aria-label', 'Mở menu'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'lxm-panel');
+    fab.setAttribute('aria-label', 'Open menu'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'lxm-panel');
     fab.innerHTML = '<i></i>';
     acts.appendChild(fab);
     var panel = document.createElement('div');
@@ -302,7 +305,7 @@
     function isOpen() { return nav.classList.contains('lxm-open'); }
     function setOpen(v) {
       nav.classList.toggle('lxm-open', v);
-      fab.setAttribute('aria-expanded', v); fab.setAttribute('aria-label', v ? 'Đóng menu' : 'Mở menu');
+      fab.setAttribute('aria-expanded', v); fab.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
       if (!v) focusItem(null);
     }
     fab.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!isOpen()); });
