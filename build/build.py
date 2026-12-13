@@ -161,8 +161,8 @@ ABOUT_BODY = """
     <img class="ab-bg" src="assets/b64a4cd7.jpg" alt="" aria-hidden="true" fetchpriority="high">
     <div class="wrap">
       <p class="eyebrow">Về chúng tôi</p>
-      <h1>Làm 3D<br>như làm <em>nghệ thuật<br>thị giác</em></h1>
-      <p class="ab-lead">Studio visual 3D ở Việt Nam. Làm TVC, render sản phẩm, phối cảnh sự kiện, rồi dạy lại đúng cái nghề đó.</p>
+      <h1 class="ab-art">The Art of<br><em>Visualization</em></h1>
+      <p class="ab-lead">Studio visual 3D · Việt Nam</p>
     </div>
     <span class="ab-scroll" aria-hidden="true"></span>
   </section>
