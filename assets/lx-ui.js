@@ -148,15 +148,19 @@
     '@media (max-width:980px){.lxm-quick{gap:18px;}.lxm-q{font-size:12.5px;}}',
     '@media (max-width:820px){.lxm-quick{display:none;}}',
     /* bảng xổ ra */
-    '.lxm-panel{position:absolute;top:calc(100% + 6px);right:var(--pad,24px);width:min(360px,calc(100vw - 24px));padding:10px;border-radius:28px;z-index:210;',
+    '.lxnav{z-index:220;}',
+    '.lxm-ov{position:fixed;inset:0;z-index:215;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;}',
+    '.lxm-on .lxm-ov{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s;}',
+    '.lxm-panel{position:fixed;top:12px;left:12px;bottom:12px;width:min(340px,calc(100vw - 76px));padding:14px 12px;border-radius:28px;z-index:230;overflow:auto;',
     'font-family:\'Google Sans\',\'Be Vietnam Pro\',system-ui,sans-serif;text-align:left;',
-    'background:rgba(20,20,20,.95);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);',
-    'box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -24px rgba(0,0,0,.9);',
-    'transform-origin:calc(100% - 30px) -10px;transform:scale(.6) translateY(-10px);opacity:0;visibility:hidden;',
-    'clip-path:inset(0 0 100% 30% round 28px);max-height:calc(100vh - 110px);overflow:auto;',
-    'transition:transform .45s ' + OUT + ',opacity .25s ease,clip-path .45s ' + OUT + ',visibility 0s .45s;}',
-    '.lxm-open .lxm-panel{transform:none;opacity:1;visibility:visible;clip-path:inset(0 0 0 0 round 28px);',
-    'transition:transform .6s ' + SP + ',opacity .2s ease,clip-path .5s ' + OUT + ',visibility 0s;}',
+    'background:rgba(20,20,20,.9);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);',
+    'box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14),30px 0 80px -20px rgba(0,0,0,.9);',
+    'transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .5s ' + OUT + ',visibility 0s .5s;}',
+    '.lxm-on .lxm-panel{transform:none;visibility:visible;transition:transform .65s ' + SP + ',visibility 0s;}',
+    '.lxm-hd{display:flex;align-items:center;gap:12px;padding:8px 10px 18px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.07);}',
+    '.lxm-hd img{width:34px;height:34px;}',
+    '.lxm-hd b{font-family:\'Unbounded\',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;color:#fff;}',
+    '.lxm-hd small{display:block;font-size:11px;color:#8d8580;letter-spacing:.04em;margin-top:2px;font-weight:400;font-family:\'Google Sans\',sans-serif;}',
     '.lxm-grp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f6862;padding:12px 16px 6px;}',
     '.lxm-list{position:relative;list-style:none;padding:0;margin:0;}',
     '.lxm-hl{position:absolute;left:0;right:0;top:0;height:52px;border-radius:18px;pointer-events:none;opacity:0;',
@@ -165,7 +169,7 @@
     '.lxm-item{position:relative;display:flex;align-items:center;gap:16px;height:52px;padding:0 16px;border-radius:18px;',
     'font-size:16px;font-weight:400;letter-spacing:0;color:#e7e0d9;text-decoration:none;outline:none;',
     'opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .45s ' + SP + ',color .2s;}',
-    '.lxm-open .lxm-item{opacity:1;transform:none;transition-delay:calc(var(--i)*28ms + 80ms);}',
+    '.lxm-on .lxm-item{opacity:1;transform:none;transition-delay:calc(var(--i)*28ms + 80ms);}',
     '.lxm-item svg{width:22px;height:22px;flex:none;color:#9a918a;transition:color .2s;}',
     '.lxm-item.on{color:#fff;}.lxm-item.on svg{color:#ff9a4d;}',
     '.lxm-item.cur{' + CUR + '}.lxm-item.cur svg{color:#ffb77f;}',
@@ -285,7 +289,9 @@
     var panel = document.createElement('div');
     panel.className = 'lxm-panel'; panel.id = 'lxm-panel'; panel.setAttribute('role', 'menu'); panel.setAttribute('aria-label', 'Menu');
     panel.innerHTML = html;
-    nav.appendChild(panel);
+    panel.insertAdjacentHTML('afterbegin', '<div class="lxm-hd"><img src="assets/logo-mark.png" alt=""><div><b>LXAM STUDIO</b><small>3D Visual Art &amp; Academy</small></div></div>');
+    var ov = document.createElement('div'); ov.className = 'lxm-ov';
+    document.body.appendChild(ov); document.body.appendChild(panel);
 
     var items = [].slice.call(panel.querySelectorAll('.lxm-item')), lists = [].slice.call(panel.querySelectorAll('.lxm-list'));
     function focusItem(el) {
@@ -307,6 +313,7 @@
     function isOpen() { return nav.classList.contains('lxm-open'); }
     function setOpen(v) {
       nav.classList.toggle('lxm-open', v);
+      document.documentElement.classList.toggle('lxm-on', v);
       fab.setAttribute('aria-expanded', v); fab.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
       if (!v) focusItem(null);
     }
