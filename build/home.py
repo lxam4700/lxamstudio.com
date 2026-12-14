@@ -974,7 +974,7 @@ def academy():
   <div class="wrap">
     %s
     <div class="faq" style="margin-top:clamp(56px,7vw,96px);">
-      <div><h3>Câu hỏi thường gặp</h3><p class="muted" style="font-size:14px;">Chưa chắc nên vào hệ nào? <a class="lnk" href="lo-trinh.html#dangky">Để lại thông tin</a>, chúng tôi gọi tư vấn trước khi bạn đóng bất kỳ khoản nào.</p></div>
+      <div><h3>Câu hỏi thường gặp</h3><p class="muted" style="font-size:14px;">Chưa chắc nên vào hệ nào? <a class="lnk" href="lo-trinh.html#dangky">Để lại thông tin</a>, tôi gọi tư vấn trước khi bạn đóng bất kỳ khoản nào.</p></div>
       <div>%s</div>
     </div>
     <div class="lm" id="camnang">
@@ -1032,7 +1032,7 @@ def about_line():
   <div class="wrap">
     <a class="abl-a" href="ve-chung-toi.html">
       <span class="abl-k">About Us</span>
-      <span class="abl-t">Studio visual 3D tại Việt Nam</span>
+      <span class="abl-t">Chuyện của người đứng sau LXAM</span>
       <i>→</i>
     </a>
   </div>
@@ -1152,7 +1152,7 @@ def showreel_min():
     <div class="sr-ft">
       <div><p class="sr-n">10+</p><p class="sr-l">Năm làm 3D &amp; multimedia</p></div>
       <div><p class="sr-n">14</p><p class="sr-l">Dự án thương mại tiêu biểu</p></div>
-      <p class="sr-p">Chúng tôi không chỉ tạo nên hình ảnh,<br>chúng tôi <b>kiến tạo cảm xúc</b> bằng ánh sáng, chuyển động và tư duy nghệ thuật.</p>
+      <p class="sr-p">Mỗi khung hình ở đây đều có người ngồi soi tới từng nguồn sáng.<br>Thứ chúng tôi giao cho khách <b>là cảm xúc</b>, hình chỉ là cái vỏ.</p>
     </div>
   </div>
 </section>
@@ -1682,7 +1682,7 @@ def hv_hero():
   <div class="wrap">
     <p class="mn-k">LXAM Academy / Bài học viên</p>
     <h1 class="mn-big">Bài <em>tốt nghiệp</em> của học viên</h1>
-    <p class="subh-l">Đây là vài bài tiêu biểu, học viên tự dựng, tự chiếu sáng và tự kết xuất. Còn nhiều bài khác nữa, nhưng LXAM Studio chỉ đăng bài đã kiểm đầu ra, không đăng tràn lan. Muốn xem thêm thì nhắn chúng tôi, mình gửi cho xem.</p>
+    <p class="subh-l">Đây là vài bài tiêu biểu, học viên tự dựng, tự chiếu sáng và tự kết xuất. Còn nhiều bài khác nữa, nhưng LXAM Studio chỉ đăng bài đã kiểm đầu ra, không đăng tràn lan. Muốn xem thêm thì nhắn chúng tôi, chúng tôi gửi cho xem.</p>
   </div>
 </header>"""
 

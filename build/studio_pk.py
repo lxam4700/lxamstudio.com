@@ -131,7 +131,7 @@ def studio_packages():
     <div class="pk-g">%s
     </div>
     %s
-    <p class="pk-ft">Cần kết hợp nhiều gói cho một chiến dịch? Gọi thẳng, mình gộp lại thành một báo giá.</p>
+    <p class="pk-ft">Cần kết hợp nhiều gói cho một chiến dịch? Gọi thẳng, chúng tôi gộp lại thành một báo giá.</p>
   </div>
 </section>
 <script>
