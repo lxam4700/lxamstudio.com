@@ -204,7 +204,7 @@
     var home = file === 'index.html' ? '' : 'index.html';
     var MENU = [
       ['Learn', [['Courses','khoa-hoc.html','course'],['Pricing','lo-trinh.html','path'],['Classroom','hoc-vien.html','play','Enter'],['Handbook','cam-nang.html','book']]],
-      ['Studio', [['Portfolio',home + '#portfolio','image'],['Student Work','du-an-hoc-vien.html','star'],['Blog','blog.html','pen'],['About','ve-chung-toi.html','user'],['Careers','nghe-nghiep.html','bag'],['Contact',home + '#lienhe','chat']]]
+      ['Studio', [['Portfolio',home + '#portfolio','image'],['Student Work','du-an-hoc-vien.html','star'],['Blog','blog.html','pen'],['About Us','ve-chung-toi.html','user'],['Careers','nghe-nghiep.html','bag'],['Contact',home + '#lienhe','chat']]]
     ];
     var QUICK = [['Courses','khoa-hoc.html','course'],['Portfolio',home + '#portfolio','image'],['Blog','blog.html','pen'],['Classroom','hoc-vien.html','play']];
     var li = nav.querySelector('.lxlogo-icon'); if (li && /logo-lxam\.png/.test(li.getAttribute('src') || '')) li.setAttribute('src', li.getAttribute('src').replace('logo-lxam.png', 'logo-mark.png'));
