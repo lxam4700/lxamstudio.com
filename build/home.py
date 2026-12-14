@@ -511,7 +511,7 @@ def about():
     <div class="ab">
       <div>
         <p class="ab-lead">Việt Nam không thiếu người có mắt. Thiếu là một chỗ để luyện con mắt đó thành nghề, và đủ lì để không hạ chuẩn khi thị trường trả giá thấp.</p>
-        <p>LXAM Studio bắt đầu từ một cái máy vừa đủ chạy Blender và một quyết định nhỏ: không nhận việc mà mình không dám ký tên. Chúng tôi gọi việc mình làm là nghệ thuật thị giác, không phải “làm 3D”. Phần mềm chỉ là cái đục; thứ quyết định một khung hình đứng được là ánh sáng, nhịp, khoảng lặng, và biết dừng lại đúng lúc.</p>
+        <p>LXAM Studio bắt đầu từ một cái máy vừa đủ chạy Blender và một quyết định nhỏ: không nhận việc mà mình không dám ký tên. Chúng tôi gọi việc mình làm là nghệ thuật thị giác, không phải “làm 3D”. Phần mềm chỉ là phương tiện; thứ quyết định một khung hình đứng được là ánh sáng, nhịp, khoảng lặng, và biết dừng lại đúng lúc.</p>
         <p>Mục tiêu dài hạn chỉ có một: một ngày nào đó có người ở Paris, Tokyo hay New York mở một shot lên và hỏi ai làm cái này, câu trả lời sẽ là một cái tên Việt Nam.</p>
         <div class="fd">
           <img src="assets/703f67b4.webp" alt="Lê Xuân Anh Minh, người sáng lập LXAM Studio" width="900" height="1125" loading="lazy" decoding="async">
