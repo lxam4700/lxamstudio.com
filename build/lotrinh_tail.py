@@ -309,9 +309,7 @@ BODY_HUB = """
     <div class="wrap">
       <p class="eyebrow">Lộ trình học</p>
       <h1>Hai lộ trình,<br>hai đích đến khác nhau</h1>
-      <p class="lead" style="max-width:740px;">LXAM Academy chia chương trình thành hai hệ đào tạo riêng biệt, mỗi hệ
-      một trang riêng. Một hệ đi sâu vào 3D thương mại tới tận TVC ô tô. Một hệ dành cho người cần đưa AI vào quy
-      trình hình ảnh của mình. Chọn theo việc bạn muốn làm được gì, không phải theo cái nào nghe mới hơn.</p>
+      <p class="lead" style="max-width:740px;">Trước khi chọn hệ, bạn tự hỏi mình muốn gì đã. Học xong để làm gì, kiếm tiền từ đâu. Xác định rồi thì nhắn tôi để xin học. Luyện tâm trước rồi mới luyện trí, tâm đủ sáng thì học mới thấm. Hệ nào cũng đi hai chặng: Basic khoảng 3 tháng, xong tôi kiểm tra, đủ kiến thức và tay nghề thì lên Master thêm 6 đến 9 tháng tuỳ sức mỗi người. Một hệ đi sâu vào 3D thương mại tới tận TVC ô tô, một hệ ghép AI vào quy trình làm hình.</p>
     </div>
   </section>
 

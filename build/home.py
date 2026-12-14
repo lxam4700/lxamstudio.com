@@ -1682,8 +1682,7 @@ def hv_hero():
   <div class="wrap">
     <p class="mn-k">LXAM Academy / Bài học viên</p>
     <h1 class="mn-big">Bài <em>tốt nghiệp</em> của học viên</h1>
-    <p class="subh-l">Bài cuối khoá do học viên tự dựng, tự chiếu sáng và tự kết xuất. Đăng nguyên bản,
-    kèm phần đọc lại từng chặng để thấy bài được xây như thế nào, chứ không chỉ thấy kết quả.</p>
+    <p class="subh-l">Đây là vài bài tiêu biểu, học viên tự dựng, tự chiếu sáng và tự kết xuất. Còn nhiều bài khác nữa, nhưng LXAM Studio chỉ đăng bài đã kiểm đầu ra, không đăng tràn lan. Muốn xem thêm thì nhắn chúng tôi, mình gửi cho xem.</p>
   </div>
 </header>"""
 
