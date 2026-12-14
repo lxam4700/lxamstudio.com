@@ -158,7 +158,7 @@ def write(name, content):
 ABOUT_BODY = """
 <main>
   <section class="ab-hero ab-hero2">
-    <img class="ab-bg" src="assets/a26a7e39.jpg" alt="" aria-hidden="true" fetchpriority="high">
+    <img class="ab-bg" src="assets/a26a7e39.jpg" alt="" aria-hidden="true" width="1920" height="1080" fetchpriority="high">
     <div class="ab-hud">
       <div class="hx-tl"><span>LXAM Studio</span><span>3D Visual Art</span></div>
       <div class="hx-tr"><span>10+ years</span><span>100+ projects</span></div>
@@ -169,7 +169,7 @@ ABOUT_BODY = """
   </section>
 
   <section class="lxbig" data-rv>
-    <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" loading="lazy" width="1800" height="1800" decoding="async"></figure>
     <div class="wrap">
       <div class="lxbig-s">
         <div class="lxbig-h"><span class="lxbig-p">+</span><p class="lxbig-l"><span>Năm</span><span>kinh nghiệm</span><span>3D &amp; Multimedia</span></p></div>
@@ -189,7 +189,7 @@ ABOUT_BODY = """
   </section>
 
   <section class="ab-quote" data-rv>
-    <img class="ab-bg" src="assets/card-mercedes-g63.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="ab-bg" src="assets/card-mercedes-g63.webp" alt="" aria-hidden="true" width="1600" height="1000" loading="lazy">
     <div class="wrap">
       <h2 class="ab-en">Good eyes are everywhere.<br><em>Craft is what we train.</em></h2>
     </div>
@@ -243,8 +243,8 @@ ABOUT_BODY = """
         <a class="lxcta-ghost" href="index.html#portfolio">Xem portfolio studio →</a>
       </div>
       <div class="ab-pics">
-        <figure data-rv><img src="assets/card-mercedes-g63.webp" alt="Render Mercedes G63, dự án LXAM Studio" loading="lazy" decoding="async"></figure>
-        <figure data-rv><img src="assets/card-chivas18.webp" alt="Phối cảnh sự kiện Chivas Regal 18, dự án LXAM Studio" loading="lazy" decoding="async"></figure>
+        <figure data-rv><img src="assets/card-mercedes-g63.webp" alt="Render Mercedes G63, dự án LXAM Studio" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+        <figure data-rv><img src="assets/card-chivas18.webp" alt="Phối cảnh sự kiện Chivas Regal 18, dự án LXAM Studio" width="1600" height="1000" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
@@ -266,6 +266,132 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
+    {
+        "slug": "hoc-blender-online",
+        "title": "Học Blender online: cách học để không bỏ giữa chừng",
+        "desc": "Học Blender online không khó ở bài giảng mà khó ở nhịp và phản hồi. Ba cách học, lịch một tuần làm được, danh sách tự chấm bài và bốn chỗ hay bỏ cuộc.",
+        "tag": "Định hướng",
+        "date": "2026-12-14",
+        "date_vn": "14/12/2026",
+        "read": "10 phút đọc",
+        "thumb": "assets/anh-tuan-sian-hieu-ung-tan-ra.webp",
+        "faq": [
+            ("Học Blender online có đủ để đi làm không?",
+             "Đủ, nếu kết quả cuối cùng là một bộ bài làm chứ không phải một danh sách bài giảng đã xem. Nơi tuyển người gần như không hỏi bạn học ở đâu, họ mở portfolio và xem cảnh bạn dựng có sạch hình, đúng tỉ lệ, đủ ánh sáng hay không. Học online thua lớp trực tiếp ở không khí và ở việc nhìn người bên cạnh làm, nhưng toàn bộ phần kỹ thuật của Blender đều nằm trong màn hình nên không có rào cản nào thật sự thuộc về hình thức học."),
+            ("Học Blender online mỗi ngày bao nhiêu tiếng là hợp lý?",
+             "Quan trọng hơn số giờ là số buổi có chạm tay vào file. Một tiếng mỗi ngày, năm ngày một tuần, thường cho kết quả tốt hơn hẳn kiểu dồn tám tiếng vào chủ nhật, vì kỹ năng thao tác cần lặp lại gần nhau mới thành phản xạ. Nếu tuần nào quá bận, giữ lấy ba buổi ngắn còn hơn nghỉ hẳn một tuần rồi phải học lại thao tác cũ."),
+            ("Học Blender online miễn phí trên YouTube có được không?",
+             "Được ở phần thao tác và kỹ thuật, vì tài liệu miễn phí hiện nay rất đầy đủ. Thứ miễn phí không cho bạn là thứ tự học và người chỉ ra lỗi. Rất nhiều người xem hàng trăm video nhưng không có bài nào hoàn chỉnh, vì mỗi video dạy một mẩu rời rạc và không ai nói cho họ biết mẩu nào nên học trước."),
+            ("Máy cấu hình thấp có học Blender online được không?",
+             "Học được phần dựng hình và dựng cảnh, chỉ khó ở khâu render. Card rời là thứ tạo khác biệt lớn nhất, nhưng máy yếu vẫn chạy được nếu bạn giảm độ phân giải khi làm việc và chấp nhận render lâu hơn. Đổi máy nên là quyết định sau vài tuần học, khi bạn đã biết mình thật sự kẹt ở đâu, chứ không phải việc làm trước khi bắt đầu."),
+            ("Học online nên bắt đầu từ bài nào?",
+             "Bắt đầu từ một cảnh nhỏ có sản phẩm thật, loại vật thể có mặt phẳng và bo góc rõ ràng, chứ không phải nhân vật hay cảnh thiên nhiên. Vật thể đơn giản giúp bạn nhìn ra lỗi tỉ lệ và lỗi ánh sáng ngay, trong khi cảnh phức tạp che lỗi đi bằng chi tiết và khiến bạn tưởng mình đã làm đúng."),
+        ],
+        "body": """
+<p class="lead">Học Blender online hoàn toàn đủ để đi tới mức nhận việc, vì toàn bộ công việc của Blender nằm trong màn hình và không có khâu nào bắt buộc phải ngồi cùng phòng. Chỗ gãy của phần lớn người học online không phải bài giảng, mà là hai thứ khác: không có nhịp cố định trong tuần và không có ai chỉ ra lỗi. Bài này đưa ba cách học, một lịch tuần làm được thật, danh sách tự chấm bài khi không có người ngồi cạnh, và bốn chỗ người học online hay rơi.</p>
+
+<p>Nếu bạn đang ở bước sớm hơn, tức còn đang chọn lớp chứ chưa bắt đầu học, bài <a href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a> bàn riêng về chuyện chọn nơi học và những gì cần kiểm tra trước khi đóng tiền. Bài này giả định bạn đã quyết học từ xa và cần biết cách chạy cho tới nơi.</p>
+
+<h2>Học Blender online thật sự học những gì</h2>
+
+<p>Blender là phần mềm rộng, nhưng phần cần cho người mới hẹp hơn nhiều so với cảm giác ban đầu. Nếu mục tiêu của bạn là hình sản phẩm, quảng cáo hoặc phối cảnh, năm nhóm dưới đây chiếm gần hết thời gian làm việc thật.</p>
+
+<ul>
+  <li><strong>Dựng hình.</strong> Khối cơ bản, modifier, cắt gọt, bo góc. Đây là phần tốn thời gian nhất và cũng là phần dễ thấy tiến bộ nhất.</li>
+  <li><strong>Vật liệu.</strong> Hiểu vài thông số chính trước khi nghịch node, vì phần lớn vật liệu trong việc thật chỉ cần làm đúng độ bóng và độ nhám.</li>
+  <li><strong>Ánh sáng.</strong> Phần quyết định tấm hình trông rẻ tiền hay không, và cũng là phần người tự học bỏ qua nhiều nhất.</li>
+  <li><strong>Máy quay và bố cục.</strong> Tiêu cự, góc đặt, khoảng trống quanh vật thể.</li>
+  <li><strong>Render và xử lý sau.</strong> Chọn engine, khử nhiễu, chỉnh màu ở bước cuối.</li>
+</ul>
+
+<p>Thứ tự trên cũng là thứ tự nên học. Rất nhiều người học Blender online đảo thứ tự này, lao vào node vật liệu và hiệu ứng ngay tuần đầu, rồi dừng lại ở chỗ hình vẫn trông sai mà không hiểu vì sao. Chi tiết từng bước nằm trong <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, phần đó không chép lại ở đây.</p>
+
+<h2>Ba cách học Blender online, chọn theo thứ bạn đang thiếu</h2>
+
+<p>Ba cách dưới đây không xếp từ dở tới hay. Mỗi cách mạnh ở một chỗ và tốn một thứ khác nhau, nên cách chọn đúng là nhìn vào thứ bạn đang thiếu nhất ở hiện tại.</p>
+
+<table>
+<thead><tr><th>Cách học</th><th>Mạnh ở</th><th>Thiếu cái gì</th><th>Hợp với ai</th></tr></thead>
+<tbody>
+<tr><td>Tự học qua tài liệu miễn phí</td><td>Không tốn tiền, học bất cứ lúc nào, kho bài khổng lồ</td><td>Không có thứ tự, không ai chấm bài, dễ học lệch</td><td>Người kỷ luật tốt, đã quen tự tìm tài liệu</td></tr>
+<tr><td>Khoá học quay sẵn</td><td>Có thứ tự rõ ràng, xem lại được, rẻ hơn lớp trực tiếp</td><td>Phản hồi chậm hoặc không có, dễ bỏ giữa chừng</td><td>Người cần lộ trình nhưng lịch thất thường</td></tr>
+<tr><td>Lớp có người sửa bài trực tiếp</td><td>Lỗi được chỉ ngay trên file của bạn, đi nhanh hơn hẳn</td><td>Tốn tiền nhất, phải cố định được lịch</td><td>Người đã làm vài bài và biết mình đang kẹt</td></tr>
+</tbody>
+</table>
+
+<p>Cách ghép thường hiệu quả nhất không phải chọn một trong ba, mà là lấy tài liệu miễn phí làm nền cho phần thao tác, rồi mua phần phản hồi khi đã có bài để mang đi chữa. Bài <a href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học kèm</a> so hai hướng này theo cả thời gian lẫn tiền, nếu bạn đang phân vân giữa chúng. Nếu muốn thử cảm giác học có lộ trình trước khi quyết, <a href="hoc-thu.html">học thử bài giới thiệu miễn phí</a> là cách rẻ nhất để biết mình có hợp với kiểu học này không.</p>
+
+<figure>
+  <img src="assets/anh-tuan-sian-luoi-toan-than.webp" alt="Khung nhìn Blender hiển thị lưới đa giác toàn thân một chiếc siêu xe, các mảng lưới được tô màu khác nhau và vành bánh xe đang được chọn sáng xanh" loading="lazy" width="720" height="466">
+  <figcaption><strong>Bài dựng xe của học viên LXAM Academy, xem ở chế độ lưới.</strong> Khi học online, đây là thứ người sửa bài nhìn đầu tiên, trước cả bản render. Lưới cho biết bạn dựng hình sạch hay đang che lỗi bằng vật liệu, và đó cũng là thứ bạn tự kiểm tra được mỗi tối mà không cần ai hướng dẫn.</figcaption>
+</figure>
+
+<h2>Nhịp một tuần học Blender online làm được thật</h2>
+
+<p>Người bỏ giữa chừng hiếm khi bỏ vì bài khó. Họ bỏ vì tuần đầu học bốn tiếng một ngày, tuần thứ ba bận việc nên nghỉ hẳn, rồi quay lại thấy quên hết thao tác và ngại mở phần mềm. Nhịp đều quan trọng hơn cường độ.</p>
+
+<p>Một tuần chạy được với người vừa đi làm vừa học thường có hình dạng như sau.</p>
+
+<table>
+<thead><tr><th>Buổi</th><th>Thời lượng</th><th>Làm gì</th></tr></thead>
+<tbody>
+<tr><td>Ba buổi tối trong tuần</td><td>Khoảng 60 phút</td><td>Học thao tác mới, làm theo bài mẫu, không cố làm xong cả cảnh</td></tr>
+<tr><td>Một buổi cuối tuần</td><td>Khoảng 2 giờ</td><td>Làm bài của riêng mình, không xem video trong lúc làm</td></tr>
+<tr><td>Một lượt soát ngắn</td><td>15 tới 20 phút</td><td>Mở lại bài tuần trước, so với ảnh tham chiếu, ghi ra ba lỗi</td></tr>
+</tbody>
+</table>
+
+<p>Điểm quan trọng nhất trong bảng trên là buổi cuối tuần làm bài riêng mà không mở video. Khi vừa xem vừa làm, bạn đang chép thao tác chứ chưa học. Cảm giác hiểu bài khi làm theo video là cảm giác giả, và nó sụp xuống ngay lần đầu bạn phải dựng một vật thể không có ai làm mẫu.</p>
+
+<blockquote>Thước đo thật của một tuần học Blender online không phải số giờ đã xem, mà là số cảnh bạn mở ra làm được từ con số không.</blockquote>
+
+<h2>Tự chấm bài khi không có ai ngồi cạnh</h2>
+
+<p>Đây là kỹ năng tách người học online đi được đường dài khỏi người dừng lại sau vài tháng. Bạn không cần người kèm để phát hiện phần lớn lỗi, bạn cần một danh sách cố định và thói quen chạy qua nó trước khi tuyên bố một bài đã xong.</p>
+
+<ul>
+  <li>Mở bài ở chế độ lưới: có mặt nào bị méo, có bo góc nào gãy khối không.</li>
+  <li>Đổi vật liệu toàn cảnh sang xám trắng: hình còn đọc được dáng không, hay chỉ đẹp nhờ màu.</li>
+  <li>Tắt hết đèn rồi bật lại từng đèn một: bạn có biết đèn nào đang làm việc gì không.</li>
+  <li>So với một ảnh chụp thật của loại vật thể đó: sai nhiều nhất ở tỉ lệ, ở độ bóng hay ở bóng đổ.</li>
+  <li>Thu nhỏ ảnh render xuống bằng móng tay: bố cục còn rõ hay thành một mảng rối.</li>
+  <li>Để qua một đêm rồi mở lại: lỗi nào đập vào mắt ngay trong năm giây đầu.</li>
+</ul>
+
+<p>Ba bước đầu đã lọc ra hầu hết lỗi dựng hình. Bước so với ảnh thật là bước người học online bỏ qua nhiều nhất, và cũng là lý do nhiều bài trông giống đồ hoạ máy tính thay vì giống vật thật. Riêng nhóm lỗi ánh sáng, <a href="blog-5-loi-lighting.html">năm lỗi lighting làm render rẻ tiền</a> liệt kê đủ để bạn dùng làm bảng đối chiếu.</p>
+
+<h2>Bốn chỗ người học Blender online hay rơi</h2>
+
+<p>Bốn chỗ dưới đây lặp lại ở gần như mọi người học từ xa, và đều có cách xử lý không tốn tiền.</p>
+
+<p><strong>Rơi thứ nhất, sưu tầm thay vì học.</strong> Lưu hàng trăm video và vài khoá học nhưng không hoàn thành bài nào. Cách thoát là đặt luật mỗi tuần chỉ được mở một nguồn học duy nhất, và chỉ chuyển nguồn khi đã làm xong một bài.</p>
+
+<p><strong>Rơi thứ hai, học thao tác mà không bao giờ dựng cảnh của mình.</strong> Dấu hiệu là bạn làm theo được mọi video nhưng mở Blender với màn hình trắng thì không biết bắt đầu từ đâu. Cách thoát là mỗi tuần dựng lại một vật trong nhà, loại đồ đơn giản như hộp, ly, đèn bàn.</p>
+
+<p><strong>Rơi thứ ba, đổ lỗi cho máy.</strong> Máy yếu làm render lâu, nhưng rất hiếm khi là lý do thật khiến người ta dừng học. Trước khi tính chuyện nâng cấp, <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> nói rõ phần nào thật sự chặn bạn và phần nào chỉ gây khó chịu.</p>
+
+<p><strong>Rơi thứ tư, học một mình quá lâu.</strong> Không ai nhìn bài khiến lỗi lặp lại hàng tháng mà bạn vẫn tưởng mình đang tiến. Cách rẻ nhất để phá thế này là đăng bài lên một nhóm nghề và hỏi đúng một câu cụ thể, chẳng hạn hỏi về ánh sáng chứ không hỏi chung chung là bài có đẹp không.</p>
+
+<h2>Chuẩn bị chỗ học cho đỡ hụt về sau</h2>
+
+<p>Học online không cần phòng riêng, nhưng vài thứ nhỏ ảnh hưởng tới việc bạn có quay lại bàn vào tối hôm sau hay không.</p>
+
+<ul>
+  <li><strong>Chuột có bánh xe và bàn phím đủ cụm số.</strong> Blender dựa rất nhiều vào hai thứ này, học bằng bàn rê của máy xách tay sẽ chậm gấp nhiều lần.</li>
+  <li><strong>Một màn hình đủ rộng hoặc màn hình thứ hai.</strong> Khi học online bạn thường phải vừa xem bài vừa thao tác, chia đôi một màn hình nhỏ là cực hình.</li>
+  <li><strong>Một thư mục dự án cố định.</strong> Đặt tên file theo ngày và giữ ảnh tham chiếu cạnh file, thói quen này tiết kiệm rất nhiều thời gian khi bài bắt đầu nhiều phiên bản.</li>
+  <li><strong>Một chỗ ghi lỗi.</strong> Một trang giấy hoặc một ghi chú trong máy, ghi lại lỗi đã mắc và cách sửa, đọc lại trước mỗi bài mới.</li>
+</ul>
+
+<h2>Khi nào nên dừng học một mình</h2>
+
+<p>Học online một mình có điểm dừng tự nhiên của nó. Dấu hiệu rõ nhất là khi bạn nhìn bài của mình, biết chắc là chưa đạt, nhưng không chỉ ra được hỏng ở khâu nào. Lúc đó thứ bạn thiếu không còn là bài giảng nữa, vì bài giảng dạy cách làm đúng chứ không chỉ ra cái sai trong file cụ thể của bạn.</p>
+
+<p>Dấu hiệu thứ hai là ba bài liên tiếp mắc cùng một loại lỗi. Lỗi lặp lại nghĩa là cách bạn tự kiểm tra có một lỗ hổng cố định, và lỗ hổng đó thường chỉ cần một người nhìn qua là thấy. Đây là thời điểm vài buổi có người sửa bài đáng tiền nhất, chứ không phải lúc bạn mới bắt đầu.</p>
+
+<p>Nếu bạn muốn xem lộ trình học có người sửa bài được xếp theo thứ tự nào, <a href="khoa-hoc.html">lộ trình khoá học 3D Blender</a> ghi rõ từng chặng và kết quả cuối mỗi chặng. Còn nếu chưa cần tới đó, bạn có thể tải <a href="cam-nang.html">cẩm nang Blender cho người mới</a> và chạy tiếp theo lộ trình tự học trong vài tuần nữa rồi tính lại.</p>
+""",
+    },
     {
         "slug": "hoc-kem-3d-blender",
         "title": "Học kèm 3D Blender: chọn người kèm thế nào",
@@ -3903,6 +4029,8 @@ POSTS = [
 
 <p>Bài này viết cho người ở xa TPHCM, người đi làm giờ giấc thất thường, hoặc người đã thử một khoá online rồi bỏ dở và không hiểu vì sao. Chúng tôi nói cả phần bất lợi, kể cả khi phần bất lợi đó nằm ở hình thức mà chúng tôi cũng đang dạy.</p>
 
+<p>Nếu bạn đã chọn xong nơi học và cần biết cách chạy cho tới nơi, bài <a href="blog-hoc-blender-online.html">học Blender online</a> đưa lịch một tuần làm được thật và danh sách tự chấm bài khi không có ai ngồi cạnh.</p>
+
 <h2>Khoá học 3D online khác khoá trực tiếp ở chỗ nào</h2>
 
 <p>Khác biệt thật không nằm ở màn hình. Nội dung Blender dạy qua webcam hay dạy trong phòng đều giống nhau. Ba thứ dưới đây mới là chỗ hai hình thức tách khỏi nhau.</p>
@@ -6768,6 +6896,8 @@ POSTS = [
 
 <p>Trước hết, một điều cần nói cho sòng phẳng: bản thân Blender miễn phí thật, không phải bản dùng thử, không giới hạn tính năng, và dùng cho công việc kiếm tiền cũng không phải mua giấy phép. Vì vậy câu hỏi đúng không phải là học miễn phí có được không, mà là học miễn phí tới đâu thì hết đường, và lúc đó nên làm gì tiếp.</p>
 
+<p>Phần lớn người đi đường miễn phí đều học từ xa, nên cách tổ chức việc <a href="blog-hoc-blender-online.html">học Blender online</a> quyết định bạn đi được tới đâu nhiều hơn là chọn được nguồn tài liệu nào.</p>
+
 <h2>Khoá học Blender miễn phí gồm những loại nào</h2>
 
 <p>Gọi chung là miễn phí nhưng thực ra có năm loại rất khác nhau, mỗi loại giải quyết một việc. Nhầm loại là lý do phổ biến khiến người mới xem rất nhiều mà vẫn không dựng nổi một vật hoàn chỉnh.</p>
@@ -7580,7 +7710,7 @@ def main():
           + DIEUKHOAN_BODY + FOOTER)
 
     write("hoc-vien.html",
-          head("Khu học viên | LXAM Studio",
+          head("Khu học viên LXAM Academy: bài giảng và file gốc",
                "Khu học viên LXAM Studio: bài giảng đã ghi, file .blend dự án gốc, thư viện asset dùng được cho job thật, khu nộp bài để được sửa và lịch buổi kèm 1 kèm 1.",
                "hocvien",
                extra_css=HOCVIEN_CSS,
