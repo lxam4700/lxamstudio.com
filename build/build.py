@@ -204,20 +204,26 @@ ABOUT_BODY = """
         <p class="ab-role">Founder &amp; Creative Director, LXAM Studio<br>Multimedia Director, tập đoàn trang sức KHP</p>
         <blockquote class="ab-say">Bạn không đang làm 3D. Bạn là đấng tạo hoá trong ngôi đền tâm trí của chính mình.</blockquote>
         <ol class="ab-tl">
-          <li><b>Lớp 11</b><span>Đứng bét lớp</span></li>
-          <li><b>20.000đ/giờ</b><span>Ca bưng cà phê</span></li>
-          <li><b>Năm ba đại học</b><span>Job 3D đầu tiên</span></li>
-          <li><b>Hôm nay</b><span>Director &amp; Founder</span></li>
+          <li><b>Lớp 11</b><span>Hạng 40 trên 41</span></li>
+          <li><b>2018</b><span>7 điểm Văn, đậu Kiến trúc</span></li>
+          <li><b>2022</b><span>Nợ 50 triệu để học Blender</span></li>
+          <li><b>Veneno</b><span>Chiếc xe đổi đời</span></li>
         </ol>
         <details class="ab-more">
           <summary>Đọc câu chuyện đầy đủ</summary>
-          <p>Năm lớp 11 tôi đứng bét lớp. Không phải gần cuối, là cuối. Ở một tỉnh nghèo miền Trung, kết quả đó gần như đồng nghĩa với việc chỗ ngồi của bạn trong đời đã được xếp sẵn: một nghề tay chân, một thị trấn, và hết.</p>
-          <p>Vài năm sau tôi bưng cà phê, hai mươi nghìn một giờ. Ca đứng liên tục, hết ca thì chân gần như không còn cảm giác. Giãn tĩnh mạch đến sớm hơn tuổi. Có những tối về phòng, việc đầu tiên làm được không phải là mở máy, mà là nằm gác chân lên tường chờ máu chảy ngược lại.</p>
-          <p>Thứ giữ tôi lại không phải quyết tâm gì to tát. Là một cái máy cũ và Blender, phần mềm miễn phí nên không phải xin phép ai. Tôi muốn dựng một chiếc xe. Chỉ vậy thôi. Dựng hỏng, dựng lại, trong đúng những giờ lẽ ra phải ngủ.</p>
-          <p>Vào nghề sớm hơn dự định, năm ba đại học, công cụ trong tay vẫn chỉ có Blender và vài phần mềm Adobe. Không studio đứng sau, không ai cầm tay chỉ việc. Mọi thứ học được đều đến từ việc nhận job, làm hỏng, sửa, rồi làm lại cho tới khi khách gật đầu.</p>
-          <p>Hiện tại tôi là <strong style="color:#fff;">Multimedia Director của KHP</strong>, tập đoàn trang sức phân phối trực tiếp cho PNJ và xuất khẩu ra thị trường quốc tế, song song với việc vận hành LXAM Studio nhận các dự án TVC và hình ảnh thương mại. Hai vai trò đó nuôi nhau: con mắt của người duyệt bài cho biết một portfolio còn thiếu gì, còn việc trực tiếp làm job giữ cho bài giảng không dạy những thứ đã lỗi thời.</p>
-          <p>Điều dẫn tới việc mở lớp không phải vì thiếu khoá học Blender trên mạng, có quá nhiều là đằng khác. Mà vì gần như không khoá nào trả lời được câu hỏi thật sự khó: <strong style="color:#fff;">làm sao đi từ chỗ biết dùng phần mềm đến chỗ có người trả tiền cho sản phẩm của bạn.</strong></p>
-          <p>Tôi kể chuyện này không phải để ai thấy nó hay. Kể vì nó là bằng chứng cho một điều rất khô khan: điểm xuất phát quyết định ít hơn nhiều so với việc bạn có chịu làm lại lần thứ mười hay không. Thằng bé đứng bét lớp vẫn học được cái nghề này. Tôi là ví dụ, và tôi không phải ví dụ đặc biệt.</p>
+          <p>Bạn đọc tới đây thì chắc bạn muốn biết tôi là ai, và vì sao 3D lại thành một phần cuộc sống của tôi. Muốn kể cho đúng thì phải quay lại thời cấp 3, lúc mọi thứ chống lại tôi một cách khủng khiếp.</p>
+          <p>Tôi học lớp chọn, nghe thì oách. Nhưng ham chơi, nên hết lớp 11 tôi đứng thứ 40 trên 41. Cả năm đó tôi chỉ xách chiếc máy ảnh cơ mẹ mua cho đi chụp ảnh, làm phim cho mấy trường lớp nhỏ. Nghệ thuật ngấm vào máu tôi từ hồi đó.</p>
+          <p>Lên lớp 12 tôi mới chợt nhận ra mình ôn sai khối. Tôi học Toán, Lý, Vẽ, trong khi phải thi Toán, Văn, Vẽ. Tới giờ tôi vẫn không hiểu sao mình sai được như vậy. Chắc vì quanh tôi hiếm ai học vẽ, chẳng có ai để hỏi. Mà Văn lại là môn tôi ghét nhất, dài, ướt át, đọc là buồn ngủ. Tôi có đúng 13 ngày để học nó. Vâng, 13 ngày để thi đại học, bạn không đọc nhầm đâu.</p>
+          <p>Mười ba ngày đó tôi học trong một trạng thái tỉnh rất lạ. Sau này tôi mới biết đó là lúc đầu óc vào thiền, nạp được khối kiến thức khổng lồ trong thời gian rất ngắn. Năm 2018, một trong những năm đề thi khó nhất, tôi cook môn Văn với con 7 tròn trĩnh, trong khi chỉ mong được 5. Tôi đậu Kiến trúc như một giấc mơ.</p>
+          <p>Từ đây tôi bén duyên với 3D. Không hẹn mà gặp, nhưng gặp rồi thì khó xa. Bốn năm năm đại học tôi cày Rhinoceros, phần mềm trường mở lớp dạy, cày tới mức nó làm nên chỗ đứng của tôi trong lớp. Rồi tôi làm một việc điên nhất: bỏ chính cái phần mềm đó để chuyển qua Blender.</p>
+          <p>Blender hồi đó giao diện rối và rườm rà tới mức tôi học rồi bỏ, học lại rồi bỏ tiếp, ba lần trong một năm. Năm 2022 tôi mới quyết học nghiêm túc. Lớp đầu tiên là một lớp Blender offline học phí 5 triệu, tôi vét sạch tiền trong túi. Thêm một quả nhắm mắt vay 50 triệu trả góp dàn máy, trong khi lương lúc đó 6 đến 7 triệu một tháng.</p>
+          <p>Đời không như mơ. Học xong tôi vẫn không kiếm được việc đúng nghĩa. Một thằng chưa tốt nghiệp, đi làm part-time, ôm khoản nợ vượt quá sức sống sót của mình. Mất phương hướng, sợ, nhưng vẫn liều đi tiếp.</p>
+          <p>Tôi tự lao đầu vào học và dựng chiếc xe đầu tiên của mình, một chiếc Lamborghini Veneno. Tôi còn nhớ như in lúc dựng xong, lưới thủng lỗ chỗ, render ra nhìn như xe giấy ọp ẹp, lỏ thật sự. Vậy mà giờ nhìn lại, đó là thứ tôi tự hào nhất, vì đã có một tôi hồi đó chịu cực và đi trong sương mù như vậy.</p>
+          <p>Rồi tôi rải CV. Không hiểu kiểu gì, <strong style="color:#fff;">VICKINI, một công ty rất lớn, nhận tôi với mức lương gấp 5 đến 6 lần chỗ cũ, chỉ vì đúng chiếc xe đó.</strong> Tới đây thì bạn hiểu rồi chứ, kíp nổ đôi khi chỉ cách mình đúng một dự án. Từ một thằng nghèo, tôi lên được tầng trung lưu khá nhanh, gặp nhiều người giỏi, sắm máy tốt hơn và nâng cấp bản thân từ đó.</p>
+          <p>Giờ tôi là <strong style="color:#fff;">Multimedia Director của KHP</strong>, tập đoàn trang sức phân phối trực tiếp cho PNJ và xuất khẩu ra thị trường quốc tế, song song chạy LXAM Studio nhận TVC và hình ảnh thương mại.</p>
+          <p>Sáu năm trước, lúc tôi bắt đầu, người ta cũng nói 3D nát rồi, nghệ thuật nát rồi. Nhưng nếu bạn đủ bản lĩnh, đủ điên, thứ bạn nhận lại sẽ xứng với cái bạn đã bỏ ra. Câu chuyện đó là lý do tôi mở lớp. Làm được rồi thì tôi muốn chia lại cho những ai đang khao khát leo lên như tôi hồi đó.</p>
+          <p>Tôi không dạy đại trà. Tôi chỉ nhận người hợp mindset và có đạo đức nghề. Dạy học không phải chỗ tôi kiếm tiền, nó là chỗ tôi trả nợ cho cái nghề đã nâng đỡ mình.</p>
+          <p>Cảm ơn bạn đã đọc hết những dòng tôi tự tay viết. Nếu bạn thật sự muốn cháy hết mình với 3D thì Blender không làm bạn thất vọng đâu. <strong style="color:#fff;">Tôi làm được, bạn cũng sẽ làm được.</strong></p>
         </details>
       </div>
     </div>
@@ -227,10 +233,10 @@ ABOUT_BODY = """
     <div class="wrap">
       <h2 data-rv>Bốn điều không đổi</h2>
       <div class="ab-rg">
-        <div class="ab-r" data-rv><span>01</span><h3>Phần mềm chỉ là cái đục</h3><p>Thứ làm khung hình đứng được là thứ không có nút bấm.</p></div>
-        <div class="ab-r" data-rv><span>02</span><h3>Bớt đi mạnh hơn thêm vào</h3><p>Một nguồn sáng đúng chỗ ăn đứt sáu nguồn đặt cho đủ.</p></div>
-        <div class="ab-r" data-rv><span>03</span><h3>Không hạ chuẩn theo giá</h3><p>Tiêu chuẩn chỉ có giá trị khi nó không đổi vào ngày ngân sách thấp.</p></div>
-        <div class="ab-r" data-rv><span>04</span><h3>Dạy đúng nghề đang làm</h3><p>Bài giảng lấy từ job đã lên sóng, kèm cả phương án bị khách gạt đi.</p></div>
+        <div class="ab-r" data-rv><span>01</span><h3>Phần mềm chỉ là phương tiện</h3><p>Linh hồn của dự án là nghệ thuật thuần tuý.</p></div>
+        <div class="ab-r" data-rv><span>02</span><h3>Bớt đi mạnh hơn thêm vào</h3><p>Hình đẹp nhờ biết bỏ bớt, không phải nhờ nhồi thêm.</p></div>
+        <div class="ab-r" data-rv><span>03</span><h3>Không hạ chuẩn theo giá</h3><p>Dự án lớn hay nhỏ, chất lượng giao đi vẫn như nhau.</p></div>
+        <div class="ab-r" data-rv><span>04</span><h3>Dạy đúng nghề đang làm</h3><p>Bài giảng lấy từ chính dự án tôi đang làm cho khách.</p></div>
       </div>
     </div>
   </section>
@@ -238,7 +244,7 @@ ABOUT_BODY = """
   <section class="ab-studio">
     <div class="wrap ab-sg">
       <div data-rv>
-        <h2>Job thật<br>nuôi bài giảng</h2>
+        <h2>JOBS</h2>
         <p class="ab-lead">TVC, key visual, phối cảnh sự kiện. Học lighting là mổ xẻ đúng file của một shot đã lên sóng.</p>
         <a class="lxcta-ghost" href="index.html#portfolio">Xem portfolio studio →</a>
       </div>
@@ -274,7 +280,7 @@ POSTS = [
         "date": "2026-12-14",
         "date_vn": "14/12/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/blog-thumb-hoc-blender-online.webp",
+        "thumb": "assets/anh-tuan-sian-hieu-ung-tan-ra.webp",
         "faq": [
             ("Học Blender online có đủ để đi làm không?",
              "Đủ, nếu kết quả cuối cùng là một bộ bài làm chứ không phải một danh sách bài giảng đã xem. Nơi tuyển người gần như không hỏi bạn học ở đâu, họ mở portfolio và xem cảnh bạn dựng có sạch hình, đúng tỉ lệ, đủ ánh sáng hay không. Học online thua lớp trực tiếp ở không khí và ở việc nhìn người bên cạnh làm, nhưng toàn bộ phần kỹ thuật của Blender đều nằm trong màn hình nên không có rào cản nào thật sự thuộc về hình thức học."),
@@ -864,7 +870,7 @@ POSTS = [
         "date": "2026-11-20",
         "date_vn": "20/11/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp",
+        "thumb": "assets/mercedes-g63-khung-gam-va-doi-ky-thuat.webp",
         "faq": [
             ('Nghề 3D artist lương bao nhiêu khi mới ra nghề?',
              'Theo ước lượng của chúng tôi từ việc thuê và cộng tác, người mới có portfolio đủ dùng thường nhận khoảng chín tới mười lăm triệu mỗi tháng ở TPHCM, thấp hơn nếu vào bằng vị trí thực tập. Đây là ước lượng, không phải số liệu khảo sát, và nó lệch khá nhiều theo mảng và theo nơi tuyển.'),
@@ -1002,7 +1008,7 @@ POSTS = [
         "updated": "2026-10-24",
         "updated_vn": "24/10/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/blog-thumb-lo-trinh-tu-hoc-blender.webp",
+        "thumb": "assets/2cdbf5f9.jpg",
         "faq": [
             ("Lộ trình tự học Blender mất bao lâu nếu học một mình?",
              "Ước lượng từ người học quanh LXAM Studio: đi hết bảy bước thường mất một tới hai năm nếu tự học hoàn toàn và học ngắt quãng, khoảng tám tới mười hai tháng nếu học đều mười giờ mỗi tuần và có người sửa bài. Phần lâu nhất không phải học thao tác mà là tự phát hiện bài mình sai ở đâu."),
@@ -7373,7 +7379,7 @@ POST_TPL = """
       <span class="tag">{tag}</span>
       <h1 style="margin-top:18px;font-size:clamp(26px,4.2vw,44px);">{title}</h1>
       <p class="post-meta" style="margin-bottom:34px;">{date_vn} · {read}</p>
-      <img src="{thumb}" alt="{title_plain}" width="1600" height="900" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0 0 40px;">
+      <img src="{thumb}" alt="{title_plain}" width="1280" height="720" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0 0 40px;">
       {toc}
       {body}
       {sources}
