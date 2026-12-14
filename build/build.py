@@ -280,7 +280,7 @@ POSTS = [
         "date": "2026-12-14",
         "date_vn": "14/12/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/anh-tuan-sian-hieu-ung-tan-ra.webp",
+        "thumb": "assets/blog-thumb-hoc-blender-online.webp",
         "faq": [
             ("Học Blender online có đủ để đi làm không?",
              "Đủ, nếu kết quả cuối cùng là một bộ bài làm chứ không phải một danh sách bài giảng đã xem. Nơi tuyển người gần như không hỏi bạn học ở đâu, họ mở portfolio và xem cảnh bạn dựng có sạch hình, đúng tỉ lệ, đủ ánh sáng hay không. Học online thua lớp trực tiếp ở không khí và ở việc nhìn người bên cạnh làm, nhưng toàn bộ phần kỹ thuật của Blender đều nằm trong màn hình nên không có rào cản nào thật sự thuộc về hình thức học."),
@@ -870,7 +870,7 @@ POSTS = [
         "date": "2026-11-20",
         "date_vn": "20/11/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/mercedes-g63-khung-gam-va-doi-ky-thuat.webp",
+        "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp",
         "faq": [
             ('Nghề 3D artist lương bao nhiêu khi mới ra nghề?',
              'Theo ước lượng của chúng tôi từ việc thuê và cộng tác, người mới có portfolio đủ dùng thường nhận khoảng chín tới mười lăm triệu mỗi tháng ở TPHCM, thấp hơn nếu vào bằng vị trí thực tập. Đây là ước lượng, không phải số liệu khảo sát, và nó lệch khá nhiều theo mảng và theo nơi tuyển.'),
@@ -1008,7 +1008,7 @@ POSTS = [
         "updated": "2026-10-24",
         "updated_vn": "24/10/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/2cdbf5f9.jpg",
+        "thumb": "assets/blog-thumb-lo-trinh-tu-hoc-blender.webp",
         "faq": [
             ("Lộ trình tự học Blender mất bao lâu nếu học một mình?",
              "Ước lượng từ người học quanh LXAM Studio: đi hết bảy bước thường mất một tới hai năm nếu tự học hoàn toàn và học ngắt quãng, khoảng tám tới mười hai tháng nếu học đều mười giờ mỗi tuần và có người sửa bài. Phần lâu nhất không phải học thao tác mà là tự phát hiện bài mình sai ở đâu."),
@@ -7379,7 +7379,7 @@ POST_TPL = """
       <span class="tag">{tag}</span>
       <h1 style="margin-top:18px;font-size:clamp(26px,4.2vw,44px);">{title}</h1>
       <p class="post-meta" style="margin-bottom:34px;">{date_vn} · {read}</p>
-      <img src="{thumb}" alt="{title_plain}" width="1280" height="720" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0 0 40px;">
+      <img src="{thumb}" alt="{title_plain}" width="1600" height="900" fetchpriority="high" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0 0 40px;">
       {toc}
       {body}
       {sources}
