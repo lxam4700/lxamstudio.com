@@ -233,12 +233,12 @@ ABOUT_BODY = """
     <div class="wrap">
       <h2 data-rv>Vision &amp; Value</h2>
       <p data-rv style="color:#9a9087;margin:-6px 0 28px;font-size:15px;">Tầm nhìn và sứ mệnh</p>
-      <style>.ab-r{position:relative}.ab-ic{position:absolute;top:30px;right:30px;width:30px;height:30px;color:#ff7a1a;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}</style>
+      <style>.ab-r{position:relative}.ab-r h3{text-wrap:balance}.ab-r p{text-wrap:balance}@media (min-width:821px){.ab-rg{grid-template-columns:1fr 1fr}}@media (max-width:820px){.ab-rg{grid-template-columns:1fr}}@media (max-width:400px){.ab-r h3{font-size:.9em}}.ab-ic{position:absolute;top:26px;right:26px;width:44px;height:44px;color:#ff7a1a;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}</style>
       <div class="ab-rg">
-        <div class="ab-r" data-rv><span>01</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><h3>Phần mềm chỉ là công cụ</h3><p>Linh hồn của dự án là nghệ thuật thuần tuý.</p></div>
-        <div class="ab-r" data-rv><span>02</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><h3>Sức mạnh của tối giản</h3><p>Hình đẹp nhờ biết bỏ bớt, không phải nhờ nhồi thêm.</p></div>
-        <div class="ab-r" data-rv><span>03</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><h3>Không hạ chuẩn</h3><p>Nếu bạn đến với chúng tôi chỉ để so giá, có lẽ chúng ta không cùng định hướng.</p></div>
-        <div class="ab-r" data-rv><span>04</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Trao giá trị bằng cả trái tim</h3><p>Mỗi dự án, mỗi buổi dạy đều làm bằng hết tâm huyết.</p></div>
+        <div class="ab-r" data-rv><span>01</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7M12 12v9.5M12 12L3.5 7.3"/></svg><h3>Phần mềm chỉ là công cụ</h3><p>Linh hồn là nghệ thuật thuần tuý.</p></div>
+        <div class="ab-r" data-rv><span>02</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg><h3>Sức mạnh của tối giản</h3><p>Bỏ bớt đúng chỗ, hình tự đẹp.</p></div>
+        <div class="ab-r" data-rv><span>03</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l-1-9.5 5 4 4-7 4 7 5-4-1 9.5z"/><path d="M4 20.5h16"/></svg><h3>Không hạ chuẩn</h3><p>Chỉ để so giá thì ta khác hướng.</p></div>
+        <div class="ab-r" data-rv><span>04</span><svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12.5h2.6l1.4-2.4 2 4.2 1.3-1.8h1.7"/></svg><h3>Trao giá trị bằng cả trái tim</h3><p>Làm bằng hết tâm huyết.</p></div>
       </div>
     </div>
   </section>
