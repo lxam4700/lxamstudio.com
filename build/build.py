@@ -397,6 +397,8 @@ POSTS = [
 <p>Dấu hiệu thứ hai là ba bài liên tiếp mắc cùng một loại lỗi. Lỗi lặp lại nghĩa là cách bạn tự kiểm tra có một lỗ hổng cố định, và lỗ hổng đó thường chỉ cần một người nhìn qua là thấy. Đây là thời điểm vài buổi có người sửa bài đáng tiền nhất, chứ không phải lúc bạn mới bắt đầu.</p>
 
 <p>Nếu bạn muốn xem lộ trình học có người sửa bài được xếp theo thứ tự nào, <a href="khoa-hoc.html">lộ trình khoá học 3D Blender</a> ghi rõ từng chặng và kết quả cuối mỗi chặng. Còn nếu chưa cần tới đó, bạn có thể tải <a href="cam-nang.html">cẩm nang Blender cho người mới</a> và chạy tiếp theo lộ trình tự học trong vài tuần nữa rồi tính lại.</p>
+
+<p>Một câu hay đi kèm khi mới bắt đầu học online là học xong thì sống được bằng nghề này không. Phần khoảng thu nhập theo từng cấp, bốn thứ quyết định mức trả và cả chuyện AI ảnh hưởng tới đâu nằm trong bài <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a>, đọc trước để biết mình đang học hướng nào.</p>
 """,
     },
     {
@@ -870,7 +872,9 @@ POSTS = [
         "tag": "Nghề",
         "date": "2026-11-20",
         "date_vn": "20/11/2026",
-        "read": "11 phút đọc",
+        "updated": "2026-12-15",
+        "updated_vn": "15/12/2026",
+        "read": "14 phút đọc",
         "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp",
         "faq": [
             ('Nghề 3D artist lương bao nhiêu khi mới ra nghề?',
@@ -883,6 +887,10 @@ POSTS = [
              'Tính theo giờ thì thường cao hơn, tính theo năm thì chưa chắc, vì có tháng trống việc, có khoản tự chịu như máy móc và bảo hiểm, và có phần thời gian không ai trả tiền như báo giá và đi đòi nợ. Nên tính theo thu nhập cả năm thay vì theo giá một dự án.'),
             ('Bao lâu thì lương tăng rõ rệt?',
              'Mốc tăng rõ nhất không gắn với số năm mà gắn với lần đầu bạn tự chịu trách nhiệm một shot từ brief tới duyệt. Nhiều người đạt mốc đó trong năm đầu, nhiều người sau ba năm vẫn chưa, vì vẫn làm phần việc được chia nhỏ.'),
+            ('Làm 3D từ xa ở tỉnh thì lương có thấp hơn ở TPHCM không?',
+             'Thường thấp hơn nếu bạn nhận việc theo mặt bằng địa phương, nhưng khoảng cách thu hẹp nhanh khi bạn làm từ xa cho studio ở thành phố lớn hoặc cho khách nước ngoài. Thứ quyết định không phải nơi bạn ngồi mà là bộ hình có đủ để người ta dám giao việc cho người chưa gặp mặt hay không.'),
+            ('AI có làm nghề 3D mất giá không?',
+             'Phần việc ai làm cũng được đang bị ép giá thật, nhất là hình nền đơn giản và biến thể màu. Phần phải khớp với vật có thật, đúng tỉ lệ, đúng chất liệu và sửa được theo ghi chú của khách thì vẫn giữ giá. Nói ngắn gọn, AI kéo giãn khoảng cách giữa hai nhóm chứ không kéo cả nghề xuống.'),
         ],
         "body": """
 <p class="lead">Nghề 3D artist lương bao nhiêu thì câu trả lời ngắn là: ở Việt Nam, khoảng chín tới mười lăm triệu mỗi tháng cho người mới có portfolio đủ dùng, khoảng mười lăm tới hai mươi tám triệu khi bạn tự chạy được một shot từ brief tới duyệt, và cao hơn đáng kể ở mảng automotive hoặc key visual. Tất cả các con số trong bài là ước lượng của chúng tôi từ việc thuê người, cộng tác và nghe khách hàng báo mức họ trả, không phải số liệu khảo sát.</p>
@@ -952,6 +960,48 @@ POSTS = [
 
 <p>Cách tính an toàn là lấy thu nhập cả mười hai tháng chia đều, chứ không lấy tháng tốt nhất. Nếu bạn đang định nhận việc ngoài, phần cách chúng tôi bóc một yêu cầu thành báo giá nằm trong trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a>, đọc để biết khách thường hỏi gì trước khi chốt.</p>
 
+<h2>Nghề 3D artist lương bao nhiêu khi làm ở tỉnh khác hoặc làm từ xa</h2>
+
+<p>Phần lớn con số lan truyền trên mạng là mức ở TPHCM, nơi tập trung nhiều agency và nhãn hàng nhất. Đem nguyên mức đó áp cho nơi khác thì lệch, theo cả hai chiều.</p>
+
+<table>
+<thead><tr><th>Nơi làm</th><th>Khoảng ước lượng cho mức Mid</th><th>Điều cần biết thêm</th></tr></thead>
+<tbody>
+<tr><td>TPHCM</td><td>Khoảng 15 tới 28 triệu</td><td>Nhiều job nhất, cũng nhiều người cạnh tranh nhất, chuẩn duyệt khắt khe hơn</td></tr>
+<tr><td>Hà Nội</td><td>Khoảng 13 tới 25 triệu</td><td>Mạnh ở kiến trúc và nội thất, mảng sản phẩm ít job hơn</td></tr>
+<tr><td>Đà Nẵng và tỉnh khác</td><td>Khoảng 9 tới 18 triệu</td><td>Chi phí sống thấp hơn nhưng số nơi tuyển rất mỏng, hay phải nhận việc từ xa</td></tr>
+<tr><td>Làm từ xa cho studio trong nước</td><td>Khoảng 12 tới 24 triệu</td><td>Trả theo kết quả, đòi bạn tự quản thời gian và tự chịu máy móc</td></tr>
+<tr><td>Làm từ xa cho khách nước ngoài</td><td>Cao hơn đáng kể, biến động mạnh</td><td>Cần tiếng Anh làm việc, hồ sơ xem được và khả năng chạy duyệt qua email</td></tr>
+</tbody>
+</table>
+
+<p>Các mức trên là ước lượng của chúng tôi, không phải khảo sát. Điều đáng chú ý nằm ở dòng cuối: với người ở xa trung tâm, cách rút ngắn khoảng cách thu nhập thường không phải chuyển chỗ ở mà là làm được việc từ xa, và việc đó lại đòi một bộ hình đủ thuyết phục để người ta dám giao hàng cho người họ chưa gặp mặt. Nếu bạn đang học ở xa, bài <a href="blog-hoc-blender-online.html">học Blender online</a> nói rõ nhịp học nào giữ được tiến độ khi không có lớp ngồi cạnh, còn <a href="blog-khoa-hoc-3d-tai-tphcm.html">khoá học 3D tại TPHCM</a> mô tả phần học trực tiếp cho người tiện đi lại.</p>
+
+<h2>AI có kéo mức lương 3D xuống không</h2>
+
+<p>Câu này xuất hiện trong gần như mọi buổi tư vấn gần đây, nên nói thẳng. Có một phần việc đang bị ép giá thật: hình nền đơn giản, biến thể màu, dựng hình dễ đoán, mấy thứ mà một mô tả tốt cộng vài vòng chỉnh là ra được. Ai sống bằng đúng phần việc đó đang thấy đơn giá giảm.</p>
+
+<p>Phần không bị ép giá là phần phải khớp với một vật có thật: đúng tỉ lệ sản phẩm, đúng logo, đúng chất liệu mà nhãn hàng duyệt, sửa được theo ghi chú của khách ở vòng ba mà không làm lại từ đầu. Chỗ đó AI chưa làm thay được, vì sai một li là cả shot bị trả về.</p>
+
+<blockquote>Ép giá rơi vào phần việc ai làm cũng được. Thứ giữ giá là khả năng chịu trách nhiệm cho một kết quả phải đúng.</blockquote>
+
+<p>Nên câu trả lời thực tế: AI không kéo lương cả nghề xuống, nó kéo giãn khoảng cách giữa hai nhóm. Cách phản ứng khôn ngoan không phải tránh né mà là đưa nó vào quy trình để làm nhanh hơn phần nháp, rồi dồn thời gian tiết kiệm được vào phần duyệt. Chúng tôi viết chi tiết cách ghép trong bài <a href="blog-ai-ket-hop-3d-quy-trinh-lam-hinh.html">AI kết hợp 3D trong quy trình làm hình</a>.</p>
+
+<h2>Mười hai tháng đầu làm gì để mức lương nhích lên</h2>
+
+<p>Người hỏi nghề 3D artist lương bao nhiêu thường đang đứng trước câu hỏi thật hơn: năm nay làm gì để sang năm được trả khác đi. Danh sách dưới là thứ chúng tôi thấy tạo khác biệt rõ nhất, xếp theo thứ tự nên làm.</p>
+
+<ul>
+<li>Hoàn thành ba shot trọn vẹn thay vì mười file dở, vì nơi tuyển chỉ đếm thứ hoàn chỉnh.</li>
+<li>Chọn một mảng hẹp và lặp lại nó ít nhất năm lần, đủ để bạn tự biết chỗ nào hay hỏng.</li>
+<li>Tập nhận ghi chú sửa: nhờ người khó tính xem và sửa đúng điều họ nói, không sửa thứ bạn thích sửa.</li>
+<li>Dựng lại một sản phẩm có thật theo bản vẽ hoặc ảnh kỹ thuật, không dựng theo trí nhớ.</li>
+<li>Viết lại quy trình của chính bạn thành các bước, để lần sau không phải mò lại từ đầu.</li>
+<li>Dọn portfolio mỗi quý, bỏ bớt bài cũ yếu hơn bài mới nhất.</li>
+</ul>
+
+<p>Việc đầu danh sách là việc bị bỏ qua nhiều nhất. Nếu bạn chưa chắc một shot hoàn chỉnh trông thế nào, bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> liệt kê đủ thành phần, và bạn có thể <a href="hoc-thu.html">học thử bài giới thiệu miễn phí</a> để xem chuẩn nộp bài của chúng tôi trước khi quyết định học ở đâu.</p>
+
 <h2>Danh sách kiểm tra trước khi tin một con số lương</h2>
 
 <p>Dùng được cho tin tuyển dụng, bài báo và lời tư vấn của nơi dạy học, kể cả của chúng tôi.</p>
@@ -993,6 +1043,12 @@ POSTS = [
 
 <p class="faq-q">Bao lâu thì lương tăng rõ rệt?</p>
 <p>Mốc tăng rõ nhất không gắn với số năm mà gắn với lần đầu bạn tự chịu trách nhiệm một shot từ brief tới duyệt. Nhiều người đạt mốc đó trong năm đầu, nhiều người sau ba năm vẫn chưa, vì vẫn làm phần việc được chia nhỏ.</p>
+
+<p class="faq-q">Làm 3D từ xa ở tỉnh thì lương có thấp hơn ở TPHCM không?</p>
+<p>Thường thấp hơn nếu bạn nhận việc theo mặt bằng địa phương, nhưng khoảng cách thu hẹp nhanh khi bạn làm từ xa cho studio ở thành phố lớn hoặc cho khách nước ngoài. Thứ quyết định không phải nơi bạn ngồi mà là bộ hình có đủ để người ta dám giao việc cho người chưa gặp mặt hay không.</p>
+
+<p class="faq-q">AI có làm nghề 3D mất giá không?</p>
+<p>Phần việc ai làm cũng được đang bị ép giá thật, nhất là hình nền đơn giản và biến thể màu. Phần phải khớp với vật có thật, đúng tỉ lệ, đúng chất liệu và sửa được theo ghi chú của khách thì vẫn giữ giá. Nói ngắn gọn, AI kéo giãn khoảng cách giữa hai nhóm chứ không kéo cả nghề xuống.</p>
 
 <hr class="hr">
 
@@ -7201,6 +7257,8 @@ POSTS = [
 <hr class="hr">
 
 <p>Việc cụ thể cho tuần này: mở lịch của bạn ra, tìm ba khung hai giờ trống đều đặn và đặt tên cho chúng như một cuộc hẹn thật. Nếu không tìm nổi ba khung, hãy tìm hai và chấp nhận mốc thời gian dài hơn, vì như vậy vẫn tốt hơn một kế hoạch đẹp rồi bỏ. Sau đó, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi tuần bạn phải nộp được gì để bạn so với quỹ thời gian thật của mình, và <a href="cam-nang.html">cẩm nang học Blender</a> là thứ nên đọc trước khi quyết định, vì nó nói thật những việc một người mới làm được và chưa nên nhận.</p>
+
+<p>Còn nếu điều bạn muốn biết là đổi nghề xong thì thu nhập đi về đâu, bài <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a> có bảng khoảng ước lượng theo từng cấp, theo nơi làm và phần việc nào đang bị ép giá.</p>
 """,
     },
 ]
