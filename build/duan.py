@@ -515,7 +515,7 @@ SQ="https://squaregroup.com.vn/data/"
 PROJECTS.append({
     "slug": "ps-4d-chinh-phuc-vung-kho", "title": "P/S 4D: Chinh phục vùng khó tiếp cận",
     "client": "Unilever · P/S", "year": "2024", "service": "Event",
-    "credit": "Thực hiện tại SQUARE Communication",
+    "credit": "Thực hiện tại NINAStudio Quận 4",
     "back": "du-an-event.html", "back_label": "Khu Event",
     "desc": "Không gian vừa học vừa chơi cho bàn chải P/S 4D tại trung tâm thương mại: mô phỏng hàm răng, LED tương tác, cảm biến chạm. 5.000 khách, 4.000 sản phẩm bán ra trong 3 ngày.",
     "hero": SQ+"P-9_877706.jpg", "hero_alt": "Không gian sự kiện P/S 4D Chinh phục vùng khó tiếp cận",
@@ -532,7 +532,7 @@ PROJECTS.append({
 })
 for _p in PROJECTS:
     if _p["slug"] == "trien-lam-axe":
-        _p.update(service="Event", credit="Thực hiện tại SQUARE Communication",
+        _p.update(service="Event", credit="Thực hiện tại NINAStudio Quận 4",
           ch="Ra mắt Fine Fragrance Mist đầu tiên tại Việt Nam, dòng xịt thơm cao cấp với mùi tinh tế hơn cả nước hoa đắt tiền. Sau đó xây tình cảm thương hiệu bằng những trải nghiệm đủ đáng nhớ để nói lên giá trị của AXE.",
           ap="Triển lãm hương thơm đa giác quan HƯƠNG TRONG “ẢNH”, chơi chữ hai nghĩa: “ảnh” là tác phẩm treo trên tường, cũng là “ảnh” trong cách gọi anh em thân. Mùi hương của AXE thành một trải nghiệm nghệ thuật, và là dấu ấn riêng của người đàn ông.",
           so="Khách đi qua 4 khu: AXE-gate, AXE-hibition, AXE-a-sip và AXE-pose. Mười booth mùi hương, mười phong cách nghệ thuật, mười kiểu cá tính đàn ông.",
@@ -695,8 +695,9 @@ def build(p):
   .step-n{{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600;
     letter-spacing:2px;color:var(--ac);padding-top:5px;}}
   .step h3{{margin:0 0 8px;font-size:clamp(16px,1.8vw,21px);}}
-  .sq{{max-width:1080px;margin:0 auto;padding:clamp(110px,14vw,150px) var(--pad) 0;}}
-  .sq h1{{font-size:clamp(30px,4.6vw,54px);line-height:1.08;margin:0 0 26px;text-transform:uppercase;}}
+  .sq{{max-width:1080px;margin:0 auto;padding:clamp(96px,9vw,118px) var(--pad) 0;}}
+  .sq h1{{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.22;letter-spacing:-.01em;margin:0 0 28px;text-transform:none;max-width:22ch;text-wrap:balance;}}
+  main .card h2{{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.25;}}
   .sq-car{{position:relative;}}
   .sq-tr{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;}}
   .sq-tr::-webkit-scrollbar{{display:none;}}
@@ -707,7 +708,7 @@ def build(p):
   .sq-ar{{position:absolute;top:calc(50% - 40px);width:52px;height:52px;border-radius:50%;border:0;background:#000;color:#fff;font-size:20px;cursor:pointer;}}
   .sq-ar.l{{left:-26px;}} .sq-ar.r{{right:-26px;}}
   .sq-meta{{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:26px 0 0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);}}
-  .sq-pill{{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#fff;font-weight:600;}}
+  .sq-pill{{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.2px;text-transform:none;}}
   .sq-cr{{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#d8d0c8;}}
   .sq-b{{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--line-soft);}}
   .sq-b:first-of-type{{margin-top:clamp(40px,6vw,70px);}}
