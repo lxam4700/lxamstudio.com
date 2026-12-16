@@ -1152,7 +1152,7 @@ def showreel_min():
     <div class="sr-ft">
       <div><p class="sr-n">10+</p><p class="sr-l">Năm làm 3D &amp; multimedia</p></div>
       <div><p class="sr-n">14</p><p class="sr-l">Dự án thương mại tiêu biểu</p></div>
-      <p class="sr-p">Mỗi khung hình ở đây đều có người ngồi soi tới từng nguồn sáng.<br>Thứ chúng tôi giao cho khách <b>là cảm xúc</b>, hình chỉ là cái vỏ.</p>
+      <p class="sr-p">THE PURSUIT OF EXCELLENCE <b>HAS NO FINISH LINE.</b><br><span style="display:inline-block;margin-top:14px;font-size:.55em;letter-spacing:.2em;opacity:.6">LXAM STUDIO · BRAND PHILOSOPHY</span></p>
     </div>
   </div>
 </section>
