@@ -751,3 +751,6 @@ body .lxnav .lxnav-actions{margin-left:auto;}
 /* KHỐI "HỌC TIẾP CÁC BÀI SAU?": nền kính tối nên chữ phải sáng */
 body .ac2{color:#f4eee8;}
 body .ac2 h2{color:#fff;}
+
+/* blog thumb: giu nguyen khung 16:9, khong cat chu */
+body .post-card .thumb{aspect-ratio:16/9;}body .post-card:hover .thumb img{transform:none;}
