@@ -511,6 +511,33 @@ for _p in PROJECTS:
         _p["stats"] = [("13", "Bản dựng"), ("3", "Mặt bằng"), ("2025", "Năm")]
 
 
+SQ="https://squaregroup.com.vn/data/"
+PROJECTS.append({
+    "slug": "ps-4d-chinh-phuc-vung-kho", "title": "P/S 4D: Chinh phục vùng khó tiếp cận",
+    "client": "Unilever · P/S", "year": "2024", "service": "Event",
+    "credit": "Thực hiện tại SQUARE Communication",
+    "back": "du-an-event.html", "back_label": "Khu Event",
+    "desc": "Không gian vừa học vừa chơi cho bàn chải P/S 4D tại trung tâm thương mại: mô phỏng hàm răng, LED tương tác, cảm biến chạm. 5.000 khách, 4.000 sản phẩm bán ra trong 3 ngày.",
+    "hero": SQ+"P-9_877706.jpg", "hero_alt": "Không gian sự kiện P/S 4D Chinh phục vùng khó tiếp cận",
+    "intro": "", "stats": [], "challenge": [], "process": [],
+    "gallery": [(SQ+"P-9_877706.jpg","Khách tham quan sự kiện P/S 4D","Khai mạc",""),
+                (SQ+"P-10_563442.jpg","Khu trải nghiệm P/S 4D","Khu trải nghiệm",""),
+                (SQ+"P-11_634219.jpg","Mô hình hàm răng tương tác P/S 4D","Hàm răng tương tác",""),
+                (SQ+"P-12_885977.jpg","Khách chơi trò chải răng cảm ứng P/S 4D","Chải răng cảm ứng","")],
+    "ch": "Tăng nhận diện thương hiệu với nhóm khách 18 đến 45 tuổi quan tâm sức khoẻ răng miệng. Thông điệp chính là ba điểm của bàn chải 4D: lông mềm, thiết kế chạm tới vùng khó tiếp cận, và lớp cao su làm sạch lưỡi, má trong.",
+    "ap": "Dựng một không gian vừa học vừa chơi ngay tại trung tâm thương mại, nơi khách mua sắm thường xuyên. Mục tiêu là lượt check-in, lượt đăng ký và tỉ lệ hoàn thành trải nghiệm cao, để khách hiểu sâu công dụng sản phẩm.",
+    "so": "Không gian mô phỏng một hàm răng. Trải nghiệm gồm LED tương tác và cảm biến chạm, chải nhanh hay chậm đều có phản hồi, nên ai cũng chơi được, từ bé 4, 5 tuổi tới người trên 60.",
+    "results": [("5.000","khách tham gia sự kiện"),("70.000+","lượt nhắc trên mạng xã hội và báo chí"),
+                ("4.000","sản phẩm bán ra trong 3 ngày, đạt khoảng 150% chỉ tiêu"),("Top 2","chiến dịch, top 6 sự kiện nổi bật tháng 9.2024")],
+})
+for _p in PROJECTS:
+    if _p["slug"] == "trien-lam-axe":
+        _p.update(service="Event", credit="Thực hiện tại SQUARE Communication",
+          ch="Ra mắt Fine Fragrance Mist đầu tiên tại Việt Nam, dòng xịt thơm cao cấp với mùi tinh tế hơn cả nước hoa đắt tiền. Sau đó xây tình cảm thương hiệu bằng những trải nghiệm đủ đáng nhớ để nói lên giá trị của AXE.",
+          ap="Triển lãm hương thơm đa giác quan HƯƠNG TRONG “ẢNH”, chơi chữ hai nghĩa: “ảnh” là tác phẩm treo trên tường, cũng là “ảnh” trong cách gọi anh em thân. Mùi hương của AXE thành một trải nghiệm nghệ thuật, và là dấu ấn riêng của người đàn ông.",
+          so="Khách đi qua 4 khu: AXE-gate, AXE-hibition, AXE-a-sip và AXE-pose. Mười booth mùi hương, mười phong cách nghệ thuật, mười kiểu cá tính đàn ông.",
+          results=[("3 ngày","bán hết vé"),("50 triệu+","lượt xem trên mạng xã hội"),("242,86%","ROI giá trị truyền thông"),("4 lần","doanh số Shopee sau 2 tháng")])
+
 # ------------------------------------------------------------------ DỰNG HTML
 def esc(t): return H.escape(t, quote=True)
 
@@ -549,7 +576,7 @@ def build(p):
         "@context": "https://schema.org", "@type": "CreativeWork",
         "name": p["title"], "description": p["desc"],
         "url": "https://lxamstudio.com/" + url,
-        "image": "https://lxamstudio.com/" + p["hero"],
+        "image": (p["hero"] if p["hero"].startswith("http") else "https://lxamstudio.com/" + p["hero"]),
         "dateCreated": p["year"], "inLanguage": "vi-VN",
         "creator": {"@type": "Organization", "name": "LXAM Studio",
                     "url": "https://lxamstudio.com/"},
@@ -567,8 +594,8 @@ def build(p):
         '<div class="meta-row"><dt>%s</dt><dd>%s</dd></div>' % (k, esc(v))
         for k, v in p.get("meta_rows") or [
             ("Khách hàng", p["client"]), ("Năm", p["year"]),
-            ("Vai trò", p["role"]), ("Công cụ", p["tools"]),
-            ("Bàn giao", p["deliver"])])
+            ("Vai trò", p.get("role","")), ("Công cụ", p.get("tools","")),
+            ("Bàn giao", p.get("deliver",""))])
 
     stats = "".join(
         '<div class="ps"><span class="ps-n">%s</span><span class="ps-l">%s</span></div>' % (n, esc(l))
@@ -592,6 +619,24 @@ def build(p):
     if p.get("shot_cols"):
         shots = '<div class="shots-grid c%d">%s</div>' % (p["shot_cols"], shots)
 
+    SV = {"du-an-event.html": "Event", "du-an-automotive.html": "Automotive", "du-an-san-pham.html": "Product"}
+    service = p.get("service") or SV.get(p.get("back", ""), "3D Visual")
+    i = PROJECTS.index(p); nx = PROJECTS[(i + 1) % len(PROJECTS)]
+    ch = p.get("ch") or p.get("intro", "")
+    ap = p.get("ap") or "".join('<p><strong>%s.</strong> %s</p>' % (esc(h), esc(t)) for h, t in p["challenge"])
+    so = p.get("so") or "".join('<p><strong>%s.</strong> %s</p>' % (esc(h), esc(t)) for n, h, t in p["process"])
+    if p.get("ap"): ap = '<p>%s</p>' % esc(ap)
+    if p.get("so"): so = '<p>%s</p>' % esc(so)
+    ch = '<p>%s</p>' % esc(ch) if ch else ''
+    res = p.get("results") or p["stats"]
+    resh = "".join('<div class="sq-r"><span class="sq-rn">%s</span><span class="sq-rl">%s</span></div>' % (esc(n), esc(l)) for n, l in res)
+    slides = "".join('<figure class="sq-s"><img src="%s" alt="%s"%s loading="%s" decoding="async">%s</figure>'
+        % (src, esc(alt), imgdim(src), "eager" if k == 0 else "lazy",
+           ('<figcaption><strong>%s.</strong> %s</figcaption>' % (esc(cap), esc(note))) if (cap or note) else '')
+        for k, (src, alt, cap, note) in enumerate(p["gallery"]))
+    blocks = "".join('<div class="sq-b"><h2>%s</h2><div class="sq-bt">%s</div></div>' % (h, t)
+        for h, t in (("The Challenge", ch), ("The Approach", ap), ("The Solution", so)) if t)
+    credit = ('<span class="sq-pill sq-cr">%s</span>' % esc(p["credit"])) if p.get("credit") else ''
     return url, f"""<!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="utf-8">
@@ -608,7 +653,7 @@ def build(p):
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(p['desc'])}">
-<meta property="og:image" content="https://lxamstudio.com/{p['hero']}">
+<meta property="og:image" content="{p['hero'] if p['hero'].startswith('http') else 'https://lxamstudio.com/'+p['hero']}">
 <meta property="og:url" content="https://lxamstudio.com/{url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lxamstudio.com/{url}">
@@ -650,6 +695,34 @@ def build(p):
   .step-n{{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600;
     letter-spacing:2px;color:var(--ac);padding-top:5px;}}
   .step h3{{margin:0 0 8px;font-size:clamp(16px,1.8vw,21px);}}
+  .sq{{max-width:1080px;margin:0 auto;padding:clamp(110px,14vw,150px) var(--pad) 0;}}
+  .sq h1{{font-size:clamp(30px,4.6vw,54px);line-height:1.08;margin:0 0 26px;text-transform:uppercase;}}
+  .sq-car{{position:relative;}}
+  .sq-tr{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;}}
+  .sq-tr::-webkit-scrollbar{{display:none;}}
+  .sq-s{{flex:0 0 100%;scroll-snap-align:start;margin:0;}}
+  .sq-s img{{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;background:#0a0a0a;}}
+  .sq-s figcaption{{margin:12px 2px 0;font-size:13.5px;line-height:1.7;color:#a79d93;}}
+  .sq-s figcaption strong{{color:#fff;}}
+  .sq-ar{{position:absolute;top:calc(50% - 40px);width:52px;height:52px;border-radius:50%;border:0;background:#000;color:#fff;font-size:20px;cursor:pointer;}}
+  .sq-ar.l{{left:-26px;}} .sq-ar.r{{right:-26px;}}
+  .sq-meta{{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:26px 0 0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);}}
+  .sq-pill{{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#fff;font-weight:600;}}
+  .sq-cr{{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#d8d0c8;}}
+  .sq-b{{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--line-soft);}}
+  .sq-b:first-of-type{{margin-top:clamp(40px,6vw,70px);}}
+  .sq-b h2{{font-size:clamp(20px,2.2vw,26px);margin:0;}}
+  .sq-bt p{{margin:0 0 14px;font-size:16px;line-height:1.8;color:#cfc6bd;}}
+  .sq-bt strong{{color:#fff;}}
+  .sq-res{{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}}
+  .sq-rg{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:26px;}}
+  .sq-rn{{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(24px,2.8vw,34px);white-space:nowrap;font-weight:700;color:var(--ac);line-height:1.1;}}
+  .sq-rl{{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:#cfc6bd;}}
+  .sq-nx{{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);text-decoration:none;color:#fff;}}
+  .sq-nx small{{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px;}}
+  .sq-nx b{{font-size:clamp(18px,2.2vw,26px);}}
+  .sq-nx:hover b{{color:var(--ac);}}
+  @media (max-width:760px){{ .sq-b{{grid-template-columns:1fr;gap:12px;}} .sq-ar{{display:none;}} .sq-cr{{margin-left:0;}} }}
   @media (max-width:700px){{
     .pj-hero-img{{height:44vh;}}
     .pj-head{{margin-top:-60px;}}
@@ -676,44 +749,20 @@ def build(p):
 </div>
 
 <main>
-  <div class="pj-hero">
-    <div class="pj-hero-img">
-      <img src="{p['hero']}" alt="{esc(p['hero_alt'])}" width="1600" height="900"{hero_pos}>
+  <div class="sq">
+    <a class="pj-back" href="{p.get('back','index.html#portfolio')}">← {esc(p.get('back_label','Tất cả dự án'))}</a>
+    <h1>{esc(p['title'])}</h1>
+    <div class="sq-car">
+      <div class="sq-tr" id="sqtr">{slides}</div>
+      <button class="sq-ar l" aria-label="Ảnh trước" onclick="sqgo(-1)">←</button>
+      <button class="sq-ar r" aria-label="Ảnh sau" onclick="sqgo(1)">→</button>
     </div>
-    <div class="pj-head">
-      <a class="pj-back" href="{p.get('back','index.html#portfolio')}">← {esc(p.get('back_label','Tất cả dự án'))}</a>
-      <p class="eyebrow">Dự án · {esc(p['client'])} · {p['year']}</p>
-      <h1 style="max-width:20ch;">{esc(p['title'])}</h1>
-      <p class="lead" style="max-width:720px;">{esc(p['intro'])}</p>
-      <div class="pj-stats">{stats}</div>
-      <dl class="pj-meta">{meta}</dl>
-    </div>
+    <div class="sq-meta"><span>Client:<span class="sq-pill">{esc(p['client'])}</span></span><span>Service:<span class="sq-pill">{esc(service)}</span></span><span>Date:<span class="sq-pill">{p['year']}</span></span>{credit}</div>
+    {blocks}
+    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg">{resh}</div></div>
+    <a class="sq-nx" href="du-an-{nx['slug']}.html"><span><small>Next Project</small><b>{esc(nx['title'])}</b></span><span style="font-size:26px;">→</span></a>
   </div>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">{esc(p['challenge_h'])}</p>
-      <h2>{esc(p.get('chal_title','Ba thứ khó nhất'))}</h2>
-      <div class="grid3" style="margin-top:30px;">{chal}</div>
-    </div>
-  </section>
-
-  <section style="padding-top:0;">
-    <div class="wrap">
-      <p class="eyebrow">Hình ảnh</p>
-      <h2 style="margin-bottom:40px;">{esc(p.get("shots_title","Từng cảnh, và lý do"))}</h2>
-      {shots}
-    </div>
-  </section>
-
-  <section style="background:rgba(255,255,255,.014);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <p class="eyebrow">{esc(p['process_h'])}</p>
-      <h2>{esc(p.get('proc_title','Năm bước'))}</h2>
-      <div style="margin-top:30px;">{steps}</div>
-    </div>
-  </section>
-
+<script>function sqgo(d){{var t=document.getElementById('sqtr');t.scrollBy({{left:d*t.clientWidth,behavior:'smooth'}});}}</script>
   <section>
     <div class="wrap">
       <div class="card" style="text-align:center;padding:clamp(34px,5vw,62px);

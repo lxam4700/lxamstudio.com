@@ -114,6 +114,8 @@ KHU = [
              "card-chivas18-chai.webp", "du-an-chivas-18-chai-xviii.html"),
             ("Chivas Regal 15 · Trưng bày", "Phối cảnh vật phẩm · Event",
              "card-chivas15.webp", "du-an-chivas-15-trung-bay.html"),
+            ("P/S 4D: Chinh phục vùng khó tiếp cận", "Event · Unilever",
+             "https://squaregroup.com.vn/data/P-9_877706.jpg", "du-an-ps-4d-chinh-phuc-vung-kho.html"),
             ("PS Krypton · Launching Stunt", "Phối cảnh 3D · Kích hoạt", None, None),
         ],
     },
@@ -234,8 +236,8 @@ def khu_nav(cur):
 
 
 def item_html(ten, tag, img, href):
-    thumb = ('<div class="pthumb"><img src="assets/%s" alt="%s, dự án 3D của LXAM Studio" '
-             'loading="lazy" width="1600" height="1000"></div>' % (img, ten.replace('"', ''))
+    thumb = ('<div class="pthumb"><img src="%s" alt="%s, dự án 3D của LXAM Studio" '
+             'loading="lazy" width="1600" height="1000"></div>' % (img if img.startswith('http') else 'assets/' + img, ten.replace('"', ''))
              ) if img else '<div class="pthumb pthumb-empty"><span>Ảnh đang chuẩn bị</span></div>'
     inner = ('%s'
              '<div class="pbody"><div><p class="pname">%s</p><p class="ptag">%s</p></div>%s</div>'
