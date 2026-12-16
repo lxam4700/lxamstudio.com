@@ -875,7 +875,7 @@ POSTS = [
         "updated": "2026-12-15",
         "updated_vn": "15/12/2026",
         "read": "14 phút đọc",
-        "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp",
+        "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp?v=2",
         "faq": [
             ('Nghề 3D artist lương bao nhiêu khi mới ra nghề?',
              'Theo ước lượng của chúng tôi từ việc thuê và cộng tác, người mới có portfolio đủ dùng thường nhận khoảng chín tới mười lăm triệu mỗi tháng ở TPHCM, thấp hơn nếu vào bằng vị trí thực tập. Đây là ước lượng, không phải số liệu khảo sát, và nó lệch khá nhiều theo mảng và theo nơi tuyển.'),
