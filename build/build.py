@@ -3576,6 +3576,8 @@ POSTS = [
 
 <hr class="hr">
 
+<p>Nếu bạn nhắm hẳn mảng xe, bài <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a> mô tả riêng lộ trình đó, gồm thời gian thật và phép thử một tuần để biết mình có hợp hay không.</p>
+
 <p>Nếu sau khi đọc bạn đã biết mình thuộc nhóm nào, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>, trong đó ghi rõ lịch nộp bài và cách sửa bài. Còn nếu muốn tự thử trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và làm hết phần bài tập trong đó. Ba tuần sau bạn sẽ tự biết mình cần một khoá học 3D Blender, hay chỉ cần thêm kỷ luật.</p>
 """,
     },
@@ -3762,6 +3764,8 @@ POSTS = [
 <p>Phần tư duy khối, dòng cạnh và tỉ lệ đi theo bạn nguyên vẹn, chỉ phím tắt và tên công cụ phải học lại, thường mất vài tuần làm quen. Chiều ngược lại cũng vậy, mình mô tả kỹ trong bài <a href="blog-chuyen-tu-3ds-max-sang-blender.html">chuyển từ 3ds Max sang Blender</a>.</p>
 
 <hr class="hr">
+
+<p>Với người nhắm mảng xe, phần dựng hình chỉ là chặng đầu và yêu cầu về bề mặt sẽ cao hơn hẳn, chi tiết trong bài <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a>.</p>
 
 <p>Nếu bạn đã xác định được mình đang ở giai đoạn nào trong ba giai đoạn phía trên, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>, trong đó ghi rõ bài nộp từng tuần và cách sửa bài. Còn nếu muốn tự kiểm tra trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và dựng hết phần bài tập trong đó. Làm xong bạn sẽ tự biết mình cần một khoá học modeling 3D, hay chỉ cần ngồi vào bàn đều hơn.</p>
 """,
@@ -4367,6 +4371,8 @@ POSTS = [
 <p>Tuỳ nơi, và đây là chỗ nên hỏi kỹ. Một khoá chỉ dừng ở lưới sẽ để bạn cầm file không ai nhìn ra là đẹp hay xấu. Tối thiểu khoá nên dạy tới mức vật liệu cơ bản, một bộ đèn studio và một bản kết xuất đủ sạch để đưa vào portfolio.</p>
 
 <hr class="hr">
+
+<p>Còn nếu đích cuối của bạn không phải món đồ nhỏ mà là một chiếc xe, nền dựng hình ở đây vẫn là bước bắt buộc, nhưng phần bề mặt sẽ khắt khe hơn nhiều. Khác biệt cụ thể nằm ở bài <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a>.</p>
 
 <p>Nếu bạn đang so vài lớp với nhau, gửi cho chúng tôi mô tả từng lớp: bài tập dựa trên gì, số buổi, số lần chữa bài và đầu ra cuối khoá. Chúng tôi sẽ nói thẳng lớp nào đưa bạn tới một món đăng được nhanh hơn, kể cả khi câu trả lời là chưa nên học ở đâu cả. Muốn xem trước cách một chương trình chia bài theo tuần, mở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>; muốn tự đi trước một đoạn, xem <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a> bảy bước. Còn nếu bạn đã dựng được vài món và chỉ cần gom chúng thành hồ sơ nộp được, đọc bài <a href="blog-kem-1-1-lam-portfolio-3d.html">kèm 1 kèm 1 làm portfolio 3D</a>. Nếu bạn đang ở phía đi thuê chứ không phải phía đi học, bài <a href="blog-studio-3d-chon-the-nao.html">studio 3D là gì và chọn thế nào</a> nói rõ cách đọc portfolio và các câu cần hỏi trước khi chốt.</p>
 """,
@@ -7259,6 +7265,150 @@ POSTS = [
 <p>Việc cụ thể cho tuần này: mở lịch của bạn ra, tìm ba khung hai giờ trống đều đặn và đặt tên cho chúng như một cuộc hẹn thật. Nếu không tìm nổi ba khung, hãy tìm hai và chấp nhận mốc thời gian dài hơn, vì như vậy vẫn tốt hơn một kế hoạch đẹp rồi bỏ. Sau đó, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi tuần bạn phải nộp được gì để bạn so với quỹ thời gian thật của mình, và <a href="cam-nang.html">cẩm nang học Blender</a> là thứ nên đọc trước khi quyết định, vì nó nói thật những việc một người mới làm được và chưa nên nhận.</p>
 
 <p>Còn nếu điều bạn muốn biết là đổi nghề xong thì thu nhập đi về đâu, bài <a href="blog-nghe-3d-artist-luong-bao-nhieu.html">nghề 3D artist lương bao nhiêu</a> có bảng khoảng ước lượng theo từng cấp, theo nơi làm và phần việc nào đang bị ép giá.</p>
+""",
+    },
+
+    {
+        "slug": "khoa-hoc-3d-automotive",
+        "title": "Khoá học 3D automotive: học gì, bao lâu, hợp ai",
+        "desc": "Khoá học 3D automotive khác khoá 3D thường ở đâu, cần bao lâu để ra một TVC ô tô, học phí gồm những gì và cách tự thử xem bạn hợp mảng xe chưa.",
+        "tag": "Định hướng",
+        "date": "2026-12-16",
+        "date_vn": "16/12/2026",
+        "read": "10 phút đọc",
+        "thumb": "assets/mclaren-765lt-goc-thap-hoang-hon.webp",
+        "faq": [
+            ("Khoá học 3D automotive có cần biết vẽ hay biết về cơ khí không?",
+             "Không bắt buộc. Thứ cần là khả năng nhìn ra sai lệch tỉ lệ và kiên nhẫn sửa bề mặt tới khi phản chiếu sạch. Hiểu chút về cấu tạo xe giúp bạn đặt tên và chia nhóm chi tiết gọn hơn, nhưng đó là thứ học trong vài buổi, không phải điều kiện đầu vào."),
+            ("Chưa học 3D bao giờ thì vào thẳng mảng automotive được không?",
+             "Được, nhưng phải đi qua chặng nền trước. Nhảy thẳng vào dựng thân xe khi chưa quen modifier và chưa kiểm soát được lưới là cách nhanh nhất để bỏ cuộc ở tuần thứ ba. Lịch chuẩn thường là ba tháng nền rồi mới tới phần xe."),
+            ("Máy yếu có theo được khoá 3D automotive không?",
+             "Phần dựng hình và bề mặt chạy được trên máy phổ thông. Nút thắt nằm ở khâu render và animation, vì cảnh xe có nhiều phản chiếu nên tốn thời gian hơn cảnh sản phẩm nhỏ. Cách chữa thông dụng là làm bài ở độ phân giải thấp, chỉ render bản cuối qua đêm."),
+            ("Học xong có nhận được job automotive ngay không?",
+             "Hiếm khi ngay. Thị trường xe ở Việt Nam có ít đầu việc hơn mảng sản phẩm, nhưng đơn giá cao hơn và yêu cầu khắt khe hơn. Phần lớn người đi theo hướng này nhận việc sản phẩm hoặc phối cảnh trước, rồi dùng bài xe trong portfolio để chen dần vào nhóm khách lớn."),
+            ("Làm sao biết mình hợp với mảng xe trước khi đóng tiền?",
+             "Lấy một chiếc xe mô hình hoặc một bức ảnh xe, dựng lại đúng một chi tiết thôi, ví dụ cụm đèn trước, trong vòng một tuần. Nếu bạn thấy việc chỉnh đi chỉnh lại đường bo cho mượt là thú vị chứ không phải cực hình, bạn hợp. Nếu thấy chán ngay ngày thứ hai, nên chọn mảng khác."),
+        ],
+        "body": """
+<p class="lead">Khoá học 3D automotive khác khoá 3D phổ thông ở một chỗ duy nhất nhưng rất nặng: bề mặt xe không tha cho bạn bất cứ lỗi nào. Một thân xe là tập hợp những mặt cong lớn, phản chiếu toàn bộ môi trường xung quanh, nên mọi vết lồi lõm, mọi đường bo lệch đều hiện lên ngay khi bật đèn. Vì vậy chương trình học phải đi sâu vào kiểm soát lưới và ánh sáng studio, thay vì dạy rộng nhiều thứ.</p>
+
+<p>Bài này nói rõ một khoá học 3D automotive tử tế gồm những phần nào, mất bao lâu để đi từ số không tới một TVC ô tô, học phí gồm những khoản gì, và cách tự thử xem bạn có hợp với mảng này không trước khi trả tiền. Chúng tôi dạy hệ này nên sẽ nói cả phần bất lợi, vì mảng xe không hợp với số đông.</p>
+
+<h2>Khoá học 3D automotive dạy gì mà khoá 3D thường không dạy</h2>
+
+<p>Nhiều người nghĩ học xe chỉ là dựng một vật thể to hơn bình thường. Thực tế có bốn nhóm kỹ năng gần như chỉ xuất hiện ở mảng này.</p>
+
+<p><strong style="color:#fff;">Một, kiểm soát bề mặt ở mức khắt khe.</strong> Thân xe đòi lưới sạch theo kiểu khác hẳn đồ gia dụng. Bạn phải biết đặt đường cắt ở đâu để nắp capo giữ độ cong liền mạch, biết đọc phản chiếu dải sáng để thấy chỗ gợn sóng mà mắt thường bỏ qua. Đây là phần tốn thời gian nhất, và cũng là phần phân biệt người làm được việc với người chỉ xem hết video.</p>
+
+<p><strong style="color:#fff;">Hai, vật liệu nhiều lớp.</strong> Sơn xe là lớp nền, lớp hạt kim loại và lớp phủ bóng, mỗi lớp phản ứng với ánh sáng một kiểu. Thêm kính, cao su, carbon, crôm, nhựa nhám trên cùng một vật thể, việc giữ cho tất cả trông thuộc về cùng một chiếc xe là một bài riêng.</p>
+
+<p><strong style="color:#fff;">Ba, ánh sáng studio cho vật phản chiếu.</strong> Với sản phẩm nhỏ, ba đèn thường là đủ. Với xe, bạn gần như đang điêu khắc bằng những tấm hắt sáng dài, vì thứ người xem nhìn thấy không phải cái đèn mà là hình phản chiếu của nó trên thân xe.</p>
+
+<p><strong style="color:#fff;">Bốn, chuyển động và góc máy.</strong> Phần lớn đầu ra của mảng xe là phim, không phải ảnh tĩnh. Nghĩa là bạn phải học thêm rig bánh và hệ treo, chuyển động camera theo kiểu điện ảnh, cùng khâu dựng và âm thanh cuối.</p>
+
+<blockquote><p>Mảng sản phẩm dạy bạn làm hình đúng. Mảng xe bắt bạn làm hình không có chỗ nào sai. Hai mục tiêu đó dẫn tới hai cách học khác nhau.</p></blockquote>
+
+<p>Nếu bạn muốn so với hướng dễ vào nghề hơn, hãy đọc bài <a href="blog-khoa-hoc-dung-hinh-san-pham.html">khoá học dựng hình sản phẩm</a> rồi quay lại đây. Nhiều người hợp với mảng sản phẩm hơn mà không biết, chỉ vì xe trông hào nhoáng hơn trên mạng xã hội.</p>
+
+<figure>
+  <img src="assets/mercedes-g63-lap-rap-khung-gam.webp" alt="Các cụm khung gầm và chi tiết cơ khí xe Mercedes G63 đang được lắp ráp trong Blender" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Giai đoạn lắp cụm khung gầm trong dự án Mercedes G63 của LXAM Studio.</strong> Phần lớn thời gian của một bài xe nằm ở đây chứ không nằm ở lúc bấm render, và đây cũng là chỗ người mới cần được sửa bài nhiều nhất.</figcaption>
+</figure>
+
+<h2>Lộ trình thật mất bao lâu</h2>
+
+<p>Con số trung thực nhất chúng tôi có thể đưa, dựa trên các nhóm đã đi qua hệ này, là sáu tới chín tháng cho người bắt đầu từ số không và học đều đặn, với đầu ra là một TVC ô tô hoàn chỉnh. Chia ra hai chặng.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Chặng</th><th>Thời lượng</th><th>Học gì</th><th>Ra được gì</th></tr></thead>
+<tbody>
+<tr><td>Nền, Automotive Beginner</td><td>Khoảng 3 tháng</td><td>Làm quen Blender, modeling cơ bản, dựng đúng tỉ lệ, vật liệu và ánh sáng nhập môn</td><td>Bộ ảnh sản phẩm đầu tiên</td></tr>
+<tr><td>Chuyên sâu, Automotive Masterclass</td><td>Khoảng 6 tháng</td><td>Hard-surface nâng cao, dựng thân xe, vật liệu xe, studio lighting, rig, animation, VFX, render và âm thanh</td><td>Một TVC ô tô hoàn chỉnh</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Hai mốc trên giả định bạn có khoảng sáu tới mười giờ mỗi tuần để ngồi vào bàn. Dưới mức đó, hãy nhân thời gian lên chứ đừng nén nội dung, vì mảng xe không có đường tắt ở khâu bề mặt. Chi tiết từng tháng kèm học phí hiện hành nằm ở trang <a href="lo-trinh-3d-automotive.html">lộ trình hệ 3D Automotive</a>, nên xem bảng đó thay vì tin con số trong bất kỳ bài viết nào, kể cả bài này.</p>
+
+<h3>Vì sao không nên học riêng phần xe</h3>
+<p>Thỉnh thoảng có người hỏi xin học thẳng tháng dựng thân xe cho nhanh. Chúng tôi từ chối, vì buổi đó sẽ hỏng: khi chưa quen cách Blender xử lý lưới và modifier, bạn sẽ dành cả buổi gỡ lỗi thao tác thay vì học cách nhìn bề mặt.</p>
+
+<h2>Học phí gồm những khoản nào</h2>
+
+<p>Khi so giá giữa các nơi dạy mảng xe, hãy quy về ba con số: tổng tiền, số lần bài của bạn được chữa riêng, và số món hoàn chỉnh bạn có khi kết thúc. Một chương trình đắt hơn nhưng sửa bài hằng tuần thường rẻ hơn khi tính theo mỗi lần được chữa.</p>
+
+<p>Ngoài hoá đơn còn vài khoản hay bị quên:</p>
+
+<ul>
+<li>Nâng cấp máy, chủ yếu là GPU và RAM, nếu bạn định đi tới khâu animation. Trước khi mua gì, đọc bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> để biết nên nâng cái nào trước.</li>
+<li>Ổ cứng và sao lưu. Một dự án xe có cache mô phỏng và dãy ảnh render, dung lượng phình nhanh hơn người mới tưởng.</li>
+<li>Thời gian render và thời gian làm bài ở nhà. Không mất tiền trực tiếp nhưng ăn vào tiến độ, và với mảng xe thì luôn lớn hơn số giờ trên lớp đáng kể.</li>
+</ul>
+
+<p>Cách bóc đủ các khoản và so sánh giữa nhiều nơi, chúng tôi viết riêng trong bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>.</p>
+
+<h2>Danh sách kiểm tra trước khi đăng ký</h2>
+
+<p>Dùng được cho bất cứ nơi nào dạy mảng xe, không riêng chúng tôi. Hỏi thẳng, nơi dạy tử tế sẽ trả lời thẳng.</p>
+
+<ul>
+<li>Người chữa bài đã từng làm phim hoặc hình xe cho khách thật chưa, và xem được ở đâu?</li>
+<li>Trong khoá tôi dựng mẫu xe nào, và đó là xe có sẵn tài liệu blueprint hay tôi phải tự tìm?</li>
+<li>Bài của tôi được chữa riêng hay nhận xét chung trước cả lớp?</li>
+<li>Khoá dừng ở ảnh tĩnh hay đi tới phim hoàn chỉnh có âm thanh?</li>
+<li>Phần rig bánh và hệ treo có nằm trong chương trình không?</li>
+<li>Kết thúc khoá tôi có bao nhiêu món đủ đưa vào portfolio?</li>
+<li>Xem được một bài xe đã chữa của học viên cũ kèm phần nhận xét chỗ chưa được không?</li>
+</ul>
+
+<p>Câu cuối lọc mạnh nhất. Trang <a href="hoc-vien.html">bài tập học viên</a> của chúng tôi đăng cả phần lưới và phần nhận xét chỗ chưa đạt, và đó là dạng bằng chứng bạn nên đòi ở bất cứ đâu bạn định học. Một nơi chỉ đưa được hình đẹp của giảng viên mà không có bài học viên là một dấu hỏi.</p>
+
+<h2>Tự thử xem bạn có hợp mảng xe không</h2>
+
+<p>Đây là phần đáng làm nhất trước khi nghĩ tới học phí. Mảng automotive đòi một tính cách cụ thể: chịu được việc làm đi làm lại cùng một đường cong trong nhiều giờ. Có người thấy việc đó là thiền, có người thấy là tra tấn, và không ai biết mình thuộc nhóm nào cho tới lúc thử thật.</p>
+
+<p>Phép thử một tuần, không tốn tiền:</p>
+
+<ul>
+<li>Chọn một cụm chi tiết nhỏ trên một chiếc xe bạn thích, ví dụ cụm đèn trước hoặc một chiếc mâm.</li>
+<li>Tìm ảnh tham chiếu từ ba góc khác nhau.</li>
+<li>Dựng lại đúng cụm đó, không dựng cả xe.</li>
+<li>Bật một dải sáng dài quét qua bề mặt và soi phản chiếu. Sửa cho tới khi phản chiếu không gợn.</li>
+</ul>
+
+<p>Nếu tới ngày thứ năm bạn vẫn còn muốn chỉnh thêm, bạn hợp. Nếu bạn phát chán từ ngày thứ hai, hãy xem lại hướng đi, có thể mảng sản phẩm hoặc phối cảnh sự kiện phù hợp hơn và vào nghề nhanh hơn.</p>
+
+<p>Chưa biết bắt đầu từ đâu để thử, hãy <a href="hoc-thu.html">học thử bài giới thiệu miễn phí</a> trước. Bài đó đủ để bạn biết giao diện và nhịp giảng của chúng tôi có hợp với mình không, trước khi bàn tới bất kỳ khoản nào. Song song, tải <a href="cam-nang.html">cẩm nang học Blender</a> và làm hết phần bài tập trong đó.</p>
+
+<h2>Sau khoá học thì đi đâu</h2>
+
+<p>Nói thẳng về đầu ra. Thị trường automotive ở Việt Nam nhỏ hơn mảng sản phẩm, đầu việc đến theo mùa ra mắt xe và mùa triển lãm, nhưng đơn giá cao hơn. Phần lớn người đi hướng này sống bằng việc sản phẩm hoặc phối cảnh giai đoạn đầu, dùng bài xe như tấm vé tiếp cận khách lớn hơn.</p>
+
+<p>Thứ mở được cửa không phải tờ chứng nhận mà là bộ bài. Một portfolio xe thuyết phục thường cần ba tới năm món, mỗi món cho thấy một năng lực khác nhau: một bài khoe bề mặt và phản chiếu, một bài khoe chi tiết cơ khí, một bài khoe ánh sáng studio, và ít nhất một đoạn phim ngắn. Tiêu chí cụ thể cho từng món nằm ở bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a>.</p>
+
+<p>Muốn thấy mức hoàn thiện mà khách thương mại đòi hỏi, xem <a href="du-an-mercedes-g63-tvc.html">dự án TVC Mercedes G63</a> và nhóm <a href="du-an-automotive.html">dự án automotive</a> của studio. Còn nếu khâu bạn thấy mình yếu nhất là kết xuất chứ không phải dựng hình, bài <a href="blog-khoa-hoc-render.html">khoá học render</a> nói rõ nên học Cycles hay Eevee trước và học bao lâu là đủ.</p>
+
+<h2>Hỏi đáp</h2>
+
+<p class="faq-q">Khoá học 3D automotive có cần biết vẽ hay biết về cơ khí không?</p>
+<p>Không bắt buộc. Thứ cần là khả năng nhìn ra sai lệch tỉ lệ và kiên nhẫn sửa bề mặt tới khi phản chiếu sạch. Hiểu chút về cấu tạo xe giúp bạn đặt tên và chia nhóm chi tiết gọn hơn, nhưng đó là thứ học trong vài buổi, không phải điều kiện đầu vào.</p>
+
+<p class="faq-q">Chưa học 3D bao giờ thì vào thẳng mảng automotive được không?</p>
+<p>Được, nhưng phải đi qua chặng nền trước. Nhảy thẳng vào dựng thân xe khi chưa quen modifier và chưa kiểm soát được lưới là cách nhanh nhất để bỏ cuộc ở tuần thứ ba. Lịch chuẩn thường là ba tháng nền rồi mới tới phần xe, chi tiết trong bài <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a>.</p>
+
+<p class="faq-q">Máy yếu có theo được khoá 3D automotive không?</p>
+<p>Phần dựng hình và bề mặt chạy được trên máy phổ thông. Nút thắt nằm ở khâu render và animation, vì cảnh xe có nhiều phản chiếu nên tốn thời gian hơn cảnh sản phẩm nhỏ. Cách chữa thông dụng là làm bài ở độ phân giải thấp, chỉ render bản cuối qua đêm.</p>
+
+<p class="faq-q">Học xong có nhận được job automotive ngay không?</p>
+<p>Hiếm khi ngay. Thị trường xe ở Việt Nam có ít đầu việc hơn mảng sản phẩm, nhưng đơn giá cao hơn và yêu cầu khắt khe hơn. Phần lớn người đi theo hướng này nhận việc sản phẩm hoặc phối cảnh trước, rồi dùng bài xe trong portfolio để chen dần vào nhóm khách lớn.</p>
+
+<p class="faq-q">Làm sao biết mình hợp với mảng xe trước khi đóng tiền?</p>
+<p>Lấy một chiếc xe mô hình hoặc một bức ảnh xe, dựng lại đúng một chi tiết thôi, ví dụ cụm đèn trước, trong vòng một tuần. Nếu bạn thấy việc chỉnh đi chỉnh lại đường bo cho mượt là thú vị chứ không phải cực hình, bạn hợp. Nếu thấy chán ngay ngày thứ hai, nên chọn mảng khác.</p>
+
+<hr class="hr">
+
+<p>Việc cụ thể cho tuần này: chọn một cụm chi tiết trên chiếc xe bạn thích và dựng lại đúng cụm đó trong bảy ngày. Kết quả bảy ngày ấy nói về sự phù hợp của bạn chính xác hơn mọi lời tư vấn. Sau đó đối chiếu với hai hệ ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a> xem lịch nộp bài có khớp quỹ thời gian thật không. Cứ nhắn mô tả hoàn cảnh của bạn, chúng tôi nói thẳng là nên vào hệ automotive, nên bắt đầu từ mảng sản phẩm, hay chưa nên đóng tiền cho khoá nào cả.</p>
 """,
     },
 ]
