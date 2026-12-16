@@ -56,6 +56,35 @@
   .step-n{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600;
     letter-spacing:2px;color:var(--ac);padding-top:5px;}
   .step h3{margin:0 0 8px;font-size:clamp(16px,1.8vw,21px);}
+  .sq{max-width:1080px;margin:0 auto;padding:clamp(96px,9vw,118px) var(--pad) 0;}
+  .sq h1{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.22;letter-spacing:-.01em;margin:0 0 28px;text-transform:none;max-width:22ch;text-wrap:balance;}
+  main .card h2{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.25;}
+  .sq-car{position:relative;}
+  .sq-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;}
+  .sq-tr::-webkit-scrollbar{display:none;}
+  .sq-s{flex:0 0 100%;scroll-snap-align:start;margin:0;}
+  .sq-s img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;background:#0a0a0a;}
+  .sq-s figcaption{margin:12px 2px 0;font-size:13.5px;line-height:1.7;color:#a79d93;}
+  .sq-s figcaption strong{color:#fff;}
+  .sq-ar{position:absolute;top:calc(50% - 40px);width:52px;height:52px;border-radius:50%;border:0;background:#000;color:#fff;font-size:20px;cursor:pointer;}
+  .sq-ar.l{left:-26px;} .sq-ar.r{right:-26px;}
+  .sq-meta{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:26px 0 0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);}
+  .sq-pill{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.2px;text-transform:none;}
+  .sq-cr{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#d8d0c8;}
+  .sq-b{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--line-soft);}
+  .sq-b:first-of-type{margin-top:clamp(40px,6vw,70px);}
+  .sq-b h2{font-size:clamp(20px,2.2vw,26px);margin:0;}
+  .sq-bt p{margin:0 0 14px;font-size:16px;line-height:1.8;color:#cfc6bd;}
+  .sq-bt strong{color:#fff;}
+  .sq-res{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .sq-rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:26px;}
+  .sq-rn{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(24px,2.8vw,34px);white-space:nowrap;font-weight:700;color:var(--ac);line-height:1.1;}
+  .sq-rl{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:#cfc6bd;}
+  .sq-nx{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);text-decoration:none;color:#fff;}
+  .sq-nx small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px;}
+  .sq-nx b{font-size:clamp(18px,2.2vw,26px);}
+  .sq-nx:hover b{color:var(--ac);}
+  @media (max-width:760px){ .sq-b{grid-template-columns:1fr;gap:12px;} .sq-ar{display:none;} .sq-cr{margin-left:0;} }
   @media (max-width:700px){
     .pj-hero-img{height:44vh;}
     .pj-head{margin-top:-60px;}
@@ -82,44 +111,20 @@
 </div>
 
 <main>
-  <div class="pj-hero">
-    <div class="pj-hero-img">
-      <img src="assets/aston-dbx-goc-cao-key-visual.webp" alt="Aston Martin DBX màu xanh ngọc trong bối cảnh dải sáng, render bằng Blender" width="1600" height="900">
+  <div class="sq">
+    <a class="pj-back" href="du-an-automotive.html">← Khu Automotive</a>
+    <h1>Aston Martin DBX: key visual ánh sáng lụa</h1>
+    <div class="sq-car">
+      <div class="sq-tr" id="sqtr"><figure class="sq-s"><img src="assets/aston-dbx-goc-cao-key-visual.webp" alt="Aston Martin DBX nhìn từ góc cao trong bối cảnh dải sáng xanh ngọc" width="1800" height="1013" loading="eager" decoding="async"><figcaption><strong>Góc cao.</strong> Nhìn chéo từ trên xuống để đọc được cả nóc và đường vai. Dải sáng vòng qua sau xe, chừa khoảng tối phía dưới cho dòng chữ.</figcaption></figure><figure class="sq-s"><img src="assets/aston-dbx-goc-ben-dai-sang.webp" alt="Aston Martin DBX nhìn ngang bên trong bối cảnh dải sáng" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Góc ngang.</strong> Bản nằm ngang cho vị trí banner. Chiếc xe đặt lệch phải, phần trái để trống hẳn, không phải vì thiếu ý tưởng mà vì chỗ đó dành cho chữ.</figcaption></figure><figure class="sq-s"><img src="assets/aston-dbx-den-truoc-va-mam-xe.webp" alt="Cận cảnh đèn trước và mâm xe Aston Martin DBX" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Đèn và mâm.</strong> Vào sát cụm đèn và nan mâm. Ở cỡ này ánh phản chiếu của dải sáng trên sơn mới thực sự đọc được là chất sơn gì.</figcaption></figure><figure class="sq-s"><img src="assets/aston-dbx-logo-canh-tren-capo.webp" alt="Logo cánh Aston Martin trên nắp ca-pô, render 3D" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Logo cánh.</strong> Chi tiết khó nhất của bộ này. Logo Aston Martin là kim loại mỏng trên nền sơn bóng, hai chất liệu phản chiếu khác nhau nằm sát nhau trong vài centimet.</figcaption></figure><figure class="sq-s"><img src="assets/aston-dbx-ban-sach-chua-gan-chu.webp" alt="Bản render Aston Martin DBX chưa gắn chữ và logo" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Bản sạch.</strong> Cùng khung hình, bỏ hết chữ. Bản này để lại vì nó cho thấy phần dựng hình đứng được một mình, không cần lớp đồ hoạ đỡ.</figcaption></figure></div>
+      <button class="sq-ar l" aria-label="Ảnh trước" onclick="sqgo(-1)">←</button>
+      <button class="sq-ar r" aria-label="Ảnh sau" onclick="sqgo(1)">→</button>
     </div>
-    <div class="pj-head">
-      <a class="pj-back" href="du-an-automotive.html">← Khu Automotive</a>
-      <p class="eyebrow">Dự án · Dự án của studio · 2024</p>
-      <h1 style="max-width:20ch;">Aston Martin DBX: key visual ánh sáng lụa</h1>
-      <p class="lead" style="max-width:720px;">Bốn key visual cho Aston Martin DBX, dựng trong một bối cảnh không có thật: những dải sáng cuộn như lụa, cùng tông xanh ngọc với thân xe. Ý tưởng là để bối cảnh và chiếc xe tan vào nhau, thay vì đặt xe lên một cái nền.</p>
-      <div class="pj-stats"><div class="ps"><span class="ps-n">4</span><span class="ps-l">Key visual</span></div><div class="ps"><span class="ps-n">2</span><span class="ps-l">Phiên bản</span></div><div class="ps"><span class="ps-n">2024</span><span class="ps-l">Năm</span></div></div>
-      <dl class="pj-meta"><div class="meta-row"><dt>Thể loại</dt><dd>Key visual ô tô</dd></div><div class="meta-row"><dt>Năm</dt><dd>2024</dd></div><div class="meta-row"><dt>Vai trò</dt><dd>Concept · Modeling · Lighting · Rendering</dd></div><div class="meta-row"><dt>Công cụ</dt><dd>Blender</dd></div><div class="meta-row"><dt>Bàn giao</dt><dd>Bốn bản có chữ, kèm bản sạch</dd></div></dl>
-    </div>
+    <div class="sq-meta"><span>Client:<span class="sq-pill">Dự án của studio</span></span><span>Service:<span class="sq-pill">Automotive</span></span><span>Date:<span class="sq-pill">2024</span></span></div>
+    <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Bốn key visual cho Aston Martin DBX, dựng trong một bối cảnh không có thật: những dải sáng cuộn như lụa, cùng tông xanh ngọc với thân xe. Ý tưởng là để bối cảnh và chiếc xe tan vào nhau, thay vì đặt xe lên một cái nền.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Xe và nền cùng một màu.</strong> Khi bối cảnh cũng xanh ngọc, chiếc xe rất dễ chìm. Phải tách bằng độ sáng và bằng đường viền chứ không tách bằng màu, vì đổi màu là mất luôn ý tưởng.</p><p><strong>Dải sáng phải mềm mà vẫn sạch.</strong> Những khối sáng cuộn này nếu dựng bằng hiệu ứng hậu kỳ sẽ bệt. Dựng thành hình khối thật trong cảnh thì mới có bóng đổ và phản chiếu đúng lên thân xe.</p><p><strong>Chừa chỗ cho chữ ngay từ đầu.</strong> Key visual nào cũng phải gánh dòng tiêu đề và logo. Bố cục chừa sẵn khoảng trống ở đúng vị trí, chứ không dựng đẹp rồi mới tìm chỗ nhét chữ.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Dựng bối cảnh như một vật thể.</strong> Các dải sáng là hình khối thật trong cảnh, có độ dày và có vật liệu phát sáng. Nhờ vậy chúng đổ bóng và in bóng lên thân xe đúng cách.</p><p><strong>Tách chủ thể bằng độ sáng.</strong> Giữ vùng quanh viền xe tối hơn hẳn nền. Đây là cách duy nhất giữ được chiếc xe nổi lên mà không phải đổi màu sơn.</p><p><strong>Bố cục chừa chỗ cho chữ.</strong> Đặt khung chữ giả vào cảnh ngay từ bản nháp, rồi mới chỉnh camera. Chừa chỗ sau khi đã render là lúc nào cũng phải hy sinh một bên bố cục.</p><p><strong>Xuất hai bản.</strong> Một bản có chữ để dùng ngay, một bản sạch để còn thay ngôn ngữ hoặc đổi thông điệp về sau mà không phải render lại.</p></div></div>
+    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">4</span><span class="sq-rl">Key visual</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Phiên bản</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
+    <a class="sq-nx" href="du-an-volvo-s90.html"><span><small>Next Project</small><b>Volvo S90: bộ hình chiến dịch</b></span><span style="font-size:26px;">→</span></a>
   </div>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Bài toán</p>
-      <h2>Ba thứ khó nhất</h2>
-      <div class="grid3" style="margin-top:30px;"><div class="card"><h3>Xe và nền cùng một màu</h3><p style="margin:0;">Khi bối cảnh cũng xanh ngọc, chiếc xe rất dễ chìm. Phải tách bằng độ sáng và bằng đường viền chứ không tách bằng màu, vì đổi màu là mất luôn ý tưởng.</p></div><div class="card"><h3>Dải sáng phải mềm mà vẫn sạch</h3><p style="margin:0;">Những khối sáng cuộn này nếu dựng bằng hiệu ứng hậu kỳ sẽ bệt. Dựng thành hình khối thật trong cảnh thì mới có bóng đổ và phản chiếu đúng lên thân xe.</p></div><div class="card"><h3>Chừa chỗ cho chữ ngay từ đầu</h3><p style="margin:0;">Key visual nào cũng phải gánh dòng tiêu đề và logo. Bố cục chừa sẵn khoảng trống ở đúng vị trí, chứ không dựng đẹp rồi mới tìm chỗ nhét chữ.</p></div></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0;">
-    <div class="wrap">
-      <p class="eyebrow">Hình ảnh</p>
-      <h2 style="margin-bottom:40px;">Bốn khung hình</h2>
-      <figure class="shot"><img src="assets/aston-dbx-goc-cao-key-visual.webp" alt="Aston Martin DBX nhìn từ góc cao trong bối cảnh dải sáng xanh ngọc" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Góc cao.</strong> Nhìn chéo từ trên xuống để đọc được cả nóc và đường vai. Dải sáng vòng qua sau xe, chừa khoảng tối phía dưới cho dòng chữ.</figcaption></figure><figure class="shot"><img src="assets/aston-dbx-goc-ben-dai-sang.webp" alt="Aston Martin DBX nhìn ngang bên trong bối cảnh dải sáng" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Góc ngang.</strong> Bản nằm ngang cho vị trí banner. Chiếc xe đặt lệch phải, phần trái để trống hẳn, không phải vì thiếu ý tưởng mà vì chỗ đó dành cho chữ.</figcaption></figure><figure class="shot"><img src="assets/aston-dbx-den-truoc-va-mam-xe.webp" alt="Cận cảnh đèn trước và mâm xe Aston Martin DBX" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Đèn và mâm.</strong> Vào sát cụm đèn và nan mâm. Ở cỡ này ánh phản chiếu của dải sáng trên sơn mới thực sự đọc được là chất sơn gì.</figcaption></figure><figure class="shot"><img src="assets/aston-dbx-logo-canh-tren-capo.webp" alt="Logo cánh Aston Martin trên nắp ca-pô, render 3D" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Logo cánh.</strong> Chi tiết khó nhất của bộ này. Logo Aston Martin là kim loại mỏng trên nền sơn bóng, hai chất liệu phản chiếu khác nhau nằm sát nhau trong vài centimet.</figcaption></figure><figure class="shot"><img src="assets/aston-dbx-ban-sach-chua-gan-chu.webp" alt="Bản render Aston Martin DBX chưa gắn chữ và logo" width="1800" height="1013" loading="lazy" decoding="async"><figcaption><strong>Bản sạch.</strong> Cùng khung hình, bỏ hết chữ. Bản này để lại vì nó cho thấy phần dựng hình đứng được một mình, không cần lớp đồ hoạ đỡ.</figcaption></figure>
-    </div>
-  </section>
-
-  <section style="background:rgba(255,255,255,.014);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <p class="eyebrow">Cách làm</p>
-      <h2>Bốn bước</h2>
-      <div style="margin-top:30px;"><div class="step"><span class="step-n">01</span><div><h3>Dựng bối cảnh như một vật thể</h3><p style="margin:0;">Các dải sáng là hình khối thật trong cảnh, có độ dày và có vật liệu phát sáng. Nhờ vậy chúng đổ bóng và in bóng lên thân xe đúng cách.</p></div></div><div class="step"><span class="step-n">02</span><div><h3>Tách chủ thể bằng độ sáng</h3><p style="margin:0;">Giữ vùng quanh viền xe tối hơn hẳn nền. Đây là cách duy nhất giữ được chiếc xe nổi lên mà không phải đổi màu sơn.</p></div></div><div class="step"><span class="step-n">03</span><div><h3>Bố cục chừa chỗ cho chữ</h3><p style="margin:0;">Đặt khung chữ giả vào cảnh ngay từ bản nháp, rồi mới chỉnh camera. Chừa chỗ sau khi đã render là lúc nào cũng phải hy sinh một bên bố cục.</p></div></div><div class="step"><span class="step-n">04</span><div><h3>Xuất hai bản</h3><p style="margin:0;">Một bản có chữ để dùng ngay, một bản sạch để còn thay ngôn ngữ hoặc đổi thông điệp về sau mà không phải render lại.</p></div></div></div>
-    </div>
-  </section>
-
+<script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>
   <section>
     <div class="wrap">
       <div class="card" style="text-align:center;padding:clamp(34px,5vw,62px);

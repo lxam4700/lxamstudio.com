@@ -56,6 +56,35 @@
   .step-n{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600;
     letter-spacing:2px;color:var(--ac);padding-top:5px;}
   .step h3{margin:0 0 8px;font-size:clamp(16px,1.8vw,21px);}
+  .sq{max-width:1080px;margin:0 auto;padding:clamp(96px,9vw,118px) var(--pad) 0;}
+  .sq h1{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.22;letter-spacing:-.01em;margin:0 0 28px;text-transform:none;max-width:22ch;text-wrap:balance;}
+  main .card h2{font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.25;}
+  .sq-car{position:relative;}
+  .sq-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;}
+  .sq-tr::-webkit-scrollbar{display:none;}
+  .sq-s{flex:0 0 100%;scroll-snap-align:start;margin:0;}
+  .sq-s img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;background:#0a0a0a;}
+  .sq-s figcaption{margin:12px 2px 0;font-size:13.5px;line-height:1.7;color:#a79d93;}
+  .sq-s figcaption strong{color:#fff;}
+  .sq-ar{position:absolute;top:calc(50% - 40px);width:52px;height:52px;border-radius:50%;border:0;background:#000;color:#fff;font-size:20px;cursor:pointer;}
+  .sq-ar.l{left:-26px;} .sq-ar.r{right:-26px;}
+  .sq-meta{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:26px 0 0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);}
+  .sq-pill{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.2px;text-transform:none;}
+  .sq-cr{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#d8d0c8;}
+  .sq-b{display:grid;grid-template-columns:240px 1fr;gap:30px;padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--line-soft);}
+  .sq-b:first-of-type{margin-top:clamp(40px,6vw,70px);}
+  .sq-b h2{font-size:clamp(20px,2.2vw,26px);margin:0;}
+  .sq-bt p{margin:0 0 14px;font-size:16px;line-height:1.8;color:#cfc6bd;}
+  .sq-bt strong{color:#fff;}
+  .sq-res{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .sq-rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:26px;}
+  .sq-rn{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(24px,2.8vw,34px);white-space:nowrap;font-weight:700;color:var(--ac);line-height:1.1;}
+  .sq-rl{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:#cfc6bd;}
+  .sq-nx{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);text-decoration:none;color:#fff;}
+  .sq-nx small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px;}
+  .sq-nx b{font-size:clamp(18px,2.2vw,26px);}
+  .sq-nx:hover b{color:var(--ac);}
+  @media (max-width:760px){ .sq-b{grid-template-columns:1fr;gap:12px;} .sq-ar{display:none;} .sq-cr{margin-left:0;} }
   @media (max-width:700px){
     .pj-hero-img{height:44vh;}
     .pj-head{margin-top:-60px;}
@@ -82,44 +111,20 @@
 </div>
 
 <main>
-  <div class="pj-hero">
-    <div class="pj-hero-img">
-      <img src="assets/vplas-exploded-view-blender.jpg" alt="Ảnh tách rời linh kiện thiết bị plasma VPLAS dựng bằng Blender" width="1600" height="900">
+  <div class="sq">
+    <a class="pj-back" href="index.html#portfolio">← Tất cả dự án</a>
+    <h1>VPLAS: TVC thiết bị plasma</h1>
+    <div class="sq-car">
+      <div class="sq-tr" id="sqtr"><figure class="sq-s"><img src="assets/vplas-render-san-pham-blender.jpg" alt="Shot sản phẩm chính: thiết bị VPLAS bản bạc trên nền tối" width="1600" height="900" loading="eager" decoding="async"><figcaption><strong>Shot chủ đạo.</strong> Một nguồn sáng chính đặt chếch trên, hai mặt hắt trắng hai bên để giữ chuyển sáng dọc thân máy. Vệt sáng chạy dọc cạnh là thứ nói cho mắt biết đây là kim loại gia công chứ không phải nhựa.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-exploded-view-blender.jpg" alt="Shot tách rời toàn bộ linh kiện bên trong thiết bị VPLAS" width="1600" height="900" loading="lazy" decoding="async"><figcaption><strong>Tách lớp linh kiện.</strong> Cảnh khó nhất về sắp xếp. Hơn ba mươi chi tiết phải bung ra theo đúng thứ tự lắp ráp, đủ thưa để đọc được nhưng vẫn nằm gọn trong khung. Bo mạch và các chi tiết nhỏ dựng riêng từng cái.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-lot-xac.webp" alt="Phân cảnh máy bản đen chuyển thành bản bạc" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Cảnh chuyển màu.</strong> Yêu cầu của khách là “máy lột xác”. Xử lý bằng cách cho lớp vỏ đen tan dần theo một mặt cắt chạy dọc thân, để lộ bản bạc bên dưới. Chuyển động phải chậm vừa đủ để mắt kịp đọc.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-che-do-auto.webp" alt="Cận cảnh logo AUTO phát sáng cùng dải đèn LED 5 mức" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Chế độ AUTO.</strong> Dải LED năm mức và logo AUTO là điểm bán hàng chính. Ánh sáng xanh đến từ chính dải đèn trong cảnh, không phải đèn ngoài, nhờ vậy vệt sáng đổ lên bề mặt kim loại mới đúng hướng.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-tia-plasma-can.webp" alt="Cận cảnh tia plasma phóng ra từ đầu kim của thiết bị" width="1800" height="514" loading="lazy" decoding="async"><figcaption><strong>Tia plasma.</strong> Cao trào của TVC. Tia dựng bằng hệ thống hạt kết hợp phát sáng, chạy thử hàng chục lần mới ra được nhịp giật đúng kiểu phóng điện thật thay vì trông như tia sét hoạt hình.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-cong-sac-chi-tiet.webp" alt="Cận cảnh cổng sạc USB-C và đèn báo trên thân máy" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Chi tiết cổng sạc.</strong> Shot chứng minh chất lượng gia công. Ở cỡ này mọi khe hở đều lộ, nên phần bo cạnh và khoảng cách giữa các chi tiết phải khớp bản vẽ kỹ thuật.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-ban-ve-kich-thuoc-3d.jpg" alt="Bản vẽ kích thước thiết bị VPLAS: 17,4 cm chiều dài, 2,9 cm bề ngang" width="1600" height="900" loading="lazy" decoding="async"><figcaption><strong>Bản vẽ kích thước.</strong> Khách cần một hình thể hiện kích thước thật để đưa vào tài liệu bán hàng. Cùng file dựng, chỉ đổi góc máy và thêm lớp chú thích.</figcaption></figure><figure class="sq-s"><img src="assets/vplas-hai-may.webp" alt="Hai phiên bản thiết bị VPLAS bạc và đen trong cảnh kết" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Cảnh kết.</strong> Hai bản máy hạ xuống như tàu vũ trụ, ý tưởng đến từ chính kịch bản của khách. Tia plasma phát dần khi chạm đất, dẫn vào slogan.</figcaption></figure></div>
+      <button class="sq-ar l" aria-label="Ảnh trước" onclick="sqgo(-1)">←</button>
+      <button class="sq-ar r" aria-label="Ảnh sau" onclick="sqgo(1)">→</button>
     </div>
-    <div class="pj-head">
-      <a class="pj-back" href="index.html#portfolio">← Tất cả dự án</a>
-      <p class="eyebrow">Dự án · VPLAS · 2025</p>
-      <h1 style="max-width:20ch;">VPLAS: TVC thiết bị plasma</h1>
-      <p class="lead" style="max-width:720px;">VPLAS là thiết bị plasma cầm tay do một đơn vị Việt Nam sản xuất. Họ cần một TVC chiếu trên màn LED khổ lớn tại sự kiện ra mắt, cộng một bộ ảnh sản phẩm dùng cho truyền thông sau đó. Toàn bộ hình ảnh dựng 3D, không quay thực tế, vì lúc làm sản phẩm còn chưa lên dây chuyền.</p>
-      <div class="pj-stats"><div class="ps"><span class="ps-n">10</span><span class="ps-l">Phân cảnh</span></div><div class="ps"><span class="ps-n">30+</span><span class="ps-l">Chi tiết dựng riêng</span></div><div class="ps"><span class="ps-n">10,5m</span><span class="ps-l">Bề ngang màn LED</span></div></div>
-      <dl class="pj-meta"><div class="meta-row"><dt>Khách hàng</dt><dd>VPLAS</dd></div><div class="meta-row"><dt>Năm</dt><dd>2025</dd></div><div class="meta-row"><dt>Vai trò</dt><dd>Concept · Modeling · Lighting · Animation · VFX · Hậu kỳ</dd></div><div class="meta-row"><dt>Công cụ</dt><dd>Blender · Premiere Pro</dd></div><div class="meta-row"><dt>Bàn giao</dt><dd>TVC chiếu màn LED 10,5 × 3 m · bộ ảnh sản phẩm</dd></div></dl>
-    </div>
+    <div class="sq-meta"><span>Client:<span class="sq-pill">VPLAS</span></span><span>Service:<span class="sq-pill">3D Visual</span></span><span>Date:<span class="sq-pill">2025</span></span></div>
+    <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>VPLAS là thiết bị plasma cầm tay do một đơn vị Việt Nam sản xuất. Họ cần một TVC chiếu trên màn LED khổ lớn tại sự kiện ra mắt, cộng một bộ ảnh sản phẩm dùng cho truyền thông sau đó. Toàn bộ hình ảnh dựng 3D, không quay thực tế, vì lúc làm sản phẩm còn chưa lên dây chuyền.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Chưa có sản phẩm thật để quay.</strong> Chỉ có file CAD và vài ảnh mẫu thử. Mọi chi tiết bề mặt, khe hở, độ bo cạnh đều phải dựng lại cho đúng với thứ sẽ xuất xưởng. Sai một chi tiết là khách nhận ra ngay.</p><p><strong>Màn LED 10,5 × 3 mét.</strong> Tỉ lệ rất rộng và người xem đứng gần. Bố cục phải đọc được ở khoảng cách ba mét, còn chi tiết bề mặt phải chịu được độ phân giải lớn mà không vỡ.</p><p><strong>Kim loại đánh bóng trên nền tối.</strong> Chất liệu khó nhất để render sạch. Không có gì xung quanh để phản chiếu thì bề mặt sẽ chết màu, còn phản chiếu quá tay thì mất form.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Đọc brief và chốt đường hình.</strong> Khách gửi kịch bản kèm thông điệp từng cảnh. Việc đầu tiên là chốt bố cục và góc máy ở dạng khối xám, trước khi đụng tới chi tiết. Duyệt ở bước này mất một ngày, duyệt sau khi render xong mất một tuần.</p><p><strong>Dựng từ file CAD.</strong> File STEP của khách nhập vào rồi dựng lại phần vỏ cho sạch topology. CAD cho đúng kích thước nhưng lưới không dùng trực tiếp để render được.</p><p><strong>Ánh sáng trước, vật liệu sau.</strong> Toàn bộ cảnh dựng sáng khi vật thể còn là chất xám trung tính. Ánh sáng đúng ở trạng thái xám thì gần như chắc chắn đúng khi có vật liệu.</p><p><strong>Render tách lớp.</strong> Mỗi cảnh xuất riêng sản phẩm, nền, bóng đổ, phản chiếu và lớp phát sáng. Khi khách yêu cầu chỉnh nền tối hơn thì sửa trong vài phút thay vì render lại vài tiếng.</p><p><strong>Dựng phim và hoàn thiện.</strong> Ghép mười phân cảnh, chỉnh màu tổng thể, thêm nhạc và hiệu ứng âm thanh, xuất đúng tỉ lệ màn LED của địa điểm tổ chức.</p></div></div>
+    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">10</span><span class="sq-rl">Phân cảnh</span></div><div class="sq-r"><span class="sq-rn">30+</span><span class="sq-rl">Chi tiết dựng riêng</span></div><div class="sq-r"><span class="sq-rn">10,5m</span><span class="sq-rl">Bề ngang màn LED</span></div></div></div>
+    <a class="sq-nx" href="du-an-jhm-masonry-hanger.html"><span><small>Next Project</small><b>JHM Masonry Hanger: TVC kỹ thuật</b></span><span style="font-size:26px;">→</span></a>
   </div>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Bài toán</p>
-      <h2>Ba thứ khó nhất</h2>
-      <div class="grid3" style="margin-top:30px;"><div class="card"><h3>Chưa có sản phẩm thật để quay</h3><p style="margin:0;">Chỉ có file CAD và vài ảnh mẫu thử. Mọi chi tiết bề mặt, khe hở, độ bo cạnh đều phải dựng lại cho đúng với thứ sẽ xuất xưởng. Sai một chi tiết là khách nhận ra ngay.</p></div><div class="card"><h3>Màn LED 10,5 × 3 mét</h3><p style="margin:0;">Tỉ lệ rất rộng và người xem đứng gần. Bố cục phải đọc được ở khoảng cách ba mét, còn chi tiết bề mặt phải chịu được độ phân giải lớn mà không vỡ.</p></div><div class="card"><h3>Kim loại đánh bóng trên nền tối</h3><p style="margin:0;">Chất liệu khó nhất để render sạch. Không có gì xung quanh để phản chiếu thì bề mặt sẽ chết màu, còn phản chiếu quá tay thì mất form.</p></div></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0;">
-    <div class="wrap">
-      <p class="eyebrow">Hình ảnh</p>
-      <h2 style="margin-bottom:40px;">Từng cảnh, và lý do</h2>
-      <figure class="shot"><img src="assets/vplas-render-san-pham-blender.jpg" alt="Shot sản phẩm chính: thiết bị VPLAS bản bạc trên nền tối" width="1600" height="900" loading="lazy" decoding="async"><figcaption><strong>Shot chủ đạo.</strong> Một nguồn sáng chính đặt chếch trên, hai mặt hắt trắng hai bên để giữ chuyển sáng dọc thân máy. Vệt sáng chạy dọc cạnh là thứ nói cho mắt biết đây là kim loại gia công chứ không phải nhựa.</figcaption></figure><figure class="shot"><img src="assets/vplas-exploded-view-blender.jpg" alt="Shot tách rời toàn bộ linh kiện bên trong thiết bị VPLAS" width="1600" height="900" loading="lazy" decoding="async"><figcaption><strong>Tách lớp linh kiện.</strong> Cảnh khó nhất về sắp xếp. Hơn ba mươi chi tiết phải bung ra theo đúng thứ tự lắp ráp, đủ thưa để đọc được nhưng vẫn nằm gọn trong khung. Bo mạch và các chi tiết nhỏ dựng riêng từng cái.</figcaption></figure><figure class="shot"><img src="assets/vplas-lot-xac.webp" alt="Phân cảnh máy bản đen chuyển thành bản bạc" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Cảnh chuyển màu.</strong> Yêu cầu của khách là “máy lột xác”. Xử lý bằng cách cho lớp vỏ đen tan dần theo một mặt cắt chạy dọc thân, để lộ bản bạc bên dưới. Chuyển động phải chậm vừa đủ để mắt kịp đọc.</figcaption></figure><figure class="shot"><img src="assets/vplas-che-do-auto.webp" alt="Cận cảnh logo AUTO phát sáng cùng dải đèn LED 5 mức" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Chế độ AUTO.</strong> Dải LED năm mức và logo AUTO là điểm bán hàng chính. Ánh sáng xanh đến từ chính dải đèn trong cảnh, không phải đèn ngoài, nhờ vậy vệt sáng đổ lên bề mặt kim loại mới đúng hướng.</figcaption></figure><figure class="shot"><img src="assets/vplas-tia-plasma-can.webp" alt="Cận cảnh tia plasma phóng ra từ đầu kim của thiết bị" width="1800" height="514" loading="lazy" decoding="async"><figcaption><strong>Tia plasma.</strong> Cao trào của TVC. Tia dựng bằng hệ thống hạt kết hợp phát sáng, chạy thử hàng chục lần mới ra được nhịp giật đúng kiểu phóng điện thật thay vì trông như tia sét hoạt hình.</figcaption></figure><figure class="shot"><img src="assets/vplas-cong-sac-chi-tiet.webp" alt="Cận cảnh cổng sạc USB-C và đèn báo trên thân máy" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Chi tiết cổng sạc.</strong> Shot chứng minh chất lượng gia công. Ở cỡ này mọi khe hở đều lộ, nên phần bo cạnh và khoảng cách giữa các chi tiết phải khớp bản vẽ kỹ thuật.</figcaption></figure><figure class="shot"><img src="assets/vplas-ban-ve-kich-thuoc-3d.jpg" alt="Bản vẽ kích thước thiết bị VPLAS: 17,4 cm chiều dài, 2,9 cm bề ngang" width="1600" height="900" loading="lazy" decoding="async"><figcaption><strong>Bản vẽ kích thước.</strong> Khách cần một hình thể hiện kích thước thật để đưa vào tài liệu bán hàng. Cùng file dựng, chỉ đổi góc máy và thêm lớp chú thích.</figcaption></figure><figure class="shot"><img src="assets/vplas-hai-may.webp" alt="Hai phiên bản thiết bị VPLAS bạc và đen trong cảnh kết" width="1800" height="1012" loading="lazy" decoding="async"><figcaption><strong>Cảnh kết.</strong> Hai bản máy hạ xuống như tàu vũ trụ, ý tưởng đến từ chính kịch bản của khách. Tia plasma phát dần khi chạm đất, dẫn vào slogan.</figcaption></figure>
-    </div>
-  </section>
-
-  <section style="background:rgba(255,255,255,.014);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <p class="eyebrow">Cách làm</p>
-      <h2>Năm bước</h2>
-      <div style="margin-top:30px;"><div class="step"><span class="step-n">01</span><div><h3>Đọc brief và chốt đường hình</h3><p style="margin:0;">Khách gửi kịch bản kèm thông điệp từng cảnh. Việc đầu tiên là chốt bố cục và góc máy ở dạng khối xám, trước khi đụng tới chi tiết. Duyệt ở bước này mất một ngày, duyệt sau khi render xong mất một tuần.</p></div></div><div class="step"><span class="step-n">02</span><div><h3>Dựng từ file CAD</h3><p style="margin:0;">File STEP của khách nhập vào rồi dựng lại phần vỏ cho sạch topology. CAD cho đúng kích thước nhưng lưới không dùng trực tiếp để render được.</p></div></div><div class="step"><span class="step-n">03</span><div><h3>Ánh sáng trước, vật liệu sau</h3><p style="margin:0;">Toàn bộ cảnh dựng sáng khi vật thể còn là chất xám trung tính. Ánh sáng đúng ở trạng thái xám thì gần như chắc chắn đúng khi có vật liệu.</p></div></div><div class="step"><span class="step-n">04</span><div><h3>Render tách lớp</h3><p style="margin:0;">Mỗi cảnh xuất riêng sản phẩm, nền, bóng đổ, phản chiếu và lớp phát sáng. Khi khách yêu cầu chỉnh nền tối hơn thì sửa trong vài phút thay vì render lại vài tiếng.</p></div></div><div class="step"><span class="step-n">05</span><div><h3>Dựng phim và hoàn thiện</h3><p style="margin:0;">Ghép mười phân cảnh, chỉnh màu tổng thể, thêm nhạc và hiệu ứng âm thanh, xuất đúng tỉ lệ màn LED của địa điểm tổ chức.</p></div></div></div>
-    </div>
-  </section>
-
+<script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>
   <section>
     <div class="wrap">
       <div class="card" style="text-align:center;padding:clamp(34px,5vw,62px);
