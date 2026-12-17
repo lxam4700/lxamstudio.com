@@ -622,8 +622,52 @@
       </a>
     </div>
 
-    <div class="ak-st"><span>Step 02</span><h3>Chọn thẻ hội viên</h3></div>
-    <p class="mb-sub">Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. Bronze và Silver đi một hệ bạn chọn. Từ Gold trở lên, bạn học tuỳ ý các hệ đào tạo trong hệ sinh thái LXAM Studio, khác nhau ở thời lượng được kèm. Thẻ càng dài càng rẻ tính theo tháng.</p>
+    <style>
+.fx-h{margin:clamp(70px,9vw,120px) 0 10px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,72px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#fff;}
+.fx-h em{font-style:normal;color:var(--ac,#ff7a1a);}
+.fx-s{color:#9a9087;font-size:15px;margin:0 0 40px;}
+.fx-g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;perspective:1600px;}
+.fx{display:block;text-decoration:none;color:#fff;aspect-ratio:5/7.4;}
+.fx-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(180deg) translateY(30px) scale(.92);opacity:0;transition:transform 1s cubic-bezier(.2,1.25,.3,1),opacity .4s ease;transition-delay:calc(var(--i)*.38s);}
+.fx-g.open .fx-in{transform:none;opacity:1;}
+.fx-bk,.fx-fr{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
+.fx-bk{transform:rotateY(180deg);background:radial-gradient(circle at 50% 40%,#2a1a0e,#0b0907 70%);border:1px solid rgba(255,140,40,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.fx-bk b{font-family:'Unbounded',sans-serif;font-size:22px;letter-spacing:8px;}
+.fx-bk i{font-style:normal;font-size:9px;letter-spacing:6px;color:#9a9087;}
+.fx-fr{background:linear-gradient(160deg,var(--c1),var(--c2));color:var(--ink);padding:20px 18px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);}
+.fx-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:soft-light;pointer-events:none;}
+.fx-fr::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none;}
+.fx-g.open .fx-fr::after{animation:fxShine 1.1s ease-out both;animation-delay:calc(var(--i)*.38s + .55s);}
+@keyframes fxShine{to{transform:translateX(120%);}}
+.fx-top,.fx-nm,.fx-bt,.fx-rib{position:relative;z-index:1;}
+.fx-top b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:44px;line-height:1;}
+.fx-top i{display:block;font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-top:4px;}
+.fx-nm{margin-top:auto;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(15px,1.45vw,21px);letter-spacing:2px;}
+.fx-bt{display:block;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);margin-top:12px;padding-top:12px;}
+.fx-pr{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:30px;line-height:1;}
+.fx-pm{display:block;font-size:11.5px;opacity:.7;margin-top:4px;}
+.fx-one{display:block;font-size:13px;line-height:1.45;margin-top:10px;font-weight:600;min-height:2.9em;}
+.fx-go{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--c1);}
+.fx-rib{position:absolute;top:16px;right:14px;font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--c1);}
+.fx:hover .fx-in{transform:translateY(-6px) rotateX(4deg);}
+.fx-bronze{--c1:#e9b48a;--c2:#7a4526;--ink:#2a1508;}
+.fx-silver{--c1:#f1f3f6;--c2:#8d949d;--ink:#1c1f23;}
+.fx-gold{--c1:#ffe39a;--c2:#b07d22;--ink:#2a1c04;}
+.fx-diamond{--c1:#dfe6ff;--c2:#6b70b8;--ink:#14163a;}
+.fx-centurion{--c1:#2b2219;--c2:#070605;--ink:#e8c67f;}
+.fx-centurion .fx-fr{color:#e8c67f;border:1px solid rgba(232,198,127,.55);}
+.fx-centurion .fx-go,.fx-centurion .fx-rib{background:#e8c67f;color:#140e06;}
+.fx-g.open .fx-centurion .fx-fr{animation:fxBurst 1.6s ease-out both;animation-delay:calc(4*.38s + .6s);}
+@keyframes fxBurst{0%{box-shadow:0 0 0 rgba(232,198,127,0);}35%{box-shadow:0 0 70px 10px rgba(232,198,127,.55);}100%{box-shadow:0 20px 50px rgba(0,0,0,.45);}}
+.fx-more{margin-top:34px;}
+.fx-more>summary{cursor:pointer;list-style:none;display:inline-block;font-size:14px;color:#cfc6bd;border-bottom:1px solid #5a514a;padding-bottom:3px;}
+.fx-more>summary::-webkit-details-marker{display:none;}
+.fx-more[open]>summary{margin-bottom:30px;}
+.ak-ul,.ak-tr{display:none !important;}
+#kh .faq h3,#kh .lm h3{font-family:'Google Sans','Be Vietnam Pro',sans-serif;text-transform:none;letter-spacing:-.01em;}
+@media (max-width:1100px){.fx-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,62vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 20px;scrollbar-width:none;}.fx{scroll-snap-align:center;}.fx-g::-webkit-scrollbar{display:none;}}
+@media (prefers-reduced-motion:reduce){.fx-in{transition:none;transform:none;opacity:1;}.fx-g.open .fx-fr::after,.fx-g.open .fx-centurion .fx-fr{animation:none;}}
+</style><h2 class="fx-h">Membership<br><em>Cards</em></h2><p class="fx-s">Thẻ nào cũng kèm riêng 1 kèm 1, sửa thẳng trên file của bạn.</p><div class="fx-g" id="fxg"><a class="fx fx-bronze" href="lo-trinh.html?the=bronze#dangky" style="--i:0" aria-label="Giữ chỗ thẻ Bronze"><span class="fx-in"><span class="fx-bk"><b>LXAM</b><i>ACADEMY</i></span><span class="fx-fr"><img src="assets/art-bronze.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="fx-top"><b>1</b><i>tháng</i></span><span class="fx-nm">BRONZE</span><span class="fx-bt"><span class="fx-pr">5tr</span><span class="fx-pm">5tr mỗi tháng</span><span class="fx-one">Làm quen Blender, kèm 1:1</span><span class="fx-go">Giữ chỗ →</span></span></span></span></a><a class="fx fx-silver" href="lo-trinh.html?the=silver#dangky" style="--i:1" aria-label="Giữ chỗ thẻ Silver"><span class="fx-in"><span class="fx-bk"><b>LXAM</b><i>ACADEMY</i></span><span class="fx-fr"><img src="assets/art-silver.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="fx-top"><b>2</b><i>tháng</i></span><span class="fx-nm">SILVER</span><span class="fx-bt"><span class="fx-pr">9tr</span><span class="fx-pm">4,5tr mỗi tháng</span><span class="fx-one">Trọn bài giảng một hệ</span><span class="fx-go">Giữ chỗ →</span></span></span></span></a><a class="fx fx-gold" href="lo-trinh.html?the=gold#dangky" style="--i:2" aria-label="Giữ chỗ thẻ Gold"><span class="fx-in"><span class="fx-bk"><b>LXAM</b><i>ACADEMY</i></span><span class="fx-fr"><img src="assets/art-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="fx-rib">Phổ biến nhất</span><span class="fx-top"><b>4</b><i>tháng</i></span><span class="fx-nm">GOLD</span><span class="fx-bt"><span class="fx-pr">16tr</span><span class="fx-pm">4tr mỗi tháng</span><span class="fx-one">Học tuỳ ý mọi hệ</span><span class="fx-go">Giữ chỗ →</span></span></span></span></a><a class="fx fx-diamond" href="lo-trinh.html?the=diamond#dangky" style="--i:3" aria-label="Giữ chỗ thẻ Diamond"><span class="fx-in"><span class="fx-bk"><b>LXAM</b><i>ACADEMY</i></span><span class="fx-fr"><img src="assets/art-diamond.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="fx-top"><b>6</b><i>tháng</i></span><span class="fx-nm">DIAMOND</span><span class="fx-bt"><span class="fx-pr">20tr</span><span class="fx-pm">3,3tr mỗi tháng</span><span class="fx-one">Đi tới Master</span><span class="fx-go">Giữ chỗ →</span></span></span></span></a><a class="fx fx-centurion" href="lo-trinh.html?the=centurion#dangky" style="--i:4" aria-label="Giữ chỗ thẻ Centurion"><span class="fx-in"><span class="fx-bk"><b>LXAM</b><i>ACADEMY</i></span><span class="fx-fr"><img src="assets/art-centurion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="fx-rib">Thẻ cao nhất</span><span class="fx-top"><b>∞</b><i>trọn đời</i></span><span class="fx-nm">CENTURION</span><span class="fx-bt"><span class="fx-pr">30tr</span><span class="fx-pm">đóng một lần</span><span class="fx-one">Mở khoá vĩnh viễn mọi hệ</span><span class="fx-go">Giữ chỗ →</span></span></span></span></a></div><script>(function(){var g=document.getElementById('fxg');if(!g)return;if(!('IntersectionObserver' in window)){g.classList.add('open');return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('open');o.disconnect();}},{threshold:.25});o.observe(g);})();</script><details class="fx-more"><summary>Xem đầy đủ quyền lợi từng thẻ</summary><p class="mb-sub">Thẻ nào cũng là kèm riêng 1 kèm 1, sửa trực tiếp trên file của bạn. Bronze và Silver đi một hệ bạn chọn. Từ Gold trở lên, bạn học tuỳ ý các hệ đào tạo trong hệ sinh thái LXAM Studio, khác nhau ở thời lượng được kèm. Thẻ càng dài càng rẻ tính theo tháng.</p>
 
     <div class="mb-g">
 
@@ -746,7 +790,7 @@
       <li class="mb-h2">Bảo hành kiến thức trọn đời, takecare và bảo lưu chỉ có ở Diamond và Centurion</li>
     </ul>
 
-    <div class="ak-cta">
+    </details><div class="ak-cta">
       <ul class="ak-tr">
         <li>Chưa rõ nên lấy thẻ nào, để chúng tôi tư vấn trước</li>
         <li>Không chốt qua tin nhắn, gọi điện rồi hãy quyết</li>
@@ -769,10 +813,11 @@
       </div>
       <a class="lnk" href="cam-nang.html">Nhận cẩm nang →</a>
     </div>
-    <p style="margin:22px 0 0;font-size:14px;color:var(--muted);">Học xong làm nghề gì? Xem <a class="lnk" href="nghe-nghiep.html">Cơ hội nghề nghiệp</a>.</p>
+    <details class="fx-more"><summary>Đọc thêm trước khi chọn khoá</summary><p style="margin:22px 0 0;font-size:14px;color:var(--muted);">Học xong làm nghề gì? Xem <a class="lnk" href="nghe-nghiep.html">Cơ hội nghề nghiệp</a>.</p>
     <p style="margin:10px 0 0;font-size:14px;color:var(--muted);">Trước khi đóng học phí, đọc <a class="lnk" href="dieu-khoan.html">điều khoản học phí, bảo lưu và bảo hành</a>: bảo hành kiến thức trọn đời và takecare trọn đời, quy định bảo lưu, và mốc xoá ưu đãi khi ngừng đóng phí.</p>
     <p style="margin:10px 0 0;font-size:14px;color:var(--muted);">Đang so nhiều nơi? Bắt đầu từ trang tổng hợp <a class="lnk" href="blog-chon-khoa-hoc-3d-blender.html">chọn khoá học 3D Blender</a>, trong đó có bốn trục so sánh và bản đồ tám bài. Sau đó đọc <a class="lnk" href="blog-khoa-hoc-3d-blender.html">khoá học 3D Blender</a> gồm những gì, rồi đọc sâu về <a class="lnk" href="blog-khoa-hoc-blender-3d-o-viet-nam.html">khoá học Blender 3D ở Việt Nam</a>, <a class="lnk" href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a> <a class="lnk" href="blog-khoa-hoc-render.html">khoá học render</a> và <a class="lnk" href="blog-hoc-blender-kem-1-1.html">học kèm 1 kèm 1 Blender</a>. Ở Sài Gòn thì so thêm giữa lớp trực tiếp và lớp từ xa trong bài <a class="lnk" href="blog-khoa-hoc-3d-tai-tphcm.html">khoá học 3D tại TPHCM</a>, hoặc xem cách theo một <a class="lnk" href="blog-khoa-hoc-3d-online.html">khoá học 3D online</a> tới cùng. Nhắm hẳn mảng xe thì đọc <a class="lnk" href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a>, trong đó có bảng hai chặng và phép thử một tuần trước khi đăng ký. Đang đi làm toàn thời gian thì đọc <a class="lnk" href="blog-khoa-hoc-3d-blender-cho-nguoi-di-lam.html">khoá học 3D Blender cho người đi làm</a>, trong đó có bảng quy đổi số giờ mỗi tuần ra tiến độ và danh sách chín câu nên hỏi trước khi đóng tiền. Trước khi chuyển khoản ở bất cứ đâu, xem cách tính trong bài <a class="lnk" href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a>. Còn đang cân nhắc có nên trả tiền học hay không, đọc <a class="lnk" href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học kèm</a>. Đã chốt là cần người kèm thì bắt đầu ở trang tổng hợp <a class="lnk" href="blog-hoc-kem-3d-blender.html">học kèm 3D Blender</a>, trong đó có năm tiêu chí chọn người kèm và bản đồ sáu bài, rồi đọc <a class="lnk" href="blog-hoc-kem-3d.html">học kèm 3D</a> để so năm hình thức kèm, có bảng so sánh và danh sách kiểm tra trước khi đóng tiền buổi đầu. Muốn biết mình mất bao lâu mới ra nghề, bài <a class="lnk" href="blog-hoc-blender-3d-bao-lau.html">học Blender 3D bao lâu</a> chia mốc thời gian theo số giờ học mỗi tuần. Ai học xong muốn tự nhận job thay vì xin vào studio thì xem tiếp bài <a class="lnk" href="blog-hoc-blender-de-lam-freelancer.html">học Blender để làm freelancer</a>, trong đó có danh sách thứ cần chuẩn bị trước khi báo giá buổi đầu.</p>
-  </div>
+  </details>
+</div>
 </section>
 <section id="chung-nhan">
   <div class="wrap">
