@@ -621,80 +621,156 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* ---- Thanh tim kiem: bam kinh lup, thanh dai ra, go la goi y, Enter la di ---- */
+/* ---- Thanh tim kiem liquid glass: nut kinh lup gian ra thanh thanh tim, xep hang kieu BM25 ---- */
 (function () {
   if (window.__lxs) return; window.__lxs = 1;
-  var SPR = 'linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1)';
-  var GL = 'background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 50px rgba(0,0,0,.5);';
-  var CSS = '.lxs{position:relative;display:flex;align-items:center;margin-right:10px;--spr:cubic-bezier(.34,1.56,.64,1);}' +
-    '@supports (transition-timing-function:linear(0,1)){.lxs{--spr:' + SPR + ';}}' +
-    '.lxs-b{position:relative;z-index:2;width:40px;height:40px;border-radius:999px;color:#fff;display:grid;place-items:center;cursor:pointer;' + GL + 'transition:transform .6s var(--spr),background .3s;}' +
-    '.lxs-b:hover{transform:scale(1.08);}.lxs-b:active{transform:scale(.86);transition-duration:.12s;}' +
-    '.lxs-b svg{width:18px;height:18px;transition:transform .6s var(--spr);}.lxs.on .lxs-b svg{transform:rotate(90deg);}' +
-    '.lxs-f{position:absolute;right:0;top:50%;height:44px;width:44px;transform:translateY(-50%) scale(.6);border-radius:999px;' + GL + 'background-color:rgba(14,11,9,.66);opacity:0;pointer-events:none;overflow:hidden;transition:width .9s var(--spr),transform .9s var(--spr),opacity .25s;}' +
-    '.lxs-f::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.28),transparent 45%),linear-gradient(90deg,transparent 55%,rgba(255,122,26,.18));pointer-events:none;}' +
-    '.lxs.on .lxs-f{width:min(440px,calc(100vw - 150px));transform:translateY(-50%) scale(1);opacity:1;pointer-events:auto;}' +
-    '.lxs-i{position:relative;width:100%;height:100%;border:0;outline:0;background:transparent;color:#fff;font:500 14.5px "Google Sans","Be Vietnam Pro",system-ui,sans-serif;padding:0 52px 0 20px;opacity:0;transform:translateX(16px);transition:opacity .3s .25s,transform .7s .2s var(--spr);}' +
-    '.lxs.on .lxs-i{opacity:1;transform:none;}' +
-    '.lxs-i::placeholder{color:#b3aaa1;}.lxs-i::-webkit-search-cancel-button{display:none;}' +
-    '.lxs-r{position:absolute;right:0;top:calc(100% + 14px);width:min(440px,calc(100vw - 32px));list-style:none;margin:0;padding:8px;border-radius:22px;' + GL + 'background-color:rgba(14,11,9,.84);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.92);transform-origin:top right;transition:transform .7s var(--spr),opacity .2s,visibility 0s .2s;}' +
-    '.lxs.on .lxs-r.has{opacity:1;visibility:visible;transform:none;transition:transform .7s var(--spr),opacity .25s;}' +
-    '.lxs-r li{opacity:0;transform:translateY(10px) scale(.97);animation:lxsIn .6s var(--spr) forwards;}' +
-    '@keyframes lxsIn{to{opacity:1;transform:none;}}' +
-    '.lxs-r a{display:block;padding:10px 12px;border-radius:14px;color:#fff;text-decoration:none;font:600 14px/1.35 "Google Sans","Be Vietnam Pro",system-ui,sans-serif;transition:background .25s,transform .4s var(--spr);}' +
-    '.lxs-r a small{display:block;margin-top:3px;font-weight:400;font-size:12px;color:#a59b92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
-    '.lxs-r a.sel,.lxs-r a:hover{background:rgba(255,122,26,.18);transform:translateX(4px);}' +
-    '.lxs-r .nil{padding:12px;color:#a59b92;font:13px "Google Sans",system-ui,sans-serif;}' +
-    '@media (max-width:760px){.lxs{position:static;margin-right:6px;}.lxs-f{position:fixed;left:12px;right:12px;top:76px;width:auto;transform:scaleX(.12) scaleY(.7);transform-origin:right center;}.lxs.on .lxs-f{width:auto;transform:none;}.lxs-r{position:fixed;left:12px;right:12px;top:130px;width:auto;}}' +
-    '@media (prefers-reduced-motion:reduce){.lxs-f,.lxs-i,.lxs-r,.lxs-r li,.lxs-b,.lxs-b svg{transition:none;animation:none;}.lxs-r li{opacity:1;transform:none;}}';
+  var IP = {
+    course:'M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5',
+    path:'M6 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0z M22 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0z M6 18c6 0 2-12 12-12',
+    play:'M3 5h18v12H3z M10 8.5l4.5 2.5-4.5 2.5z M8 21h8',
+    book:'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z M5 19.5A1.5 1.5 0 0 0 6.5 21H19 M9 7h6',
+    image:'M3 4h18v16H3z M3 16l5-5 5 5 3-3 5 5 M15.5 8.5h.01',
+    star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+    pen:'M4 20h4L19 9l-4-4L4 16z M13 7l4 4',
+    user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6',
+    bag:'M3 7h18v13H3z M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7 M3 12h18',
+    chat:'M4 5h16v11H9l-5 4z M8.5 10.5h.01 M12 10.5h.01 M15.5 10.5h.01'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (IP[n] || IP.course) + '"/></svg>'; }
   var ICS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
-  var ICX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
-  function go(u) { location.href = u; }
+  var ICX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  var ICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var GL = 'background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 22px rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.5);';
+  var CSS = '.lxs{--spr:cubic-bezier(.34,1.56,.64,1);position:relative;width:44px;height:44px;margin-right:10px;flex:0 0 auto;}' +
+    '@supports (transition-timing-function:linear(0,1)){.lxs{--spr:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);}}' +
+    '.lxs-bar{position:absolute;right:0;top:0;height:44px;width:44px;border-radius:999px;display:flex;align-items:center;overflow:hidden;cursor:pointer;z-index:3;' + GL + 'background-color:rgba(26,19,14,.8);transform-origin:right center;transition:width .95s var(--spr),transform .45s var(--spr);}' +
+    '.lxs-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(90% 120% at 18% -10%,rgba(255,255,255,.26),transparent 50%);pointer-events:none;}' +
+    '.lxs-bar:active{transform:scale(.9);}' +
+    '.lxs.on .lxs-bar{width:min(440px,calc(100vw - 170px));cursor:text;}' +
+    '.lxs-ic{flex:0 0 44px;height:44px;display:grid;place-items:center;color:#fff;transition:transform .8s var(--spr);}.lxs-ic svg{width:19px;height:19px;}' +
+    '.lxs.on .lxs-ic{transform:rotate(-12deg) scale(1.05);}' +
+    '.lxs-i{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:500 14.5px "Google Sans","Be Vietnam Pro",system-ui,sans-serif;padding:0 6px 0 0;opacity:0;transform:translateX(18px);transition:opacity .25s .2s,transform .8s .15s var(--spr);}' +
+    '.lxs .lxs-i,.lxs .lxs-i:focus,.lxs .lxs-i:focus-visible{outline:none !important;box-shadow:none !important;border:0 !important;background:transparent !important;border-radius:0 !important;-webkit-appearance:none;appearance:none;}.lxs-bar:focus-visible{outline:2px solid rgba(255,122,26,.6);outline-offset:2px;}.lxs-i::placeholder{color:#c9bfb5;}.lxs-i::-webkit-search-cancel-button{display:none;}' +
+    '.lxs.on .lxs-i{opacity:1;transform:none;}' +
+    '.lxs-x{flex:0 0 30px;height:30px;margin-right:7px;border-radius:999px;border:0;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;opacity:0;transform:scale(.4);transition:opacity .2s,transform .7s .25s var(--spr);}.lxs-x svg{width:15px;height:15px;}' +
+    '.lxs.on .lxs-x{opacity:1;transform:none;}' +
+    '.lxs-pn{position:absolute;right:0;top:56px;width:min(440px,calc(100vw - 32px));border-radius:24px;padding:10px;z-index:3;' + GL + 'background-color:rgba(20,15,11,.92);opacity:0;visibility:hidden;transform:translateY(-14px) scale(.9);transform-origin:top right;transition:transform .8s var(--spr),opacity .2s,visibility 0s .2s;}' +
+    '.lxs.on .lxs-pn{opacity:1;visibility:visible;transform:none;transition:transform .8s .08s var(--spr),opacity .25s .08s;}' +
+    '.lxs-gh{font:500 11px "Google Sans",system-ui,sans-serif;letter-spacing:.14em;color:#a59b92;padding:6px 10px 8px;}' +
+    '.lxs-r{list-style:none;margin:0;padding:0;max-height:min(60vh,430px);overflow:auto;scrollbar-width:none;}' +
+    '.lxs-rw{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;color:#fff;text-decoration:none;opacity:0;transform:translateY(10px);animation:lxsUp .7s var(--spr) forwards;transition:background .25s;}' +
+    '@keyframes lxsUp{to{opacity:1;transform:none;}}' +
+    '.lxs-rw:hover,.lxs-rw.sel{background:rgba(255,122,26,.16);}' +
+    '.lxs-t{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#ffb37a;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.22);}.lxs-t svg{width:17px;height:17px;}' +
+    '.lxs-tx{flex:1;min-width:0;font-family:"Google Sans","Be Vietnam Pro",system-ui,sans-serif;}' +
+    '.lxs-tx b{display:block;font-weight:600;font-size:14px;line-height:1.35;}' +
+    '.lxs-tx b mark{background:none;color:#ffb37a;}' +
+    '.lxs-tx small{display:block;font-size:12px;color:#a59b92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+    '.lxs-ar{color:#ffb37a;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s var(--spr);}.lxs-ar svg{width:16px;height:16px;}' +
+    '.lxs-rw:hover .lxs-ar,.lxs-rw.sel .lxs-ar{opacity:1;transform:none;}' +
+    '.lxs-ft{display:flex;justify-content:space-between;padding:10px 10px 4px;margin-top:6px;border-top:1px solid rgba(255,255,255,.07);font:11px "Google Sans",system-ui,sans-serif;color:#8d837a;}' +
+    '.lxs-ft i{font-style:normal;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08);color:#d8cfc6;margin:0 3px;}' +
+    '@media (max-width:760px){.lxs{position:static;margin-right:6px;}.lxs-bar{top:auto;right:auto;position:relative;}.lxs.on .lxs-bar{position:fixed;left:12px;right:12px;top:72px;width:auto;}.lxs-pn{position:fixed;left:12px;right:12px;top:126px;width:auto;}.lxs-ft{display:none;}}' +
+    '@media (prefers-reduced-motion:reduce){.lxs-bar,.lxs-ic,.lxs-i,.lxs-x,.lxs-pn,.lxs-rw,.lxs-ar{transition:none;animation:none;}.lxs-rw{opacity:1;transform:none;}}';
+
+  /* --- xep hang: chuan hoa khong dau, BM25 nhieu truong, khop tien to, sai 1 ky tu, uu tien cum tu --- */
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  var SYN = { gia: 'hoc phi', tien: 'hoc phi', price: 'hoc phi', bang: 'chung nhan', chungchi: 'chung nhan', may: 'cau hinh', pc: 'cau hinh', laptop: 'cau hinh', ma: 'vao hoc', code: 'vao hoc', login: 'vao hoc', xe: 'automotive oto', oto: 'automotive', ai: 'a i', render: 'render lighting', freelance: 'freelancer' };
+  var F = [['t', 3.2], ['k', 2.4], ['h', 1.3], ['d', 1]], docs = [], df = {}, N = 0, avg = {};
+  function ed1(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  }
+  function prep(d) {
+    N = d.length; docs = d.map(function (o) {
+      var x = { o: o, f: {}, all: '' };
+      F.forEach(function (p) { var w = norm(o[p[0]]).split(' ').filter(Boolean); x.f[p[0]] = w; avg[p[0]] = (avg[p[0]] || 0) + w.length / N; });
+      x.all = norm(o.t + ' ' + (o.k || '') + ' ' + (o.h || '') + ' ' + (o.d || ''));
+      var seen = {}; x.all.split(' ').forEach(function (w) { if (w && !seen[w]) { seen[w] = 1; df[w] = (df[w] || 0) + 1; } });
+      x.nt = norm(o.t); return x;
+    });
+  }
+  function tf(words, q) {
+    var s = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w === q) s += 1; else if (w.indexOf(q) === 0) s += q.length > 2 ? 0.75 : 0.15; else if (q.length >= 4 && ed1(w, q)) s += 0.45;
+    }
+    return s;
+  }
+  function rank(raw) {
+    var qs = norm(raw); if (!qs) return docs.filter(function (x) { return x.o.p; }).map(function (x) { return x.o; }).slice(0, 6);
+    var terms = qs.split(' ');
+    terms.slice().forEach(function (t) { if (SYN[t]) SYN[t].split(' ').forEach(function (s) { if (terms.indexOf(s) < 0) terms.push(s + '~'); }); });
+    function score(x, need) {
+      var total = 0, hits = 0;
+      for (var a = 0; a < terms.length; a++) {
+        var t = terms[a], soft = t.slice(-1) === '~'; if (soft) t = t.slice(0, -1);
+        var idf = Math.log(1 + (N - (df[t] || 0.5) + 0.5) / ((df[t] || 0.5) + 0.5)), st = 0;
+        F.forEach(function (p) { var w = x.f[p[0]], f = tf(w, t); if (f) st += p[1] * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * w.length / (avg[p[0]] || 1))); });
+        if (st) { total += st * Math.max(idf, 0.3) * (soft ? 0.5 : 1); if (!soft) hits++; }
+      }
+      if (need && hits < qs.split(' ').length) return 0;
+      if (x.nt.indexOf(qs) >= 0) total += 6; else if (x.all.indexOf(qs) >= 0) total += 2.5;
+      if (x.o.p) total += 6;
+      return total;
+    }
+    var out = docs.map(function (x) { return [score(x, true), x.o]; }).filter(function (r) { return r[0] > 0; });
+    if (!out.length) out = docs.map(function (x) { return [score(x, false), x.o]; }).filter(function (r) { return r[0] > 0; });
+    return out.sort(function (a, b) { return b[0] - a[0]; }).slice(0, 7).map(function (r) { return r[1]; });
+  }
+  function esc(s) { return (s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mark(t, raw) {
+    var ws = norm(raw).split(' ').filter(function (w) { return w.length > 1; }); if (!ws.length) return esc(t);
+    var nt = t.toLowerCase().normalize('NFD'), map = [], plain = '';
+    for (var i = 0; i < nt.length; i++) { var c = nt[i]; if (/[\u0300-\u036f]/.test(c)) continue; plain += c === 'đ' ? 'd' : c; map.push(i); }
+    var on = new Array(t.length).fill(0);
+    ws.forEach(function (w) { var re = new RegExp('(^|[^a-z0-9])(' + w.replace(/[^a-z0-9]/g, '') + ')', 'g'), m; while ((m = re.exec(plain))) { var s0 = m.index + m[1].length; for (var j = s0; j < s0 + m[2].length; j++) on[j] = 1; } });
+    var r = '', o = false, src = t.normalize('NFD'), k = 0, pi = 0;
+    for (var q = 0; q < src.length; q++) { var ch = src[q]; if (!/[\u0300-\u036f]/.test(ch)) { var want = !!on[pi++]; if (want !== o) { r += want ? '<mark>' : '</mark>'; o = want; } } r += esc(ch); }
+    return (o ? r + '</mark>' : r).normalize('NFC');
+  }
+
   function init() {
     var acts = document.querySelector('.lxnav .lxnav-actions');
     if (!acts || acts.querySelector('.lxs')) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var w = document.createElement('div'); w.className = 'lxs';
-    w.innerHTML = '<div class="lxs-f"><input class="lxs-i" type="search" placeholder="Tìm bài học, khoá học, học phí…" aria-label="Tìm trên LXAM Studio" autocomplete="off"></div><button class="lxs-b" type="button" aria-label="Tìm kiếm">' + ICS + '</button><ul class="lxs-r" role="listbox"></ul>';
+    w.innerHTML = '<div class="lxs-bar" role="search"><span class="lxs-ic">' + ICS + '</span><input class="lxs-i" type="search" placeholder="Tìm bài học, học phí, mã vào học" aria-label="Tìm trên LXAM Studio" autocomplete="off" tabindex="-1"><button class="lxs-x" type="button" aria-label="Đóng tìm kiếm" tabindex="-1">' + ICX + '</button></div>' +
+      '<div class="lxs-pn"><div class="lxs-gh">LỐI TẮT</div><ul class="lxs-r" role="listbox"></ul><div class="lxs-ft"><span><i>↑</i><i>↓</i> chọn</span><span><i>Enter</i> mở <i>Esc</i> đóng</span></div></div>';
     acts.insertBefore(w, acts.firstChild);
-    var b = w.querySelector('.lxs-b'), i = w.querySelector('.lxs-i'), r = w.querySelector('.lxs-r'), data = null, hit = [], k = 0;
+    var bar = w.querySelector('.lxs-bar'), i = w.querySelector('.lxs-i'), x = w.querySelector('.lxs-x'), r = w.querySelector('.lxs-r'), gh = w.querySelector('.lxs-gh'), ready = false, hit = [], k = 0, tm;
+    bar.setAttribute('tabindex', '0'); bar.setAttribute('aria-label', 'Tìm kiếm');
     function load() {
-      if (data) return;
-      data = [];
-      fetch('assets/lx-search.json').then(function (x) { return x.json(); }).then(function (d) {
-        data = d.map(function (o) { o.n = norm(o.t + ' ' + (o.k || '') + ' ' + (o.d || '')); o.nt = norm(o.t); return o; }); find();
-      }).catch(function () {});
+      if (ready) return; ready = 'loading';
+      fetch('assets/lx-search.json').then(function (z) { return z.json(); }).then(function (d) { prep(d); ready = true; find(); }).catch(function () { ready = false; });
     }
     function find() {
-      var q = norm(i.value).trim(), ws = q.split(/\s+/).filter(Boolean);
-      if (!ws.length) { hit = data.filter(function (o) { return o.p; }).slice(0, 6); }
-      else {
-        hit = data.map(function (o) {
-          var s = 0; for (var j = 0; j < ws.length; j++) { var a = o.n.indexOf(ws[j]); if (a < 0) return null; s += (o.nt.indexOf(ws[j]) >= 0 ? 3 : 1); }
-          if (o.p) s += 1; if (o.nt.indexOf(q) >= 0) s += 10; else if (o.n.indexOf(q) >= 0) s += 4; return [s, o];
-        }).filter(Boolean).sort(function (a, c) { return c[0] - a[0]; }).slice(0, 7).map(function (x) { return x[1]; });
-      }
-      k = 0; draw(ws.length);
+      if (ready !== true) return;
+      hit = rank(i.value); k = 0;
+      var typed = !!norm(i.value);
+      gh.textContent = typed ? (hit.length ? 'KẾT QUẢ' : 'CHƯA THẤY, THỬ TỪ KHÁC HOẶC NHẮN ZALO 0942 890 363') : 'LỐI TẮT';
+      r.innerHTML = hit.map(function (o, j) {
+        return '<li><a class="lxs-rw' + (j === 0 ? ' sel' : '') + '" href="' + esc(o.u) + '" style="animation-delay:' + (j * 45) + 'ms"><span class="lxs-t">' + svg(o.i) + '</span><span class="lxs-tx"><b>' + mark(o.t, i.value) + '</b>' + (o.d ? '<small>' + esc(o.d) + '</small>' : '') + '</span><span class="lxs-ar">' + ICA + '</span></a></li>';
+      }).join('');
     }
-    function draw(typed) {
-      r.innerHTML = hit.length ? hit.map(function (o, j) {
-        return '<li style="animation-delay:' + (j * 35) + 'ms"><a href="' + o.u + '"' + (j === k ? ' class="sel"' : '') + '>' + o.t.replace(/</g, '&lt;') + (o.d ? '<small>' + o.d.replace(/</g, '&lt;') + '</small>' : '') + '</a></li>';
-      }).join('') : (typed ? '<li class="nil">Chưa thấy. Thử từ khác, hoặc nhắn LXAM qua Zalo 0942 890 363.</li>' : '');
-      r.classList.toggle('has', !!r.innerHTML);
-    }
-    function open() { w.classList.add('on'); b.innerHTML = ICX; b.setAttribute('aria-label', 'Đóng tìm kiếm'); load(); setTimeout(function () { i.focus(); }, 120); if (data && data.length) find(); }
-    function close() { w.classList.remove('on'); b.innerHTML = ICS; b.setAttribute('aria-label', 'Tìm kiếm'); i.value = ''; r.classList.remove('has'); }
-    b.addEventListener('click', function () { w.classList.contains('on') ? close() : open(); });
-    i.addEventListener('input', find);
+    function open() { if (w.classList.contains('on')) return; w.classList.add('on'); i.tabIndex = 0; x.tabIndex = 0; load(); find(); setTimeout(function () { i.focus(); }, 150); }
+    function close() { w.classList.remove('on'); i.value = ''; i.tabIndex = -1; x.tabIndex = -1; i.blur(); }
+    bar.addEventListener('click', open);
+    bar.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === bar) { e.preventDefault(); open(); } });
+    x.addEventListener('click', function (e) { e.stopPropagation(); close(); bar.focus(); });
+    i.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(find, 40); });
     i.addEventListener('keydown', function (e) {
-      var a = r.querySelectorAll('a');
-      if (e.key === 'Escape') { close(); b.focus(); }
-      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && a.length) { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length; a.forEach(function (x, j) { x.classList.toggle('sel', j === k); }); }
-      else if (e.key === 'Enter' && hit[k]) { e.preventDefault(); go(hit[k].u); }
+      var a = r.querySelectorAll('.lxs-rw');
+      if (e.key === 'Escape') { close(); bar.focus(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && a.length) { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length; a.forEach(function (y, j) { y.classList.toggle('sel', j === k); }); a[k].scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter' && hit[k]) { e.preventDefault(); location.href = hit[k].u; }
     });
     document.addEventListener('click', function (e) { if (w.classList.contains('on') && e.target.isConnected && !w.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/input|textarea/i.test((e.target.tagName || ''))) { e.preventDefault(); open(); } });
+    document.addEventListener('keydown', function (e) { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/input|textarea|select/i.test(e.target.tagName || '')) { e.preventDefault(); open(); } });
+    bar.addEventListener('pointerenter', load, { once: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();
