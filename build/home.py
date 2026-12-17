@@ -926,7 +926,7 @@ def showreel():
   <div class="wrap">
     %s
     <button class="vid" type="button" data-src="assets/reel.mp4" aria-label="Phát showreel LXAM Studio">
-      <img src="assets/reel-poster.webp" alt="" width="1280" height="541" loading="lazy" decoding="async">
+      <img src="assets/reel-poster.webp" alt="" aria-hidden="true" width="1280" height="541" loading="lazy" decoding="async">
       <span class="pl"></span>
     </button>
     <div class="vid-l"><span class="wk-t">Showreel</span><span class="wk-c">2 phút 08 giây</span></div>
@@ -1142,7 +1142,7 @@ def showreel_min():
       </div>
     </div>
     <div class="sr-box" id="srBox">
-      <img src="assets/reel-poster.webp" alt="" width="1280" height="541" loading="lazy" decoding="async">
+      <img src="assets/reel-poster.webp" alt="" aria-hidden="true" width="1280" height="541" loading="lazy" decoding="async">
       <video id="srV" muted loop playsinline preload="none" aria-label="Showreel LXAM Studio"
              data-src="assets/reel.mp4" poster="assets/reel-poster.webp"></video>
       <div class="sr-go"><a href="#tuyen-ngon" aria-label="Cuộn xuống">
@@ -1590,7 +1590,7 @@ def contact_min(no="05", head="Bắt đầu một <em>dự án</em>.", mail_subj
       <a href="https://www.youtube.com/@LXAMStudios" target="_blank" rel="noopener">YouTube ↗</a>
     </div>
   </div>
-  <div class="bandw"><img src="assets/lxam-studio-wordmark.webp" alt="" width="1800" height="502" loading="lazy" decoding="async"></div>
+  <div class="bandw"><img src="assets/lxam-studio-wordmark.webp" alt="LXAM Studio, studio visual 3D tại Việt Nam" width="1800" height="502" loading="lazy" decoding="async"></div>
 </section>""" % (no, head, mail_subject)
 
 

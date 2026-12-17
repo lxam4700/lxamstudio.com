@@ -169,7 +169,7 @@ ABOUT_BODY = """
   </section>
 
   <section class="lxbig" data-rv>
-    <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" loading="lazy" width="1800" height="1800" decoding="async"></figure>
+    <figure class="lxbig-art" aria-hidden="true"><img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="" aria-hidden="true" loading="lazy" width="1800" height="1800" decoding="async"></figure>
     <div class="wrap">
       <div class="lxbig-s">
         <div class="lxbig-h"><span class="lxbig-p">+</span><p class="lxbig-l"><span>Năm</span><span>kinh nghiệm</span><span>3D &amp; Multimedia</span></p></div>
@@ -1058,13 +1058,13 @@ POSTS = [
     {
         "slug": "lo-trinh-tu-hoc-blender",
         "title": "Lộ trình tự học Blender: 7 kỹ năng, đúng thứ tự",
-        "desc": "Lộ trình tự học Blender gồm bảy kỹ năng theo đúng thứ tự, kèm mốc thời gian ước lượng, dấu hiệu đã qua từng bước và chỗ phần lớn người mới bỏ cuộc.",
+        "desc": "Lộ trình tự học Blender gồm bảy kỹ năng đúng thứ tự, kèm mốc thời gian ước lượng, cách chia giờ mỗi tuần và ba chỗ phần lớn người mới bỏ cuộc.",
         "tag": "Lộ trình",
         "date": "2026-09-07",
         "date_vn": "07/09/2026",
-        "updated": "2026-10-24",
-        "updated_vn": "24/10/2026",
-        "read": "12 phút đọc",
+        "updated": "2026-12-17",
+        "updated_vn": "17/12/2026",
+        "read": "14 phút đọc",
         "thumb": "assets/blog-thumb-lo-trinh-tu-hoc-blender.webp",
         "faq": [
             ("Lộ trình tự học Blender mất bao lâu nếu học một mình?",
@@ -1075,6 +1075,10 @@ POSTS = [
              "Không trong sáu tháng đầu. Ba bước đầu của lộ trình gần như không phụ thuộc cấu hình. Máy chỉ thành nút thắt từ bước render trở đi, nhất là khi cảnh có volumetric hoặc nhiều ánh sáng gián tiếp."),
             ("Học xong bảy bước là đi làm được chưa?",
              "Chưa chắc. Bảy bước cho bạn kỹ năng, nhà tuyển dụng xem portfolio. Thường cần thêm ba tới năm bài hoàn chỉnh làm theo brief thật, có giới hạn thời gian và có người nhận xét, trước khi hồ sơ đủ sức thuyết phục."),
+            ("Mỗi tuần chỉ có sáu giờ thì đi hết lộ trình tự học Blender được không?",
+             "Được, nhưng nên tính theo năm chứ không theo tháng. Ở mức sáu giờ mỗi tuần, ước lượng tới hết bước ba là mười tới mười bốn tháng, cả bảy bước thường vượt hai năm. Điều kiện gần như bắt buộc là mỗi tuần có một buổi dài liền mạch từ ba giờ trở lên, nếu không phần lớn thời gian sẽ tiêu vào việc nhớ lại bài cũ."),
+            ("Tự học xong bảy bước rồi muốn rẽ sang automotive thì cần thêm gì?",
+             "Thêm ba thứ: đọc được lớp sơn xe và phản chiếu nhiều tầng, dựng được chi tiết lắp ghép đúng khe hở, và biết set bối cảnh studio. Nền bảy bước đủ để bắt đầu, nhưng mảng này đòi độ sạch của lưới và độ kỷ luật của ánh sáng cao hơn mức một bài tập cá nhân cần."),
             ("Có nên học Blender song song với 3ds Max không?",
              "Không nên trong năm đầu. Hai phần mềm chia nhỏ thời gian luyện tập mà kỹ năng cốt lõi thì giống nhau. Học chắc một cái rồi chuyển sang cái kia sẽ nhanh hơn nhiều."),
         ],
@@ -1171,6 +1175,27 @@ POSTS = [
 
 <p><strong style="color:#fff;">Kẹt vì không bao giờ hoàn thành bài.</strong> Bỏ dở ở phút thứ tám mươi là thói quen tốn kém nhất, vì mọi kỹ năng khó đều nằm ở hai mươi phần trăm cuối. Thà làm ba bài nhỏ xong hẳn còn hơn mười bài dang dở.</p>
 
+<h2>Chia giờ trong tuần sao cho không bỏ cuộc</h2>
+
+<p>Phần lớn người tự học Blender dừng lại không phải vì thiếu tài liệu, mà vì lịch học vỡ sau tuần thứ ba. Bảng dưới là cách chia giờ mà người học quanh LXAM Studio giữ được lâu nhất, theo ba mức quỹ thời gian. Các con số là ước lượng, không phải chuẩn.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Quỹ thời gian mỗi tuần</th><th>Cách chia</th><th>Tiến độ ước lượng</th></tr></thead>
+<tbody>
+<tr><td>6 giờ, đang đi làm toàn thời gian</td><td>Hai buổi tối 2 giờ, một buổi cuối tuần 2 giờ</td><td>Hết bước 3 sau khoảng 10 tới 14 tháng</td></tr>
+<tr><td>10 giờ, có buổi tối đều</td><td>Ba buổi tối 2 giờ, một buổi cuối tuần 4 giờ</td><td>Hết bước 3 sau khoảng 6 tới 9 tháng</td></tr>
+<tr><td>20 giờ, sinh viên hoặc đang chuyển nghề</td><td>Năm buổi 3 giờ, một buổi cuối tuần 5 giờ</td><td>Hết bước 3 sau khoảng 4 tới 6 tháng</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Nguyên tắc quan trọng hơn con số: mỗi tuần phải có ít nhất một buổi dài liền mạch từ ba giờ trở lên. Modeling và lighting cần thời gian vào guồng, còn những buổi bốn mươi lăm phút lẻ thường chỉ đủ để mở file rồi đóng lại.</p>
+
+<p>Mặt bất lợi của mức sáu giờ nên nói thẳng: ở nhịp đó bạn sẽ quên thao tác giữa hai buổi, nên mỗi buổi mất mười lăm phút đầu chỉ để nhớ lại. Cách giảm thiệt hại rẻ nhất là cuối mỗi buổi ghi đúng hai dòng vào một file ghi chú: đang làm gì, và bước kế tiếp là gì.</p>
+
+<p>Nếu chưa rõ nhịp nào hợp với mình, cách rẻ nhất là học thật một buổi rồi đo lại chính mình. Bài giới thiệu ở trang <a href="hoc-thu.html">học thử Blender miễn phí</a> dài đúng một buổi, đủ để biết bạn ngồi được bao lâu trước khi mất tập trung.</p>
+
 <h2>Tự học hết bảy bước, hay học có người sửa bài</h2>
 
 <p>Cả hai đường đều tới đích. Khác nhau ở chi phí: tự học rẻ tiền nhưng đắt thời gian, học kèm ngược lại. Thứ bạn thật sự mua khi trả học phí không phải bài giảng, vì bài giảng miễn phí đầy trên mạng, mà là người ngồi nhìn file của bạn và nói đúng chỗ sai.</p>
@@ -1209,7 +1234,7 @@ POSTS = [
 
 <h2>Sau bảy bước thì rẽ đi đâu</h2>
 
-<p>Hết bảy bước, bạn có nền chung. Việc tiếp theo là chọn một mảng để đào sâu, vì thị trường trả tiền cho người chuyên chứ không trả cho người biết đều. Ba hướng phổ biến ở Việt Nam là hình ảnh sản phẩm, phối cảnh sự kiện và triển lãm, và automotive hoặc TVC.</p>
+<p>Hết bảy bước, bạn có nền chung. Việc tiếp theo là chọn một mảng để đào sâu, vì thị trường trả tiền cho người chuyên chứ không trả cho người biết đều. Ba hướng phổ biến ở Việt Nam là <a href="blog-khoa-hoc-dung-hinh-san-pham.html">khoá học dựng hình sản phẩm</a>, <a href="blog-phoi-canh-su-kien-3d.html">phối cảnh sự kiện 3D</a> cho triển lãm và booth, và <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a> cho xe và TVC.</p>
 
 <p>Cách chọn đơn giản nhất là nhìn vào loại công việc thật đang có trên thị trường. Phần <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a> của studio liệt kê các dạng đầu việc thường gặp, đọc qua là hình dung được mảng nào hợp với mình. Nếu muốn đi theo đường có lộ trình sẵn thay vì tự ghép, hai hệ trong trang <a href="khoa-hoc.html">khoá học 3D Blender</a> được dựng đúng theo thứ tự bảy bước ở trên, chỉ khác là có người chữa bài ở mỗi mốc.</p>
 
@@ -1230,6 +1255,12 @@ POSTS = [
 
 <p class="faq-q">Học xong bảy bước là đi làm được chưa?</p>
 <p>Chưa chắc. Bảy bước cho bạn kỹ năng, nhà tuyển dụng xem portfolio. Thường cần thêm ba tới năm bài hoàn chỉnh làm theo brief thật, có giới hạn thời gian và có người nhận xét, trước khi hồ sơ đủ sức thuyết phục.</p>
+
+<p class="faq-q">Mỗi tuần chỉ có sáu giờ thì đi hết lộ trình tự học Blender được không?</p>
+<p>Được, nhưng nên tính theo năm chứ không theo tháng. Ở mức sáu giờ mỗi tuần, ước lượng tới hết bước ba là mười tới mười bốn tháng, cả bảy bước thường vượt hai năm. Điều kiện gần như bắt buộc là mỗi tuần có một buổi dài liền mạch từ ba giờ trở lên, nếu không phần lớn thời gian sẽ tiêu vào việc nhớ lại bài cũ.</p>
+
+<p class="faq-q">Tự học xong bảy bước rồi muốn rẽ sang automotive thì cần thêm gì?</p>
+<p>Thêm ba thứ: đọc được lớp sơn xe và phản chiếu nhiều tầng, dựng được chi tiết lắp ghép đúng khe hở, và biết set bối cảnh studio. Nền bảy bước đủ để bắt đầu, nhưng mảng này đòi độ sạch của lưới và độ kỷ luật của ánh sáng cao hơn mức một bài tập cá nhân cần.</p>
 
 <p class="faq-q">Có nên học Blender song song với 3ds Max không?</p>
 <p>Không nên trong năm đầu. Hai phần mềm chia nhỏ thời gian luyện tập mà kỹ năng cốt lõi thì giống nhau. Học chắc một cái rồi chuyển sang cái kia sẽ nhanh hơn nhiều.</p>
@@ -7329,7 +7360,7 @@ POSTS = [
 </table>
 </div>
 
-<p>Hai mốc trên giả định bạn có khoảng sáu tới mười giờ mỗi tuần để ngồi vào bàn. Dưới mức đó, hãy nhân thời gian lên chứ đừng nén nội dung, vì mảng xe không có đường tắt ở khâu bề mặt. Chi tiết từng tháng kèm học phí hiện hành nằm ở trang <a href="lo-trinh-3d-automotive.html">lộ trình hệ 3D Automotive</a>, nên xem bảng đó thay vì tin con số trong bất kỳ bài viết nào, kể cả bài này.</p>
+<p>Hai mốc trên giả định bạn có khoảng sáu tới mười giờ mỗi tuần để ngồi vào bàn. Dưới mức đó, hãy nhân thời gian lên chứ đừng nén nội dung, vì mảng xe không có đường tắt ở khâu bề mặt. Cách chia giờ theo từng mức quỹ thời gian, kèm thứ tự bảy kỹ năng nền, nằm trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, dùng được cả khi bạn học có người kèm. Chi tiết từng tháng kèm học phí hiện hành nằm ở trang <a href="lo-trinh-3d-automotive.html">lộ trình hệ 3D Automotive</a>, nên xem bảng đó thay vì tin con số trong bất kỳ bài viết nào, kể cả bài này.</p>
 
 <h3>Vì sao không nên học riêng phần xe</h3>
 <p>Thỉnh thoảng có người hỏi xin học thẳng tháng dựng thân xe cho nhanh. Chúng tôi từ chối, vì buổi đó sẽ hỏng: khi chưa quen cách Blender xử lý lưới và modifier, bạn sẽ dành cả buổi gỡ lỗi thao tác thay vì học cách nhìn bề mặt.</p>
@@ -7943,6 +7974,7 @@ def main():
           "du-an-san-pham.html", "du-an-vplas.html", "du-an-jhm-masonry-hanger.html",
           "du-an-khoa-cua-thong-minh.html", "du-an-jewelry.html", "du-an-locphuc-10-nam.html",
           "du-an-locphuc-bo-suu-tap.html", "du-an-hoc-vien.html",
+          "du-an-ps-4d-chinh-phuc-vung-kho.html",
           "nghe-nghiep.html", "ve-chung-toi.html", "blog.html", "dieu-khoan.html"]
     urls = [""] + P9 + P8 + ["hoc-vien.html"] + ["blog-%s.html" % p["slug"] for p in POSTS] \
            + ["blog-%s.html" % p["slug"] for p in EXTRA_POSTS]

@@ -517,7 +517,7 @@ PROJECTS.append({
     "client": "Unilever · P/S", "year": "2024", "service": "Event",
     "credit": "Thực hiện tại NINAStudio Quận 4",
     "back": "du-an-event.html", "back_label": "Khu Event",
-    "desc": "Không gian vừa học vừa chơi cho bàn chải P/S 4D tại trung tâm thương mại: mô phỏng hàm răng, LED tương tác, cảm biến chạm. 5.000 khách, 4.000 sản phẩm bán ra trong 3 ngày.",
+    "desc": "Không gian vừa học vừa chơi cho bàn chải P/S 4D tại trung tâm thương mại: mô phỏng hàm răng, LED tương tác, cảm biến chạm, 5.000 khách trong 3 ngày.",
     "hero": SQ+"P-9_877706.jpg", "hero_alt": "Không gian sự kiện P/S 4D Chinh phục vùng khó tiếp cận",
     "intro": "", "stats": [], "challenge": [], "process": [],
     "gallery": [(SQ+"P-9_877706.jpg","Khách tham quan sự kiện P/S 4D","Khai mạc",""),
