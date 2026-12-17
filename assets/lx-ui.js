@@ -620,3 +620,77 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ---- Thanh tim kiem: bam kinh lup, thanh dai ra, go la goi y, Enter la di ---- */
+(function () {
+  if (window.__lxs) return; window.__lxs = 1;
+  var CSS = '.lxs{position:relative;display:flex;align-items:center;margin-right:10px;}' +
+    '.lxs-b{position:relative;z-index:2;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s;}' +
+    '.lxs-b:hover{background:rgba(255,122,26,.18);}' +
+    '.lxs-b svg{width:18px;height:18px;}' +
+    '.lxs-f{position:absolute;right:0;top:50%;height:40px;width:40px;transform:translateY(-50%);border-radius:999px;background:rgba(18,14,11,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:width .55s cubic-bezier(.16,1,.3,1),opacity .25s;overflow:hidden;}' +
+    '.lxs.on .lxs-f{width:min(420px,calc(100vw - 150px));opacity:1;pointer-events:auto;}' +
+    '.lxs-i{width:100%;height:100%;border:0;outline:0;background:transparent;color:#fff;font:500 14.5px "Google Sans","Be Vietnam Pro",system-ui,sans-serif;padding:0 48px 0 18px;opacity:0;transition:opacity .3s .2s;}' +
+    '.lxs.on .lxs-i{opacity:1;}' +
+    '.lxs-i::placeholder{color:#9a9087;}.lxs-i::-webkit-search-cancel-button{display:none;}' +
+    '.lxs-r{position:absolute;right:0;top:calc(100% + 12px);width:min(420px,calc(100vw - 32px));list-style:none;margin:0;padding:8px;border-radius:18px;background:rgba(18,14,11,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;}' +
+    '.lxs.on .lxs-r.has{display:block;}' +
+    '.lxs-r li{opacity:0;transform:translateY(6px);animation:lxsIn .35s cubic-bezier(.16,1,.3,1) forwards;}' +
+    '@keyframes lxsIn{to{opacity:1;transform:none;}}' +
+    '.lxs-r a{display:block;padding:10px 12px;border-radius:12px;color:#fff;text-decoration:none;font:600 14px/1.35 "Google Sans","Be Vietnam Pro",system-ui,sans-serif;}' +
+    '.lxs-r a small{display:block;margin-top:3px;font-weight:400;font-size:12px;color:#9a9087;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+    '.lxs-r a.sel,.lxs-r a:hover{background:rgba(255,122,26,.16);}' +
+    '.lxs-r .nil{padding:12px;color:#9a9087;font:13px "Google Sans",system-ui,sans-serif;}' +
+    '@media (max-width:760px){.lxs{position:static;margin-right:6px;}.lxs-f{position:fixed;left:12px;right:12px;top:76px;width:auto;transform:translateY(-8px) scaleX(.2);transform-origin:right center;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .25s;}.lxs.on .lxs-f{width:auto;transform:none;}.lxs-r{position:fixed;left:12px;right:12px;top:126px;width:auto;}}' +
+    '@media (prefers-reduced-motion:reduce){.lxs-f,.lxs-i,.lxs-r li{transition:none;animation:none;opacity:1;transform:none;}}';
+  var ICS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
+  var ICX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  function go(u) { location.href = u; }
+  function init() {
+    var acts = document.querySelector('.lxnav .lxnav-actions');
+    if (!acts || acts.querySelector('.lxs')) return;
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    var w = document.createElement('div'); w.className = 'lxs';
+    w.innerHTML = '<div class="lxs-f"><input class="lxs-i" type="search" placeholder="Tìm bài học, khoá học, học phí…" aria-label="Tìm trên LXAM Studio" autocomplete="off"></div><button class="lxs-b" type="button" aria-label="Tìm kiếm">' + ICS + '</button><ul class="lxs-r" role="listbox"></ul>';
+    acts.insertBefore(w, acts.firstChild);
+    var b = w.querySelector('.lxs-b'), i = w.querySelector('.lxs-i'), r = w.querySelector('.lxs-r'), data = null, hit = [], k = 0;
+    function load() {
+      if (data) return;
+      data = [];
+      fetch('assets/lx-search.json').then(function (x) { return x.json(); }).then(function (d) {
+        data = d.map(function (o) { o.n = norm(o.t + ' ' + (o.k || '') + ' ' + (o.d || '')); o.nt = norm(o.t); return o; }); find();
+      }).catch(function () {});
+    }
+    function find() {
+      var q = norm(i.value).trim(), ws = q.split(/\s+/).filter(Boolean);
+      if (!ws.length) { hit = data.filter(function (o) { return o.p; }).slice(0, 6); }
+      else {
+        hit = data.map(function (o) {
+          var s = 0; for (var j = 0; j < ws.length; j++) { var a = o.n.indexOf(ws[j]); if (a < 0) return null; s += (o.nt.indexOf(ws[j]) >= 0 ? 3 : 1); }
+          if (o.p) s += 1; if (o.nt.indexOf(q) >= 0) s += 10; else if (o.n.indexOf(q) >= 0) s += 4; return [s, o];
+        }).filter(Boolean).sort(function (a, c) { return c[0] - a[0]; }).slice(0, 7).map(function (x) { return x[1]; });
+      }
+      k = 0; draw(ws.length);
+    }
+    function draw(typed) {
+      r.innerHTML = hit.length ? hit.map(function (o, j) {
+        return '<li style="animation-delay:' + (j * 35) + 'ms"><a href="' + o.u + '"' + (j === k ? ' class="sel"' : '') + '>' + o.t.replace(/</g, '&lt;') + (o.d ? '<small>' + o.d.replace(/</g, '&lt;') + '</small>' : '') + '</a></li>';
+      }).join('') : (typed ? '<li class="nil">Chưa thấy. Thử từ khác, hoặc nhắn LXAM qua Zalo 0942 890 363.</li>' : '');
+      r.classList.toggle('has', !!r.innerHTML);
+    }
+    function open() { w.classList.add('on'); b.innerHTML = ICX; b.setAttribute('aria-label', 'Đóng tìm kiếm'); load(); setTimeout(function () { i.focus(); }, 120); if (data && data.length) find(); }
+    function close() { w.classList.remove('on'); b.innerHTML = ICS; b.setAttribute('aria-label', 'Tìm kiếm'); i.value = ''; r.classList.remove('has'); }
+    b.addEventListener('click', function () { w.classList.contains('on') ? close() : open(); });
+    i.addEventListener('input', find);
+    i.addEventListener('keydown', function (e) {
+      var a = r.querySelectorAll('a');
+      if (e.key === 'Escape') { close(); b.focus(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && a.length) { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length; a.forEach(function (x, j) { x.classList.toggle('sel', j === k); }); }
+      else if (e.key === 'Enter' && hit[k]) { e.preventDefault(); go(hit[k].u); }
+    });
+    document.addEventListener('click', function (e) { if (w.classList.contains('on') && e.target.isConnected && !w.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/input|textarea/i.test((e.target.tagName || ''))) { e.preventDefault(); open(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
