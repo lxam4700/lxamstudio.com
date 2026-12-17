@@ -88,3 +88,4 @@ if m:
     s = s[:m.start(3)] + '<details class="fx-more"><summary>Đọc thêm trước khi chọn khoá</summary>' + m.group(3) + '</details>\n' + s[m.end(3):]
 open(F, "w", encoding="utf-8").write(s)
 print("ok")
+
