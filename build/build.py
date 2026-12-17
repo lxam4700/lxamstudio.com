@@ -274,6 +274,130 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "khoa-hoc-blender-basic",
+        "title": "Khoá học Blender basic: học gì trong tháng đầu",
+        "desc": "Khoá học Blender basic dạy gì trong tháng đầu, bao lâu thì dựng xong món đầu tiên, và dấu hiệu rõ ràng cho thấy bạn đã đủ nền để lên phần nâng cao.",
+        "tag": "Bắt đầu",
+        "date": "2026-12-17",
+        "date_vn": "17/12/2026",
+        "read": "9 phút đọc",
+        "thumb": "assets/blog-thumb-khoa-hoc-blender-basic.webp",
+        "faq": [
+            ("Khoá học Blender basic kéo dài bao lâu là hợp lý?",
+             "Khoảng một tháng nếu bạn ngồi được sáu tới mười giờ mỗi tuần. Ngắn hơn thì thường chỉ kịp xem thao tác chứ chưa kịp hình thành phản xạ. Dài hơn ba tháng mà vẫn quanh quẩn ở phần làm quen thì vấn đề nằm ở chỗ bạn chưa làm xong bài nào, không phải ở nội dung."),
+            ("Chưa biết gì về 3D có vào được phần basic không?",
+             "Được. Phần basic sinh ra đúng cho trường hợp đó. Điều kiện duy nhất là biết dùng máy tính ở mức bình thường và chịu được việc lặp lại một thao tác vài chục lần trong tuần đầu, vì phím tắt chỉ vào tay bằng cách đó."),
+            ("Học Blender basic xong thì làm được gì?",
+             "Dựng xong một vật thể đơn giản có tỉ lệ đúng, gán vật liệu cơ bản, đặt ba đèn và xuất ra một tấm hình coi được. Đó chưa phải hình thương mại, nhưng đủ để bạn biết mình có thích công việc này không trước khi đầu tư thêm."),
+            ("Máy cấu hình yếu có học phần basic được không?",
+             "Được, và đây là giai đoạn ít phụ thuộc máy nhất. Modeling và làm quen giao diện gần như không ăn cấu hình. Máy chỉ thành nút thắt khi bạn bắt đầu render cảnh có nhiều phản chiếu hoặc ánh sáng gián tiếp, tức là sau phần basic."),
+            ("Nên học basic miễn phí trên YouTube hay trả tiền?",
+             "Nếu bạn tự giác và có nhiều thời gian, nguồn miễn phí đủ cho phần basic. Thứ bạn trả tiền để mua không phải bài giảng mà là người nhìn file của bạn và chỉ ra chỗ sai trong tuần đó. Ở phần basic, giá trị đó thấp hơn các phần sau, nên đây cũng là chặng đáng tự học nhất."),
+        ],
+        "body": """
+<p class="lead">Khoá học Blender basic là chặng ngắn nhất nhưng cũng là chặng bị hiểu sai nhiều nhất. Người mới hay nghĩ phần basic là học cho biết giao diện, xong rồi mới bắt đầu học thật. Thực tế ngược lại: đây là lúc bạn hình thành thói quen thao tác, và thói quen sai ở tháng đầu sẽ đi theo bạn suốt hai năm sau.</p>
+
+<p>Bài này nói rõ một khoá học Blender basic tử tế dạy những gì trong tháng đầu, thứ tự bốn tuần nên đi, dấu hiệu nhận ra bạn đã xong phần nền, và ba sai lầm làm chặng này kéo dài gấp ba. Chúng tôi dạy phần này hằng tuần nên sẽ nói cả chỗ bạn không cần trả tiền.</p>
+
+<h2>Khoá học Blender basic thật ra dạy gì</h2>
+
+<p>Nội dung phần basic gói trong bốn nhóm, và chỉ bốn nhóm. Mọi thứ nghe hấp dẫn hơn đều thuộc chặng sau.</p>
+
+<p><strong style="color:#fff;">Điều hướng và phím tắt.</strong> Xoay, phóng, chọn, nhân bản. Nghe tầm thường nhưng đây là nhóm quyết định tốc độ của bạn trong hai năm tới. Người thạo phím tắt làm nhanh hơn người không thạo khoảng ba lần, ước lượng từ việc quan sát học viên làm cùng một bài.</p>
+
+<p><strong style="color:#fff;">Modeling cơ bản.</strong> Khối cơ bản, extrude, bevel, loop cut, và quan trọng nhất là đọc được tỉ lệ. Mục tiêu của tháng đầu không phải dựng được thứ phức tạp, mà là nhìn một vật và ước lượng được nó gồm mấy khối.</p>
+
+<p><strong style="color:#fff;">Vật liệu ở mức tối thiểu.</strong> Base color, roughness, metallic. Ba thông số đó giải quyết tám mươi phần trăm nhu cầu ở giai đoạn này. Node phức tạp để dành cho sau.</p>
+
+<p><strong style="color:#fff;">Ba đèn và một lần render.</strong> Key, fill, rim. Không cần hiểu sâu, chỉ cần đặt được và thấy được khác biệt khi dịch đèn.</p>
+
+<blockquote><p>Phần basic không dạy bạn làm hình đẹp. Nó dạy bạn ngừng vật lộn với phần mềm, để từ tháng thứ hai bạn còn sức nghĩ về cái hình.</p></blockquote>
+
+<h2>Bốn tuần đầu nên đi theo thứ tự nào</h2>
+
+<p>Bảng dưới là nhịp chúng tôi dùng cho thẻ Bronze, giả định sáu tới mười giờ mỗi tuần. Các con số là ước lượng, người học nhanh chậm khác nhau đáng kể.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tuần</th><th>Làm gì</th><th>Xong tuần này bạn phải</th></tr></thead>
+<tbody>
+<tr><td>Tuần 1</td><td>Giao diện, điều hướng, phím tắt, khối cơ bản</td><td>Dựng lại một cái bàn hoặc cái cốc mà không mở hướng dẫn</td></tr>
+<tr><td>Tuần 2</td><td>Extrude, bevel, loop cut, modifier Mirror và Subdivision</td><td>Dựng một vật có đối xứng, lưới không bị méo ở chỗ bo</td></tr>
+<tr><td>Tuần 3</td><td>Vật liệu cơ bản, ba đèn, khung hình và bố cục</td><td>Ra được tấm hình đầu tiên có chủ ý về ánh sáng</td></tr>
+<tr><td>Tuần 4</td><td>Làm trọn một món nhỏ từ tham chiếu thật tới hình cuối</td><td>Một bài hoàn chỉnh, không bỏ dở ở phút thứ tám mươi</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Thứ tự này không phải lựa chọn thẩm mỹ. Vật liệu đặt sau modeling vì vật liệu trên một khối sai tỉ lệ thì không đánh giá được. Ánh sáng đặt sau vật liệu vì hai thứ đó ảnh hưởng lẫn nhau, đổi cùng lúc thì không biết cái nào gây ra kết quả.</p>
+
+<p>Nếu tới cuối tuần mà bạn chưa đạt cột bên phải, đừng đẩy sang tuần sau. Cách xử lý đúng là làm lại đúng bài đó bằng một vật khác, đơn giản hơn một bậc. Lặp lại một bước nghe như tụt lại, nhưng rẻ hơn nhiều so với việc mang lỗ hổng đi tiếp rồi phải quay về sửa ở tháng thứ tư.</p>
+
+<p>Ngược lại, nếu bạn xong sớm, đừng nhảy cóc sang phần nâng cao. Hãy làm thêm hai vật nữa ở cùng mức độ khó. Thứ bạn đang xây trong tháng đầu là phản xạ, mà phản xạ đến từ số lần lặp chứ không đến từ độ khó của bài.</p>
+
+<figure>
+  <img src="assets/vplas-ban-ve-kich-thuoc-3d.jpg" alt="Bản vẽ kỹ thuật kèm kích thước dùng làm tham chiếu khi dựng thiết bị VPLAS trong Blender" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Tham chiếu có số đo là thứ phân biệt bài tập và bài làm thật.</strong> Ngay từ phần basic, nên tập thói quen dựng theo một ảnh hoặc bản vẽ cụ thể thay vì dựng theo trí nhớ, vì đó là cách duy nhất để biết mình sai tỉ lệ ở đâu.</figcaption>
+</figure>
+
+<h2>Tự học basic, học nhóm hay kèm riêng</h2>
+
+<p>Đây là chặng mà sự khác nhau giữa ba hình thức nhỏ nhất, nên cũng là chặng đáng cân nhắc tự học nhất. Nói thẳng như vậy dù chúng tôi bán lớp kèm riêng.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tiêu chí</th><th>Tự học</th><th>Học nhóm</th><th>Kèm riêng</th></tr></thead>
+<tbody>
+<tr><td>Chi phí</td><td>Gần như bằng không</td><td>Thấp tới vừa</td><td>Cao nhất</td></tr>
+<tr><td>Thời gian xong phần basic</td><td>1 tới 3 tháng</td><td>Khoảng 1 tháng</td><td>Khoảng 1 tháng</td></tr>
+<tr><td>Rủi ro hình thành thói quen sai</td><td>Cao</td><td>Vừa</td><td>Thấp</td></tr>
+<tr><td>Giá trị thêm so với tự học</td><td>Mốc so sánh</td><td>Có lịch, có bạn cùng học</td><td>Sửa trực tiếp trên file của bạn</td></tr>
+<tr><td>Đáng tiền ở chặng này không</td><td>Đáng, nếu bạn kỷ luật</td><td>Đáng, nếu bạn hay bỏ cuộc</td><td>Đáng hơn ở chặng sau</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Nếu bạn chọn tự học, <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a> chia sẵn bảy bước và cách chia giờ theo quỹ thời gian từng người. Còn nếu bạn muốn thử cảm giác được chữa bài trước khi quyết định đóng tiền, bài giới thiệu ở trang <a href="hoc-thu.html">học thử Blender miễn phí</a> dài đúng một buổi và không cần đăng ký gì.</p>
+
+<h2>Danh sách kiểm tra: bạn đã xong phần basic chưa</h2>
+
+<p>Đánh dấu từng dòng. Thiếu quá hai dòng nghĩa là nên ở lại phần basic thêm vài tuần, chứ đừng vội lên nâng cao.</p>
+
+<ul>
+<li>Xoay và căn khung hình bằng phím tắt, không cần rê chuột tìm nút.</li>
+<li>Dựng lại một vật thật trong nhà bạn, sai tỉ lệ dưới mười phần trăm.</li>
+<li>Biết khi nào dùng bevel và khi nào dùng subdivision, nói được lý do.</li>
+<li>Lưới của bạn không có mặt thừa nằm khuất bên trong vật thể.</li>
+<li>Đặt được ba đèn và giải thích được mỗi đèn làm gì.</li>
+<li>Phân biệt được roughness cao và thấp khi nhìn vào ảnh.</li>
+<li>Có ít nhất một bài làm từ tham chiếu thật, đi tới hình cuối.</li>
+<li>Đặt tên object và sắp xếp collection đủ gọn để mở lại sau một tháng vẫn hiểu.</li>
+</ul>
+
+<h2>Ba sai lầm làm phần basic kéo dài gấp ba</h2>
+
+<p><strong style="color:#fff;">Học thao tác mà không làm bài.</strong> Xem hướng dẫn cho cảm giác tiến bộ nhưng không tạo ra phản xạ. Quy tắc đơn giản: mỗi giờ xem phải đi kèm ít nhất hai giờ mở Blender.</p>
+
+<p><strong style="color:#fff;">Nhảy vào bài quá khó từ tuần hai.</strong> Dựng một khẩu súng hay một chiếc xe ở tuần hai là cách chắc chắn để bỏ dở. Cái bạn cần ở tháng đầu là số lượng bài hoàn thành, không phải độ khó.</p>
+
+<p><strong style="color:#fff;">Nâng cấp máy quá sớm.</strong> Phần basic gần như không ăn cấu hình. Nếu bạn đang tính thay máy ngay từ tuần đầu, đọc <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> trước, phần lớn trường hợp là chưa cần.</p>
+
+<h2>Sau khoá học Blender basic thì đi tiếp đâu</h2>
+
+<p>Xong phần nền, bạn đứng trước hai hướng. Hướng thứ nhất là đi sâu vào dựng hình, hợp với người thích sự chính xác và muốn làm hình sản phẩm. Bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling 3D từ đâu</a> chia nhỏ chặng đó thành năm bước. Hướng thứ hai là đi sang ánh sáng và render, hợp với người thích phần không khí của tấm hình hơn phần cấu tạo.</p>
+
+<p>Nếu bạn vẫn chưa chắc nên chọn hệ nào, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> liệt kê các hệ đào tạo kèm thời lượng được kèm của từng thẻ, đọc qua là hình dung được nhịp học. Muốn so sánh chi phí trước thì xem cách bóc tách <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài, con số đó nói nhiều hơn tổng học phí.</p>
+
+<p>Người mới hoàn toàn và còn phân vân giữa các lựa chọn nên đọc thêm <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a>, bài đó so sánh các kiểu lớp đang có trên thị trường. Còn nếu bạn chỉ cần một bảng tra cứu để dùng khi làm bài, tải <a href="cam-nang.html">cẩm nang Blender</a> là đủ cho cả tháng đầu.</p>
+
+<hr class="hr">
+
+<p>Tóm lại, một khoá học Blender basic làm đúng không cố nhồi nhiều, mà cố làm cho bốn nhóm kỹ năng nền thành phản xạ trong một tháng. Dấu hiệu bạn đã xong không phải là biết nhiều lệnh, mà là mở Blender lên và không còn phải nghĩ về Blender nữa.</p>
+
+<p>Nếu bạn đang ở tháng đầu và không chắc mình đi đúng nhịp hay chưa, gửi cho chúng tôi một file bạn vừa làm. Chúng tôi nói thẳng bạn đang thiếu gì, kể cả khi câu trả lời là chưa cần học thêm gì cả, cứ làm thêm năm bài nữa là qua.</p>
+""",
+    },
+    {
         "slug": "hoc-blender-online",
         "title": "Học Blender online: cách học để không bỏ giữa chừng",
         "desc": "Học Blender online không khó ở bài giảng mà khó ở nhịp và phản hồi. Ba cách học, lịch một tuần làm được, danh sách tự chấm bài và bốn chỗ hay bỏ cuộc.",
@@ -2995,6 +3119,8 @@ POSTS = [
 
 <p>Riêng phần dựng hình của tháng này có một thứ tự nhỏ bên trong nó, từ nhìn khối tới dựng theo số đo thật. Năm bước đó kèm dấu hiệu nhận biết đã qua từng bước nằm ở bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling 3D từ đâu</a>.</p>
 
+<p>Nếu bạn đang cân nhắc trả tiền cho riêng chặng này thay vì tự đi, bài <a href="blog-khoa-hoc-blender-basic.html">khoá học Blender basic</a> so sánh thẳng tự học, học nhóm và kèm riêng ở đúng tháng đầu, kèm lý do vì sao đây là chặng đáng tự học nhất.</p>
+
 <h2>Tháng hai: ánh sáng và vật liệu</h2>
 
 <p>Đây là chỗ hình của bạn bắt đầu khác người mới khác. Đa số người tự học nhảy vào vật liệu phức tạp quá sớm, trong khi thứ quyết định cảm giác của khung hình là ánh sáng.</p>
@@ -3193,6 +3319,8 @@ POSTS = [
 </div>
 
 <p>Điểm chung của bốn mốc này là tuần nào cũng kết thúc bằng một tấm hình xem được. Người mới bỏ cuộc phần lớn không phải vì khó, mà vì học sáu tuần vẫn chưa có gì để khoe. Nếu bạn muốn đối chiếu với nhịp tự học, bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a> mô tả cùng quãng đường nhưng không có người kèm.</p>
+
+<p>Hai tuần đầu trong bảng trên chính là phần nền mà nhiều nơi gọi riêng thành một chặng. Nếu bạn chỉ muốn biết chặng đó gồm những gì và khi nào coi như xong, bài <a href="blog-khoa-hoc-blender-basic.html">khoá học Blender basic</a> mổ xẻ riêng tháng đầu kèm danh sách tự kiểm tra.</p>
 
 <blockquote><p>Một khoá cho người mới nên đo bằng số bài bạn làm xong, không phải số giờ bạn ngồi nghe.</p></blockquote>
 
@@ -7153,7 +7281,7 @@ POSTS = [
         "date": "2026-12-11",
         "date_vn": "11/12/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/anh-tuan-sian-luoi-goc-truoc.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-3d-blender-cho-nguoi-di-lam.webp",
         "faq": [
             ('Đi làm toàn thời gian thì mỗi tuần cần bao nhiêu giờ cho khoá học 3D Blender?',
              'Mức thấp nhất còn tiến được là khoảng năm tới sáu giờ một tuần, chia thành ba buổi. Dưới mức đó bạn vẫn học được, nhưng phần lớn thời gian sẽ dùng để nhớ lại buổi trước chứ không phải để làm thêm cái mới. Đây là ước lượng theo cách chúng tôi quan sát học viên đang đi làm, không phải con số chuẩn cho mọi người.'),
@@ -7307,7 +7435,7 @@ POSTS = [
         "date": "2026-12-16",
         "date_vn": "16/12/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/mclaren-765lt-goc-thap-hoang-hon.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-3d-automotive.webp",
         "faq": [
             ("Khoá học 3D automotive có cần biết vẽ hay biết về cơ khí không?",
              "Không bắt buộc. Thứ cần là khả năng nhìn ra sai lệch tỉ lệ và kiên nhẫn sửa bề mặt tới khi phản chiếu sạch. Hiểu chút về cấu tạo xe giúp bạn đặt tên và chia nhóm chi tiết gọn hơn, nhưng đó là thứ học trong vài buổi, không phải điều kiện đầu vào."),
