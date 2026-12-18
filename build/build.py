@@ -274,6 +274,135 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "khoa-hoc-blender-nang-cao",
+        "title": "Khoá học Blender nâng cao: đi tiếp sau basic",
+        "desc": "Khoá học Blender nâng cao dạy gì, khi nào bạn đủ nền để vào, ba tháng nên chia ra sao, và bốn sai lầm làm người học mắc kẹt mãi ở vùng giữa.",
+        "tag": "Lộ trình",
+        "date": "2026-12-18",
+        "date_vn": "18/12/2026",
+        "read": "11 phút đọc",
+        "thumb": "assets/blog-thumb-khoa-hoc-blender-nang-cao.webp",
+        "faq": [
+            ("Khi nào thì nên vào khoá học Blender nâng cao?",
+             "Khi bạn dựng xong một vật thể có tham chiếu thật mà không mở hướng dẫn, đặt được ba đèn và giải thích được từng đèn làm gì. Nếu còn phải tra phím tắt giữa chừng thì chưa nên, vì phần nâng cao giả định thao tác đã thành phản xạ và sẽ dồn thời gian cho phần ra quyết định."),
+            ("Khoá học Blender nâng cao kéo dài bao lâu?",
+             "Khoảng ba tháng nếu bạn giữ được tám tới mười hai giờ mỗi tuần. Đây là ước lượng từ nhịp học của học viên LXAM, không phải cam kết. Người đi làm toàn thời gian thường cần bốn tới năm tháng cho cùng khối lượng đó, và như vậy vẫn hợp lý."),
+            ("Phần nâng cao có bắt buộc phải học kèm không?",
+             "Không bắt buộc, nhưng đây là chặng mà việc được chữa bài có giá trị cao nhất. Ở phần basic, cái sai thường rõ và tự thấy được. Ở phần nâng cao, cái sai nằm ở lựa chọn ánh sáng hoặc bố cục, thứ bạn phải có người chỉ mới nhận ra được."),
+            ("Máy yếu có theo nổi phần nâng cao không?",
+             "Theo được phần modeling và shading, nhưng sẽ chật vật ở phần render cảnh có ánh sáng gián tiếp và nhiều phản chiếu. Cách xử lý thực tế là dựng và canh sáng ở độ phân giải thấp, chỉ render bản cuối ở độ phân giải đầy đủ, chấp nhận chờ lâu hơn."),
+            ("Học xong nâng cao đã nhận việc được chưa?",
+             "Nhận được việc nhỏ nếu bạn có ba tới năm bài hoàn chỉnh trong portfolio và trả bài đúng hạn. Thứ quyết định không phải trình độ kỹ thuật tuyệt đối mà là bạn có chứng minh được mình làm xong việc hay không. Nhiều người giỏi hơn vẫn không nhận được việc chỉ vì không có gì để đưa ra xem."),
+        ],
+        "body": """
+<p class="lead">Khoá học Blender nâng cao là chặng bạn ngừng học phần mềm và bắt đầu học cách ra quyết định. Phần basic trả lời câu hỏi làm thế nào. Phần nâng cao trả lời câu hỏi làm thế nào cho đúng brief, đúng hạn và đúng mức chất lượng mà khách hàng chịu trả tiền.</p>
+
+<p>Bài này nói rõ phần nâng cao khác basic ở đâu, dấu hiệu bạn đã đủ nền để vào, nội dung một khoá học Blender nâng cao tử tế nên có, cách chia ba tháng, và bốn sai lầm làm người học mắc kẹt mãi ở vùng giữa. Chỗ nào chúng tôi thấy không đáng tiền ở chặng này thì cũng nói luôn.</p>
+
+<h2>Khoá học Blender nâng cao khác phần basic ở chỗ nào</h2>
+
+<p>Khác biệt không nằm ở số lượng công cụ. Blender ở phần nâng cao vẫn là Blender đó, bạn chỉ dùng thêm vài modifier và vài node. Khác biệt thật nằm ở ba chỗ.</p>
+
+<p><strong style="color:#fff;">Đề bài mở.</strong> Ở phần basic, đề bài là dựng lại cái cốc này. Ở phần nâng cao, đề bài là làm một tấm hình cho sản phẩm này để đăng trang chủ. Không ai nói cho bạn góc máy, ánh sáng hay nền. Bạn phải tự chọn, và phải giải thích được vì sao chọn vậy.</p>
+
+<p><strong style="color:#fff;">Tiêu chuẩn kỹ thuật cao hơn hẳn.</strong> Một tấm hình coi được ở phần basic sẽ rớt ngay khi phóng to. Noise ở vùng tối, bo cạnh không bắt sáng, phản chiếu không có gì để phản chiếu. Phần nâng cao là lúc bạn học cách nhìn ra những lỗi đó trước khi khách hàng nhìn ra.</p>
+
+<p><strong style="color:#fff;">Có hạn nộp bài.</strong> Đây là phần ít được dạy nhất nhưng quyết định nhiều nhất. Một tấm hình tám điểm nộp đúng hạn có giá trị hơn hẳn tấm mười điểm nộp trễ ba ngày, vì bên kia còn cả dây chuyền chờ file của bạn.</p>
+
+<blockquote><p>Phần nâng cao không làm bạn giỏi Blender hơn. Nó làm bạn bớt phụ thuộc vào may mắn, để tấm hình thứ mười của bạn đẹp vì bạn biết tại sao, chứ không vì bạn mò trúng.</p></blockquote>
+
+<h2>Danh sách kiểm tra: bạn đã đủ nền để vào nâng cao chưa</h2>
+
+<p>Đánh dấu từng dòng. Thiếu quá hai dòng thì nên ở lại phần nền thêm vài tuần, vì vào sớm chỉ làm bạn mệt và nản.</p>
+
+<ul>
+<li>Dựng lại một vật thật có tham chiếu, sai tỉ lệ dưới mười phần trăm, không mở hướng dẫn.</li>
+<li>Thao tác điều hướng và chọn lọc đã thành phản xạ, không phải dừng lại tra phím tắt.</li>
+<li>Biết khi nào dùng bevel, khi nào dùng subdivision, và nói được lý do.</li>
+<li>Đặt được ba đèn và giải thích được mỗi đèn giải quyết việc gì trong khung hình.</li>
+<li>Phân biệt được roughness cao và thấp khi chỉ nhìn ảnh, không cần mở file.</li>
+<li>Đã hoàn thành trọn vẹn ít nhất ba bài, không bỏ dở ở phút thứ tám mươi.</li>
+<li>Mở lại file của chính mình sau một tháng vẫn hiểu được cách tổ chức trong đó.</li>
+</ul>
+
+<p>Nếu bạn còn thiếu nhiều dòng, quay lại <a href="blog-khoa-hoc-blender-basic.html">khoá học Blender basic</a> và làm cho xong bốn tuần nền trước. Chặng đó rẻ hơn, nhanh hơn, và bỏ qua nó thì phần nâng cao sẽ biến thành ba tháng vá lỗ hổng.</p>
+
+<h2>Nội dung một khoá học Blender nâng cao nên có</h2>
+
+<p>Bảng dưới là bốn nhóm kỹ năng chúng tôi coi là bắt buộc ở chặng này, kèm thứ bạn phải cầm được trên tay sau mỗi nhóm. Một khoá thiếu cột bên phải thì chỉ là chuỗi bài giảng, không phải khoá đào tạo.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nhóm kỹ năng</th><th>Nội dung chính</th><th>Sản phẩm phải có sau nhóm</th></tr></thead>
+<tbody>
+<tr><td>Dựng hình chính xác</td><td>Topology sạch, bo cạnh đúng tỉ lệ vật thật, dựng theo bản vẽ có số đo</td><td>Một vật thể phóng to vẫn không lộ lưới hỏng</td></tr>
+<tr><td>Vật liệu và shading</td><td>Node procedural, lớp phủ bẩn và xước, UV khi nào cần và khi nào không</td><td>Một bộ vật liệu dùng lại được cho bài sau</td></tr>
+<tr><td>Ánh sáng và máy quay</td><td>Ánh sáng theo chất liệu, HDRI có kiểm soát, tiêu cự và bố cục</td><td>Cùng một vật thể, ba phương án sáng khác hẳn nhau</td></tr>
+<tr><td>Render và hậu kỳ</td><td>Cycles so với Eevee, sampling, denoise, pass và ghép pass</td><td>Một hình cuối đạt chuẩn in và chuẩn web</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Phần render là chỗ người học hay đánh giá thấp nhất và trả giá nhiều nhất. Nếu bạn chưa chắc nên dựa vào engine nào cho loại việc nào, bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a> phân tích từng trường hợp theo loại sản phẩm và theo thời gian bạn có.</p>
+
+<h2>Ba tháng nâng cao nên chia thế nào</h2>
+
+<p>Nhịp dưới đây giả định tám tới mười hai giờ mỗi tuần. Các mốc là ước lượng rút từ nhịp học của học viên LXAM, người nhanh chậm chênh nhau đáng kể nên đừng lấy làm thước đo giá trị bản thân.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Giai đoạn</th><th>Trọng tâm</th><th>Cách biết là đã xong</th></tr></thead>
+<tbody>
+<tr><td>Tháng 1</td><td>Dựng hình chính xác và topology, làm lại một bài cũ ở chuẩn cao hơn</td><td>Bài cũ dựng lại nhìn hơn hẳn bản đầu, và bạn chỉ ra được hơn ở đâu</td></tr>
+<tr><td>Tháng 2</td><td>Vật liệu, ánh sáng, ba phương án sáng cho cùng một vật thể</td><td>Chọn được một phương án và bảo vệ được lựa chọn đó</td></tr>
+<tr><td>Tháng 3</td><td>Một bài trọn gói từ brief tới hình cuối, có hạn nộp thật</td><td>Nộp đúng hạn, kèm hai phương án và một ghi chú kỹ thuật</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Điểm quan trọng nhất của nhịp này nằm ở tháng đầu: làm lại một bài cũ thay vì bắt đầu bài mới. Dựng lại cái bạn từng làm là cách nhanh nhất để thấy khoảng cách giữa bạn hôm nay và bạn ba tháng trước, và cũng là cách rẻ nhất, vì bạn đã có sẵn tham chiếu.</p>
+
+<figure>
+  <img src="assets/mclaren-765lt-ba-xe-tren-mat-nuoc.webp" alt="Ba chiếc McLaren 765LT đặt trên mặt nước phản chiếu trong cảnh render Blender của LXAM Studio" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Phản chiếu là bài kiểm tra thật của chặng nâng cao.</strong> Mặt nước chỉ đẹp khi có thứ đáng để phản chiếu, nghĩa là ánh sáng và môi trường phải được dựng trước khi nghĩ tới hiệu ứng. Đây là loại quyết định phần basic không chạm tới.</figcaption>
+</figure>
+
+<h2>Ở chặng nâng cao bạn thực sự trả tiền cho cái gì</h2>
+
+<p>Nói thẳng, kiến thức ở chặng này vẫn có trên mạng, tiếng Anh thì càng nhiều. Thứ không có trên mạng là ba thứ sau, và đó mới là chỗ học phí đi vào.</p>
+
+<ul>
+<li><strong style="color:#fff;">Người nhìn file của bạn.</strong> Không phải nhìn tấm hình, mà mở file ra xem bạn tổ chức thế nào, vì phần lớn lỗi nằm ở đó chứ không ở hình.</li>
+<li><strong style="color:#fff;">Đề bài có ràng buộc.</strong> Brief thật kèm hạn nộp, điều bạn khó tự tạo ra cho mình khi tự học.</li>
+<li><strong style="color:#fff;">Thứ tự học đúng.</strong> Biết nên bỏ qua cái gì cũng quan trọng ngang biết nên học cái gì, và đây là phần người tự học tốn nhiều tháng nhất để mò ra.</li>
+</ul>
+
+<p>Nếu bạn muốn ước lượng chi phí trước khi quyết định, cách bóc tách trong bài <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài cho con số sát thực tế hơn nhiều so với nhìn tổng học phí. Còn nếu bạn muốn thử cảm giác được chữa bài trước khi đóng tiền, bài giới thiệu ở trang <a href="hoc-thu.html">học thử Blender miễn phí</a> dài đúng một buổi và không cần đăng ký.</p>
+
+<h2>Bốn sai lầm làm người học kẹt ở vùng giữa</h2>
+
+<p><strong style="color:#fff;">Sưu tầm add-on thay vì làm bài.</strong> Add-on tiết kiệm thao tác cho người đã biết mình muốn gì. Với người chưa biết, nó chỉ thêm một lớp để học. Nếu bạn đang cân nhắc, đọc <a href="blog-add-on-hard-surface-blender.html">add-on hard surface cho Blender</a> rồi chọn đúng một cái, dùng cho xong ba bài đã.</p>
+
+<p><strong style="color:#fff;">Đổi nhiều thứ cùng lúc khi hình chưa đẹp.</strong> Đổi đèn, đổi vật liệu, đổi góc máy trong cùng một lần thì không biết thứ nào tạo ra kết quả. Nguyên tắc ở chặng này là mỗi lần đổi một biến, lưu lại hình so sánh.</p>
+
+<p><strong style="color:#fff;">Chạy theo độ khó thay vì độ hoàn chỉnh.</strong> Một chiếc xe dựng dở dang không nói lên điều gì, trong khi một cái đèn bàn làm tới nơi tới chốn thì nói rất nhiều. Phần <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> liệt kê thứ người tuyển thật sự nhìn, và độ khó không nằm đầu danh sách.</p>
+
+<p><strong style="color:#fff;">Bỏ qua ánh sáng vì thấy khó.</strong> Ánh sáng là phần mơ hồ nhất nên dễ bị né, nhưng cũng là phần tạo khác biệt lớn nhất giữa hai tấm hình cùng một model. Năm lỗi hay gặp nhất nằm trong bài <a href="blog-5-loi-lighting.html">năm lỗi lighting thường gặp</a>.</p>
+
+<h2>Sau khoá học Blender nâng cao thì đi tiếp đâu</h2>
+
+<p>Xong ba tháng nâng cao, bạn đứng trước một lựa chọn về hướng chuyên sâu chứ không còn là lựa chọn về kỹ năng. Hướng sản phẩm hợp với người thích sự chính xác và chịu được việc dựng theo bản vẽ. Hướng automotive và chuyển động hợp với người thích phần không khí và nhịp của một cú máy, có thể xem trước nội dung ở <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a>.</p>
+
+<p>Dù chọn hướng nào, việc cần làm ngay sau chặng này là đóng gói ba tới năm bài thành một portfolio gọn. Trang <a href="khoa-hoc.html">khoá học 3D Blender</a> liệt kê các hệ đào tạo kèm thời lượng được chữa bài của từng thẻ, đọc qua là hình dung được nhịp học tiếp theo hợp với mình hay không. Muốn có bảng tra cứu dùng khi làm bài thì tải <a href="cam-nang.html">cẩm nang Blender</a>, phần thông số render trong đó dùng được cho cả chặng nâng cao.</p>
+
+<hr class="hr">
+
+<p>Tóm lại, một khoá học Blender nâng cao làm đúng không nhồi thêm công cụ. Nó đặt bạn trước những đề bài mở, bắt bạn chọn, rồi chỉ ra chỗ lựa chọn của bạn sai. Ba tháng như vậy đáng giá hơn một năm xem hướng dẫn.</p>
+
+<p>Nếu bạn đang ở vùng giữa và không chắc mình thiếu gì, gửi cho chúng tôi một file bạn vừa làm. Chúng tôi nói thẳng bạn đang kẹt ở nhóm kỹ năng nào, kể cả khi câu trả lời là bạn chưa cần học thêm, chỉ cần làm xong ba bài nữa.</p>
+""",
+    },
+    {
         "slug": "khoa-hoc-blender-basic",
         "title": "Khoá học Blender basic: học gì trong tháng đầu",
         "desc": "Khoá học Blender basic dạy gì trong tháng đầu, bao lâu thì dựng xong món đầu tiên, và dấu hiệu rõ ràng cho thấy bạn đã đủ nền để lên phần nâng cao.",
@@ -384,7 +513,7 @@ POSTS = [
 
 <h2>Sau khoá học Blender basic thì đi tiếp đâu</h2>
 
-<p>Xong phần nền, bạn đứng trước hai hướng. Hướng thứ nhất là đi sâu vào dựng hình, hợp với người thích sự chính xác và muốn làm hình sản phẩm. Bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling 3D từ đâu</a> chia nhỏ chặng đó thành năm bước. Hướng thứ hai là đi sang ánh sáng và render, hợp với người thích phần không khí của tấm hình hơn phần cấu tạo.</p>
+<p>Xong phần nền, bước kế tiếp là <a href="blog-khoa-hoc-blender-nang-cao.html">khoá học Blender nâng cao</a>, chặng ba tháng chuyển từ học thao tác sang học cách ra quyết định. Ở đó bạn đứng trước hai hướng. Hướng thứ nhất là đi sâu vào dựng hình, hợp với người thích sự chính xác và muốn làm hình sản phẩm. Bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling 3D từ đâu</a> chia nhỏ chặng đó thành năm bước. Hướng thứ hai là đi sang ánh sáng và render, hợp với người thích phần không khí của tấm hình hơn phần cấu tạo.</p>
 
 <p>Nếu bạn vẫn chưa chắc nên chọn hệ nào, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> liệt kê các hệ đào tạo kèm thời lượng được kèm của từng thẻ, đọc qua là hình dung được nhịp học. Muốn so sánh chi phí trước thì xem cách bóc tách <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài, con số đó nói nhiều hơn tổng học phí.</p>
 
@@ -533,7 +662,7 @@ POSTS = [
         "date": "2026-12-09",
         "date_vn": "09/12/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/hydran-mu-bao-hiem-va-may-bang-tu.webp",
+        "thumb": "assets/blog-thumb-hoc-kem-3d-blender.webp",
         "faq": [
             ('Học kèm 3D Blender khác gì học lớp đông?',
              'Khác ở chỗ ai là trung tâm của buổi học. Lớp đông chạy theo giáo trình, bài của bạn chỉ được nhắc tới khi tới lượt. Buổi kèm chạy theo file của bạn: người kèm mở đúng cảnh bạn đang làm, chỉ chỗ sai và sửa ngay trước mặt bạn. Đổi lại, kèm đắt hơn trên mỗi giờ và không có bạn học để so bài, nên nhiều người chọn cách học lớp làm nền rồi mua vài buổi kèm vào đúng lúc kẹt.'),
@@ -687,7 +816,7 @@ POSTS = [
         "date": "2026-12-07",
         "date_vn": "07/12/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/hydran-poster.webp",
+        "thumb": "assets/blog-thumb-chon-khoa-hoc-3d-blender.webp",
         "faq": [
             ('Chọn khoá học 3D Blender nên bắt đầu từ câu hỏi nào?',
              'Bắt đầu từ việc bạn muốn làm ra loại hình nào sau sáu tháng: hình sản phẩm, shot xe, phối cảnh sự kiện hay animation. Trả lời được câu đó thì phần còn lại chỉ là chọn hình thức và đối chiếu số lần được chữa bài. Nếu chưa trả lời được, đừng đóng tiền ngay, hãy làm thử một món nhỏ trước đã.'),
@@ -1393,7 +1522,7 @@ POSTS = [
 
 <p>Tóm lại, một lộ trình tự học Blender hiệu quả không nằm ở việc biết thêm thủ thuật, mà ở việc đứng đúng bước và không nhảy cóc. Bảy bước ở trên có thể đi một mình, chỉ là chậm hơn và cần kỷ luật hơn.</p>
 
-<p>Nếu bạn đang tự học và thấy mình mắc kẹt ở đâu đó trong bảy bước, cứ nhắn cho tôi mô tả chỗ kẹt. Tôi trả lời được thì trả lời, không thì chỉ bạn chỗ tìm. Không cần đăng ký gì cả. Muốn đi theo đường có người chữa bài ở từng mốc, xem lộ trình hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
+<p>Nếu bạn đang tự học và thấy mình mắc kẹt ở đâu đó trong bảy bước, cứ nhắn cho tôi mô tả chỗ kẹt. Tôi trả lời được thì trả lời, không thì chỉ bạn chỗ tìm. Không cần đăng ký gì cả. Muốn đi theo đường có người chữa bài ở từng mốc, xem lộ trình hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>. Đi hết bảy bước rồi thì chặng kế tiếp là <a href="blog-khoa-hoc-blender-nang-cao.html">khoá học Blender nâng cao</a>.</p>
 """,
     },
     {
@@ -6759,7 +6888,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Nếu bạn muốn đi theo thứ tự có người chữa bài từng tuần thay vì tự so hai engine một mình, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì. Còn nếu bạn mới bắt đầu, tải <a href="cam-nang.html">cẩm nang Blender</a> và làm hết phần bài tập ánh sáng trong đó trước đã, vì mọi thứ trong bài này đều đứng trên nền đó.</p>
+<p>Nếu bạn muốn đi theo thứ tự có người chữa bài từng tuần thay vì tự so hai engine một mình, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, và phần render nằm ở chặng <a href="blog-khoa-hoc-blender-nang-cao.html">khoá học Blender nâng cao</a>. Còn nếu bạn mới bắt đầu, tải <a href="cam-nang.html">cẩm nang Blender</a> và làm hết phần bài tập ánh sáng trong đó trước đã, vì mọi thứ trong bài này đều đứng trên nền đó.</p>
 """,
     },
     {
@@ -7106,7 +7235,7 @@ POSTS = [
         "date": "2026-12-02",
         "date_vn": "02/12/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/insta360-gimbal-hoc-vien-loc.jpg",
+        "thumb": "assets/blog-thumb-khoa-hoc-blender-mien-phi.webp",
         "faq": [
             ('Khoá học Blender miễn phí có đủ để đi làm không?',
              'Đủ để làm ra ảnh đầu tiên và đủ để biết mình có hợp nghề này không. Chưa đủ để đi làm, vì phần thiếu không nằm ở kiến thức mà nằm ở phản hồi: không ai nói cho bạn biết lưới của bạn sai ở đâu, ánh sáng của bạn rẻ tiền ở chỗ nào, và hồ sơ của bạn thiếu món gì so với mức khách chịu trả tiền. Người tự học tới mức đi làm được thường là người tự tìm được nguồn phản hồi, qua cộng đồng hoặc qua một người đi trước.'),

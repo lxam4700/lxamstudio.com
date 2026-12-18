@@ -112,7 +112,7 @@ def studio_packages():
     panels = ""
     for key, name, *_ in PKGS:
         if key == "tvc":
-            body = ('<div class="pk-rl"><img src="assets/reel-poster.webp" alt="" width="1280" height="541" loading="lazy" decoding="async">'
+            body = ('<div class="pk-rl"><img src="assets/reel-poster.webp" alt="" aria-hidden="true" width="1280" height="541" loading="lazy" decoding="async">'
                     '<video id="pkV" muted loop playsinline preload="none" data-src="assets/reel.mp4" poster="assets/reel-poster.webp" aria-label="Showreel LXAM Studio"></video></div>')
             more = ("du-an-mercedes-g63-tvc.html", "Xem TVC Mercedes G63")
         else:

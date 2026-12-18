@@ -265,7 +265,7 @@ def body_auto_v2(reg_form_html, ai_href):
       <p class="av-k">After Masterclass</p>
       <h2 class="av-h2">Xong Master, bạn làm được thế này.</h2>
       <div class="av-reel" id="avReel">
-        <img src="assets/reel-poster.webp" alt="" width="1280" height="541" loading="lazy" decoding="async">
+        <img src="assets/reel-poster.webp" alt="" aria-hidden="true" width="1280" height="541" loading="lazy" decoding="async">
         <video id="avV" muted loop playsinline preload="none" data-src="assets/reel.mp4" poster="assets/reel-poster.webp" aria-label="Showreel LXAM Studio"></video>
         <span class="av-reel-t">Showreel · LXAM Studio</span>
       </div>
@@ -441,7 +441,7 @@ def body_ai_v2(reg_form_html, auto_href):
       <p class="av-k">After the course</p>
       <h2 class="av-h2">Xong khoá, hình của bạn ở level này.</h2>
       <div class="av-reel" id="avReel">
-        <img src="assets/reel-poster.webp" alt="" width="1280" height="541" loading="lazy" decoding="async">
+        <img src="assets/reel-poster.webp" alt="" aria-hidden="true" width="1280" height="541" loading="lazy" decoding="async">
         <video id="avV" muted loop playsinline preload="none" data-src="assets/reel.mp4" poster="assets/reel-poster.webp" aria-label="Showreel LXAM Studio"></video>
         <span class="av-reel-t">Showreel · LXAM Studio</span>
       </div>

@@ -45,7 +45,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000;}}
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:58px;}}
 .headbox{{height:318px;display:flex;flex-direction:column;justify-content:flex-end;}}
 h1{{font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;
-  color:#fff;line-height:.98;letter-spacing:-.5px;max-width:1030px;}}
+  color:#fff;line-height:1.12;letter-spacing:-.5px;max-width:1030px;}}
 h1 em{{font-style:normal;display:inline-block;background:var(--o);color:#140c06;
   padding:.06em .22em .14em;margin-top:.1em;}}
 .deck{{font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:26px;line-height:1.5;
