@@ -354,7 +354,7 @@ POSTS = [
 
 <h2>Bên trong giáo trình Blender tiếng Việt của LXAM</h2>
 
-<p>Bản <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> chúng tôi phát miễn phí dày 112 trang, là một file PDF đọc offline, viết theo Blender 4.x. Nội dung chia chín phần, 28 chương và 14 bài tập bắt buộc, xếp theo thứ tự kỹ năng chứ không theo thứ tự menu: nền tảng và tư duy 3D trước, rồi modeling sản phẩm, UV và texturing, ánh sáng, render, hậu kỳ, chuyển động, và phần cuối nói về chuyện chuyển từ người biết dùng phần mềm sang người kiếm được tiền bằng nghề.</p>
+<p>Chúng tôi phát miễn phí hai cuốn, chia theo trình độ. Người chưa từng mở Blender bắt đầu ở cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, dày 35 trang, 15 chương, kèm lộ trình sáu tuần và bảng phím tắt in ra dán cạnh màn hình. Đi hết cuốn đó thì sang bản <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> dày 112 trang, cũng là một file PDF đọc offline, viết theo Blender 4.x. Nội dung chia chín phần, 28 chương và 14 bài tập bắt buộc, xếp theo thứ tự kỹ năng chứ không theo thứ tự menu: nền tảng và tư duy 3D trước, rồi modeling sản phẩm, UV và texturing, ánh sáng, render, hậu kỳ, chuyển động, và phần cuối nói về chuyện chuyển từ người biết dùng phần mềm sang người kiếm được tiền bằng nghề.</p>
 
 <p>Hai thứ chúng tôi cố làm khác so với tài liệu thông thường. Thứ nhất, mỗi phần đều gắn với ảnh của dự án đã giao cho khách, kể cả những chỗ phải làm lại, để bạn thấy tiêu chuẩn thật trông ra sao chứ không phải một quả donut. Thứ hai, có một bản đồ năng lực sáu cấp để bạn tự định vị mình đang ở đâu, vì phần lớn người tự học không biết mình đang thiếu gì.</p>
 
@@ -384,7 +384,7 @@ POSTS = [
 
 <p>Tới lúc đó có hai đường. Một là tìm người xem bài, dù chỉ vài buổi. Hai là vào một lớp có lộ trình, nếu bạn thấy mình cần nhịp ép từ bên ngoài. Nếu còn phân vân chưa biết mình thuộc nhóm nào, cách rẻ nhất là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> để xem cách người khác sửa bài của bạn có đáng tiền với bạn hay không, trước khi tính tới học phí. Các hệ dài hơn cùng mức phí hiện hành nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
 
-<p>Còn nếu bạn chưa từng mở Blender lần nào, đừng vội tới bước đó. Dành một tháng đi theo một cuốn tài liệu miễn phí và bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a>, xem mình có thật sự chịu được việc ngồi hàng giờ chỉnh một khung hình hay không. Câu trả lời đó quan trọng hơn mọi lựa chọn giáo trình.</p>
+<p>Còn nếu bạn chưa từng mở Blender lần nào, đừng vội tới bước đó. Dành một tháng đi theo cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản cho người mới</a> và bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a>, xem mình có thật sự chịu được việc ngồi hàng giờ chỉnh một khung hình hay không. Câu trả lời đó quan trọng hơn mọi lựa chọn giáo trình.</p>
 """,
     },
     {
@@ -3111,7 +3111,7 @@ POSTS = [
 
 <h2>Tự học một tháng trước khi đóng tiền</h2>
 
-<p>Nếu bạn chưa mở Blender bao giờ, đừng đóng tiền vội. Dành một tháng làm theo tài liệu miễn phí, xem mình có thật sự thích ngồi hàng giờ chỉnh một khung hình hay không. Bên mình để sẵn <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> tải miễn phí và bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a> để bạn thử trước. Trước khi tải bất kỳ tài liệu nào, nên xem qua bài <a href="blog-giao-trinh-blender-tieng-viet.html">cách chọn giáo trình Blender tiếng Việt</a> để biết cuốn nào còn dùng được với bản 4.x.</p>
+<p>Nếu bạn chưa mở Blender bao giờ, đừng đóng tiền vội. Dành một tháng làm theo tài liệu miễn phí, xem mình có thật sự thích ngồi hàng giờ chỉnh một khung hình hay không. Bên mình để sẵn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> 35 trang cho người bắt đầu từ con số 0, và bản <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> 112 trang cho bước sau, cả hai tải miễn phí và bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a> để bạn thử trước. Trước khi tải bất kỳ tài liệu nào, nên xem qua bài <a href="blog-giao-trinh-blender-tieng-viet.html">cách chọn giáo trình Blender tiếng Việt</a> để biết cuốn nào còn dùng được với bản 4.x.</p>
 
 <p>Sau một tháng đó, nếu bạn vẫn muốn đi tiếp mà thấy mình đang loay hoay, lúc đó tiền học mới đáng, vì bạn đã biết mình cần gì. Nếu còn phân vân giữa hai hướng, bài <a href="blog-tu-hoc-blender-hay-hoc-kem.html">tự học Blender hay học khoá có người kèm</a> phân tích kỹ hơn từng trường hợp.</p>
 
@@ -8338,7 +8338,7 @@ def main():
           + HOCVIEN_BODY + FOOTER)
 
     # sitemap
-    P9 = ["cam-nang.html", "doc-thu-cam-nang-blender.html", "hoc-thu.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
+    P9 = ["cam-nang.html", "doc-thu-cam-nang-blender.html", "giao-trinh-blender-co-ban.html", "doc-thu-giao-trinh-blender-co-ban.html", "hoc-thu.html", "lo-trinh.html", "lo-trinh-3d-automotive.html", "lo-trinh-3d-ai.html"]
     P8 = ["dich-vu.html", "khoa-hoc.html", "du-an-event.html", "du-an-chivas-18.html", "du-an-chivas-18-chai-xviii.html", "du-an-chivas-15-trung-bay.html", "du-an-trien-lam-axe.html",
           "du-an-automotive.html", "du-an-mercedes-g63-tvc.html", "du-an-porsche-911.html",
           "du-an-mclaren-765lt.html", "du-an-aston-martin-dbx.html", "du-an-volvo-s90.html",
