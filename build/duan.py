@@ -17,6 +17,12 @@ def imgdim(src):
     if src in _DIM_CACHE:
         return _DIM_CACHE[src]
     out = ""
+    if src.startswith(("http://", "https://", "//")):
+        # Anh dat o ten mien khac, khong doc duoc header. Khung gallery da ep ti le 16/9
+        # bang CSS nen khai bao san kich thuoc 16/9 de trinh duyet khong phai do lai bo cuc.
+        out = ' width="1600" height="900"'
+        _DIM_CACHE[src] = out
+        return out
     for base in (".", "..", _os.path.join(_os.path.dirname(__file__), "..")):
         path = _os.path.join(base, src)
         if _os.path.isfile(path):
