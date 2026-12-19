@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo trình Blender cơ bản cho người mới, 35 trang</title>
+<meta name="description" content="Giáo trình Blender cơ bản cho người mới: 35 trang tiếng Việt, 15 chương, lộ trình 6 tuần và bảng phím tắt in ra dán cạnh màn hình. Nhận miễn phí.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LXAM Studio">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Giáo trình Blender cơ bản cho người mới: Basic Blender Course 35 trang">
+<meta property="og:description" content="35 trang tiếng Việt, 15 chương, lộ trình 6 tuần và bảng phím tắt. Viết cho người chưa từng mở Blender. Nhận miễn phí.">
+<meta property="og:image" content="https://lxamstudio.com/assets/basic-bia-sach.webp">
+<meta property="og:url" content="https://lxamstudio.com/giao-trinh-blender-co-ban.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Giáo trình Blender cơ bản cho người mới, 35 trang miễn phí">
+<meta name="twitter:description" content="Basic Blender Course của LXAM Studio: 15 chương, 5 phần, lộ trình 6 tuần cho người bắt đầu từ con số 0.">
+<meta name="twitter:image" content="https://lxamstudio.com/assets/basic-bia-sach.webp">
+<link rel="canonical" href="https://lxamstudio.com/giao-trinh-blender-co-ban.html">
+<link rel="stylesheet" href="assets/lx.css?v=h1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Basic Blender Course: Cẩm nang nhập môn Blender 3D từ con số 0", "inLanguage": "vi-VN", "bookFormat": "https://schema.org/EBook", "numberOfPages": 35, "url": "https://lxamstudio.com/giao-trinh-blender-co-ban.html", "image": "https://lxamstudio.com/assets/basic-bia-sach.webp", "author": {"@type": "Person", "name": "Lê Xuân Anh Minh"}, "publisher": {"@type": "Organization", "name": "LXAM Studio", "url": "https://lxamstudio.com/", "logo": {"@type": "ImageObject", "url": "https://lxamstudio.com/assets/logo-lxam.png"}}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Giáo trình Blender cơ bản này có mất phí không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Bạn follow page LXAM Studio, share một reel, rồi vào page nhắn tin chữ BASIC. File PDF 35 trang được gửi thẳng vào tin nhắn cho bạn."}}, {"@type": "Question", "name": "Chưa từng mở Blender bao giờ thì đọc có hiểu không?", "acceptedAnswer": {"@type": "Answer", "text": "Hiểu. Sách bắt đầu từ chỗ bật phần mềm lên và nhìn thấy khối lập phương màu xám. Mỗi thứ khó đều có một ví dụ đời thường đi kèm, ví dụ cái lều để hiểu điểm cạnh mặt, hay bóc vỏ cam để hiểu UV."}}, {"@type": "Question", "name": "Giáo trình cơ bản này khác cuốn cẩm nang 112 trang chỗ nào?", "acceptedAnswer": {"@type": "Answer", "text": "Cuốn cơ bản 35 trang dạy bạn làm được tấm hình 3D đầu tiên trong sáu tuần. Cuốn cẩm nang 112 trang đi tiếp từ chỗ đó tới quy trình render sản phẩm và TVC. Người mới nên đọc cuốn cơ bản trước."}}, {"@type": "Question", "name": "Học theo sách này mất bao lâu thì ra được một tấm hình?", "acceptedAnswer": {"@type": "Answer", "text": "Sách chia sẵn lộ trình sáu tuần, mỗi ngày một tiếng. Tuần một làm quen giao diện, tuần sáu render tấm hình đầu tiên. Quan trọng là học đều chứ không phải học nhiều."}}, {"@type": "Question", "name": "Máy yếu có học theo giáo trình này được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Toàn bộ bài tập trong sách là đồ vật nhỏ: góc bàn làm việc và một chiếc cốc cà phê. Máy phổ thông chạy tốt. Sách có chỉ cách render nháp để không phải chờ lâu."}}, {"@type": "Question", "name": "Sách dùng cho phiên bản Blender nào?", "acceptedAnswer": {"@type": "Answer", "text": "Blender 4.x. Nếu bạn đang dùng bản 3.x thì phần lớn vẫn đúng, chỉ khác vị trí một vài mục trong giao diện."}}]}</script>
+</head>
+<body>
+<nav class="lxnav">
+  <a class="lxlogo" href="index.html" aria-label="LXAM Studio">
+    <img src="assets/logo-lxam.png" alt="LXAM" class="lxlogo-icon" width="2048" height="2048">
+    <div class="lxwordmark">
+      <div class="wm">LXAM</div>
+      <div class="wm-sub">3D ART STUDIO</div>
+    </div>
+  </a>
+  <div class="lxnav-links"><a href="ve-chung-toi.html">Về chúng tôi</a><a href="index.html#portfolio">Portfolio</a><a href="blog.html">Blog</a><a href="du-an-hoc-vien.html">Bài học viên</a><a href="hoc-vien.html">Khu học viên</a><a href="index.html#lienhe">Liên hệ</a><a href="khoa-hoc.html">Khóa học</a><a href="nghe-nghiep.html">Cơ hội nghề nghiệp</a></div>
+  <div class="lxnav-actions">
+    <a class="lxcta" href="lo-trinh.html#dangky">Giữ chỗ</a>
+    <button class="lxburger" id="lxburger" aria-label="Menu" aria-expanded="false">≡</button>
+  </div>
+</nav>
+<div class="lxdrawer" id="lxdrawer">
+  <a href="ve-chung-toi.html">Về chúng tôi</a><a href="index.html#portfolio">Portfolio</a><a href="cam-nang.html">Cẩm nang</a><a href="blog.html">Blog</a><a href="du-an-hoc-vien.html">Bài học viên</a><a href="hoc-vien.html">Khu học viên</a><a href="index.html#lienhe">Liên hệ</a><a href="khoa-hoc.html">Khóa học</a><a href="nghe-nghiep.html">Cơ hội nghề nghiệp</a><a href="lo-trinh.html">Lộ trình &amp; học phí</a>
+  <a class="lxcta" href="lo-trinh.html#dangky">Giữ chỗ →</a>
+</div>
+
+<main>
+  <!-- ==== HERO ==== -->
+  <section class="cn-x">
+    <div class="cn-bg" aria-hidden="true">
+      <img src="assets/aston-dbx-goc-ben-dai-sang.webp" alt="" width="1800" height="1013" fetchpriority="high">
+    </div>
+
+    <div class="wrap cn-grid">
+      <div class="cn-text">
+        <p class="cn-label">Tài liệu miễn phí cho người mới</p>
+        <h1 class="cn-h1">Giáo trình<br>Blender cơ bản<em>Cho người bắt đầu từ con số 0</em></h1>
+        <p class="cn-lead">Lần đầu mở Blender, ai cũng thấy một khối lập phương xám và cả rừng nút, rồi không biết bấm vào đâu. Cuốn này gỡ đúng chỗ đó. Nó không bắt bạn học thuộc nút nào nằm ở đâu, nó giải thích mỗi thứ sinh ra để làm gì, bằng lời dễ hiểu và ví dụ đời thường.</p>
+        <div class="cn-cover">
+          <figure class="cn-book">
+            <img src="assets/basic-bia-sach.webp" alt="Bìa cuốn Basic Blender Course, giáo trình Blender cơ bản tiếng Việt 35 trang dạng PDF của LXAM Studio" width="1240" height="1754" fetchpriority="high">
+          </figure>
+          <p class="cn-tryline"><a href="doc-thu-giao-trinh-blender-co-ban.html">Đọc thử 10 trang trước ↓</a></p>
+          <ul class="cn-specs">
+            <li><b>35</b><span>trang, đọc trong một tối</span></li>
+            <li><b>15</b><span>chương, chia 5 phần</span></li>
+            <li><b>06</b><span>tuần, mỗi ngày 1 tiếng</span></li>
+            <li><b>4.x</b><span>Blender 4.x, tiếng Việt</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==== 3 BƯỚC NHẬN QUA MESSENGER ==== -->
+        <div id="cn-box" class="cn-panel">
+          <p class="cn-label">3 bước, chưa tới một phút</p>
+          <h2 class="cn-ptitle">Nhận giáo trình<br>trên page LXAM</h2>
+          <p class="cn-psub">Làm xong, tôi gửi file PDF thẳng vào tin nhắn cho bạn.</p>
+
+          <ol class="cn-steps">
+            <li class="cn-step" id="st-follow">
+              <span class="cn-num">01</span>
+              <div class="cn-body">
+                <p class="cn-t">Follow page LXAM Studio</p>
+                <p class="cn-d">Mỗi tuần page có tip Blender và hậu trường dự án thật.</p>
+                <a class="cn-btn" data-step="follow" href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener">Mở page để follow ↗</a>
+              </div>
+            </li>
+            <li class="cn-step" id="st-share">
+              <span class="cn-num">02</span>
+              <div class="cn-body">
+                <p class="cn-t">Share 1 reel của page</p>
+                <p class="cn-d">Chọn reel bạn thấy hay nhất, share về trang cá nhân hoặc story để bạn bè cùng học.</p>
+                <a class="cn-btn" data-step="share" id="cn-reel" href="#" target="_blank" rel="noopener">Xem reel để share ↗</a>
+              </div>
+            </li>
+            <li class="cn-step" id="st-msg">
+              <span class="cn-num">03</span>
+              <div class="cn-body">
+                <p class="cn-t">Nhắn tin nhận giáo trình</p>
+                <p class="cn-d" style="margin:0;">Vào page, bấm <b style="color:#fff;">Nhắn tin</b> và gõ <b style="color:var(--ac);">BASIC</b>. Tôi gửi file cho bạn ngay trong tin nhắn.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a id="cn-go" class="lxcta is-locked" href="#" target="_blank" rel="noopener" aria-disabled="true">Vào page nhận giáo trình →</a>
+          <p id="cn-hint" class="cn-hint">Làm xong bước 1 và 2 để mở nút này.</p>
+          <p class="cn-alt">Không dùng Facebook? <a href="https://zalo.me/0942890363" target="_blank" rel="noopener" style="color:var(--ac);">Nhắn Zalo 0942 890 363</a></p>
+        </div>
+    </div>
+  </section>
+
+  <!-- ==== 5 PHẦN ==== -->
+  <section class="cn-index">
+    <div class="wrap">
+      <div class="cn-index-head">
+        <p class="cn-label">Bên trong có gì</p>
+        <h2>Năm phần,<br>theo đúng thứ tự làm việc</h2>
+        <p class="cn-index-note">Mọi tấm hình 3D trên đời đều đi qua năm bước: dựng hình, vật liệu, ánh sáng, góc máy, xuất hình. Năm phần của sách xếp đúng thứ tự đó. Đánh đèn khi mô hình còn méo là phí công.</p>
+      </div>
+      <ol class="cn-rows">
+        <li>
+          <figure class="cn-shot"><img src="assets/jhm-chu-thich-thep-ma-kem.webp" alt="Chi tiết giá đỡ thép JHM đặt trên nền lưới kỹ thuật, dựng bằng Blender" width="1800" height="1012" loading="lazy" decoding="async"></figure>
+          <div class="cn-rowtx">
+            <span class="n">01</span>
+            <h3>Làm quen với Blender</h3>
+            <p>Màn hình nào làm việc gì, cách xoay đi xoay lại trong không gian 3D, và ba phím bạn sẽ bấm nhiều nhất đời làm 3D.</p>
+          </div>
+        </li>
+        <li>
+          <figure class="cn-shot"><img src="assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp" alt="Các linh kiện khoá cửa thông minh tách rời nhau, dựng bằng Blender" width="1800" height="1013" loading="lazy" decoding="async"></figure>
+          <div class="cn-rowtx">
+            <span class="n">02</span>
+            <h3>Modeling cơ bản</h3>
+            <p>Điểm, cạnh, mặt là ba viên gạch của mọi mô hình. Bốn lệnh dựng được 80% đồ vật quanh bạn, cộng sáu modifier người mới cần biết.</p>
+          </div>
+        </li>
+        <li>
+          <figure class="cn-shot"><img src="assets/chivas18-chai-bo-ba.webp" alt="Ba góc chai Chivas 18 với thuỷ tinh, kim loại và chất lỏng, render bằng Blender" width="1812" height="1066" loading="lazy" decoding="async"></figure>
+          <div class="cn-rowtx">
+            <span class="n">03</span>
+            <h3>Vật liệu và UV</h3>
+            <p>Vì sao kim loại của bạn nhìn như nhựa. Một node duy nhất làm ra gần hết mọi chất liệu, và cách dán ảnh lên mô hình.</p>
+          </div>
+        </li>
+        <li>
+          <figure class="cn-shot"><img src="assets/aston-dbx-goc-ben-dai-sang.webp" alt="Xe Aston Martin DBX đánh sáng bằng dải đèn dài chạy dọc thân xe, render bằng Blender" width="1800" height="1013" loading="lazy" decoding="async"></figure>
+          <div class="cn-rowtx">
+            <span class="n">04</span>
+            <h3>Ánh sáng và camera</h3>
+            <p>Bốn loại đèn, bộ ba đèn kinh điển, và vì sao cùng một mô hình mà đèn khác nhau cho ra hai cảm giác khác hẳn.</p>
+          </div>
+        </li>
+        <li>
+          <figure class="cn-shot"><img src="assets/aston-dbx-goc-cao-key-visual.webp" alt="Key visual xe Aston Martin DBX chụp từ góc cao, render bằng Blender" width="1800" height="1013" loading="lazy" decoding="async"></figure>
+          <div class="cn-rowtx">
+            <span class="n">05</span>
+            <h3>Render ra thành phẩm</h3>
+            <p>Eevee hay Cycles, chọn cái nào cho việc nào. Cách chỉnh để hình đẹp mà không phải ngồi chờ cả đêm.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==== BA THỨ NGƯỜI MỚI HAY ĐI TÌM ==== -->
+  <section class="wrap-narrow" style="padding-bottom:clamp(50px,7vw,90px);">
+    <p class="eyebrow">Ba thứ người mới hay đi tìm</p>
+    <h2 style="font-size:clamp(21px,2.8vw,34px);">Phần phụ lục nhiều người giữ lại nhất</h2>
+    <p style="margin-top:18px;">Ba thứ dưới đây nằm ở cuối sách. Nhiều bạn in riêng ra để cạnh máy.</p>
+
+    <h3 style="margin-top:34px;">Bảng phím tắt, in ra dán cạnh màn hình</h3>
+    <p>Một trang gom hết phím hay dùng, chia theo sáu nhóm: điều hướng, biến đổi, chọn, modeling, render và nhóm chung. Không phải học thuộc, cứ liếc khi cần, vài hôm là tay tự nhớ.</p>
+
+    <h3 style="margin-top:28px;">Lộ trình sáu tuần, mỗi ngày một tiếng</h3>
+    <p>Sách ghi rõ tuần nào học gì và cuối tuần đó phải làm ra được cái gì. Tuần 1 làm quen giao diện và dựng góc bàn làm việc. Tuần 3 dựng chiếc cốc cà phê. Tuần 6 render tấm hình đầu tiên đủ sạch để đăng. Một tiếng mỗi ngày trong sáu tuần tốt hơn mười tiếng dồn vào một cuối tuần rồi bỏ.</p>
+
+    <h3 style="margin-top:28px;">Bảng mười lỗi người mới hay gặp</h3>
+    <p>Mặt bị đen thui, bevel chỗ to chỗ nhỏ, bấm phím tắt mà không ăn, render ra một màu đen. Mỗi lỗi ghi đủ ba cột: triệu chứng, nguyên nhân, cách sửa. Riêng bảng này tiết kiệm cho bạn rất nhiều buổi tối.</p>
+
+    <div class="card" style="margin-top:34px;">
+      <p style="margin:0;">Hai bài tập trong sách đều có bảng tự chấm, nên bạn tự biết mình làm đạt hay chưa mà không cần ai nhìn bài. Muốn xem thử một buổi học có người sửa bài trông ra sao thì <a href="hoc-thu.html" style="color:var(--ac);">học thử một bài Blender miễn phí</a>.</p>
+    </div>
+  </section>
+
+  <!-- ==== LỜI NGƯỜI VIẾT ==== -->
+  <section class="cn-note">
+    <div class="wrap cn-note-grid">
+      <img src="assets/founder-le-xuan-anh-minh.webp" alt="Lê Xuân Anh Minh, người viết giáo trình Blender cơ bản" width="1200" height="1500" loading="lazy">
+      <div>
+        <p class="cn-label">Lời người viết</p>
+        <p class="cn-note-big">Blender không khó, nó chỉ lạ. Ai cũng từng ngồi nhìn cái khối lập phương xám đó và không biết làm gì tiếp.</p>
+        <p>Cuốn này không dạy bạn bấm nút theo thứ tự. Nó nói vì sao mỗi công cụ tồn tại, nó giải quyết vấn đề gì, và khi nào thì nên dùng. Hiểu bản chất rồi thì phím tắt chỉ là chuyện thời gian, tay sẽ tự nhớ.</p>
+        <p>Đọc tới đâu vướng tới đó thì cứ nhắn tôi. Tin nhắn nào tôi cũng tự đọc.</p>
+        <p class="cn-sign">Lê Xuân Anh Minh<span>LXAM Studio</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== ẢNH JOB THẬT ==== -->
+  <section class="cn-feature">
+    <figure>
+      <img src="assets/aston-martin-dbx-render-blender.jpg" alt="Xe Aston Martin DBX dựng và render bằng Blender, ảnh bìa giáo trình Blender cơ bản" loading="lazy" width="1600" height="900">
+      <figcaption class="wrap">
+        <p class="cn-label">Dự án Aston Martin DBX</p>
+        <h2>Chỗ con đường này dẫn tới</h2>
+        <p>Chiếc xe trên bìa sách là một job thật của LXAM Studio, dựng và render bằng đúng Blender. Bạn sẽ không làm được nó trong sáu tuần, và sách cũng không hứa thế. Nhưng năm bước trong sách chính là năm bước làm ra tấm hình này, chỉ khác độ khó.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="wrap-narrow">
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2 style="font-size:clamp(21px,2.8vw,34px);">Vài thứ hay được hỏi</h2>
+
+      <div style="margin-top:32px;">
+        <p class="faq-q">Giáo trình Blender cơ bản này có mất phí không?</p>
+        <p>Không. Bạn follow page LXAM Studio, share một reel, rồi vào page nhắn tin chữ <b style="color:var(--ac);">BASIC</b>. File PDF 35 trang được gửi thẳng vào tin nhắn cho bạn.</p>
+
+        <p class="faq-q">Chưa từng mở Blender bao giờ thì đọc có hiểu không?</p>
+        <p>Hiểu. Sách bắt đầu từ chỗ bật phần mềm lên và nhìn thấy khối lập phương màu xám. Mỗi thứ khó đều có một ví dụ đời thường đi kèm, ví dụ cái lều để hiểu điểm cạnh mặt, hay bóc vỏ cam để hiểu UV.</p>
+
+        <p class="faq-q">Giáo trình cơ bản này khác cuốn cẩm nang 112 trang chỗ nào?</p>
+        <p>Cuốn cơ bản 35 trang dạy bạn làm được tấm hình 3D đầu tiên trong sáu tuần. Cuốn <a href="cam-nang.html" style="color:var(--ac);">cẩm nang Blender 112 trang</a> đi tiếp từ chỗ đó tới quy trình render sản phẩm và TVC. Người mới nên đọc cuốn cơ bản trước.</p>
+
+        <p class="faq-q">Học theo sách này mất bao lâu thì ra được một tấm hình?</p>
+        <p>Sách chia sẵn lộ trình sáu tuần, mỗi ngày một tiếng. Tuần một làm quen giao diện, tuần sáu render tấm hình đầu tiên. Quan trọng là học đều chứ không phải học nhiều.</p>
+
+        <p class="faq-q">Máy yếu có học theo giáo trình này được không?</p>
+        <p>Được. Toàn bộ bài tập trong sách là đồ vật nhỏ: góc bàn làm việc và một chiếc cốc cà phê. Máy phổ thông chạy tốt. Sách có chỉ cách render nháp để không phải chờ lâu.</p>
+
+        <p class="faq-q">Sách dùng cho phiên bản Blender nào?</p>
+        <p>Blender 4.x. Nếu bạn đang dùng bản 3.x thì phần lớn vẫn đúng, chỉ khác vị trí một vài mục trong giao diện.</p>
+      </div>
+
+      <hr class="hr">
+
+      <div class="card" style="text-align:center;border-color:rgba(255,122,26,.28);background:rgba(255,122,26,.05);">
+        <h3 style="margin-bottom:12px;">Đọc xong cuốn cơ bản thì đi đâu tiếp?</h3>
+        <p style="margin:0 auto 22px;max-width:520px;">Bước kế tiếp là cuốn cẩm nang 112 trang, đi từ nền tảng sang quy trình render sản phẩm và TVC. Còn nếu bạn muốn có người nhìn vào file của mình và chỉ ra chỗ sai, xem các hệ ở trang khoá học.</p>
+        <a class="lxcta" href="cam-nang.html">Nhận cẩm nang 112 trang →</a>
+        <p style="margin:18px 0 0;font-size:13.5px;"><a href="khoa-hoc.html" style="color:var(--ac);">Xem khoá học 3D Blender</a> · <a href="blog-giao-trinh-blender-tieng-viet.html" style="color:var(--ac);">Cách chọn giáo trình Blender tiếng Việt</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<a href="#cn-box" class="cn-sticky" id="cn-sticky">Nhận giáo trình miễn phí →</a>
+
+<footer class="lxfooter">
+  <div class="lxfoot">
+    <div>
+      <a class="lxlogo" href="index.html" style="margin-bottom:18px;">
+        <img src="assets/logo-lxam.png" alt="LXAM" style="width:40px;height:40px;" width="2048" height="2048">
+        <div class="lxwordmark">
+          <div class="wm" style="font-size:26px;letter-spacing:9px;">LXAM</div>
+          <div class="wm-sub" style="font-size:9px;letter-spacing:4.3px;">3D ART STUDIO</div>
+        </div>
+      </a>
+      <p>Đào tạo 3D từ con số 0 đến TVC điện ảnh. Coaching 1:1 online, đồng hành trọn 1 năm cùng giảng viên 10 năm kinh nghiệm.</p>
+    </div>
+    <div>
+      <div class="col-head">Điều hướng</div>
+      <div class="links">
+        <a href="khoa-hoc.html">Khóa học</a>
+        <a href="lo-trinh.html">Lộ trình &amp; học phí</a>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="cam-nang.html">Cẩm nang</a>
+        <a href="ve-chung-toi.html">Về chúng tôi</a>
+        <a href="blog.html">Blog</a>
+        <a href="du-an-hoc-vien.html">Bài học viên</a><a href="hoc-vien.html">Khu học viên</a>
+      </div>
+    </div>
+    <div>
+      <div class="col-head">Kết nối</div>
+      <div class="links">
+        <a href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener">Fanpage Studio ↗</a>
+        <a href="https://www.youtube.com/@LXAMStudios" target="_blank" rel="noopener">YouTube @LXAMStudios ↗</a>
+        <a href="https://www.instagram.com/lxamstudio/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="tel:0942890363">Hotline 0942 890 363</a>
+      </div>
+    </div>
+  </div>
+  <div class="lxfoot-base">
+    <span>© 2026 LXAM Studio. All rights reserved.</span>
+    <span>3D · Modeling · Lighting · Rendering · Animation · TVC</span>
+  </div>
+</footer>
+
+<style>
+  /* ===== CẨM NANG: ART DIRECTION ===== */
+  /* Font số: chỉ áp cho chữ số và dấu +, chữ tiếng Việt vẫn rơi về font có dấu */
+  @font-face{font-family:'LXNum';src:url("assets/brown.woff2") format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+  @font-face{font-family:'LXNum';src:url("assets/brown-italic.woff2") format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0030-0039,U+002B,U+0025;}
+  main{padding-top:0 !important;}
+  .cn-x{position:relative;min-height:100vh;padding:clamp(110px,12vw,150px) 0 clamp(60px,8vw,110px);overflow:hidden;isolation:isolate;}
+  .cn-bg{position:absolute;inset:0;z-index:-2;}
+  .cn-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:.42;filter:grayscale(.2);}
+  .cn-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000 10%,rgba(0,0,0,.8) 48%,rgba(0,0,0,.45)),linear-gradient(0deg,#000 1%,transparent 35%);}
+
+  .cn-grid{display:grid;align-content:center;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);grid-template-areas:"text box" "visual box";grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px);row-gap:44px;align-items:start;}
+  .cn-text{grid-area:text;}
+  #cn-box{grid-area:box;align-self:center;}
+
+  .cn-h1{font-family:'Unbounded',sans-serif;font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(38px,5.2vw,80px);line-height:1.04;white-space:nowrap;letter-spacing:-.02em;max-width:none;margin:0 0 30px;}
+  .cn-h1 em{display:block;white-space:normal;margin-top:18px;font-style:normal;font-weight:400;font-size:clamp(15px,1.7vw,22px);letter-spacing:.32em;line-height:1.5;color:var(--ac);}
+  .cn-lead{max-width:520px;font-size:clamp(15px,1.15vw,17px);line-height:1.75;color:#c9c0b7;margin:0;}
+
+
+
+  .cn-panel{position:relative;padding:clamp(26px,3vw,40px);background:#0a0a0a;border:1px solid rgba(255,255,255,.12);border-radius:2px;}
+  .cn-ptitle{font-size:clamp(22px,2.2vw,30px);line-height:1.2;margin:0 0 10px;}
+  .cn-psub{margin:0 0 26px;font-size:14px;line-height:1.6;color:#a39a91;}
+
+  .cn-steps{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;}
+  .cn-step{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line);}
+  .cn-step:last-child{border-bottom:1px solid var(--line);}
+  .cn-num{flex:0 0 40px;font-family:'LXNum','Unbounded',sans-serif;font-style:italic;font-size:26px;font-weight:400;line-height:1;color:#fff;-webkit-text-stroke:0;transition:color .3s;}
+  .cn-step.done .cn-num{color:var(--ac);}
+  .cn-body{flex:1;min-width:0;}
+  .cn-t{margin:2px 0 4px;color:#fff;font-size:15px;font-weight:600;}
+  .cn-step.done .cn-t::after{content:'  ✓';color:var(--ac);}
+  .cn-d{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:#a39a91;}
+  .cn-btn{display:inline-flex;align-items:center;min-height:40px;font-size:13px;padding:0 16px;border:1px solid rgba(255,122,26,.55);border-radius:2px;color:#fff;text-decoration:none;transition:background .2s,border-color .2s;}
+  .cn-btn:hover{background:var(--ac);border-color:var(--ac);color:#140c06;}
+  .cn-step.done .cn-btn{border-color:rgba(255,255,255,.14);color:#8b8178;}
+  #cn-go{display:flex;width:100%;min-height:56px;padding:0 18px;font-family:'Unbounded',sans-serif;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;white-space:normal;text-align:center;line-height:1.4;transition:opacity .3s,background .2s,box-shadow .3s;}
+  #cn-go.is-locked{opacity:.3;pointer-events:none;}
+  .cn-hint{font-size:12.5px;color:#8b8178;margin:12px 0 0;text-align:center;}
+  .cn-alt{font-size:12px;line-height:1.6;color:#6f665d;margin:10px 0 0;text-align:center;}
+  .cn-alt a{color:var(--ac);}
+
+  .cn-index{padding:clamp(70px,10vw,140px) 0;}
+  .cn-index-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:clamp(36px,5vw,64px);}
+  .cn-index-head .cn-label{grid-column:1/-1;margin:0;}
+  .cn-index-head h2{margin:0;font-size:clamp(28px,4.4vw,60px);line-height:1.05;letter-spacing:-.01em;}
+  .cn-index-note{margin:0;max-width:440px;color:#a39a91;line-height:1.7;}
+  .cn-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .cn-rows li{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--line);}
+  .cn-rows li:hover h3{color:var(--ac);}
+  .cn-rows .n{font-family:'LXNum','Unbounded',sans-serif;font-style:italic;font-size:clamp(22px,2vw,30px);line-height:1;color:var(--ac);}
+  .cn-rows h3{margin:0;font-size:clamp(19px,2.2vw,30px);text-transform:uppercase;}
+  .cn-rows p{margin:0;font-size:14.5px;line-height:1.65;color:#a39a91;}
+
+  .cn-feature{padding:0 0 clamp(60px,8vw,110px);}
+  .cn-feature figure{position:relative;margin:0;}
+  .cn-feature img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;}
+  .cn-feature figure::after{content:'';position:absolute;left:0;right:0;top:0;height:min(86vh,56.25vw);background:linear-gradient(0deg,#000,transparent 30%),linear-gradient(180deg,#000,transparent 22%);pointer-events:none;}
+  .cn-feature figcaption{position:relative;z-index:1;margin-top:clamp(-120px,-6vw,-24px);display:grid;grid-template-columns:1fr 1fr;gap:12px 60px;align-items:end;}
+  .cn-feature h2{margin:0;font-size:clamp(26px,4vw,52px);line-height:1.08;}
+  .cn-feature figcaption p:last-child{max-width:520px;margin:0;color:#c9c0b7;line-height:1.7;}
+
+  .cn-sticky{display:none;}
+  .lxui-bar{display:none !important;}
+
+  @media (max-width:980px){
+    .cn-x{min-height:0;padding-top:104px;}
+    .cn-grid{grid-template-columns:1fr;grid-template-areas:"text" "visual" "box";row-gap:34px;}
+    .cn-h1{font-size:clamp(34px,10vw,64px);margin-bottom:22px;}
+    .cn-h1 em{letter-spacing:.22em;margin-top:14px;}
+    .cn-index-head{grid-template-columns:1fr;}
+    .cn-rows li{grid-template-columns:44px 1fr;gap:6px 14px;}
+    .cn-rows li p{grid-column:2;}
+    .cn-feature img{height:auto;}
+    .cn-feature figure::after{height:56.25vw;}
+    .cn-feature figcaption{grid-template-columns:1fr;margin-top:20px;}
+    #cn-go{font-size:12px;}
+    .cn-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:150;justify-content:center;align-items:center;min-height:54px;border-radius:999px;background:var(--ac);color:#140c06;font-family:'Unbounded',sans-serif;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;box-shadow:0 12px 40px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1);}
+    .cn-sticky.show{transform:none;}
+  }
+  @media (max-width:420px){
+    .cn-panel{position:relative;padding:clamp(26px,3vw,40px);background:#0a0a0a;border:1px solid rgba(255,255,255,.12);border-radius:2px;}
+    .cn-step{gap:12px;}
+    .cn-num{flex:0 0 40px;font-family:'LXNum','Unbounded',sans-serif;font-style:italic;font-size:26px;font-weight:400;line-height:1;color:#fff;-webkit-text-stroke:0;transition:color .3s;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cn-bg img{animation:none !important;}
+  }
+  .cn-label{margin:0 0 22px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  #cn-box .cn-label{color:var(--ac);margin-bottom:12px;}
+  .cn-meta{margin:28px 0 0;font-size:13px;color:#8b8178;line-height:1.9;}
+  .cn-meta span{white-space:nowrap;}
+  .cn-meta i{font-style:normal;margin:0 4px;color:#4d4640;}
+  .cn-h1 em{letter-spacing:.12em !important;}
+  .cn-x{min-height:0 !important;}
+  .cn-grid{grid-template-rows:auto !important;grid-template-areas:"text box" !important;align-items:center !important;}
+  .cn-feature .cn-label{grid-column:1/-1;margin:0;}
+
+  .cn-note{padding:clamp(40px,6vw,90px) 0 clamp(70px,9vw,130px);}
+  .cn-note-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:end;}
+  .cn-note-grid img{width:100%;height:auto;display:block;filter:grayscale(1);}
+  .cn-note-big{font-size:clamp(20px,2.2vw,30px);line-height:1.5;color:#fff !important;margin:0 0 26px;max-width:28ch !important;}
+  .cn-note-grid p{max-width:520px;color:#b9b0a7;line-height:1.75;}
+  .cn-sign{margin:34px 0 0;color:#fff !important;font-size:15px;font-weight:600;}
+  .cn-sign span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px;}
+  @media (max-width:980px){
+    .cn-grid{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"text" "box" !important;}
+    .cn-h1 em{letter-spacing:.08em !important;}
+    .cn-note-grid{grid-template-columns:1fr;}
+    .cn-note-grid img{max-width:340px;}
+  }
+
+  /* ===== BO SUNG: BIA SACH + ANH MINH HOA ===== */
+  .cn-cover{display:flex;align-items:center;gap:clamp(22px,3vw,44px);margin:40px 0 0;}
+  .cn-book{position:relative;flex:0 0 clamp(132px,15vw,196px);margin:0;
+    transform:perspective(1400px) rotateY(-15deg) rotateX(1.5deg);transform-origin:left center;}
+  .cn-book img{display:block;width:100%;height:auto;border-radius:1px 3px 3px 1px;
+    box-shadow:26px 30px 64px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.09);}
+  .cn-book::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:9px;
+    transform:translateX(-100%);border-radius:2px 0 0 2px;
+    background:linear-gradient(90deg,#000 0%,#2a2724 38%,#55504a 62%,#17150f 100%);}
+  .cn-book::after{content:'';position:absolute;left:0;top:0;width:34%;height:100%;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 72%);}
+  .cn-specs{list-style:none;margin:0;padding:0;display:grid;gap:14px;min-width:0;}
+  .cn-specs li{display:flex;align-items:baseline;gap:12px;font-size:13.5px;line-height:1.5;color:#a39a91;}
+  .cn-specs b{flex:0 0 auto;min-width:52px;font-family:'LXNum','Unbounded',sans-serif;font-style:italic;
+    font-weight:400;font-size:21px;line-height:1;color:var(--ac);}
+  .cn-specs span{min-width:0;}
+
+  .cn-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px);border-top:0;}
+  .cn-rows li{display:block;grid-template-columns:none;padding:0;border-bottom:0;
+    background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    transition:border-color .25s,transform .25s;}
+  .cn-rows li:hover{border-color:rgba(255,122,26,.42);transform:translateY(-3px);}
+  .cn-shot{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0a0a;}
+  .cn-shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.12) contrast(1.02);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+  .cn-rows li:hover .cn-shot img{transform:scale(1.04);}
+  .cn-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%);}
+  .cn-rowtx{padding:22px clamp(18px,1.6vw,24px) 26px;}
+  .cn-rows .n{display:block;margin:0 0 10px;font-size:19px;}
+  .cn-rows h3{margin:0 0 10px;font-size:clamp(17px,1.5vw,21px);letter-spacing:.005em;}
+  .cn-rows p{margin:0;font-size:14px;line-height:1.72;color:#a39a91;}
+
+  /* ===== CHU NGHIA: NOI RONG NHIP DOC ===== */
+  .cn-lead{font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.8;color:#c9c0b7;}
+  .cn-index-head h2{letter-spacing:-.015em;}
+  .cn-index-note{font-size:15px;line-height:1.8;}
+  .cn-feature figcaption p:last-child{font-size:15.5px;line-height:1.8;}
+  .faq-q{margin-top:30px;}
+
+  @media (max-width:980px){
+    .cn-rows{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .cn-rows li{grid-template-columns:none;}
+    .cn-rows li p{grid-column:auto;}
+    .cn-cover{gap:20px;margin-top:32px;}
+  }
+  @media (max-width:640px){
+    .cn-rows{grid-template-columns:minmax(0,1fr);gap:16px;}
+    .cn-cover{flex-direction:column;align-items:flex-start;gap:26px;}
+    .cn-book{flex:0 0 auto;width:162px;transform:perspective(1200px) rotateY(-13deg);}
+    .cn-specs{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cn-rows li,.cn-shot img{transition:none !important;}
+  }
+  .cn-tryline{margin:0 0 16px;font-size:13.5px;}
+  .cn-tryline a{font-family:'Unbounded',sans-serif;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;
+    color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(255,122,26,.45);padding-bottom:4px;}
+  .cn-tryline a:hover{color:#fff;border-color:#fff;}
+  /* ===== BASIC: dong tieu de dai hon ban Master nen chu phai nho lai ===== */
+  .cn-h1{font-size:clamp(30px,4.25vw,58px);}
+  .cn-specs li{align-items:baseline;}
+  @media (max-width:980px){.cn-h1{font-size:clamp(27px,8.2vw,50px);}}
+  @media (max-width:640px){.cn-cover .cn-tryline{display:none;}}
+</style>
+
+<script>
+(function(){
+  var b=document.getElementById('lxburger'), d=document.getElementById('lxdrawer');
+  if(b&&d){
+    b.addEventListener('click', function(){
+      var open=d.classList.toggle('open');
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent = open ? '✕' : '≡';
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    d.addEventListener('click', function(e){
+      if(e.target.tagName==='A'){ d.classList.remove('open'); b.textContent='≡'; document.body.style.overflow=''; }
+    });
+  }
+
+  // ── lead magnet: follow page + share reel → vào page nhắn tin nhận PDF ──
+  // Đổi REEL thành link reel muốn khách share (để trống thì mở tab Reels của page)
+  var PAGE = 'lxamstudio';
+  var REEL = '';
+  var KEY  = 'lxam_basic_steps';
+
+  var reelA = document.getElementById('cn-reel');
+  if(reelA) reelA.href = REEL || ('https://www.facebook.com/' + PAGE + '/reels/');
+
+  var go = document.getElementById('cn-go');
+  var hint = document.getElementById('cn-hint');
+  var lv = document.getElementById('cn-level');
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ st = {}; }
+
+  function msgLink(){ return 'https://www.facebook.com/' + PAGE + '/'; }
+  function render(){
+    ['follow','share'].forEach(function(k){
+      var li = document.getElementById('st-' + k);
+      if(li) li.classList.toggle('done', !!st[k]);
+    });
+    var ok = st.follow && st.share;
+    if(go){
+      go.classList.toggle('is-locked', !ok);
+      go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      go.href = ok ? msgLink() : '#';
+    }
+    if(hint) hint.textContent = ok ? 'Vào page, bấm Nhắn tin, gõ BASIC.' : 'Làm xong bước 1 và 2 để mở nút này.';
+  }
+  document.querySelectorAll('[data-step]').forEach(function(a){
+    a.addEventListener('click', function(){
+      // đánh dấu xong sau khi khách đã rời sang Facebook
+      var k = a.getAttribute('data-step');
+      setTimeout(function(){
+        st[k] = 1;
+        try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
+        render();
+
+      }, 1500);
+    });
+  });
+  if(lv) lv.addEventListener('change', render);
+  render();
+  // nút nổi trên mobile: hiện khi khung nhận cẩm nang không nằm trong màn hình
+  var sticky = document.getElementById('cn-sticky'), box = document.getElementById('cn-box');
+  if(sticky && box){
+    // chỉ hiện khi khách đã cuộn qua khỏi khung nhận
+    var tick = false;
+    window.addEventListener('scroll', function(){
+      if(tick) return; tick = true;
+      requestAnimationFrame(function(){ sticky.classList.toggle('show', box.getBoundingClientRect().bottom < 0); tick = false; });
+    }, {passive:true});
+  }
+
+})();
+</script>
+<script src="assets/lx-ui.js?v=h1" defer></script>
+</body></html>
