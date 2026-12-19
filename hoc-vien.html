@@ -150,10 +150,11 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     <div class="wrap">
       <div class="grid2" id="truy-cap" style="gap:44px;align-items:start;">
         <div>
-          <p class="eyebrow">Truy cập</p>
-          <h2>Bạn đang là học viên?</h2>
-          <p>Điền form bên cạnh, tôi gửi mã mở khoá 8 ký tự qua email, thường trong vòng 24 giờ. Có mã rồi thì vào <a href="vao-hoc.html" style="color:#ff7a1a;">trang Vào học</a> nhập mã là học được.</p>
-          <p>Chưa học nhưng muốn tìm hiểu? Xem trước <a href="khoa-hoc.html" style="color:#ff7a1a;">các gói khoá học</a> hoặc đọc <a href="blog.html" style="color:#ff7a1a;">blog</a>, phần lớn kiến thức nền tôi để công khai.</p>
+          <p class="eyebrow">Tư vấn 1:1</p>
+          <h2 style="font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.2;">Bạn đang tìm lộ trình 3D?</h2>
+          <p>Đăng ký tư vấn miễn phí cùng LXAM Academy. Nói chân chất thì buổi này đưa bạn về đúng mặt đất: bạn đang đứng ở đâu, còn thiếu chỗ nào, và lộ trình nào sát nhất để lên tay nghề.</p>
+          <p>Người ngồi tư vấn là người đang làm ở vị trí cao trong nghề. Buổi này không bán hàng. Nếu bạn chưa đủ nền để vào khoá, bạn sẽ được nói thẳng là nên cho mình thêm thời gian, khi khác học vẫn chưa muộn.</p>
+          <p style="font-size:14px;color:#9a8f84;">Đã là học viên và cần mã? Vào <a href="vao-hoc.html" style="color:#ff7a1a;">trang Vào học</a> hoặc nhắn hotline bên dưới.</p>
           <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px;">
             <a href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener" style="font-size:14px;color:#cfc6bd;text-decoration:none;">Fanpage Studio ↗</a>
             <a href="tel:0942890363" style="font-size:14px;color:#cfc6bd;text-decoration:none;">Hotline 0942 890 363</a>
@@ -167,9 +168,9 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
             <input id="hv-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="ban@email.com" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:18px;">
             <label for="hv-phone" style="display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9a8f84;margin-bottom:8px;">Số điện thoại</label>
             <input id="hv-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:18px;">
-            <label for="hv-goi" style="display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9a8f84;margin-bottom:8px;">Bạn đang học gói nào</label>
-            <select id="hv-goi" name="goi" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:24px;appearance:none;"><option value="" style="background:#0d0d0d;">Chọn gói</option><option style="background:#0d0d0d;">Tự học có chữa bài</option><option style="background:#0d0d0d;">Lớp 8 tuần</option><option style="background:#0d0d0d;">Kèm riêng 1:1</option><option style="background:#0d0d0d;">Chưa chắc</option></select>
-            <button type="submit" class="lxcta" style="width:100%;border:0;padding:15px;font-size:15px;font-family:inherit;cursor:pointer;">Nhận mã mở khoá</button>
+            <label for="hv-goi" style="display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#9a8f84;margin-bottom:8px;">Bạn đang ở mức nào</label>
+            <select id="hv-goi" name="goi" style="width:100%;padding:13px 15px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ebe4;font-size:15px;font-family:inherit;margin-bottom:24px;appearance:none;"><option value="" style="background:#0d0d0d;">Chọn mức</option><option style="background:#0d0d0d;">Chưa biết gì về 3D</option><option style="background:#0d0d0d;">Đang tự học</option><option style="background:#0d0d0d;">Dựng được, chưa đẹp</option><option style="background:#0d0d0d;">Đang làm nghề</option></select>
+            <button type="submit" class="lxcta" style="width:100%;border:0;padding:15px;font-size:15px;font-family:inherit;cursor:pointer;">ĐẶT LỊCH TƯ VẤN MIỄN PHÍ</button>
             <p id="hvmsg" style="display:none;margin:18px 0 0;font-size:14.5px;color:#ff7a1a;text-align:center;"></p>
           </form>
         </div>
@@ -193,14 +194,14 @@ a.lc:hover{border-color:rgba(255,122,26,.55);}
     var d=new URLSearchParams();
     d.append('name',g('name')); d.append('email',g('email'));
     d.append('phone',g('phone')); d.append('fb','');
-    d.append('pkg','Yêu cầu truy cập khu học viên · '+(g('goi')||'chưa chọn gói'));
+    d.append('pkg','Đặt lịch tư vấn miễn phí · '+(g('goi')||'chưa chọn mức'));
     d.append('src',location.href);
     var sent=false;
     try{ if(navigator.sendBeacon) sent=navigator.sendBeacon(ENDPOINT,d); }catch(err){}
     if(!sent){ try{ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d,keepalive:true}); }catch(err){} }
     f.reset();
     msg.style.display='block'; msg.style.color='#ff7a1a';
-    msg.textContent='Đã nhận. Mình sẽ gửi mã mở khoá qua email trong vòng 24 giờ.';
+    msg.textContent='Đã nhận. Chúng tôi sẽ gọi để hẹn giờ tư vấn, thường trong vòng 24 giờ.';
   });
 })();
 </script>
