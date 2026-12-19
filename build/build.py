@@ -8155,8 +8155,8 @@ HOCVIEN_BODY = """
         <div>
           <p class="eyebrow">Tư vấn 1:1</p>
           <h2 style="font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.2;">Bạn đang tìm lộ trình 3D?</h2>
-          <p>Đăng ký tư vấn miễn phí cùng LXAM Academy. Nói chân chất thì buổi này đưa bạn về đúng mặt đất: bạn đang đứng ở đâu, còn thiếu chỗ nào, và lộ trình nào sát nhất để lên tay nghề.</p>
-          <p>Người ngồi tư vấn là người đang làm ở vị trí cao trong nghề. Buổi này không bán hàng. Nếu bạn chưa đủ nền để vào khoá, bạn sẽ được nói thẳng là nên cho mình thêm thời gian, khi khác học vẫn chưa muộn.</p>
+          <p>Hiểu đơn giản: coach đầu ngành nói thẳng vào đúng chỗ bạn đang vướng, rồi cùng bạn tìm hướng giải quyết. Không sale khoá học.</p>
+          <p>Ai chưa đủ tư duy và thái độ sẽ không được nhận vào hệ sinh thái đào tạo của LXAM Studio, theo đánh giá của giảng viên.</p>
           <p style="font-size:14px;color:#9a8f84;">Đã là học viên và cần mã? Vào <a href="vao-hoc.html" style="color:#ff7a1a;">trang Vào học</a> hoặc nhắn hotline bên dưới.</p>
           <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px;">
             <a href="https://www.facebook.com/lxamstudio/" target="_blank" rel="noopener" style="font-size:14px;color:#cfc6bd;text-decoration:none;">Fanpage Studio ↗</a>
