@@ -35,10 +35,26 @@
       "bam_chet": 0
     },
     "trang_nhieu_luot_nhap_nhat": [
-      {"url": "cam-nang.html", "nhap": 8, "hien_thi": 43},
-      {"url": "/", "nhap": 3, "hien_thi": 8},
-      {"url": "blog-lo-trinh-tu-hoc-blender.html", "nhap": 1, "hien_thi": 48},
-      {"url": "blog-nghe-3d-artist-luong-bao-nhieu.html", "nhap": 1, "hien_thi": 45}
+      {
+        "url": "cam-nang.html",
+        "nhap": 8,
+        "hien_thi": 43
+      },
+      {
+        "url": "/",
+        "nhap": 3,
+        "hien_thi": 8
+      },
+      {
+        "url": "blog-lo-trinh-tu-hoc-blender.html",
+        "nhap": 1,
+        "hien_thi": 48
+      },
+      {
+        "url": "blog-nghe-3d-artist-luong-bao-nhieu.html",
+        "nhap": 1,
+        "hien_thi": 45
+      }
     ],
     "thu_hang_thu_cong": {
       "khoa hoc blender": "khong thay trong trang 1",
@@ -54,5 +70,190 @@
       "blog-cau-hinh-may-hoc-blender.html (08/12, FAQ schema + muc hoi dap)",
       "blog-portfolio-3d-can-co-gi.html (10/12)"
     ]
+  },
+  {
+    "tuan": "2026-W51",
+    "ngay_bao_cao": "2026-12-20",
+    "gsc_khoang_ngay": "2026-12-12 .. 2026-12-18",
+    "gsc": {
+      "luot_nhap": 9,
+      "luot_hien_thi": 217,
+      "ctr_phan_tram": 4.1,
+      "vi_tri_trung_binh": 7.6
+    },
+    "gsc_tuan_truoc": {
+      "khoang_ngay": "2026-12-05 .. 2026-12-11",
+      "luot_nhap": 14,
+      "luot_hien_thi": 377,
+      "ctr_phan_tram": 3.7,
+      "vi_tri_trung_binh": 8.6
+    },
+    "lap_chi_muc": {
+      "da_lap_chi_muc": 75,
+      "chua_lap_chi_muc": 6,
+      "ly_do": {
+        "khong_tim_thay_404": 2,
+        "trang_thay_the_co_the_chinh_tac": 2,
+        "da_phat_hien_chua_lap_chi_muc": 2
+      },
+      "url_404": [
+        "/view",
+        "/khoa-"
+      ],
+      "url_da_phat_hien_chua_lap_chi_muc": [
+        "blog-hoc-blender-de-lam-freelancer.html",
+        "blog-khoa-hoc-3d-online.html"
+      ]
+    },
+    "clarity_7_ngay": {
+      "phien": 48,
+      "nguoi_dung_duy_nhat": 19,
+      "trang_moi_phien": 3.81,
+      "do_sau_cuon_phan_tram": 53.19,
+      "thoi_gian_hoat_dong_phut": 2.0,
+      "bam_gian_du_phan_tram": 0,
+      "bam_chet_phan_tram": 14.58,
+      "quay_lai_nhanh_phan_tram": 31.25,
+      "nguon_gioi_thieu": {
+        "lxamstudio.com": 34,
+        "www.google.com": 7,
+        "l.facebook.com": 2
+      }
+    },
+    "clarity_trang_xem_nhieu": [
+      {
+        "url": "/",
+        "xem": 16
+      },
+      {
+        "url": "index.html",
+        "xem": 16
+      },
+      {
+        "url": "khoa-hoc.html",
+        "xem": 14
+      },
+      {
+        "url": "cam-nang.html",
+        "xem": 11
+      },
+      {
+        "url": "blog.html",
+        "xem": 8
+      },
+      {
+        "url": "hoc-vien.html",
+        "xem": 8
+      },
+      {
+        "url": "lo-trinh-3d-automotive.html",
+        "xem": 7
+      },
+      {
+        "url": "vao-hoc.html",
+        "xem": 4
+      },
+      {
+        "url": "blog-giao-trinh-blender-tieng-viet.html",
+        "xem": 2
+      },
+      {
+        "url": "giao-trinh-blender-co-ban.html",
+        "xem": 2
+      },
+      {
+        "url": "hoc-thu.html",
+        "xem": 2
+      }
+    ],
+    "gsc_trang_nhieu_luot_nhap_nhat": [
+      {
+        "url": "cam-nang.html",
+        "nhap": 4,
+        "hien_thi": 14,
+        "vi_tri": 15.4
+      },
+      {
+        "url": "blog-nghe-3d-artist-luong-bao-nhieu.html",
+        "nhap": 2,
+        "hien_thi": 46,
+        "vi_tri": 8.4
+      },
+      {
+        "url": "khoa-hoc.html",
+        "nhap": 1,
+        "hien_thi": 31,
+        "vi_tri": 7.0
+      },
+      {
+        "url": "/",
+        "nhap": 1,
+        "hien_thi": 10,
+        "vi_tri": 5.0
+      },
+      {
+        "url": "blog-lo-trinh-tu-hoc-blender.html",
+        "nhap": 0,
+        "hien_thi": 21,
+        "vi_tri": 6.7
+      },
+      {
+        "url": "dich-vu.html",
+        "nhap": 0,
+        "hien_thi": 12,
+        "vi_tri": 8.3
+      }
+    ],
+    "gsc_tu_khoa_cum_giao_trinh": [
+      {
+        "tu_khoa": "giao trinh blender tieng viet pdf",
+        "nhap": 1,
+        "hien_thi": 3,
+        "vi_tri": 6.3
+      },
+      {
+        "tu_khoa": "tai lieu hoc blender pdf",
+        "nhap": 1,
+        "hien_thi": 1,
+        "vi_tri": 15.0
+      }
+    ],
+    "thu_hang_thu_cong": {
+      "ghi_chu": "Tim bang Chrome dang dang nhap cua LXAM, ket qua co the bi ca nhan hoa",
+      "giao trinh blender tieng viet": "hang 1 (cam-nang.html)",
+      "tai lieu hoc blender pdf": "hang 6 (cam-nang.html)",
+      "giao trinh blender co ban": "hang 3 (blog-giao-trinh-blender-tieng-viet.html)",
+      "khoa hoc blender": "hang 1 (blog-khoa-hoc-blender-mien-phi.html)",
+      "LXAM Studio": "hang 1"
+    },
+    "bai_dang_trong_tuan": [
+      "blog-hoc-blender-online.html (14/12)",
+      "blog-khoa-hoc-3d-automotive.html (16/12)",
+      "blog-khoa-hoc-blender-basic.html (17/12)",
+      "blog-khoa-hoc-blender-nang-cao.html (18/12)",
+      "blog-giao-trinh-blender-tieng-viet.html (19/12)"
+    ],
+    "thumbnail": {
+      "da_chuan": 17,
+      "con_lai": 32,
+      "backfill_hom_nay": [
+        "chuyen-tu-3ds-max-sang-blender",
+        "hoc-blender-de-lam-freelancer",
+        "hoc-render-cycles-va-eevee"
+      ]
+    },
+    "chuan_hinh_anh_than_bai": {
+      "ghi_chu": "Da sua cach dem: anh hero va 3 thumbnail bai lien quan khong tinh la hinh than bai",
+      "bai_co_0_figure": 1,
+      "bai_co_1_figure": 36,
+      "bai_co_2_figure": 12,
+      "bai_dat_chuan_5_den_8_figure": 0,
+      "tong_bai": 49
+    },
+    "soat_nhanh": {
+      "tong_trang": 85,
+      "loi_that": 0,
+      "ghi_chu": "Khong co loi title, description, h1, canonical, og, alt, link hong, sitemap hay JSON-LD"
+    }
   }
 ]

@@ -6850,7 +6850,7 @@ POSTS = [
         "date": "2026-11-18",
         "date_vn": "18/11/2026",
         "read": "13 phút đọc",
-        "thumb": "assets/aston-martin-dbx-render-blender.jpg",
+        "thumb": "assets/blog-thumb-hoc-render-cycles-va-eevee.webp",
         "faq": [
             ('Học render Cycles và Eevee thì nên học cái nào trước?',
              'Cycles trước, nhưng chỉ ở mức cảnh đơn giản. Cycles tính ánh sáng theo đường đi nên nó phản hồi đúng với mọi thứ bạn chỉnh, và chính phản hồi đúng đó dạy bạn ánh sáng. Khi đã đọc được một tấm hình đúng sai ở đâu, chuyển sang Eevee bạn sẽ biết mình đang bù phần nào bị thiếu, thay vì chỉnh mò cho tới lúc trông tạm được.'),
@@ -7014,7 +7014,7 @@ POSTS = [
         "date": "2026-11-25",
         "date_vn": "25/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/vplas-lot-xac.webp",
+        "thumb": "assets/blog-thumb-hoc-blender-de-lam-freelancer.webp",
         "faq": [
             ('Học Blender để làm freelancer thì bao lâu có job đầu tiên?',
              'Ước lượng từ người học quanh LXAM Studio là khoảng sáu tới mười hai tháng nếu học đều vài buổi mỗi tuần và có người sửa bài. Mốc quyết định không phải là số giờ ngồi máy mà là lúc bạn có ba món hoàn chỉnh cùng một mảng. Trước mốc đó bạn vẫn nhận được việc lẻ, nhưng là việc giá thấp và khách thường không quay lại.'),
@@ -7175,7 +7175,7 @@ POSTS = [
         "date": "2026-11-27",
         "date_vn": "27/11/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/jhm-mat-truoc.webp",
+        "thumb": "assets/blog-thumb-chuyen-tu-3ds-max-sang-blender.webp",
         "faq": [
             ('Chuyển từ 3ds Max sang Blender mất bao lâu?',
              'Với người đã dùng 3ds Max thành thạo, ước lượng thường gặp là khoảng ba tới sáu tuần học đều để quay lại mức làm việc được, tính theo vài buổi mỗi tuần. Tuần đầu là tuần khó chịu nhất vì tay vẫn nhớ phím cũ. Từ tuần thứ ba trở đi tốc độ hồi lại khá nhanh, vì phần tư duy dựng hình và ánh sáng của bạn không mất đi đâu cả.'),
