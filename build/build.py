@@ -274,6 +274,144 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "tai-lieu-hoc-blender-pdf",
+        "title": "Tài liệu học Blender PDF: chọn và đọc sao cho đúng",
+        "desc": "Tài liệu học Blender PDF nào đáng giữ, bên trong một cuốn tốt có gì, và cách đọc file PDF song song với Blender để kiến thức không trôi sau một tuần.",
+        "tag": "Tài liệu",
+        "date": "2026-12-21",
+        "date_vn": "21/12/2026",
+        "read": "11 phút đọc",
+        "thumb": "assets/blog-thumb-tai-lieu-hoc-blender-pdf.webp",
+        "faq": [
+            ("Tài liệu học Blender PDF tiếng Việt tải ở đâu cho an toàn?",
+             "Ưu tiên nơi công bố file có tên người viết và ghi rõ viết cho phiên bản Blender nào. Tránh các bản PDF trôi nổi trong nhóm chat vì chúng thường bị mất hình, thiếu chương và không ai sửa khi nội dung sai. Hai cuốn của LXAM nhận trực tiếp qua page, và cả hai đều có trang đọc thử đăng công khai trên web để bạn xem trước khi quyết định."),
+            ("Nên bắt đầu bằng file PDF hay bằng video tutorial?",
+             "Bắt đầu bằng PDF để lấy thứ tự học, rồi dùng video cho những thao tác cần nhìn tay. Người mới xem video trước thường rơi vào trạng thái làm theo được từng bước nhưng không biết mình đang ở đâu trong cả quá trình, vì mỗi video là một mảnh rời. Một cuốn sách có mục lục giải quyết đúng chỗ đó."),
+            ("Đọc file PDF trên điện thoại có học được không?",
+             "Đọc hiểu thì được, học thì không. Phần lớn nội dung trong tài liệu học Blender PDF là để bạn vừa đọc vừa làm, mà bạn không dựng hình trên điện thoại. Cách dùng hợp lý là đọc trước trên điện thoại lúc di chuyển, rồi khi ngồi vào máy thì mở lại đúng chương đó và làm bài tập."),
+            ("Một cuốn tài liệu Blender PDF bao nhiêu trang là đủ?",
+             "Số trang không nói lên gì nhiều, tỉ lệ bài tập mới quan trọng. Cuốn cơ bản của LXAM dày 35 trang nhưng có hai bài tập bắt buộc và một lộ trình sáu tuần, đủ cho tháng đầu. Cuốn nâng cao dày 112 trang với 14 bài tập. Nếu một cuốn dày hai trăm trang mà không có bài nào bắt bạn tự làm, nó là sách tra cứu chứ không phải giáo trình."),
+            ("Tài liệu viết cho Blender bản cũ còn tải về được không?",
+             "Được, nhưng hãy xem nó là tài liệu đọc thêm. Phần nguyên lý về topology, bố cục ánh sáng và quy trình làm việc gần như không đổi. Phần hỏng là vị trí nút bấm trong giao diện, bảng thông số Principled BSDF sau bản 4.0 và toàn bộ phần EEVEE sau bản 4.2. Người mới đi theo tài liệu cũ sẽ mất phần lớn thời gian chỉ để tìm lại nút."),
+        ],
+        "body": """
+<p class="lead">Tài liệu học Blender PDF nên có trên máy trước khi bạn trả tiền cho bất kỳ khoá học nào, vì một cuốn tử tế cho bạn hai thứ mà người tự học thiếu nhất: thứ tự học và tiêu chuẩn để tự chấm bài. Vấn đề là phần lớn người tải về mười cuốn rồi không đọc hết cuốn nào. Bài này nói rõ loại file PDF nào đáng giữ, bên trong một cuốn tốt có những gì, và cách đọc song song với Blender để kiến thức không trôi mất sau một tuần.</p>
+
+<p>LXAM tự viết và phát miễn phí hai cuốn, nên bài có nhắc tới chúng, ảnh chụp bên dưới lấy thẳng từ file thật. Phần tiêu chí dùng được cho mọi tài liệu.</p>
+
+<h2>Tài liệu học Blender PDF khác video ở chỗ nào</h2>
+
+<p>Video dễ vào hơn, nhưng nó chạy theo nhịp của người quay. Một file PDF cho bạn quyền dừng đúng dòng mình chưa hiểu, lật lại trang trước trong hai giây, và quan trọng nhất là in ra được để dán cạnh màn hình.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tiêu chí</th><th>Tài liệu PDF</th><th>Video tutorial</th><th>Lớp có người kèm</th></tr></thead>
+<tbody>
+<tr><td>Thứ tự học</td><td>Có mục lục, biết mình đang ở đâu</td><td>Mỗi video một mảnh rời</td><td>Có, và được điều chỉnh theo bạn</td></tr>
+<tr><td>Tra lại một chi tiết</td><td>Nhanh nhất, tìm theo chữ</td><td>Phải tua, mất kiên nhẫn</td><td>Phải hỏi lại người dạy</td></tr>
+<tr><td>Nhìn thao tác tay</td><td>Yếu, chỉ có ảnh tĩnh</td><td>Mạnh nhất</td><td>Mạnh, lại hỏi được ngay</td></tr>
+<tr><td>Sửa bài của bạn</td><td>Không làm được</td><td>Không làm được</td><td>Đây là lý do tồn tại</td></tr>
+<tr><td>Chi phí</td><td>Thường miễn phí</td><td>Miễn phí tới trung bình</td><td>Cao nhất</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Người học nhanh nhất dùng cả hai đúng việc: lấy sách làm bản đồ, lấy video làm kính lúp cho vài thao tác khó.</p>
+
+<figure>
+  <img src="assets/basic-trang-29.webp" alt="Trang phụ lục bảng phím tắt Blender trong giáo trình cơ bản của LXAM Studio, chia theo nhóm điều hướng, biến đổi, chọn và modeling" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Phụ lục phím tắt ở trang 29 của cuốn cơ bản.</strong> Đây là trang duy nhất nên in ra giấy ngay hôm đầu, vì hai tuần đầu bạn mất nhiều thời gian cho việc nhớ phím hơn là cho việc dựng hình.</figcaption>
+</figure>
+
+<h2>Hai file PDF tiếng Việt LXAM đang phát miễn phí</h2>
+
+<p>Chúng tôi chia theo trình độ, vì nhồi cả hai vào một cuốn là cách chắc chắn nhất để người mới bỏ cuộc ở chương bốn.</p>
+
+<p>Cuốn thứ nhất tên Basic Blender Course, dày 35 trang, 15 chương chia thành 5 phần, đủ để bạn tự dựng, tự lên vật liệu, tự đánh đèn và render ra tấm hình đầu tiên. Kèm theo là hai bài tập bắt buộc, một góc bàn làm việc và một cốc cà phê, cộng lộ trình sáu tuần, bảng phím tắt và bảng mười lỗi người mới hay gặp. Trang khu vực là <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, nhận file bằng cách nhắn chữ BASIC trên page.</p>
+
+<figure>
+  <img src="assets/basic-bia-sach.webp" alt="Bìa cuốn Basic Blender Course của LXAM Studio với ảnh render Aston Martin DBX màu xanh ngọc" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bìa cuốn cơ bản, bản dành cho người chưa từng mở Blender.</strong> Ảnh bìa là một dự án automotive đã giao cho khách, đặt ở đó có chủ ý: để bạn thấy đích đến trông ra sao trước khi đọc trang đầu tiên.</figcaption>
+</figure>
+
+<p>Chưa muốn làm các bước nhận file thì vào <a href="doc-thu-giao-trinh-blender-co-ban.html">đọc thử giáo trình Blender cơ bản</a>, mười trang trích thẳng từ bản đầy đủ, xem ngay trên web.</p>
+
+<p>Cuốn thứ hai là cẩm nang Từ Basic lên Master, dày 112 trang, 9 phần, 28 chương và 14 bài tập bắt buộc, dành cho người đã qua phần nền: modeling sản phẩm, UV, texturing, ánh sáng, render, hậu kỳ và phần chuyển từ biết dùng phần mềm sang nhận được việc. Trang khu vực là <a href="cam-nang.html">tài liệu học Blender tiếng Việt nâng cao</a>, nhận file bằng cách nhắn chữ CẨM NANG trên page, hoặc xem trước mười một trang ở <a href="doc-thu-cam-nang-blender.html">trang đọc thử cẩm nang Blender</a>.</p>
+
+<figure>
+  <img src="assets/cam-nang-bia-sach-v2.webp" alt="Bìa cẩm nang Blender Từ Basic lên Master của LXAM Studio" loading="lazy" width="1240" height="1755">
+  <figcaption><strong>Bìa cuốn nâng cao, 112 trang.</strong> Cuốn này nặng về mảng sản phẩm và hình thương mại, không dạy nhân vật và không dạy game asset, nên nếu bạn đi hướng nhân vật thì đây không phải tài liệu cho bạn.</figcaption>
+</figure>
+
+<h2>Bên trong một tài liệu học Blender PDF đáng giữ</h2>
+
+<p>Bỏ qua bìa đẹp và số trang, chỉ có ba thứ quyết định một cuốn sách có dùng được hay không.</p>
+
+<p><strong style="color:#fff;">Một, có bản đồ trước khi vào chi tiết.</strong> Giao diện Blender gom mọi thứ vào một cửa sổ, nên người mới thường hoảng ngay buổi đầu. Một cuốn tốt dành hẳn một trang để chỉ ra năm vùng cần biết, thay vì bắt bạn nhớ từng menu.</p>
+
+<figure>
+  <img src="assets/basic-trang-06.webp" alt="Trang giáo trình vẽ sơ đồ năm vùng giao diện Blender gồm 3D Viewport, Outliner, Properties, Timeline và Toolbar" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Sơ đồ giao diện ở chương 02, trang 6.</strong> Mẹo nghề in cuối trang này tiết kiệm cho người mới cả buổi: phím tắt chỉ có tác dụng ở vùng con chuột đang nằm, rất nhiều người tưởng phím tắt của mình bị hỏng vì chuyện đó.</figcaption>
+</figure>
+
+<p><strong style="color:#fff;">Hai, nguyên lý được vẽ thành sơ đồ, không chỉ tả bằng lời.</strong> Ánh sáng là chỗ phân biệt rõ nhất. Cuốn kém viết hãy đặt đèn key chéo 45 độ rồi thôi. Cuốn tốt vẽ luôn vị trí ba đèn nhìn từ trên xuống, kèm kết quả tương ứng ngay đầu chương.</p>
+
+<figure>
+  <img src="assets/basic-trang-24.webp" alt="Trang giáo trình vẽ sơ đồ ánh sáng ba điểm nhìn từ trên xuống với đèn key, fill và rim quanh vật thể" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Sơ đồ ba đèn ở chương 13, trang 24.</strong> Chi tiết đáng chú ý là lời dặn bật từng đèn một và render thử sau mỗi đèn, vì bật cả ba cùng lúc thì bạn không bao giờ biết đèn nào đang gây ra vấn đề.</figcaption>
+</figure>
+
+<p><strong style="color:#fff;">Ba, có bảng tra cứu để quay lại.</strong> Bảng thông số, bảng phím tắt, bảng lỗi thường gặp. Đây là phần bạn dùng nhiều nhất sau khi đã đọc xong, và cũng là phần phân biệt một cuốn giáo trình với một tập ghi chép.</p>
+
+<blockquote><p>Một cuốn sách hay không phải cuốn bạn đọc hết trong hai tối. Là cuốn bạn còn mở lại ở tháng thứ ba, khi đã quên mất Roughness bằng 0 nghĩa là gì.</p></blockquote>
+
+<h2>Lộ trình sáu tuần đi kèm file PDF cơ bản</h2>
+
+<p>Phần nhiều tài liệu dừng ở chỗ liệt kê kiến thức rồi để người đọc tự xoay. Cuối cuốn cơ bản có hẳn một lộ trình sáu tuần, mỗi tuần một bài tập cụ thể, vì mỗi ngày một tiếng đều đặn cho kết quả tốt hơn mười tiếng dồn vào cuối tuần rồi nghỉ luôn.</p>
+
+<figure>
+  <img src="assets/basic-trang-30.webp" alt="Trang lộ trình sáu tuần trong giáo trình Blender cơ bản, mỗi tuần gắn với một nhóm kiến thức và một bài tập" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Lộ trình sáu tuần ở trang 30.</strong> Để ý cột bên phải: mỗi tuần đều có một thứ phải nộp cho chính mình, tuần cuối là một tấm hình đủ chất lượng đăng vào hồ sơ.</figcaption>
+</figure>
+
+<p>Nếu quỹ thời gian của bạn khác, cách chia giờ cho từng mức được viết kỹ hơn trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, dùng chung được với bất kỳ cuốn giáo trình nào.</p>
+
+<h2>Đọc file PDF thế nào để kiến thức ở lại</h2>
+
+<p>Đây là phần ít tài liệu nào nói tới, dù nó quyết định kết quả nhiều hơn cả nội dung sách. Cuốn nâng cao của chúng tôi mở đầu bằng đúng ba quy tắc dưới đây.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-07.webp" alt="Trang hướng dẫn cách dùng cẩm nang Blender với ba quy tắc đọc tới đâu làm tới đó, làm lại ba lần và ghi nhật ký lỗi" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Ba quy tắc đọc, đặt ở trang đầu cuốn nâng cao.</strong> Quy tắc ghi nhật ký lỗi là thứ người học hay bỏ qua nhất, nhưng sau ba tháng nó cho bạn một tài liệu còn hợp với bạn hơn cả cuốn sách gốc.</figcaption>
+</figure>
+
+<p>Rút gọn thành danh sách kiểm tra cho mỗi buổi ngồi vào máy:</p>
+
+<ul>
+<li>Chỉ đọc tối đa một chương trước khi mở Blender lên.</li>
+<li>Làm bài tập của chương đó bằng một vật thật trên bàn, không chép nguyên vật trong sách.</li>
+<li>Làm lại lần hai mà không nhìn sách, để lộ ra chỗ mình chưa thực sự hiểu.</li>
+<li>Mỗi lần kẹt quá mười lăm phút thì ghi ba dòng: hiện tượng, nguyên nhân, cách sửa.</li>
+<li>Đặt hạn cho mỗi bài, hết hạn thì cất đi và đi tiếp, đừng sửa mãi một bài.</li>
+</ul>
+
+<p>Nhịp này hợp với người đi làm: một chương đọc, một buổi làm, một bài tập nộp cho chính mình. Tiêu chí chọn giữa các nguồn khác nhau nằm ở bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a>.</p>
+
+<h2>Chỗ một file PDF không làm được</h2>
+
+<p>Sách nói được tiêu chuẩn, nhưng không mở file của bạn ra để kiểm tra. Chương đầu cuốn nâng cao bắt bạn đặt đơn vị đo về milimet trước khi dựng bất cứ thứ gì, vì sai đơn vị thì chiều sâu trường ảnh, cường độ sáng và tán xạ dưới bề mặt đều sai theo. Thứ sách không làm được là nhắc bạn vào tuần thứ tư, khi bạn mở file mới và quên mất.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-13.webp" alt="Trang chương một cẩm nang Blender hướng dẫn thiết lập đơn vị đo trong Scene Properties theo chuẩn production" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Phần thiết lập đơn vị đo ở chương 01 cuốn nâng cao.</strong> Đây là loại lỗi không báo lỗi: file vẫn mở, vẫn render ra hình, chỉ có ánh sáng và tỉ lệ là sai, và thường ba tuần sau bạn mới nhận ra.</figcaption>
+</figure>
+
+<p>Dấu hiệu bạn chạm trần của việc đọc sách rất dễ nhận: dựng xong một món, thấy không ổn, nhưng không nói được là do tỉ lệ, do lưới, do vật liệu hay do ánh sáng. Lúc đó thứ bạn cần là một người xem bài. Cách rẻ nhất để thử là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a>, trước khi tính tới học phí. Các hệ dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
+
+<p>Còn nếu bạn chưa mở Blender lần nào, đừng vội. Tải tài liệu học Blender PDF cơ bản về, dành một tháng đi hết sáu tuần trong lộ trình. Một tháng đó trả lời được câu hỏi quan trọng hơn mọi lựa chọn tài liệu: bạn có chịu được việc ngồi hàng giờ chỉnh một khung hình hay không.</p>
+""",
+    },
+    {
         "slug": "giao-trinh-blender-tieng-viet",
         "title": "Giáo trình Blender tiếng Việt: chọn sao cho đúng",
         "desc": "Giáo trình Blender tiếng Việt nào còn dùng được, loại nào đã lỗi thời theo phiên bản, và cách đọc một cuốn tài liệu sao cho không bỏ cuộc ở tuần thứ ba.",
@@ -360,7 +498,7 @@ POSTS = [
 
 <p>Phần nào cũng có chỗ yếu, nên nói luôn. Cuốn này nặng về mảng sản phẩm và hình thương mại, không dạy nhân vật, không dạy game asset, phần animation chỉ đủ cho một shot quảng cáo chứ không phải phim. Nếu bạn muốn đi hướng nhân vật, nó không phải tài liệu cho bạn.</p>
 
-<p>Nếu chưa muốn làm mấy bước để nhận file, trang <a href="doc-thu-cam-nang-blender.html">đọc thử cẩm nang Blender</a> đăng sẵn mười một trang trích thẳng từ bản đầy đủ, gồm mục lục, lời mở đầu và ba trang đầu của phần một. Xem được ngay trên web, không cần để lại thông tin. Đọc mục lục thôi cũng đủ để bạn quyết định có hợp hay không.</p>
+<p>Danh sách những gì nên có bên trong một file, kèm ảnh chụp từng trang, nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>. Nếu chưa muốn làm mấy bước để nhận file, trang <a href="doc-thu-cam-nang-blender.html">đọc thử cẩm nang Blender</a> đăng sẵn mười một trang trích thẳng từ bản đầy đủ, gồm mục lục, lời mở đầu và ba trang đầu của phần một. Xem được ngay trên web, không cần để lại thông tin. Đọc mục lục thôi cũng đủ để bạn quyết định có hợp hay không.</p>
 
 <h2>Đọc một cuốn giáo trình thế nào để không bỏ cuộc</h2>
 
@@ -1634,6 +1772,8 @@ POSTS = [
 
 <hr class="hr">
 
+<p>Bảy bước này đi nhanh hơn nhiều nếu bạn có sẵn một cuốn sách làm bản đồ, cách chọn và đọc nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>.</p>
+
 <p>Tóm lại, một lộ trình tự học Blender hiệu quả không nằm ở việc biết thêm thủ thuật, mà ở việc đứng đúng bước và không nhảy cóc. Bảy bước ở trên có thể đi một mình, chỉ là chậm hơn và cần kỷ luật hơn.</p>
 
 <p>Nếu bạn đang tự học và thấy mình mắc kẹt ở đâu đó trong bảy bước, cứ nhắn cho tôi mô tả chỗ kẹt. Tôi trả lời được thì trả lời, không thì chỉ bạn chỗ tìm. Không cần đăng ký gì cả. Muốn đi theo đường có người chữa bài ở từng mốc, xem lộ trình hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>. Đi hết bảy bước rồi thì chặng kế tiếp là <a href="blog-khoa-hoc-blender-nang-cao.html">khoá học Blender nâng cao</a>.</p>
@@ -1989,7 +2129,7 @@ POSTS = [
         "updated": "2026-11-05",
         "updated_vn": "05/11/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/a77adfda.jpg",
+        "thumb": "assets/blog-thumb-kho-hau-truong-overgrown-blender-studio.webp",
         "sources": [
             ("Blender Studio Opens OVERGROWN's Free Behind-the-Scenes Archive (80 Level)",
              "https://80.lv/articles/blender-studio-opens-overgrown-s-free-behind-the-scenes-archive"),
@@ -2145,7 +2285,7 @@ POSTS = [
         "read": "12 phút đọc",
         "updated": "2026-11-12",
         "updated_vn": "12/11/2026",
-        "thumb": "assets/b64a4cd7.jpg",
+        "thumb": "assets/blog-thumb-add-on-hard-surface-blender.webp",
         "sources": [
             ("Tools and Tips for Hard-Surface Modeling in Blender (80 Level, Michał Kalisz, CD Projekt Red)",
              "https://80.lv/articles/tools-and-tips-for-hard-surface-modeling-in-blender-2-8"),
@@ -2299,7 +2439,7 @@ POSTS = [
         "read": "11 phút đọc",
         "updated": "2026-11-17",
         "updated_vn": "17/11/2026",
-        "thumb": "assets/2cdbf5f9.jpg",
+        "thumb": "assets/blog-thumb-sau-node-va-mot-hanh-lang.webp",
         "faq": [
             (u"Dựng không khí trong Blender có cần máy mạnh không?",
              u"Phần dựng thì không. Cảnh kiểu này nhẹ vì hầu như không có model chi tiết. Phần nặng là volumetric và số bounce khi render, và cả hai đều giảm được mà người xem không nhận ra. Máy phổ thông dựng và xem thử thoải mái, chỉ chậm ở bản render cuối."),
@@ -7512,6 +7652,8 @@ POSTS = [
 <p>Khi bạn đã làm xong vài bài mà vẫn không biết bài của mình sai ở đâu, hoặc khi bạn dừng lại quá ba tuần vì không biết học tiếp cái gì. Hai dấu hiệu đó cho thấy thứ bạn thiếu là phản hồi và thứ tự, và đó đúng là hai thứ tiền mua được. Còn nếu bạn vẫn đang tiến đều và vẫn thấy vui, chưa cần vội trả tiền cho ai cả.</p>
 
 <hr class="hr">
+
+<p>Muốn so sánh các nguồn tài liệu miễn phí trước khi tải, xem bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>.</p>
 
 <p>Bước tiếp theo cụ thể nhất cho tuần này: tải <a href="cam-nang.html">cẩm nang Blender</a> và dùng phần mục lục của nó làm bản đồ cho tám tuần ở trên, đánh dấu những khâu bạn chưa đụng tới lần nào. Khi đi hết phần miễn phí mà vẫn muốn có người soi bài từng tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, để bạn so với lộ trình tự học của mình trước khi quyết định.</p>
 """,
