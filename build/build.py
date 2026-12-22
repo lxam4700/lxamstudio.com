@@ -274,6 +274,125 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "tai-giao-trinh-blender-mien-phi",
+        "title": "Tải giáo trình Blender miễn phí: lấy ở đâu cho đúng",
+        "desc": "Tải giáo trình Blender miễn phí mà không rước về file lỗi thời: nguồn nào đáng tải, nhận hai cuốn tiếng Việt của LXAM ra sao và cần kiểm tra gì sau khi tải.",
+        "tag": "Tài liệu",
+        "date": "2026-12-23",
+        "date_vn": "23/12/2026",
+        "read": "10 phút đọc",
+        "thumb": "assets/blog-thumb-tai-giao-trinh-blender-mien-phi.webp",
+        "faq": [
+            ("Tải giáo trình Blender miễn phí có vi phạm bản quyền không?",
+             "Không, nếu bạn tải từ nơi chính người viết công bố. Sổ tay chính chủ của Blender, tài liệu do studio hay người dạy phát ra đều thuộc nhóm này. Ngược lại, bản PDF của một cuốn sách đang bán bị chia lại trong nhóm chat thì không, và chúng thường mất hình, thiếu chương và không ai sửa khi nội dung sai."),
+            ("Nhận hai cuốn của LXAM bằng cách nào?",
+             "Nhắn chữ BASIC trên page để nhận cuốn cơ bản Basic Blender Course, nhắn chữ CẨM NANG để nhận cuốn nâng cao Từ Basic lên Master. Chưa muốn nhắn tin thì hai trang đọc thử trên web cho bạn xem trước mười trang của cuốn cơ bản và mười một trang của cuốn nâng cao."),
+            ("Giáo trình miễn phí có kém hơn giáo trình trả tiền không?",
+             "Không hẳn. Thứ quyết định là cuốn đó có lộ trình và bài tập hay không, và có viết cho bản Blender bạn đang dùng hay không. Rất nhiều khoá trả phí chỉ là một chồng video, còn một cuốn miễn phí có bài tập bắt buộc lại ép bạn phải tự làm."),
+            ("Một lúc tải nhiều giáo trình về để đối chiếu có tốt không?",
+             "Không tốt cho tháng đầu. Mỗi cuốn có một thứ tự dạy khác nhau, đọc song song ba cuốn thì bạn luôn thấy mình đang thiếu thứ gì đó và không đi hết được cuốn nào. Chọn một cuốn làm đường chính, các cuốn còn lại để tra cứu khi kẹt."),
+            ("Tải về rồi mà không biết mình đang ở đâu thì làm sao?",
+             "Đó là dấu hiệu bạn cần một lộ trình chứ không phải thêm một cuốn sách nữa. Lấy lộ trình sáu tuần in cuối cuốn cơ bản làm khung, mỗi tuần nộp cho chính mình một bài. Hết sáu tuần mà vẫn mờ thì lúc đó mới tính tới việc có người xem bài."),
+        ],
+        "body": """
+<p class="lead">Tải giáo trình Blender miễn phí là việc của năm phút. Giữ lại được một cuốn để đi hết một tháng mới là việc khó. Phần lớn người mới tải về năm sáu file trong một tối, mở ra thì hình trong sách một đằng giao diện máy mình một nẻo, thế là bỏ cả đống. Bài này chỉ ra nguồn nào đáng tải, cách nhận hai cuốn tiếng Việt LXAM đang phát miễn phí, và bốn thứ phải kiểm tra trước khi bạn giao một tháng của mình cho một cuốn sách.</p>
+
+<p>Mọi con số về hai cuốn của LXAM trong bài lấy từ file thật, ảnh chụp bên dưới cũng vậy. Phần tiêu chí dùng được cho bất kỳ tài liệu nào bạn tải về.</p>
+
+<h2>Tải giáo trình Blender miễn phí ở đâu cho an toàn</h2>
+
+<p>Có bốn nguồn thường gặp. Ba nguồn đầu dùng được, nguồn cuối là nơi người mới mất thời gian nhiều nhất.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nguồn tải</th><th>Điểm mạnh</th><th>Điểm yếu</th><th>Hợp với ai</th></tr></thead>
+<tbody>
+<tr><td>Sổ tay chính chủ của Blender</td><td>Luôn đúng phiên bản, đầy đủ nhất, miễn phí vĩnh viễn</td><td>Tiếng Anh, viết kiểu từ điển, không có lộ trình</td><td>Người đã biết mình cần tra gì</td></tr>
+<tr><td>Giáo trình của studio hay người dạy</td><td>Có lộ trình, có bài tập, ghi rõ ai viết</td><td>Số lượng ít, mỗi cuốn theo góc nghề của người viết</td><td>Người mới cần thứ tự học</td></tr>
+<tr><td>Sách thương mại có chương đọc thử</td><td>Biên tập kỹ, hình minh hoạ chỉn chu</td><td>Phần cho không thường chỉ một hai chương đầu</td><td>Người muốn thử trước khi mua</td></tr>
+<tr><td>File PDF trôi nổi trong nhóm chat</td><td>Tải nhanh, không cần đăng ký gì</td><td>Hay mất hình, thiếu chương, không biết của ai và viết năm nào</td><td>Không hợp với ai cả</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Nguyên tắc gọn nhất: chỉ giữ file mà bạn biết ai viết và viết cho bản Blender nào. Thiếu một trong hai thì xoá, vì bạn sẽ không bao giờ biết chỗ nào trong đó đã sai.</p>
+
+<h2>Hai cuốn giáo trình Blender tiếng Việt LXAM đang phát miễn phí</h2>
+
+<p>Chúng tôi tách làm hai cuốn theo trình độ, vì nhồi cả hai vào một file là cách chắc chắn nhất để người mới bỏ cuộc ở chương bốn.</p>
+
+<p>Cuốn thứ nhất tên Basic Blender Course, dày 35 trang, 15 chương chia thành 5 phần, kèm hai bài tập là góc bàn làm việc và cốc cà phê, cộng lộ trình sáu tuần, bảng phím tắt và bảng mười lỗi người mới hay gặp. Trang khu vực là <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, nhận file bằng cách nhắn chữ BASIC trên page. Muốn xem trước thì vào <a href="doc-thu-giao-trinh-blender-co-ban.html">đọc thử giáo trình Blender cơ bản</a>, mười trang trích thẳng từ bản đầy đủ.</p>
+
+<p>Cuốn thứ hai là cẩm nang Từ Basic lên Master, dày 112 trang, 9 phần, 28 chương và 14 bài tập, dành cho người đã qua phần nền. Trang khu vực là <a href="cam-nang.html">tài liệu học Blender tiếng Việt nâng cao</a>, nhận bằng cách nhắn chữ CẨM NANG trên page, hoặc xem trước mười một trang ở <a href="doc-thu-cam-nang-blender.html">trang đọc thử cẩm nang Blender</a>.</p>
+
+<figure>
+  <img src="assets/cam-nang-bia-sach.webp" alt="Bìa cẩm nang Master Blender Course của LXAM Studio với ảnh render Mercedes G63 và các nhãn Product Viz, Blender 4.X, Tiếng Việt" loading="lazy" width="1240" height="1755">
+  <figcaption><strong>Ba cái nhãn ở đáy bìa mới là thứ đáng nhìn nhất.</strong> Chúng trả lời ba câu hỏi trước khi bạn tải: sách đi nhánh nào, viết cho bản Blender nào, và bằng tiếng gì. Một cuốn không dám ghi ba thứ đó ra bìa thường vì nó đã cũ.</figcaption>
+</figure>
+
+<p>Nếu bạn còn đang cân nhắc giữa nhiều nguồn khác nhau, tiêu chí so sánh nằm ở bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a>.</p>
+
+<h2>Kiểm tra bốn thứ ngay sau khi tải về</h2>
+
+<p>Loạt kiểm tra này mất chưa tới năm phút và cứu bạn khỏi việc đi theo một cuốn sai trong ba tuần.</p>
+
+<ul>
+<li>Mở mục lục trước. Không có mục lục thì đó là tập ghi chép, không phải giáo trình.</li>
+<li>Tìm chữ bài tập. Không có bài nào bắt bạn tự làm thì sách chỉ để đọc cho vui.</li>
+<li>Xem sách ghi viết cho bản Blender nào, rồi đối chiếu với bản bạn đang cài.</li>
+<li>Lướt nhanh mười trang giữa sách xem hình còn đủ hay đã vỡ khi nén file.</li>
+<li>Đặt tên file theo kiểu bl-ten-sach-phien-ban rồi cất vào một thư mục duy nhất, đừng để rải trong Downloads.</li>
+</ul>
+
+<figure>
+  <img src="assets/basic-trang-03.webp" alt="Trang mục lục giáo trình Blender cơ bản của LXAM chia năm phần từ làm quen tới render, có số trang và hai bài tập" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Mục lục của cuốn cơ bản, trang 3.</strong> Chú ý hai dòng Bài tập 01 và Bài tập 02 nằm xen giữa các chương chứ không dồn vào cuối sách. Đó là dấu hiệu nhanh nhất để biết một cuốn được viết để làm theo chứ không phải để đọc hết.</figcaption>
+</figure>
+
+<h2>Tải về rồi mới thấy sách viết cho bản Blender cũ</h2>
+
+<p>Đây là lý do lớn nhất khiến một cuốn tải về thành vô dụng. Phần nguyên lý như topology, bố cục ánh sáng hay quy trình làm việc gần như không đổi theo năm tháng. Phần hỏng là vị trí nút bấm, bảng thông số Principled BSDF sau bản 4.0 và toàn bộ phần EEVEE sau bản 4.2.</p>
+
+<figure>
+  <img src="assets/basic-trang-19.webp" alt="Trang chương 09 giáo trình Blender cơ bản về node Principled BSDF, kèm hình sáu quả cầu vật liệu và bảng sáu thông số" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bảng thông số Principled BSDF ở chương 09, trang 19.</strong> Mở đúng trang này trong cuốn bạn vừa tải rồi so với node thật trong máy. Sai một dòng là sách viết trước bản 4.0, và bạn sẽ phải tự dịch cả phần vật liệu về sau.</figcaption>
+</figure>
+
+<p>Tài liệu cũ không phải bỏ đi. Hãy xem nó là sách đọc thêm về nguyên lý, và đừng lấy nó làm đường chính. Cách đọc song song nhiều nguồn mà không loạn nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>.</p>
+
+<h2>Việc đầu tiên nên làm sau khi tải, trước khi đọc chương một</h2>
+
+<p>Hầu như ai cũng lật thẳng tới chương mình thích. Việc nên làm trước là đọc hết trang hướng dẫn cách dùng sách, vì mỗi cuốn có một bộ ký hiệu riêng cho phím tắt, mẹo nghề và lỗi thường gặp.</p>
+
+<figure>
+  <img src="assets/basic-trang-02.webp" alt="Trang lời mở đầu giáo trình Blender cơ bản với ba thẻ cách dùng sách và khung giải thích ký hiệu trong sách" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Trang 2 của cuốn cơ bản, phần cách dùng sách.</strong> Khung ký hiệu cuối trang tiết kiệm nhiều thời gian nhất: khung xanh là mẹo nghề, khung đỏ là lỗi người mới hay gặp. Biết trước hai màu này thì bạn đọc nhanh hơn hẳn từ chương ba trở đi.</figcaption>
+</figure>
+
+<blockquote><p>Một cuốn giáo trình chỉ bắt đầu có giá trị từ lần bạn mở nó ra lần thứ hai. Lần đầu ai cũng mở.</p></blockquote>
+
+<h2>Miễn phí không phải chỗ nghẽn của người tự học</h2>
+
+<p>Blender miễn phí, tài liệu miễn phí, video cũng miễn phí. Thế nhưng rất nhiều người cày hai năm vẫn chưa nhận được đồng nào từ 3D. Phần mở đầu cuốn nâng cao nói thẳng chuyện đó ngay từ trang đầu.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-05.webp" alt="Trang lời mở đầu cẩm nang Blender của LXAM nói về ba lý do người tự học không tiến, kèm ảnh Mercedes G63 phía trên" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Ba lý do người tự học dẫm chân, trang 5 cuốn nâng cao.</strong> Lý do thứ ba là cái đắt nhất: bạn thấy hình mình hơi kỳ nhưng không chỉ ra được kỳ ở đâu, rồi sửa mò ba tuần và bỏ file.</figcaption>
+</figure>
+
+<p>Một cuốn sách tốt xử lý được hai lý do đầu, vì nó cho bạn nguyên lý và cho bạn đoạn giữa mà tutorial bỏ trống. Lý do thứ ba thì không cuốn nào làm được, vì nó cần một người mở file của bạn ra xem.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-06.webp" alt="Trang cẩm nang Blender giải thích vì sao chọn nhánh 3D sản phẩm và quảng cáo, kèm hai con số 300 giờ tutorial và 0 job trả tiền" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Trang 6 nói rõ cuốn nâng cao chỉ đi một nhánh.</strong> Đây là phần bạn nên đọc trước khi tải: sách làm 3D sản phẩm và quảng cáo, không dạy nhân vật, không dạy game asset. Đi hướng nhân vật thì đây không phải tài liệu cho bạn.</figcaption>
+</figure>
+
+<p>Nói cho sòng phẳng: tải giáo trình Blender miễn phí giải quyết được phần kiến thức và thứ tự học, không giải quyết được phần chữa bài. Cách rẻ nhất để thử có người xem bài là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a>. Các hệ dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
+
+<p>Còn nếu bạn chưa mở Blender lần nào, đừng vội tính tới học phí. Tải cuốn cơ bản về, đi hết sáu tuần trong lộ trình, rồi nhìn lại hai tấm hình đầu tiên của mình. Một tháng đó trả lời câu hỏi quan trọng hơn mọi lựa chọn tài liệu: bạn có chịu được việc ngồi hàng giờ chỉnh một khung hình hay không.</p>
+""",
+    },
+    {
         "slug": "tai-lieu-hoc-blender-pdf",
         "title": "Tài liệu học Blender PDF: chọn và đọc sao cho đúng",
         "desc": "Tài liệu học Blender PDF nào đáng giữ, bên trong một cuốn tốt có gì, và cách đọc file PDF song song với Blender để kiến thức không trôi sau một tuần.",
@@ -375,6 +494,8 @@ POSTS = [
 </figure>
 
 <p>Nếu quỹ thời gian của bạn khác, cách chia giờ cho từng mức được viết kỹ hơn trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, dùng chung được với bất kỳ cuốn giáo trình nào.</p>
+
+<p>Chưa biết nên lấy file ở đâu cho an toàn thì xem bài <a href="blog-tai-giao-trinh-blender-mien-phi.html">tải giáo trình Blender miễn phí</a>, trong đó có bốn thứ nên kiểm tra ngay sau khi tải.</p>
 
 <h2>Đọc file PDF thế nào để kiến thức ở lại</h2>
 
@@ -498,7 +619,7 @@ POSTS = [
 
 <p>Phần nào cũng có chỗ yếu, nên nói luôn. Cuốn này nặng về mảng sản phẩm và hình thương mại, không dạy nhân vật, không dạy game asset, phần animation chỉ đủ cho một shot quảng cáo chứ không phải phim. Nếu bạn muốn đi hướng nhân vật, nó không phải tài liệu cho bạn.</p>
 
-<p>Danh sách những gì nên có bên trong một file, kèm ảnh chụp từng trang, nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>. Nếu chưa muốn làm mấy bước để nhận file, trang <a href="doc-thu-cam-nang-blender.html">đọc thử cẩm nang Blender</a> đăng sẵn mười một trang trích thẳng từ bản đầy đủ, gồm mục lục, lời mở đầu và ba trang đầu của phần một. Xem được ngay trên web, không cần để lại thông tin. Đọc mục lục thôi cũng đủ để bạn quyết định có hợp hay không.</p>
+<p>Danh sách những gì nên có bên trong một file, kèm ảnh chụp từng trang, nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>, còn nguồn nào đáng lấy file về thì xem bài <a href="blog-tai-giao-trinh-blender-mien-phi.html">tải giáo trình Blender miễn phí</a>. Nếu chưa muốn làm mấy bước để nhận file, trang <a href="doc-thu-cam-nang-blender.html">đọc thử cẩm nang Blender</a> đăng sẵn mười một trang trích thẳng từ bản đầy đủ, gồm mục lục, lời mở đầu và ba trang đầu của phần một. Xem được ngay trên web, không cần để lại thông tin. Đọc mục lục thôi cũng đủ để bạn quyết định có hợp hay không.</p>
 
 <h2>Đọc một cuốn giáo trình thế nào để không bỏ cuộc</h2>
 
@@ -6526,7 +6647,7 @@ POSTS = [
         "date": "2026-11-09",
         "date_vn": "09/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp",
+        "thumb": "assets/blog-thumb-hoc-modeling-3d-tu-dau.webp",
         "faq": [
             ('Học modeling từ đâu nếu chưa từng dùng phần mềm 3D nào?',
              'Bắt đầu từ việc nhìn ra khối cơ bản của một món hàng thật, không bắt đầu từ danh sách công cụ. Lấy ba món trên bàn, vẽ ra giấy phần khối hộp, khối trụ và khối cầu của từng món, rồi mới mở phần mềm và dựng lại đúng ba món đó bằng khối nguyên thuỷ. Thứ tự này giúp bạn biết mình đang tìm công cụ để làm gì, thay vì học công cụ rồi không biết dùng vào đâu.'),
@@ -6683,7 +6804,7 @@ POSTS = [
         "date": "2026-11-11",
         "date_vn": "11/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/vplas-ban-ve-kich-thuoc-3d.jpg",
+        "thumb": "assets/blog-thumb-hoc-kem-3d.webp",
         "faq": [
             ('Học kèm 3D là học những gì, có khác lớp 3D thường không?',
              'Học kèm 3D không có giáo trình cố định. Buổi học bắt đầu bằng việc mở file bạn đang làm dở, người dạy xem lưới, đèn, vật liệu rồi chỉ ra chỗ làm hình xấu đi và sửa cùng bạn. Lớp thường đi theo thứ tự của giáo trình, kèm riêng đi theo thứ tự của chỗ bạn đang kẹt. Vì vậy kèm riêng nhanh hơn khi bạn đã có file, và chậm hơn khi bạn chưa có gì để mang ra.'),
@@ -6838,7 +6959,7 @@ POSTS = [
         "updated_vn": "10/12/2026",
         "date_vn": "13/11/2026",
         "read": "13 phút đọc",
-        "thumb": "assets/mclaren-765lt-goc-truoc-ba-phan-tu.webp",
+        "thumb": "assets/blog-thumb-portfolio-3d-can-co-gi.webp",
         "faq": [
             ('Portfolio 3D cần có bao nhiêu món là đủ?',
              'Sáu món hoàn chỉnh là đủ cho vòng hồ sơ đầu tiên, và bốn món cũng đã mở được cửa nếu cả bốn đều sạch. Số lượng gần như không được tính điểm, vì người xem chỉ lướt khoảng một tới hai phút và dừng ở món yếu nhất chứ không ở món mạnh nhất. Thêm món thứ mười hai mà nó kém hơn mức trung bình của chín món trước thì bạn vừa kéo cả bộ xuống.'),
@@ -7653,7 +7774,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Muốn so sánh các nguồn tài liệu miễn phí trước khi tải, xem bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>.</p>
+<p>Muốn so sánh các nguồn tài liệu miễn phí trước khi tải, xem bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a> và bài <a href="blog-tai-giao-trinh-blender-mien-phi.html">tải giáo trình Blender miễn phí</a>.</p>
 
 <p>Bước tiếp theo cụ thể nhất cho tuần này: tải <a href="cam-nang.html">cẩm nang Blender</a> và dùng phần mục lục của nó làm bản đồ cho tám tuần ở trên, đánh dấu những khâu bạn chưa đụng tới lần nào. Khi đi hết phần miễn phí mà vẫn muốn có người soi bài từng tuần, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, để bạn so với lộ trình tự học của mình trước khi quyết định.</p>
 """,
@@ -8024,6 +8145,18 @@ def brand_title(t):
         if len(t) + len(suf) <= 60:
             return t + suf
     return t
+
+
+def faq_html(p):
+    """Hien thi phan hoi dap tren trang neu body chua tu viet."""
+    items = p.get("faq") or []
+    if not items:
+        return ""
+    out = ['<h2>C\u00e2u h\u1ecfi th\u01b0\u1eddng g\u1eb7p</h2>']
+    for q, a in items:
+        out.append('<p class="faq-q">%s</p>' % html.escape(q))
+        out.append('<p>%s</p>' % a)
+    return "\n".join(out)
 
 
 def related_html(p):
@@ -8441,7 +8574,10 @@ def main():
           + blog_index() + FOOTER)
 
     for p in POSTS:
-        body_html_, toc_ = with_toc(p["body"])
+        body_src = p["body"]
+        if "faq-q" not in body_src:
+            body_src = body_src + "\n" + faq_html(p) + "\n"
+        body_html_, toc_ = with_toc(body_src)
         body = POST_TPL.format(
             tag=p["tag"], title=html.escape(p["title"]),
             title_plain=html.escape(p["title"]),
