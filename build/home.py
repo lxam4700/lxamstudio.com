@@ -47,7 +47,7 @@ KHU = [("du-an-event.html", "Event &amp; kích hoạt"),
 TVC = [  # (video, poster, tieu de, ghi nhan)
     ("tvc2.mp4", "tvc2-poster.webp", "TVC VPLAS", "LXAM Studio · Phim thương mại"),
     ("tvc3b.mp4", "tvc3b-poster.webp", "TVC JHM Masonry Hanger", "LXAM Studio · Bài dự tuyển"),
-    ("tvc1.mp4", "tvc1-poster.webp", "TVC Porsche GT3", "Học viên Hyran · Bài tốt nghiệp Masterclass"),
+    ("tvc1.mp4", "tvc1-poster.webp", "TVC Porsche GT3", "Học viên Hydran · Bài tốt nghiệp Masterclass"),
 ]
 
 SERVICES = [

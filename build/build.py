@@ -96,7 +96,7 @@ FOOTER = f"""<footer class="lxfooter">
           <div class="wm-sub" style="font-size:9px;letter-spacing:4.3px;">3D ART STUDIO</div>
         </div>
       </a>
-      <p>Đào tạo 3D từ con số 0 đến TVC điện ảnh. Coaching 1:1 online, đồng hành trọn 1 năm cùng giảng viên 10 năm kinh nghiệm.</p>
+      <p>Studio visual 3D tại Việt Nam, làm TVC, render sản phẩm và animation kỹ thuật bằng Blender. Đồng thời đào tạo Blender 3D từ con số 0.</p>
     </div>
     <div>
       <div class="col-head">Điều hướng</div>
@@ -215,7 +215,7 @@ ABOUT_BODY = """
           <p>Tôi học lớp chọn, nghe thì oách. Nhưng ham chơi, nên hết lớp 11 tôi đứng thứ 40 trên 41. Cả năm đó tôi chỉ xách chiếc máy ảnh cơ mẹ mua cho đi chụp ảnh, làm phim cho mấy trường lớp nhỏ. Nghệ thuật ngấm vào máu tôi từ hồi đó.</p>
           <p>Lên lớp 12 tôi mới chợt nhận ra mình ôn sai khối. Tôi học Toán, Lý, Vẽ, trong khi phải thi Toán, Văn, Vẽ. Tới giờ tôi vẫn không hiểu sao mình sai được như vậy. Chắc vì quanh tôi hiếm ai học vẽ, chẳng có ai để hỏi. Mà Văn lại là môn tôi ghét nhất, dài, ướt át, đọc là buồn ngủ. Tôi có đúng 13 ngày để học nó. Vâng, 13 ngày để thi đại học, bạn không đọc nhầm đâu.</p>
           <p>Mười ba ngày đó tôi học trong một trạng thái tỉnh rất lạ. Sau này tôi mới biết đó là lúc đầu óc vào thiền, nạp được khối kiến thức khổng lồ trong thời gian rất ngắn. Năm 2018, một trong những năm đề thi khó nhất, tôi cook môn Văn với con 7 tròn trĩnh, trong khi chỉ mong được 5. Tôi đậu Kiến trúc như một giấc mơ.</p>
-          <p>Từ đây tôi bén duyên với 3D. Không hẹn mà gặp, nhưng gặp rồi thì khó xa. Bốn năm năm đại học tôi cày Rhinoceros, phần mềm trường mở lớp dạy, cày tới mức nó làm nên chỗ đứng của tôi trong lớp. Rồi tôi làm một việc điên nhất: bỏ chính cái phần mềm đó để chuyển qua Blender.</p>
+          <p>Từ đây tôi bén duyên với 3D. Không hẹn mà gặp, nhưng gặp rồi thì khó xa. Năm năm đại học tôi cày Rhinoceros, phần mềm trường mở lớp dạy, cày tới mức nó làm nên chỗ đứng của tôi trong lớp. Rồi tôi làm một việc điên nhất: bỏ chính cái phần mềm đó để chuyển qua Blender.</p>
           <p>Blender hồi đó giao diện rối và rườm rà tới mức tôi học rồi bỏ, học lại rồi bỏ tiếp, ba lần trong một năm. Năm 2022 tôi mới quyết học nghiêm túc. Lớp đầu tiên là một lớp Blender offline học phí 5 triệu, tôi vét sạch tiền trong túi. Thêm một quả nhắm mắt vay 50 triệu trả góp dàn máy, trong khi lương lúc đó 6 đến 7 triệu một tháng.</p>
           <p>Đời không như mơ. Học xong tôi vẫn không kiếm được việc đúng nghĩa. Một thằng chưa tốt nghiệp, đi làm part-time, ôm khoản nợ vượt quá sức sống sót của mình. Mất phương hướng, sợ, nhưng vẫn liều đi tiếp.</p>
           <p>Tôi tự lao đầu vào học và dựng chiếc xe đầu tiên của mình, một chiếc Lamborghini Veneno. Tôi còn nhớ như in lúc dựng xong, lưới thủng lỗ chỗ, render ra nhìn như xe giấy ọp ẹp, lỏ thật sự. Vậy mà giờ nhìn lại, đó là thứ tôi tự hào nhất, vì đã có một tôi hồi đó chịu cực và đi trong sương mù như vậy.</p>
@@ -679,7 +679,7 @@ POSTS = [
 
 <h2>Khi nào giáo trình hết tác dụng</h2>
 
-<p>Tài liệu giải quyết được hai thứ: thứ tự học và tiêu chuẩn để bạn tự chấm bài. Nó không giải quyết được thứ thứ ba, là nhìn vào file của riêng bạn và nói chỗ nào sai. Dấu hiệu bạn đã chạm trần của việc đọc sách thường rất rõ: bạn dựng xong một món, thấy nó không ổn, nhưng không nói được là do tỉ lệ, do lưới, do vật liệu hay do ánh sáng.</p>
+<p>Tài liệu giải quyết được hai thứ: thứ tự học và tiêu chuẩn để bạn tự chấm bài. Nó không giải quyết được điều thứ ba, là nhìn vào file của riêng bạn và nói chỗ nào sai. Dấu hiệu bạn đã chạm trần của việc đọc sách thường rất rõ: bạn dựng xong một món, thấy nó không ổn, nhưng không nói được là do tỉ lệ, do lưới, do vật liệu hay do ánh sáng.</p>
 
 <figure>
   <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-03.webp" alt="Bảng bốn nghi can khi hình render không ổn gồm tỉ lệ, lưới, vật liệu và ánh sáng, mỗi nghi can kèm dấu hiệu và một phép thử" loading="lazy" width="1600" height="900">
@@ -3648,7 +3648,7 @@ POSTS = [
 <tbody>
 <tr><td>Tháng 1</td><td>Thao tác cơ bản, model khối đơn giản, một nguồn sáng</td><td>Add-on, vật liệu nhiều node, hoạt hình</td><td>Mở Blender không còn thấy sợ, dựng xong một vật trong một buổi</td></tr>
 <tr><td>Tháng 2</td><td>Ánh sáng ba kiểu, vật liệu kim loại nhựa kính gỗ</td><td>Mô phỏng khói lửa vải, nhân vật</td><td>Nói được vì sao đặt đèn ở chỗ đó, không chỉ đặt theo mẫu</td></tr>
-<tr><td>Tháng 3</td><td>Một sản phẩm trọn vẹn từ khối thô tới hình cuối</td><td>Làm thêm bài mới khi bài cũ chưa xong</td><td>Có một tấm hình dám đăng công khai và nhận nhận xét</td></tr>
+<tr><td>Tháng 3</td><td>Một sản phẩm trọn vẹn từ khối thô tới hình cuối</td><td>Làm thêm bài mới khi bài cũ chưa xong</td><td>Có một tấm hình dám đăng công khai và nghe người khác nhận xét</td></tr>
 </tbody>
 </table>
 </div>
@@ -3696,7 +3696,7 @@ POSTS = [
 <li>Dựng khối thô, chốt bố cục và góc máy trước khi làm chi tiết.</li>
 <li>Làm vật liệu, đặt sáng, render thử ở chất lượng thấp cho nhanh.</li>
 <li>Hậu kỳ nhẹ tay, xuất hai ba tỉ lệ khung.</li>
-<li>Đăng công khai một chỗ nào đó và nhận nhận xét, kể cả nhận xét khó nghe.</li>
+<li>Đăng công khai một chỗ nào đó và nghe người khác nhận xét, kể cả nhận xét khó nghe.</li>
 </ol>
 
 <blockquote><p>Ba tháng đầu không phải để giỏi. Là để biết mình có chịu nổi việc ngồi sửa một khung hình tới lần thứ mười lăm hay không.</p></blockquote>
@@ -6595,7 +6595,7 @@ POSTS = [
 <p>Một hình cho biển ngoài trời khổ ngang rất dài và một hình cho ô vuông trên mạng xã hội không thể cùng một bố cục. Hãy liệt kê đủ các nơi sẽ đặt hình ngay từ đầu, kể cả những nơi bạn nghĩ là phụ. Danh sách này quyết định góc máy, nên nó phải có trước khi ai đó bắt đầu dựng.</p>
 
 <h3>Một hình tham chiếu cho cảm giác muốn có</h3>
-<p>Không phải để bắt chước, mà để hai bên nói cùng một ngôn ngữ về ánh sáng và tông màu. Một hình tham chiếu kèm một câu giải thích thích chỗ nào thì hiệu quả hơn mười hình không chú thích.</p>
+<p>Không phải để bắt chước, mà để hai bên nói cùng một ngôn ngữ về ánh sáng và tông màu. Một hình tham chiếu kèm một câu giải thích bạn thích chỗ nào thì hiệu quả hơn mười hình không chú thích.</p>
 
 <h3>Kích thước thật và bản vẽ của sản phẩm</h3>
 <p>Dựng đúng tỉ lệ là phần không thương lượng được. Bản vẽ kỹ thuật, kích thước ba chiều hoặc ít nhất ảnh chụp sáu mặt kèm một vật chuẩn để đối chiếu. Thiếu phần này thì hình trông sai mà khó chỉ ra sai ở đâu.</p>
@@ -6645,7 +6645,7 @@ POSTS = [
 <ul>
 <li>Đã liệt kê đủ nơi đặt hình kèm kích thước từng nơi chưa.</li>
 <li>Đã có bản vẽ hoặc kích thước thật của sản phẩm chưa.</li>
-<li>Đã chọn được một tới hai hình tham chiếu kèm chú thích thích chỗ nào chưa.</li>
+<li>Đã chọn được một tới hai hình tham chiếu kèm chú thích bạn thích chỗ nào chưa.</li>
 <li>Đã biết ai là người duyệt cuối, và người đó có mặt trong hai tuần tới không.</li>
 <li>Đã chốt ngày duyệt bố cục, ngày duyệt ánh sáng và ngày giao chưa.</li>
 <li>Quy trình của studio có vòng duyệt khối xám trước khi render không.</li>
@@ -8318,7 +8318,7 @@ POST_TPL = """
       <hr class="hr">
       <div class="card" style="text-align:center;border-color:rgba(255,122,26,.28);background:rgba(255,122,26,.05);">
         <h3 style="margin-bottom:12px;">Muốn được sửa bài trực tiếp?</h3>
-        <p style="margin:0 auto 22px;max-width:460px;">Coaching 1:1 online, đồng hành trọn một năm. Để lại thông tin, tôi xem qua và tư vấn bạn nên bắt đầu từ đâu.</p>
+        <p style="margin:0 auto 22px;max-width:460px;">Kèm riêng 1 kèm 1, sửa thẳng trên file của bạn. Để lại thông tin, tôi xem qua và tư vấn bạn nên bắt đầu từ đâu.</p>
         <a class="lxcta" href="lo-trinh.html#dangky">Đăng ký tư vấn</a>
       </div>
     </div>
