@@ -7,7 +7,7 @@
   if (!bands.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var save = navigator.connection && navigator.connection.saveData;
-  var SRC = 'assets/lx-band.mp4?v=1';
+  var SRC = 'assets/lx-band.mp4?v=2';
 
   var css =
     '.bandw{position:relative;overflow:hidden;isolation:isolate;background:#050505 !important;}' +
