@@ -7,7 +7,7 @@
   if (!bands.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var save = navigator.connection && navigator.connection.saveData;
-  var SRC = 'assets/lx-band.mp4?v=2';
+  var SRC = 'assets/lx-band.mp4?v=3';
 
   var css =
     '.bandw{position:relative;overflow:hidden;isolation:isolate;background:#050505 !important;}' +
@@ -36,13 +36,30 @@
   v.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;';
   document.body.appendChild(v);
 
-  var MODES = ['CLASSIC ASCII', 'MATRIX RAIN', 'DECODE', 'TYPEWRITER', 'EDGE ASCII', 'DEPTH ASCII', 'MELTING ASCII', 'CURSOR RIPPLE', 'WORDMARK ASCII', 'SIGNAL LOSS', 'CODE OVERLAY', 'MOTION TRACKING', 'AI DETECTION'];
+  var MODES = ['CODE OVERLAY', 'MOTION TRACKING'], MID = [10, 11];
   var RAMP = ' .\'`,:;-~=+*ixcoaO#%&@', NR = RAMP.length - 1;
   var KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789LXAM';
   var SCR = '!<>-_\\/[]{}=+*^?#@$%&';
   var WORD = 'LXAMSTUDIO';
   var EDGE = '|\\-/';
-  var CODE = ['</t> _ ;', '<lp sritz <_"(/m"_. "eqr,")', 'set clsrso ten ( Vynrt)', '{ <cll;oft c(/)_ cot 0D=0t).', '<,veontenX', 'fn shade(uv){ return', '  mix(a,b,t)*0.7;', '@import lxam.scan', '<render frame=031/>', ' return ()=>{', '  0xA3F , 0x11 ,', '})).ctrefi(Btad', '<ct>yerntmo>(', '} // eof', 'const reel = load("gt3");', 'reel.pipe(ascii).loop();'];
+  // moc thoi gian cua video banner: moi doan la mot du an that
+  var PROJ = [
+    [0, 'MERCEDES G63', 'g63'], [5, 'PORSCHE GT3 MARTINI', 'gt3'], [10.5, 'AXE EXHIBITION', 'axe'],
+    [13.7, 'JHM MASONRY', 'jhm'], [17.7, 'VICKINI 39717', 'vck'], [22.7, 'PORSCHE GT3 MARTINI', 'gt3'],
+    [27.7, 'VIETNAM DEFENCE', 'vnd'], [32.7, 'MERCEDES G63', 'g63'], [37.7, 'VPLAS', 'vpl'],
+    [40.7, 'PORSCHE GT3RS', 'gt3rs'], [46.7, 'JHM MASONRY', 'jhm'], [51.7, 'PORSCHE GT3RS', 'gt3rs'], [54.7, 'PORSCHE GT3 MARTINI', 'gt3']
+  ];
+  var SCRIPT = {
+    g63: ['import bpy', 'scn = bpy.context.scene', 'car = bpy.data.objects["G63_body"]', 'car.data.materials[0] = paint_obsidian', 'rig = car.constraints["Follow Path"]', 'rig.offset_factor = frame / 240', 'scn.render.engine = "CYCLES"', 'scn.cycles.samples = 512'],
+    gt3: ['import bpy', 'gt3 = bpy.data.objects["GT3_Martini"]', 'livery = gt3.material_slots["livery"]', 'livery.material = load("martini_26")', 'wheel_rot = speed / (2 * pi * 0.34)', 'cam = scn.objects["CAM_tracking"]', 'cam.data.lens = 85', 'scn.frame_end = 3360'],
+    axe: ['import bpy', 'booth = bpy.data.collections["AXE_booth"]', 'logo = booth.objects["axe_logo"]', 'logo.material.emission_strength = 12', 'light = scn.objects["area_key"]', 'light.data.energy = 4000', 'scn.view_settings.look = "High Contrast"', 'render_still("axe_booth_v03")'],
+    jhm: ['import bpy', 'part = bpy.data.objects["masonry_hanger"]', 'mod = part.modifiers.new("Bevel", "BEVEL")', 'mod.width = 0.0008', 'mat = load("galvanized_steel")', 'glass = scn.objects["cube_glass"]', 'glass.material.ior = 1.52', 'scn.render.film_transparent = True'],
+    vck: ['import bpy', 'stage = bpy.data.collections["VCK_39717"]', 'for led in stage.objects:', '    led.material.emission_strength = 30', 'gn = stage.modifiers["GN_light_rows"]', 'gn["Input_2"] = 64', 'scn.eevee.use_bloom = True', 'scn.frame_end = 720'],
+    vnd: ['import bpy', 'truck = bpy.data.objects["launcher_truck"]', 'pods = truck.children["rocket_pods"]', 'pods.rotation_euler.x = radians(38)', 'smoke = scn.objects["smoke_domain"]', 'smoke.modifiers["Fluid"].domain_settings', '    .resolution_max = 256', 'bake_cache("vnd_smoke")'],
+    vpl: ['import bpy', 'prod = bpy.data.collections["VPLAS_pipe"]', 'for i, p in enumerate(prod.objects):', '    p.location.z = i * explode * 0.12', 'mat = load("pvc_satin_white")', 'scn.cycles.samples = 384', 'scn.render.resolution_x = 1920', 'render_anim("vplas_explode")'],
+    gt3rs: ['import bpy', 'rs = bpy.data.objects["GT3RS_white"]', 'rs.data.materials["paint"].roughness = 0.18', 'track = load_hdri("pit_lane_overcast")', 'cam = scn.objects["CAM_low_front"]', 'cam.data.dof.focus_object = rs', 'cam.data.dof.aperture_fstop = 2.8', 'scn.render.fps = 24']
+  };
+  function projAt(tt) { var k = 0; for (var i = 0; i < PROJ.length; i++) if (tt >= PROJ[i][0]) k = i; var st = PROJ[k][0], en = k + 1 < PROJ.length ? PROJ[k + 1][0] : 59.7; return { name: PROJ[k][1], key: PROJ[k][2], p: Math.max(0, Math.min(1, (tt - st) / (en - st))), st: st }; }
   var FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
   var S = document.createElement('canvas'), ctxS = S.getContext('2d', { willReadFrequently: true });
   var logo = new Image(); logo.src = 'assets/lxam-studio-wordmark.webp';
@@ -59,8 +76,8 @@
     var L = document.createElement('div'); L.className = 'bx-l';
     var H = document.createElement('div'); H.className = 'bx-h'; H.setAttribute('aria-hidden', 'true');
     H.innerHTML = '<i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i>' +
-      '<span class="s1">SHOWREEL</span><span class="s2">FX 01 / CLASSIC ASCII</span>' +
-      '<span class="s3">LXAM.STUDIO / VN</span><span class="s4">01 / 13</span>';
+      '<span class="s1">SHOWREEL</span><span class="s2">CODE OVERLAY</span>' +
+      '<span class="s3">LXAM.STUDIO / VN</span><span class="s4">MERCEDES G63</span>';
     [o.A, G, T, o.B, L, o.N, H].forEach(function (el) { band.appendChild(el); });
     o.sc = H.querySelector('.s4'); o.tc = H.querySelector('.s1'); o.md = H.querySelector('.s2');
     o.ctxA = o.A.getContext('2d'); o.ctxB = o.B.getContext('2d'); o.ctxN = o.N.getContext('2d');
@@ -107,9 +124,9 @@
     var N = o.ctxN, lr = o.lr; if (!lr || !logo.complete || !logo.naturalWidth) return;
     var d = o.dpr, c = cover(sw0, sh0, o.W, o.H);
     N.globalCompositeOperation = 'source-over'; N.clearRect(0, 0, o.N.width, o.N.height);
-    N.filter = 'grayscale(1) invert(1) contrast(1.35) brightness(1.08)';
     N.drawImage(src, c[0], c[1], c[2], c[3], 0, 0, o.N.width, o.N.height);
-    N.filter = 'none'; N.globalCompositeOperation = 'destination-in';
+    N.globalCompositeOperation = 'difference'; N.fillStyle = '#fff'; N.fillRect(0, 0, o.N.width, o.N.height);
+    N.globalCompositeOperation = 'destination-in';
     N.drawImage(logo, lr.x * d, lr.y * d, lr.w * d, lr.h * d);
     N.globalCompositeOperation = 'source-over';
     if (!o.negOn) { o.negOn = true; o.band.classList.add('neg'); }
@@ -128,8 +145,8 @@
     // nen anh xam cho cac kieu ve kieu HUD
     var d = o.dpr, c = cover(src.videoWidth || src.naturalWidth, src.videoHeight || src.naturalHeight, o.W, o.H);
     ctx.save(); ctx.beginPath(); ctx.rect(x0 * o.cw * d, 0, (x1 - x0) * o.cw * d, o.H * d); ctx.clip();
-    ctx.globalAlpha = 1; ctx.filter = 'grayscale(1) contrast(1.2) brightness(' + bright + ')';
-    ctx.drawImage(src, c[0], c[1], c[2], c[3], 0, 0, o.W * d, o.H * d); ctx.filter = 'none';
+    ctx.globalAlpha = 1; ctx.drawImage(src, c[0], c[1], c[2], c[3], 0, 0, o.W * d, o.H * d);
+    ctx.globalAlpha = 1 - bright; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, o.W * d, o.H * d); ctx.globalAlpha = 1;
     return function () { ctx.restore(); };
   }
   function peaks(o, bs, thr, max) {
@@ -140,6 +157,29 @@
       if (ok) out.push([x, y, l]);
     }
     out.sort(function (p, q) { return q[2] - p[2]; }); return out.slice(0, max);
+  }
+  // vung trong duoi chu L-X cua logo: noi chu code doc duoc, khong bi logo che
+  function zone(o) {
+    var lr = o.lr, d = o.dpr;
+    var sm = o.W < 700, lh = sm ? 10 : 17, x = sm ? 10 : 26;
+    if (!lr) return { x: x * d, y: (o.H - 3 * lh - 20) * d, w: (o.W - 2 * x) * d, n: 3 };
+    var y0 = Math.max(lr.y + lr.h * 0.7, sm ? 16 : 30), y1 = o.H - (sm ? 14 : 30);
+    return { x: x * d, y: y0 * d, w: Math.max(sm ? 120 : 200, lr.x + lr.w * 0.49 - x) * d, n: Math.max(2, Math.floor((y1 - y0) / lh)) };
+  }
+  var TID = 0;
+  function track(o, P) {
+    // ghep diem moi voi diem cu gan nhat, lam muot, diem mat dau thi mo dan roi bo
+    var T = o.trk || (o.trk = []), used = [];
+    T.forEach(function (k) {
+      var best = -1, bd = 9e9;
+      P.forEach(function (p, i) { if (used[i]) return; var dd = (p[0] - k.tx) * (p[0] - k.tx) + (p[1] - k.ty) * (p[1] - k.ty); if (dd < bd) { bd = dd; best = i; } });
+      if (best >= 0 && bd < 64) { used[best] = 1; k.tx = P[best][0]; k.ty = P[best][1]; k.miss = 0; k.life = Math.min(1, k.life + 0.2); } else { k.miss++; k.life -= 0.12; }
+      k.h.push([k.x, k.y]); if (k.h.length > 10) k.h.shift();
+      k.x += (k.tx - k.x) * 0.35; k.y += (k.ty - k.y) * 0.35; k.age++;
+    });
+    for (var i = T.length - 1; i >= 0; i--) if (T[i].life <= 0) T.splice(i, 1);
+    P.forEach(function (p, i) { if (!used[i] && T.length < 12) T.push({ id: ++TID, x: p[0], y: p[1], tx: p[0], ty: p[1], age: 0, miss: 0, life: 0.4, h: [] }); });
+    return T;
   }
   function render(o, ctx, mode, x0, x1, b, lp, t, src) {
     x0 = Math.max(0, Math.floor(x0)); x1 = Math.min(o.cols, Math.ceil(x1)); if (x1 <= x0) return;
@@ -194,33 +234,42 @@
             else { var xx = x + sh; xx = xx < 0 ? 0 : xx >= cols ? cols - 1 : xx; l = o.lum[y * cols + xx]; }
             ramp(o, ctx, x, y, l, b);
           } } break;
-      case 10: { // chu code tren nen anh xam
-        var done = photo(o, ctx, x0, x1, src, 0.62);
-        ctx.font = Math.round(12 * d) + 'px ' + FONT; ctx.textBaseline = 'top'; ctx.fillStyle = '#fff';
-        var blocks = [[0.025, 0.1, 8], [0.36, 0.15, 5], [0.68, 0.08, 7], [0.82, 0.55, 5], [0.48, 0.62, 4]];
-        blocks.forEach(function (bk, bi) {
-          var shown = Math.floor(bk[2] * Math.min(1, lp * 1.6 + 0.2));
-          for (var q = 0; q < shown; q++) {
-            var line = CODE[Math.floor(rnd(bi * 17 + q * 3 + Math.floor(t * 0.5)) * CODE.length)], px2 = bk[0] * o.W * d, py2 = (bk[1] * o.H + q * 15) * d;
-            if (q === shown - 1) line = line.slice(0, Math.floor((t * 22) % (line.length + 6)));
-            ctx.globalAlpha = 0.25; ctx.fillText(line, px2 + (5 + rnd(q + bi) * 10) * d, py2);
-            ctx.globalAlpha = 0.92; ctx.fillText(line, px2, py2);
-          }
+      case 10: { // script Blender cua du an dang chieu, go dan theo tien do doan phim + log render
+        var done = photo(o, ctx, x0, x1, src, 0.6); done();
+        var O = o.ctxB, tt = src.currentTime || 0, pj = projAt(tt), lines = SCRIPT[pj.key], Z = zone(o);
+        var fz = o.W < 700 ? 7 : 12, lh = (o.W < 700 ? 10 : 17) * d; O.font = Math.round(fz * d) + 'px ' + FONT; O.textBaseline = 'top'; O.fillStyle = '#fff';
+        var total = lines.join('').length, chars = o.still ? total : Math.floor(Math.min(1, pj.p * 1.25) * total), used = 0, cur2 = 0, vis2 = 0;
+        for (var q = 0; q < lines.length; q++) { var v2 = Math.max(0, Math.min(lines[q].length, chars - used)); used += lines[q].length; cur2 = q; vis2 = v2; if (v2 < lines[q].length) break; }
+        var first = Math.max(0, cur2 - Z.n + 1);
+        for (q = first; q <= cur2; q++) {
+          var ln = q < cur2 ? lines[q] : lines[q].slice(0, vis2), yq = Z.y + (q - first) * lh;
+          O.globalAlpha = 0.5; O.fillText(('0' + (q + 1)).slice(-2), Z.x, yq);
+          O.globalAlpha = q === cur2 ? 1 : 0.82; O.fillText(ln, Z.x + fz * 2 * d, yq);
+          if (q === cur2 && !o.still && Math.floor(t * 2.5) % 2) O.fillRect(Z.x + fz * 2 * d + O.measureText(ln).width + 2 * d, yq, Math.round(fz * 0.6 * d), Math.round(fz * d));
+        }
+        if (o.W >= 700) { // log render, so khung lay tu thoi gian video
+          var fr = Math.floor((tt - pj.st) * 24), smp = Math.min(512, 32 + fr * 4), rx2 = Z.x + Math.min(Z.w * 0.56, 330 * d), bw = Math.min(220 * d, Z.x + Z.w - rx2 - 10 * d);
+          var log = [pj.name, 'Cycles / OptiX  ' + (o.W > 1200 ? '3840x1200' : '1920x600'), 'Fra:' + ('000' + fr).slice(-4) + '  Sample ' + smp + '/512'];
+          log.forEach(function (ln2, k) { O.globalAlpha = k ? 0.78 : 1; O.fillText(ln2, rx2, Z.y + k * lh); });
+          var yb = Z.y + 3 * lh + 3 * d; O.globalAlpha = 0.3; O.fillRect(rx2, yb, bw, 2 * d); O.globalAlpha = 1; O.fillRect(rx2, yb, bw * smp / 512, 2 * d);
+        }
+        O.globalAlpha = 1; break; }
+      case 11: { // bam diem that: diem giu danh tinh qua tung khung, di muot theo chuyen dong
+        var done2 = photo(o, ctx, x0, x1, src, 0.55); done2(); var O = o.ctxB, TR = track(o, peaks(o, 3, 0.42, o.W < 700 ? 6 : 16)), sm = o.W < 700, bs2 = sm ? 6 : 11;
+        var pts = TR.filter(function (k) { return k.age > 3; }).sort(function (m, n) { return m.x - n.x; });
+        function PX(k) { return (k.x + 0.5) * o.cw * d; } function PY(k) { return (k.y + 0.5) * o.ch * d; }
+        O.lineWidth = d; O.setLineDash([4 * d, 4 * d]); O.strokeStyle = 'rgba(255,255,255,.5)'; O.globalAlpha = 1; O.beginPath();
+        pts.forEach(function (k, j) { if (!j) O.moveTo(PX(k), PY(k)); else O.lineTo(PX(k), PY(k)); });
+        O.stroke(); O.setLineDash([]);
+        O.font = '500 ' + Math.round((sm ? 7 : 11) * d) + 'px ' + FONT; O.textBaseline = 'alphabetic';
+        pts.forEach(function (k) {
+          var X = PX(k), Y = PY(k), a2 = Math.min(1, (k.age - 3) / 8) * k.life; O.globalAlpha = a2;
+          O.strokeStyle = 'rgba(255,255,255,.35)'; O.beginPath(); O.moveTo(X, Y); for (var h = k.h.length - 1; h >= 0; h--) O.lineTo((k.h[h][0] + 0.5) * o.cw * d, (k.h[h][1] + 0.5) * o.ch * d); O.stroke();
+          O.fillStyle = '#3dff8a'; O.fillRect(X - bs2 * 0.27 * d, Y - bs2 * 0.27 * d, bs2 * 0.54 * d, bs2 * 0.54 * d);
+          O.strokeStyle = 'rgba(255,70,60,.9)'; O.strokeRect(X - bs2 * d, Y - bs2 * d, 2 * bs2 * d, 2 * bs2 * d);
+          O.fillStyle = '#fff'; O.fillText('TRK' + ('0' + k.id % 100).slice(-2) + (sm ? '' : '  ' + Math.round(k.x * o.cw * 1.25) + ', ' + Math.round(k.y * o.ch * 1.25)), X + (bs2 + 3) * d, Y - (bs2 - 3) * d);
         });
-        ctx.globalAlpha = 0.5; for (i = 0; i < 30; i++) ctx.fillRect((0.6 + rnd(i * 2.2) * 0.4) * o.W * d, ((rnd(i * 7.1) + t * 0.05 * (1 + rnd(i))) % 1) * o.H * d, (rnd(i) * 14 + 2) * d, d);
-        done(); break; }
-      case 11: { // bam diem sang: o vuong xanh, toa do, khung do, duong cham
-        var done2 = photo(o, ctx, x0, x1, src, 0.55), P = peaks(o, 3, 0.45, 14);
-        ctx.lineWidth = d; ctx.setLineDash([4 * d, 4 * d]); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.globalAlpha = 1; ctx.beginPath();
-        P.forEach(function (pt, j) { var X = (pt[0] + 0.5) * o.cw * d, Y = (pt[1] + 0.5) * o.ch * d; if (!j) ctx.moveTo(X, Y); else { var q0 = P[j - 1]; ctx.quadraticCurveTo(((q0[0] + pt[0]) / 2) * o.cw * d, ((q0[1] + pt[1]) / 2) * o.ch * d - 30 * d, X, Y); } });
-        ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(255,70,60,.9)';
-        [[0, 5], [5, 10]].forEach(function (g) { var grp = P.slice(g[0], g[1]); if (!grp.length) return; var xs = grp.map(function (p) { return p[0]; }), ys = grp.map(function (p) { return p[1]; });
-          var a0 = Math.min.apply(0, xs), a1 = Math.max.apply(0, xs), b0 = Math.min.apply(0, ys), b1 = Math.max.apply(0, ys);
-          ctx.strokeRect((a0 * o.cw - 14) * d, (b0 * o.ch - 14) * d, ((a1 - a0) * o.cw + 28) * d, ((b1 - b0) * o.ch + 28) * d); });
-        ctx.font = '500 ' + Math.round(11 * d) + 'px ' + FONT; ctx.textBaseline = 'alphabetic';
-        P.forEach(function (pt) { var X = (pt[0] + 0.5) * o.cw * d, Y = (pt[1] + 0.5) * o.ch * d; ctx.fillStyle = '#3dff8a'; ctx.fillRect(X - 3 * d, Y - 3 * d, 6 * d, 6 * d); ctx.fillStyle = '#fff'; ctx.fillText('x: ' + Math.round(pt[0] * o.cw * 1.34) + '  y: ' + Math.round(pt[1] * o.ch * 1.34), X + 8 * d, Y - 6 * d); });
-        done2(); break; }
+        O.globalAlpha = 1; break; }
       case 12: { // khung nhan dien kem do tin cay
         var done3 = photo(o, ctx, x0, x1, src, 0.58), Q = peaks(o, 5, 0.5, 8);
         ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = d; ctx.font = '500 ' + Math.round(11 * d) + 'px ' + FONT; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';
@@ -233,7 +282,7 @@
     ctx.globalAlpha = 1;
   }
 
-  var t0 = performance.now(), PER = 4800, glitchUntil = 0, nextGlitch = 0;
+  var t0 = performance.now(), PER = 7200, glitchUntil = 0, nextGlitch = 0;
   function draw(o, now, src) {
     var A = o.ctxA, B = o.ctxB, cols = o.cols;
     A.clearRect(0, 0, o.A.width, o.A.height); B.clearRect(0, 0, o.B.width, o.B.height);
@@ -247,9 +296,9 @@
       var r0 = Math.floor(Math.random() * o.rows), h0 = 1 + Math.floor(Math.random() * 4), sh = Math.round((Math.random() - 0.5) * cols * 0.18);
       for (var yy = r0; yy < Math.min(o.rows, r0 + h0); yy++) o.off[yy] = sh;
     }
-    render(o, A, cur, 0, cols, 1, p, t, src);
-    o.sc.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + MODES.length;
-    o.md.textContent = 'FX ' + ('0' + (cur + 1)).slice(-2) + ' / ' + MODES[cur];
+    render(o, A, MID[cur], 0, cols, 1, p, t, src);
+    o.sc.textContent = projAt(src.currentTime || 0).name;
+    o.md.textContent = MODES[cur];
     if (v.currentTime) {
       var tt = v.currentTime, f = Math.floor((tt % 1) * 24), s = Math.floor(tt) % 60, mm = Math.floor(tt / 60);
       o.tc.textContent = 'SHOWREEL  TC 00:' + ('0' + mm).slice(-2) + ':' + ('0' + s).slice(-2) + ':' + ('0' + f).slice(-2);
@@ -276,7 +325,7 @@
   function still(o) {
     var img = new Image();
     img.onload = function () {
-      var go = function () { sample(o, img, img.naturalWidth, img.naturalHeight); o.off.fill(0); render(o, o.ctxA, 0, 0, o.cols, 1, 1, 0, img); negative(o, img, img.naturalWidth, img.naturalHeight); };
+      var go = function () { o.still = 1; sample(o, img, img.naturalWidth, img.naturalHeight); o.off.fill(0); render(o, o.ctxA, 10, 0, o.cols, 1, 1, 0, img); negative(o, img, img.naturalWidth, img.naturalHeight); };
       if (logo.complete) go(); else logo.onload = go;
     };
     img.src = 'assets/reel-poster.jpg';
