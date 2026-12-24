@@ -92,6 +92,22 @@
     .step{grid-template-columns:44px 1fr;gap:14px;}
   }
 </style>
+
+<style id="ct-css">
+  .ct{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .ct h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 24px;}
+  .ct-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;}
+  .ct-r{padding:18px 0;border-top:1px solid var(--line-soft);}
+  .ct-k{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+  .ct-v{display:block;margin-top:6px;font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;}
+  .ct-e{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#a79d93;}
+  .ct-dt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(30px,4vw,44px);}
+  .ct-dt figure{margin:0;}
+  .ct-dt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#0a0a0a;}
+  .ct-dt figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:#a79d93;}
+  .ct-dt figcaption strong{display:block;color:#fff;font-weight:600;margin-bottom:2px;}
+  @media (max-width:700px){ .ct-dt{grid-template-columns:1fr 1fr;} .ct-dt figure:last-child{grid-column:1/-1;} }
+</style>
 </head>
 <body>
 <nav class="lxnav">
@@ -121,7 +137,7 @@
     </div>
     <div class="sq-meta"><span>Client:<span class="sq-pill">Dự án của studio</span></span><span>Service:<span class="sq-pill">Automotive</span></span><span>Date:<span class="sq-pill">2024</span></span></div>
     <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Một chiếc G63 trong đường hầm, đội kỹ thuật mặc đồ chiến thuật, rồi khung gầm trần trụi được lắp lại từng mảnh trước khi xe lao ra giữa lửa. Toàn bộ là hình dựng: xe, người, bối cảnh, khói lửa. Không có cảnh quay thật nào trong bộ này.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Sơn đen trong đường hầm tối.</strong> Xe đen trên nền bê tông xám, ánh sáng duy nhất hắt từ miệng hầm. Nếu để sơn tự tối theo bối cảnh thì cả chiếc xe biến thành một khối đen không đọc được hình. Phải dựng riêng nguồn sáng viền để giữ đường nét thân xe.</p><p><strong>Người trong khung hình 3D.</strong> Có người thì tỉ lệ xe mới đọc được, nhưng người dựng 3D là thứ dễ lộ giả nhất. Giải pháp là để họ trong bóng tối và trong khói, làm nhiệm vụ cụ thể thay vì đứng tạo dáng.</p><p><strong>Cận cảnh phải chịu được soi.</strong> Đèn, lốp, ống xả, logo trên nắp ca-pô đều lên cận. Ở cỡ đó không giấu được gì: khe hở phải đúng, bo cạnh phải bắt sáng, bụi phải có chỗ bám hợp lý.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Dựng xe trước, dựng cảnh sau.</strong> Chiếc xe phải đứng được dưới một đèn trung tính trước đã. Xong mới mang vào hầm, vào lửa. Làm ngược lại thì mọi lỗi hình khối đều bị bối cảnh che mất cho tới lúc muộn.</p><p><strong>Một sân khấu, nhiều cảnh.</strong> Đường hầm dựng một lần rồi dùng lại cho gần hết bộ shot. Nhờ vậy các cảnh cắt vào nhau không lệch tông, và thời gian dồn được vào phần chi tiết.</p><p><strong>Cận cảnh làm riêng.</strong> Các shot macro dùng bản dựng chi tiết hơn, chỉ giữ phần lọt khung. Dựng chi tiết cả xe cho một cú cận là cách nhanh nhất để render treo máy.</p><p><strong>Khói và lửa đặt sau chủ thể.</strong> Hiệu ứng là nền, không phải nhân vật. Mọi lớp khói lửa đều nằm sau hoặc ngang xe, không bao giờ phủ lên mặt trước.</p><p><strong>Cắt hai tỉ lệ từ cùng một cảnh.</strong> Khung 16:9 và 9:16 dựng từ cùng bối cảnh nhưng đặt camera riêng, không cắt cúp lại. Cắt cúp thì bố cục dọc luôn trông như phần thừa của bản ngang.</p></div></div>
-    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">11</span><span class="sq-rl">Shot hoàn chỉnh</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Tỉ lệ khung</span></div><div class="sq-r"><span class="sq-rn">100%</span><span class="sq-rl">Dựng 3D</span></div></div></div>
+    <!--ct--><div class="ct"><h2>Thông số kỹ thuật</h2><div class="ct-sp"><div class="ct-r"><span class="ct-k">Shot hoàn chỉnh</span><span class="ct-v">11</span><span class="ct-e">11 cảnh đã render xong đủ ánh sáng, vật liệu và hiệu ứng.</span></div><div class="ct-r"><span class="ct-k">Tỉ lệ khung</span><span class="ct-v">16:9 và 9:16</span><span class="ct-e">Bản ngang cho YouTube và màn hình, bản dọc cho Reels và TikTok.</span></div><div class="ct-r"><span class="ct-k">Dựng 3D</span><span class="ct-v">100%</span><span class="ct-e">Xe, người, bối cảnh, khói lửa đều là hình dựng, không có cảnh quay thật.</span></div><div class="ct-r"><span class="ct-k">Công cụ</span><span class="ct-v">Blender · After Effects</span><span class="ct-e">Blender để dựng và render, After Effects để ghép lớp và hiệu ứng.</span></div></div><div class="ct-dt"><figure><img src="assets/ct-mercedes-g63-tvc-1.webp" alt="Cận chi tiết: Khung gầm trần" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Khung gầm trần</strong>Từng chi tiết treo, trục và giảm xóc là mô hình riêng.</figcaption></figure><figure><img src="assets/ct-mercedes-g63-tvc-2.webp" alt="Cận chi tiết: Logo trên nắp ca-pô" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Logo trên nắp ca-pô</strong>Vành chữ dập nổi phải bắt sáng rõ ở cận cảnh.</figcaption></figure><figure><img src="assets/ct-mercedes-g63-tvc-3.webp" alt="Cận chi tiết: Cụm đèn tròn" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Cụm đèn tròn</strong>Thấu kính và vòng LED dựng nhiều lớp để ánh sáng đi qua đúng.</figcaption></figure></div></div><!--/ct--><div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">11</span><span class="sq-rl">Shot hoàn chỉnh</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Tỉ lệ khung</span></div><div class="sq-r"><span class="sq-rn">100%</span><span class="sq-rl">Dựng 3D</span></div></div></div>
     <a class="sq-nx" href="du-an-porsche-911.html"><span><small>Next Project</small><b>Porsche 911: bộ hình pit lane</b></span><span style="font-size:26px;">→</span></a>
   </div>
 <script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>

@@ -92,6 +92,22 @@
     .step{grid-template-columns:44px 1fr;gap:14px;}
   }
 </style>
+
+<style id="ct-css">
+  .ct{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .ct h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 24px;}
+  .ct-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;}
+  .ct-r{padding:18px 0;border-top:1px solid var(--line-soft);}
+  .ct-k{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+  .ct-v{display:block;margin-top:6px;font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;}
+  .ct-e{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#a79d93;}
+  .ct-dt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(30px,4vw,44px);}
+  .ct-dt figure{margin:0;}
+  .ct-dt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#0a0a0a;}
+  .ct-dt figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:#a79d93;}
+  .ct-dt figcaption strong{display:block;color:#fff;font-weight:600;margin-bottom:2px;}
+  @media (max-width:700px){ .ct-dt{grid-template-columns:1fr 1fr;} .ct-dt figure:last-child{grid-column:1/-1;} }
+</style>
 </head>
 <body>
 <nav class="lxnav">
@@ -121,7 +137,7 @@
     </div>
     <div class="sq-meta"><span>Client:<span class="sq-pill">Dự án của studio</span></span><span>Service:<span class="sq-pill">Automotive</span></span><span>Date:<span class="sq-pill">2024</span></span></div>
     <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Bốn key visual cho Aston Martin DBX, dựng trong một bối cảnh không có thật: những dải sáng cuộn như lụa, cùng tông xanh ngọc với thân xe. Ý tưởng là để bối cảnh và chiếc xe tan vào nhau, thay vì đặt xe lên một cái nền.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Xe và nền cùng một màu.</strong> Khi bối cảnh cũng xanh ngọc, chiếc xe rất dễ chìm. Phải tách bằng độ sáng và bằng đường viền chứ không tách bằng màu, vì đổi màu là mất luôn ý tưởng.</p><p><strong>Dải sáng phải mềm mà vẫn sạch.</strong> Những khối sáng cuộn này nếu dựng bằng hiệu ứng hậu kỳ sẽ bệt. Dựng thành hình khối thật trong cảnh thì mới có bóng đổ và phản chiếu đúng lên thân xe.</p><p><strong>Chừa chỗ cho chữ ngay từ đầu.</strong> Key visual nào cũng phải gánh dòng tiêu đề và logo. Bố cục chừa sẵn khoảng trống ở đúng vị trí, chứ không dựng đẹp rồi mới tìm chỗ nhét chữ.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Dựng bối cảnh như một vật thể.</strong> Các dải sáng là hình khối thật trong cảnh, có độ dày và có vật liệu phát sáng. Nhờ vậy chúng đổ bóng và in bóng lên thân xe đúng cách.</p><p><strong>Tách chủ thể bằng độ sáng.</strong> Giữ vùng quanh viền xe tối hơn hẳn nền. Đây là cách duy nhất giữ được chiếc xe nổi lên mà không phải đổi màu sơn.</p><p><strong>Bố cục chừa chỗ cho chữ.</strong> Đặt khung chữ giả vào cảnh ngay từ bản nháp, rồi mới chỉnh camera. Chừa chỗ sau khi đã render là lúc nào cũng phải hy sinh một bên bố cục.</p><p><strong>Xuất hai bản.</strong> Một bản có chữ để dùng ngay, một bản sạch để còn thay ngôn ngữ hoặc đổi thông điệp về sau mà không phải render lại.</p></div></div>
-    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">4</span><span class="sq-rl">Key visual</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Phiên bản</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
+    <!--ct--><div class="ct"><h2>Thông số kỹ thuật</h2><div class="ct-sp"><div class="ct-r"><span class="ct-k">Key visual</span><span class="ct-v">4</span><span class="ct-e">Bốn hình chính cho chiến dịch.</span></div><div class="ct-r"><span class="ct-k">Phiên bản</span><span class="ct-v">2</span><span class="ct-e">Bản đã gắn chữ và bản sạch chưa gắn chữ, để đội thiết kế tự dàn layout.</span></div><div class="ct-r"><span class="ct-k">Tông màu</span><span class="ct-v">Xanh ngọc</span><span class="ct-e">Xe và bối cảnh cùng màu, tách nhau bằng độ sáng và đường viền.</span></div><div class="ct-r"><span class="ct-k">Công cụ</span><span class="ct-v">Blender</span><span class="ct-e">Dựng, ánh sáng và render.</span></div></div><div class="ct-dt"><figure><img src="assets/ct-aston-martin-dbx-1.webp" alt="Cận chi tiết: Cụm đèn trước" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Cụm đèn trước</strong>Viền LED và lưới bên trong dựng thành hình khối thật.</figcaption></figure><figure><img src="assets/ct-aston-martin-dbx-2.webp" alt="Cận chi tiết: Thân bên và mâm" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Thân bên và mâm</strong>Dải sáng chạy dọc thân cho thấy đường cong liền mạch.</figcaption></figure><figure><img src="assets/ct-aston-martin-dbx-3.webp" alt="Cận chi tiết: Kính và nội thất" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Kính và nội thất</strong>Nhìn xuyên kính thấy được ghế và taplo bên trong.</figcaption></figure></div></div><!--/ct--><div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">4</span><span class="sq-rl">Key visual</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Phiên bản</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
     <a class="sq-nx" href="du-an-volvo-s90.html"><span><small>Next Project</small><b>Volvo S90: bộ hình chiến dịch</b></span><span style="font-size:26px;">→</span></a>
   </div>
 <script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>

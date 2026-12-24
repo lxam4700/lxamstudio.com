@@ -92,6 +92,22 @@
     .step{grid-template-columns:44px 1fr;gap:14px;}
   }
 </style>
+
+<style id="ct-css">
+  .ct{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .ct h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 24px;}
+  .ct-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;}
+  .ct-r{padding:18px 0;border-top:1px solid var(--line-soft);}
+  .ct-k{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+  .ct-v{display:block;margin-top:6px;font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;}
+  .ct-e{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#a79d93;}
+  .ct-dt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(30px,4vw,44px);}
+  .ct-dt figure{margin:0;}
+  .ct-dt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#0a0a0a;}
+  .ct-dt figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:#a79d93;}
+  .ct-dt figcaption strong{display:block;color:#fff;font-weight:600;margin-bottom:2px;}
+  @media (max-width:700px){ .ct-dt{grid-template-columns:1fr 1fr;} .ct-dt figure:last-child{grid-column:1/-1;} }
+</style>
 </head>
 <body>
 <nav class="lxnav">
@@ -121,7 +137,7 @@
     </div>
     <div class="sq-meta"><span>Client:<span class="sq-pill">Chivas Regal 18 × Touliver</span></span><span>Service:<span class="sq-pill">Event</span></span><span>Date:<span class="sq-pill">2025</span></span></div>
     <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Trước khi dựng một triển lãm thật, người ta phải nhìn thấy nó đã. Đây là bộ phối cảnh 3D dựng cho triển lãm Chivas Regal 18 × Touliver, “Transformed to Rise”, khai mạc 18.03.2025 tại Trung tâm Nghệ thuật Đương đại Vincom. Toàn bộ là hình dựng, chưa có gì được thi công ở thời điểm render.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Duyệt bố cục khi phòng còn trống.</strong> Sảnh triển lãm là một mặt bằng chữ thập, trần lưới sáng, tường trắng. Muốn biết bao nhiêu khối ghế là vừa, tranh treo cách nhau bao xa, phải đặt thử trong 3D chứ không đo trên giấy được.</p><p><strong>Màn LED là điểm nhìn đầu tiên.</strong> Bức tường LED chạy hết một mặt phòng, khách bước vào là thấy ngay. Phải dựng đúng tỉ lệ để biết dòng chữ và chân dung nằm ở tầm mắt, không bị khối ghế phía trước che.</p><p><strong>Luồng đi phải thấy từ trên xuống.</strong> Bố cục đẹp ở tầm mắt vẫn có thể tắc khi trăm người cùng đứng. Ba bản mặt bằng isometric và top-down là để nhìn ra chỗ nghẽn trước khi vật tư lên xe.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Dựng vỏ phòng theo mặt bằng thật.</strong> Tường, trần lưới sáng, cột và các nhánh hành lang dựng đúng kích thước trước. Mọi thứ đặt sau đó chỉ đáng tin nếu cái hộp này đúng.</p><p><strong>Đặt hạng mục rồi thử lại.</strong> Màn LED, tranh, khối ghế, bục trưng bày. Đặt xong nhìn lại từ cửa vào, cái gì che cái gì thì dời, chứ không giữ vì đã dựng.</p><p><strong>Ánh sáng theo đèn có thật.</strong> Trần lưới của địa điểm là nguồn sáng chính. Dựng đúng nó thì phối cảnh mới ra được cảm giác của phòng thật, thay vì một bản render sáng đều kiểu catalogue.</p><p><strong>Xuất hai nhóm hình cho hai người xem.</strong> Phối cảnh tầm mắt cho bên thương hiệu duyệt cảm giác; mặt bằng isometric và top-down cho bên thi công đo và chia việc.</p></div></div>
-    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">13</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">3</span><span class="sq-rl">Mặt bằng</span></div><div class="sq-r"><span class="sq-rn">2025</span><span class="sq-rl">Năm</span></div></div></div>
+    <!--ct--><div class="ct"><h2>Thông số kỹ thuật</h2><div class="ct-sp"><div class="ct-r"><span class="ct-k">Bản dựng</span><span class="ct-v">13</span><span class="ct-e">13 hình phối cảnh của toàn bộ không gian.</span></div><div class="ct-r"><span class="ct-k">Mặt bằng</span><span class="ct-v">3</span><span class="ct-e">Hình nhìn từ trên xuống và nhìn chéo isometric, để kiểm tra luồng khách đi.</span></div><div class="ct-r"><span class="ct-k">Ngày khai mạc</span><span class="ct-v">18.03.2025</span><span class="ct-e">Trung tâm Nghệ thuật Đương đại Vincom.</span></div><div class="ct-r"><span class="ct-k">Mục đích</span><span class="ct-v">Duyệt trước thi công</span><span class="ct-e">Hình dựng khi phòng còn trống, chưa có gì được lắp.</span></div><div class="ct-r"><span class="ct-k">Công cụ</span><span class="ct-v">Blender</span><span class="ct-e">Dựng, ánh sáng và render.</span></div></div><div class="ct-dt"><figure><img src="assets/ct-chivas-18-1.webp" alt="Cận chi tiết: Tường nan chữ" width="420" height="420" loading="lazy" decoding="async"><figcaption><strong>Tường nan chữ</strong>Chữ in trên vách nan dọc, dựng đúng khoảng hở giữa các nan.</figcaption></figure><figure><img src="assets/ct-chivas-18-2.webp" alt="Cận chi tiết: Tường LED chính" width="420" height="420" loading="lazy" decoding="async"><figcaption><strong>Tường LED chính</strong>Nội dung màn hình đặt vào cảnh để xem cỡ chữ ở tầm mắt.</figcaption></figure><figure><img src="assets/ct-chivas-18-3.webp" alt="Cận chi tiết: Khối trung tâm" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Khối trung tâm</strong>Các khối lơ lửng tách nền để duyệt riêng hình dáng.</figcaption></figure></div></div><!--/ct--><div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">13</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">3</span><span class="sq-rl">Mặt bằng</span></div><div class="sq-r"><span class="sq-rn">2025</span><span class="sq-rl">Năm</span></div></div></div>
     <a class="sq-nx" href="du-an-trien-lam-axe.html"><span><small>Next Project</small><b>AXEHIBITION: Hương trong “Ảnh”</b></span><span style="font-size:26px;">→</span></a>
   </div>
 <script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>

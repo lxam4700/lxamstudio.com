@@ -92,6 +92,22 @@
     .step{grid-template-columns:44px 1fr;gap:14px;}
   }
 </style>
+
+<style id="ct-css">
+  .ct{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .ct h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 24px;}
+  .ct-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;}
+  .ct-r{padding:18px 0;border-top:1px solid var(--line-soft);}
+  .ct-k{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+  .ct-v{display:block;margin-top:6px;font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;}
+  .ct-e{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#a79d93;}
+  .ct-dt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(30px,4vw,44px);}
+  .ct-dt figure{margin:0;}
+  .ct-dt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#0a0a0a;}
+  .ct-dt figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:#a79d93;}
+  .ct-dt figcaption strong{display:block;color:#fff;font-weight:600;margin-bottom:2px;}
+  @media (max-width:700px){ .ct-dt{grid-template-columns:1fr 1fr;} .ct-dt figure:last-child{grid-column:1/-1;} }
+</style>
 </head>
 <body>
 <nav class="lxnav">
@@ -121,7 +137,7 @@
     </div>
     <div class="sq-meta"><span>Client:<span class="sq-pill">Dự án của studio</span></span><span>Service:<span class="sq-pill">Automotive</span></span><span>Date:<span class="sq-pill">2024</span></span></div>
     <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Một chiếc 911 đứng trong pit lane lúc chiều muộn, chữ PORSCHE chạy dọc bức tường phía sau. Bộ hình đi từ toàn cảnh tới cận cảnh đèn, cánh gió, rồi vào hẳn trong xe. Tất cả dựng và render bằng Blender.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Sơn bạc không có gì để bám.</strong> Màu bạc gần như không có màu của riêng nó, nó chỉ phản chiếu thứ xung quanh. Bức tường pit, mái che, mặt đường ướt đều phải dựng đúng vị trí, vì chúng chính là thứ vẽ nên thân xe.</p><p><strong>Giờ chiều muộn khó giữ.</strong> Ánh sáng xiên đẹp nhưng dải sáng tối rất rộng. Giữ được chi tiết trong bóng gầm mà không làm cháy mảng trời phía sau là phần mất thời gian nhất của bộ này.</p><p><strong>Nội thất phải khớp ngoại thất.</strong> Vào trong xe là đổi hoàn toàn hệ ánh sáng. Nếu tông màu trong cabin lệch khỏi tông ngoài thì hai shot cạnh nhau sẽ trông như hai chiếc xe khác nhau.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Dựng bối cảnh trước khi chỉnh sơn.</strong> Pit lane, mái che, mặt đường dựng xong mới động tới vật liệu thân xe. Với màu bạc, chỉnh sơn trước khi có bối cảnh là chỉnh mò.</p><p><strong>Chốt một giờ trong ngày.</strong> Chọn đúng một hướng nắng rồi giữ nguyên cho cả bộ. Mỗi shot đổi giờ một chút là cả bộ hình mất tính liên tục.</p><p><strong>Tách bản cận và bản toàn.</strong> Bản dựng chi tiết chỉ dùng cho các shot macro. Bản nhẹ hơn dùng cho toàn cảnh, nơi không ai nhìn thấy đường chỉ trên đèn.</p><p><strong>Dựng khung dọc riêng.</strong> Bản dọc đặt lại camera và dựng lại bố cục từ đầu. Nhanh hơn nhiều so với việc cố cứu một bản ngang bị cắt hai bên.</p></div></div>
-    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">9</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Tỉ lệ khung</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
+    <!--ct--><div class="ct"><h2>Thông số kỹ thuật</h2><div class="ct-sp"><div class="ct-r"><span class="ct-k">Bản dựng</span><span class="ct-v">9</span><span class="ct-e">Chín hình hoàn chỉnh, từ toàn cảnh tới nội thất.</span></div><div class="ct-r"><span class="ct-k">Tỉ lệ khung</span><span class="ct-v">Ngang và dọc</span><span class="ct-e">Một bộ cho banner, một bộ cho mạng xã hội.</span></div><div class="ct-r"><span class="ct-k">Bối cảnh</span><span class="ct-v">Pit lane chiều muộn</span><span class="ct-e">Ánh sáng xiên, mặt đường ướt phản chiếu thân xe.</span></div><div class="ct-r"><span class="ct-k">Công cụ</span><span class="ct-v">Blender</span><span class="ct-e">Dựng, ánh sáng, render và hậu kỳ.</span></div></div><div class="ct-dt"><figure><img src="assets/ct-porsche-911-1.webp" alt="Cận chi tiết: Nắp ca-pô carbon" width="720" height="720" loading="lazy" decoding="async"><figcaption><strong>Nắp ca-pô carbon</strong>Vân sợi carbon nhìn rõ dưới lớp sơn bóng.</figcaption></figure><figure><img src="assets/ct-porsche-911-2.webp" alt="Cận chi tiết: Đèn pha" width="720" height="720" loading="lazy" decoding="async"><figcaption><strong>Đèn pha</strong>Kính đèn trong suốt, nhìn thấy cụm LED phía sau.</figcaption></figure><figure><img src="assets/ct-porsche-911-3.webp" alt="Cận chi tiết: Cánh gió sau" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Cánh gió sau</strong>Mép cánh mỏng, chân đỡ khớp với thân xe.</figcaption></figure></div></div><!--/ct--><div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">9</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">2</span><span class="sq-rl">Tỉ lệ khung</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
     <a class="sq-nx" href="du-an-mclaren-765lt.html"><span><small>Next Project</small><b>McLaren 765LT: ba xe trên mặt nước</b></span><span style="font-size:26px;">→</span></a>
   </div>
 <script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>

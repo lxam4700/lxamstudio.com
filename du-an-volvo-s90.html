@@ -92,6 +92,22 @@
     .step{grid-template-columns:44px 1fr;gap:14px;}
   }
 </style>
+
+<style id="ct-css">
+  .ct{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line-soft);}
+  .ct h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 24px;}
+  .ct-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;}
+  .ct-r{padding:18px 0;border-top:1px solid var(--line-soft);}
+  .ct-k{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);}
+  .ct-v{display:block;margin-top:6px;font-family:'Google Sans','Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2vw,22px);color:#fff;}
+  .ct-e{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#a79d93;}
+  .ct-dt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(30px,4vw,44px);}
+  .ct-dt figure{margin:0;}
+  .ct-dt img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#0a0a0a;}
+  .ct-dt figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:#a79d93;}
+  .ct-dt figcaption strong{display:block;color:#fff;font-weight:600;margin-bottom:2px;}
+  @media (max-width:700px){ .ct-dt{grid-template-columns:1fr 1fr;} .ct-dt figure:last-child{grid-column:1/-1;} }
+</style>
 </head>
 <body>
 <nav class="lxnav">
@@ -121,7 +137,7 @@
     </div>
     <div class="sq-meta"><span>Client:<span class="sq-pill">Dự án của studio</span></span><span>Service:<span class="sq-pill">Automotive</span></span><span>Date:<span class="sq-pill">2024</span></span></div>
     <div class="sq-b"><h2>The Challenge</h2><div class="sq-bt"><p>Một bộ hình dựng theo cấu trúc của chiến dịch thật: một key visual gánh thông điệp, một loạt cận cảnh để dùng cho mạng xã hội, và vài cảnh xe chạy trong phố để làm nền cho phần chữ. Cùng một chiếc xe, ba mục đích sử dụng khác nhau.</p></div></div><div class="sq-b"><h2>The Approach</h2><div class="sq-bt"><p><strong>Sơn trắng rất dễ bị cháy.</strong> Trắng là màu ít khoảng an toàn nhất. Chỉ cần đèn mạnh hơn một chút là mảng sáng trên nắp ca-pô mất hết chi tiết, mà mắt người lại nhìn thẳng vào đúng chỗ đó.</p><p><strong>Đèn Thor&#x27;s hammer phải đúng.</strong> Dải đèn hình chữ T là thứ nhận diện Volvo. Sai độ dày hoặc sai độ sáng một chút là người quen xe nhận ra ngay, dù không chỉ được ra sai ở đâu.</p><p><strong>Cảnh phố cần chiều sâu chứ không cần chi tiết.</strong> Xe chạy trong phố lúc chiều tối: điều quan trọng là lớp xa lớp gần và các vệt đèn, không phải dựng chi tiết từng toà nhà. Dựng nhiều ở đó là phí thời gian render.</p></div></div><div class="sq-b"><h2>The Solution</h2><div class="sq-bt"><p><strong>Chốt key visual trước.</strong> Dựng và duyệt hình gánh thông điệp trước tiên. Nó quyết định tông màu, hướng sáng và chất nền cho toàn bộ các hình còn lại.</p><p><strong>Kiểm tra vùng cháy sáng.</strong> Với sơn trắng, bật hiển thị vùng quá sáng trước mỗi lần render. Rẻ hơn nhiều so với phát hiện ra ở khâu hậu kỳ.</p><p><strong>Cận cảnh dùng lại sân khấu chính.</strong> Các shot macro không dựng cảnh mới, chỉ đưa camera vào sát. Nhờ vậy màu sơn và ánh phản chiếu vẫn khớp với key visual.</p><p><strong>Cảnh phố dựng theo lớp.</strong> Lớp gần dựng chi tiết, lớp xa chỉ là khối và vệt đèn. Chiều sâu đến từ cách xếp lớp, không đến từ số lượng đa giác.</p></div></div>
-    <div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">10</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">3</span><span class="sq-rl">Nhóm sử dụng</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
+    <!--ct--><div class="ct"><h2>Thông số kỹ thuật</h2><div class="ct-sp"><div class="ct-r"><span class="ct-k">Bản dựng</span><span class="ct-v">10</span><span class="ct-e">Mười hình hoàn chỉnh.</span></div><div class="ct-r"><span class="ct-k">Nhóm sử dụng</span><span class="ct-v">3</span><span class="ct-e">Key visual mang thông điệp, cận cảnh cho mạng xã hội, cảnh phố làm nền cho chữ.</span></div><div class="ct-r"><span class="ct-k">Màu sơn</span><span class="ct-v">Trắng</span><span class="ct-e">Màu dễ cháy sáng nhất, đèn phải giữ được chi tiết trên nắp ca-pô.</span></div><div class="ct-r"><span class="ct-k">Công cụ</span><span class="ct-v">Blender</span><span class="ct-e">Dựng, ánh sáng, render và hậu kỳ.</span></div></div><div class="ct-dt"><figure><img src="assets/ct-volvo-s90-1.webp" alt="Cận chi tiết: Đèn hình chữ T" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Đèn hình chữ T</strong>Dải đèn nhận diện của Volvo, đúng độ dày và độ sáng.</figcaption></figure><figure><img src="assets/ct-volvo-s90-2.webp" alt="Cận chi tiết: Thành phố phía sau" width="420" height="420" loading="lazy" decoding="async"><figcaption><strong>Thành phố phía sau</strong>Toà nhà dựng vừa đủ để có chiều sâu, không dựng thừa.</figcaption></figure><figure><img src="assets/ct-volvo-s90-3.webp" alt="Cận chi tiết: Lưới tản nhiệt và logo" width="425" height="425" loading="lazy" decoding="async"><figcaption><strong>Lưới tản nhiệt và logo</strong>Thanh chéo và nan lưới bắt sáng chiều tối.</figcaption></figure></div></div><!--/ct--><div class="sq-res"><h2>Result &amp; Impact</h2><div class="sq-rg"><div class="sq-r"><span class="sq-rn">10</span><span class="sq-rl">Bản dựng</span></div><div class="sq-r"><span class="sq-rn">3</span><span class="sq-rl">Nhóm sử dụng</span></div><div class="sq-r"><span class="sq-rn">2024</span><span class="sq-rl">Năm</span></div></div></div>
     <a class="sq-nx" href="du-an-khoa-cua-thong-minh.html"><span><small>Next Project</small><b>Khoá cửa thông minh: bộ hình sản phẩm</b></span><span style="font-size:26px;">→</span></a>
   </div>
 <script>function sqgo(d){var t=document.getElementById('sqtr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'});}</script>
