@@ -2128,7 +2128,7 @@ def page(body_html, title=TITLE, desc=DESC, url=URL, faq=False, home=True):
 }})();
 </script>
 <script src="assets/lx-ui.js?v=h1" defer></script>
-<script src="assets/lx-band-scan.js?v=5" defer></script>
+<script src="assets/lx-band-scan.js?v=6" defer></script>
 </body></html>
 """
     out = head + body + foot
