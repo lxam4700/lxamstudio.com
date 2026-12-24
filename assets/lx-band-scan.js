@@ -60,7 +60,7 @@
     var H = document.createElement('div'); H.className = 'bx-h'; H.setAttribute('aria-hidden', 'true');
     H.innerHTML = '<i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i>' +
       '<span class="s1">SHOWREEL</span><span class="s2">FX 01 / CLASSIC ASCII</span>' +
-      '<span class="s3">LXAM.STUDIO / VN</span><span class="s4">SCAN 000%</span>';
+      '<span class="s3">LXAM.STUDIO / VN</span><span class="s4">01 / 13</span>';
     [o.A, G, T, o.B, L, o.N, H].forEach(function (el) { band.appendChild(el); });
     o.sc = H.querySelector('.s4'); o.tc = H.querySelector('.s1'); o.md = H.querySelector('.s2');
     o.ctxA = o.A.getContext('2d'); o.ctxB = o.B.getContext('2d'); o.ctxN = o.N.getContext('2d');
@@ -237,24 +237,18 @@
   function draw(o, now, src) {
     var A = o.ctxA, B = o.ctxB, cols = o.cols;
     A.clearRect(0, 0, o.A.width, o.A.height); B.clearRect(0, 0, o.B.width, o.B.height);
+    var el = now - t0 + (window.__lxbOff || 0), cyc = Math.floor(el / PER), p = (el % PER) / PER, t = el / 1000;
+    var cur = cyc % MODES.length;
+    // doi kieu bang mot nhip glitch ngan, khong con vet quet
+    if (o.lastCyc !== cyc) { o.lastCyc = cyc; glitchUntil = now + 260; nextGlitch = now + 1800 + Math.random() * 2600; }
     if (now > nextGlitch) { glitchUntil = now + 140 + Math.random() * 160; nextGlitch = now + 1800 + Math.random() * 2600; }
     o.off.fill(0);
     if (now < glitchUntil) for (var q = 0, k = 2 + Math.floor(Math.random() * 4); q < k; q++) {
       var r0 = Math.floor(Math.random() * o.rows), h0 = 1 + Math.floor(Math.random() * 4), sh = Math.round((Math.random() - 0.5) * cols * 0.18);
       for (var yy = r0; yy < Math.min(o.rows, r0 + h0); yy++) o.off[yy] = sh;
     }
-    var el = now - t0 + (window.__lxbOff || 0), cyc = Math.floor(el / PER), p = (el % PER) / PER, t = el / 1000;
-    var cur = cyc % MODES.length, prev = (cyc + MODES.length - 1) % MODES.length;
-    var sc = p * (cols + 30) - 15, band = 14;
-    render(o, A, cur, 0, sc - band, 1, p, t, src);
-    render(o, A, prev, sc + 1, cols, 1, 1, t, src);
-    if (cur < 10) render(o, B, cur, sc - band, sc + 1, 1.35, p, t, src);
-    var lx = Math.round((sc + 1) * o.cw * o.dpr), w = 60 * o.dpr;
-    var gr = B.createLinearGradient(lx - w, 0, lx, 0);
-    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,.12)');
-    B.globalAlpha = 1; B.fillStyle = gr; B.fillRect(lx - w, 0, w, o.B.height);
-    B.fillStyle = 'rgba(255,255,255,.9)'; B.fillRect(lx, 0, Math.max(1, o.dpr), o.B.height);
-    o.sc.textContent = 'SCAN ' + ('00' + Math.round(p * 100)).slice(-3) + '%';
+    render(o, A, cur, 0, cols, 1, p, t, src);
+    o.sc.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + MODES.length;
     o.md.textContent = 'FX ' + ('0' + (cur + 1)).slice(-2) + ' / ' + MODES[cur];
     if (v.currentTime) {
       var tt = v.currentTime, f = Math.floor((tt % 1) * 24), s = Math.floor(tt) % 60, mm = Math.floor(tt / 60);
