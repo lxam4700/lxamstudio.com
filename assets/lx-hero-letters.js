@@ -1,35 +1,40 @@
-/* Logo LXAM tren hero: ra vao tung chu thi chu do sang len, ba chu con lai xam di,
-   va mot cau slogan truot xuong o hang duoi. Tach chu bang clip-path tren chinh anh wordmark. */
+/* Logo LXAM tren hero.
+   Ra vao tung chu: chu do phat sang (loi trang, quang loang, vien sac am/lanh), anh sang tro theo chuot
+   va tho nhe theo nhip rieng; ba chu con lai xam mo; ca trang toi nhe, chua mot vung quanh logo;
+   slogan cua chu do truot xuong o hang duoi. Tach chu bang clip-path tren chinh anh wordmark. */
 (function () {
   var img = document.querySelector('.hero-w');
   if (!img || img.dataset.lxl) return;
   img.dataset.lxl = 1;
 
-  // Bien cua tung chu, tinh tu kenh alpha cua lxam-studio-wordmark.webp (1800x502)
-  var ROW = 28.1;            // % tinh tu duoi len: hang chu LXAM chiem phan tren
+  // Bien tung chu, do tu kenh alpha cua lxam-studio-wordmark.webp (1800x502)
+  var IW = 1800, IH = 502, TOPH = 335, ROW = 28.1;
   var COLS = [
-    { k: 'L', clip: 'inset(0 75.94% ' + ROW + '% 0)',
+    { bx: [0, 426], clip: 'inset(0 75.94% ' + ROW + '% 0)',
       tag: 'LINH HỒN', line: 'Phần mềm chỉ là công cụ. Nghệ thuật mới là linh hồn của dự án.' },
-    { k: 'X', clip: 'inset(0 50.17% ' + ROW + '% 24.06%)',
+    { bx: [441, 890], clip: 'inset(0 50.17% ' + ROW + '% 24.06%)',
       tag: 'XÚC CẢM', line: 'Hình đẹp chưa đủ. Phải chạm được tới cảm xúc người xem.' },
-    { k: 'A', clip: 'inset(0 25.67% ' + ROW + '% 49.83%)',
+    { bx: [905, 1331], clip: 'inset(0 25.67% ' + ROW + '% 49.83%)',
       tag: 'ÁNH SÁNG', line: 'Nghệ thuật không chỉ là ánh sáng và màu sắc.' },
-    { k: 'M', clip: 'inset(0 0 ' + ROW + '% 74.33%)',
+    { bx: [1346, 1795], clip: 'inset(0 0 ' + ROW + '% 74.33%)',
       tag: 'MỸ THUẬT', line: 'Nghệ thuật nằm ngay trong đời sống, chỉ cần chậm lại để thưởng lãm.' }
   ];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var E = 'cubic-bezier(.2,.7,.2,1)';
   var css = [
-    '.lxl{position:relative;display:block;}',
+    '.lxl{position:relative;display:block;z-index:2;}',
     '.lxl>.hero-w{visibility:hidden;}',
     '.lxl-p{position:absolute;inset:0;background:url(' + JSON.stringify(img.currentSrc || img.src) + ') 0 0/100% 100% no-repeat;',
-    'transition:opacity .45s cubic-bezier(.2,.7,.2,1),filter .45s cubic-bezier(.2,.7,.2,1);',
-    'filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));}',
-    '.lxl-p.k{cursor:default;}',
-    '.lxl-r{position:absolute;left:0;top:-20%;width:170%;height:140%;pointer-events:none;opacity:0;mix-blend-mode:screen;',
-    'transform:translateX(-1.5%);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);}',
-    '.lxl.on .lxl-r.vis{opacity:1;transform:none;}',
-    '.lxl.on .lxl-p{opacity:.22;}',
+    'transition:opacity .6s ' + E + ',filter .6s ' + E + ';filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));}',
+    '.lxl.on .lxl-p{opacity:.16;filter:blur(1.2px);}',
     '.lxl.on .lxl-p.is{opacity:1;filter:none;}',
+    '.lxl-g{position:absolute;left:-25%;top:-55%;width:150%;height:210%;pointer-events:none;opacity:0;',
+    'mix-blend-mode:screen;transition:opacity .7s ' + E + ';}',
+    '.lxl.on .lxl-g{opacity:1;}',
+    '.lxl-dim{position:fixed;inset:0;z-index:9000;pointer-events:none;background:rgba(0,0,0,.42);opacity:0;',
+    'transition:opacity .8s ' + E + ';}',
+    '.lxl-dim.on{opacity:1;}',
     '.lxl-s{position:absolute;left:0;top:74.5%;width:48%;pointer-events:none;overflow:hidden;',
     'font-family:"Google Sans","Be Vietnam Pro",system-ui,sans-serif;color:#ece4db;}',
     '.lxl-s i{display:block;font-style:normal;font-weight:600;font-size:clamp(9px,.72vw,11px);',
@@ -39,81 +44,147 @@
     '.lxl-s b{transition-delay:.06s;}',
     '.lxl-s.show i,.lxl-s.show b{opacity:1;transform:none;}',
     '@media (max-width:760px){.lxl-s{width:100%;top:104%;}}',
-    '@media (prefers-reduced-motion:reduce){.lxl-r,.lxl-p,.lxl-s i,.lxl-s b{transition:none;}}'
+    '@media (prefers-reduced-motion:reduce){.lxl-g,.lxl-p,.lxl-dim,.lxl-s i,.lxl-s b{transition:none;}}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var wrap = document.createElement('span'); wrap.className = 'lxl';
   img.parentNode.insertBefore(wrap, img); wrap.appendChild(img);
 
-  // Gate light: vet sang keo dai phia sau chu, ve mot lan moi khi doi chu
-  var ray = document.createElement('canvas'); ray.className = 'lxl-r'; ray.setAttribute('aria-hidden', 'true');
-  wrap.appendChild(ray);
-  var BX = [[0, 426], [441, 890], [905, 1331], [1346, 1795]], TOPH = 335, IW = 1800, IH = 502;
-  function drawRay(i) {
-    var w = wrap.clientWidth, h = wrap.clientHeight; if (!w) return;
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var cw = w * 1.7, ch = h * 1.4, k = w / IW;
-    ray.width = Math.round(cw * dpr); ray.height = Math.round(ch * dpr);
-    var c = ray.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
-    var x0 = BX[i][0], x1 = BX[i][1], dx = x0 * k, dy = h * 0.2, dw = (x1 - x0) * k, dh = TOPH * k;
-    var ox = dx - dw * 0.5, oy = dy + dh * 0.4, N = 40;
-    c.globalCompositeOperation = 'lighter';
-    try { c.filter = 'blur(3px)'; } catch (e) {}
-    for (var n = N; n >= 2; n--) {
-      var f = n / N, s = 1 + f * 1.9, a = 0.04 * Math.pow(1 - f, 1.8);
-      c.save(); c.globalAlpha = a;
-      c.translate(ox, oy); c.scale(s, 1 + f * 0.6); c.translate(-ox, -oy);
-      c.drawImage(img, x0, 0, x1 - x0, TOPH, dx, dy, dw, dh);
-      c.restore();
-    }
-    // quang sang loang ra tu trong long chu, nhu anh sang lot qua khe cua
-    try { c.filter = 'blur(18px)'; } catch (e) {}
-    c.globalAlpha = 0.16; c.drawImage(img, x0, 0, x1 - x0, TOPH, dx, dy, dw, dh);
-    c.globalAlpha = 1;
-    // nhuom am nhe cho vet sang, chu khong lanh nhu ref
-    c.filter = 'none'; c.globalCompositeOperation = 'source-atop';
-    var g = c.createLinearGradient(dx, 0, dx + dw * 3, 0);
-    g.addColorStop(0, 'rgba(255,246,236,.0)'); g.addColorStop(1, 'rgba(255,190,150,.3)');
-    c.fillStyle = g; c.fillRect(0, 0, cw, ch);
+  // Lop toi cho ca trang, chua mot vung elip mem quanh logo
+  var dim = document.createElement('div'); dim.className = 'lxl-dim'; dim.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(dim);
+  function placeHole() {
+    var r = wrap.getBoundingClientRect();
+    var m = 'radial-gradient(ellipse ' + Math.round(r.width * 1.0) + 'px ' + Math.round(r.height * 1.3) + 'px at ' +
+      Math.round(r.left + r.width / 2) + 'px ' + Math.round(r.top + r.height * 0.45) + 'px,transparent 52%,#000 100%)';
+    dim.style.webkitMaskImage = dim.style.maskImage = m;
   }
 
   var parts = COLS.map(function (c, i) {
     var p = document.createElement('span');
-    p.className = 'lxl-p k'; p.style.clipPath = p.style.webkitClipPath = c.clip;
-    p.setAttribute('aria-hidden', 'true'); p.dataset.i = i;
-    wrap.appendChild(p); return p;
+    p.className = 'lxl-p'; p.style.clipPath = p.style.webkitClipPath = c.clip;
+    p.setAttribute('aria-hidden', 'true'); wrap.appendChild(p); return p;
   });
   var studio = document.createElement('span');
   studio.className = 'lxl-p'; studio.style.clipPath = studio.style.webkitClipPath = 'inset(71.9% 0 0 0)';
   studio.setAttribute('aria-hidden', 'true'); wrap.appendChild(studio);
 
+  // Canvas phat sang, nam tren chu, cong sang (screen)
+  var gl = document.createElement('canvas'); gl.className = 'lxl-g'; gl.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(gl);
+  var g = gl.getContext('2d');
+
   var sl = document.createElement('span'); sl.className = 'lxl-s'; sl.setAttribute('aria-live', 'polite');
   sl.innerHTML = '<i></i><b></b>'; wrap.appendChild(sl);
-  var tagEl = sl.firstChild, lineEl = sl.lastChild, cur = -1, t;
+  var tagEl = sl.firstChild, lineEl = sl.lastChild;
+
+  // Sprite cho tung chu: ban sac net va cac lop loang, ve san mot lan theo kich thuoc hien tai
+  var SP = {}, spW = 0;
+  function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function sprites(i) {
+    var w = wrap.clientWidth; if (!w) return null;
+    if (spW !== w) { SP = {}; spW = w; }
+    if (SP[i]) return SP[i];
+    var k = w / IW, b = COLS[i].bx, lw = (b[1] - b[0]) * k, lh = TOPH * k;
+    var pad = Math.ceil(lw * 0.6), cw = Math.ceil(lw + pad * 2), ch = Math.ceil(lh + pad * 2);
+    function layer(blur, tint) {
+      var c = mk(cw, ch), x = c.getContext('2d');
+      if (blur) x.filter = 'blur(' + blur + 'px)';
+      x.drawImage(img, b[0], 0, b[1] - b[0], TOPH, pad, pad, lw, lh);
+      if (tint) { x.filter = 'none'; x.globalCompositeOperation = 'source-in'; x.fillStyle = tint; x.fillRect(0, 0, cw, ch); }
+      return c;
+    }
+    var s = lh / 100;   // do loang theo co chu
+    SP[i] = {
+      pad: pad, lw: lw, lh: lh, cw: cw, ch: ch,
+      core: layer(0.6 * s),
+      warm: layer(2.2 * s, 'rgb(255,150,70)'),
+      cool: layer(2.2 * s, 'rgb(150,195,255)'),
+      b1: layer(5 * s), b2: layer(16 * s), b3: layer(42 * s, 'rgb(255,236,220)'),
+      tmp: mk(cw, ch)
+    };
+    return SP[i];
+  }
+
+  var cur = -1, t, raf = 0, mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now();
+  function frame(now) {
+    raf = 0; if (cur < 0) return;
+    var S = sprites(cur); if (!S) return;
+    var w = wrap.clientWidth, h = wrap.clientHeight, k = w / IW;
+    var GW = w * 1.5, GH = h * 2.1;
+    if (gl.width !== Math.round(GW) || gl.height !== Math.round(GH)) { gl.width = Math.round(GW); gl.height = Math.round(GH); }
+    // muot theo chuot
+    mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+    var tt = (now - t0) / 1000;
+    // nhip tho rieng: hai song cham chong len nhau, bien do nho
+    var p = reduce ? 1 : 0.86 + 0.1 * Math.sin(tt * 2.1) + 0.04 * Math.sin(tt * 3.7 + 1.3);
+    var ox = w * 0.25 + COLS[cur].bx[0] * k - S.pad, oy = h * 0.55 - S.pad;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, gl.width, gl.height);
+    g.globalCompositeOperation = 'lighter';
+    // quang loang lon, troi theo chuot
+    g.globalAlpha = 0.34 * p; g.drawImage(S.b3, ox + mx * S.lw * 0.08, oy + my * S.lh * 0.08);
+    g.globalAlpha = 0.42 * p; g.drawImage(S.b2, ox + mx * S.lw * 0.04, oy + my * S.lh * 0.04);
+    g.globalAlpha = 0.55 * p; g.drawImage(S.b1, ox + mx * S.lw * 0.015, oy + my * S.lh * 0.015);
+    // vien sac: am phia xa nguon sang, lanh phia gan
+    var d = Math.max(1, S.lh * 0.012);
+    g.globalAlpha = 0.55; g.drawImage(S.warm, ox - d - mx * d, oy - my * d * 0.5);
+    g.globalAlpha = 0.5; g.drawImage(S.cool, ox + d - mx * d, oy - my * d * 0.5);
+    // diem sang theo chuot, chi nam quanh hinh chu
+    var tc = S.tmp.getContext('2d');
+    tc.globalCompositeOperation = 'copy'; tc.globalAlpha = 1; tc.drawImage(S.b1, 0, 0);
+    tc.globalCompositeOperation = 'source-in';
+    var hx = S.pad + S.lw * (0.5 + mx * 0.5), hy = S.pad + S.lh * (0.5 + my * 0.5);
+    var rg = tc.createRadialGradient(hx, hy, 0, hx, hy, S.lw * 0.7);
+    rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    tc.fillStyle = rg; tc.fillRect(0, 0, S.cw, S.ch);
+    g.globalAlpha = 0.6 * p; g.drawImage(S.tmp, ox, oy);
+    // loi chu
+    g.globalAlpha = 0.9; g.drawImage(S.core, ox, oy);
+    placeHole();
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
   function show(i) {
     if (i === cur) return;
     clearTimeout(t);
     parts.forEach(function (p, j) { p.classList.toggle('is', j === i); });
-    wrap.classList.add('on');
-    ray.classList.remove('vis'); drawRay(i); void ray.offsetWidth; ray.classList.add('vis');
+    wrap.classList.add('on'); placeHole(); dim.classList.add('on');
     var go = function () {
       tagEl.textContent = COLS[i].tag; lineEl.textContent = COLS[i].line;
       void sl.offsetWidth; sl.classList.add('show');
     };
     if (cur >= 0) { sl.classList.remove('show'); t = setTimeout(go, 160); } else go();
-    cur = i;
+    cur = i; kick();
   }
   function hide() {
     clearTimeout(t); cur = -1;
-    wrap.classList.remove('on'); sl.classList.remove('show'); ray.classList.remove('vis');
+    wrap.classList.remove('on'); sl.classList.remove('show'); dim.classList.remove('on');
     parts.forEach(function (p) { p.classList.remove('is'); });
   }
-  parts.forEach(function (p, i) {
-    p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(i); });
-    p.addEventListener('click', function () { cur === i ? hide() : show(i); });
+  function track(e) {
+    if (cur < 0) return;
+    var r = wrap.getBoundingClientRect(), b = COLS[cur].bx;
+    var cx = r.left + r.width * (b[0] + b[1]) / 2 / IW, cy = r.top + r.height * (TOPH / 2) / IH;
+    var hw = r.width * (b[1] - b[0]) / 2 / IW, hh = r.height * (TOPH / 2) / IH;
+    tx = Math.max(-1, Math.min(1, (e.clientX - cx) / hw));
+    ty = Math.max(-1, Math.min(1, (e.clientY - cy) / hh));
+    kick();
+  }
+
+  // Vung bat chuot: moi cot chu mot vung, theo dung clip cua chu
+  COLS.forEach(function (c, i) {
+    var z = document.createElement('span');
+    z.style.cssText = 'position:absolute;inset:0;cursor:default;';
+    z.style.clipPath = z.style.webkitClipPath = c.clip;
+    z.setAttribute('aria-hidden', 'true');
+    z.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { show(i); track(e); } });
+    z.addEventListener('click', function () { cur === i ? hide() : show(i); });
+    wrap.appendChild(z);
   });
+  wrap.addEventListener('pointermove', track);
   wrap.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hide(); });
   document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) hide(); });
+  window.addEventListener('scroll', function () { if (cur >= 0) placeHole(); }, { passive: true });
 })();
