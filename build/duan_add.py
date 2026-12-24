@@ -736,11 +736,11 @@ NEW_PROJECTS = [
         ],
         "shots_title": "Từng cảnh, và lý do",
         "gallery": [
-            ("assets/volvo-s90-key-visual-elegance-evolved.webp",
-             "Key visual Volvo S90 với đường chân trời thành phố phía sau",
-             "Key visual",
-             "Bản gánh thông điệp: xe đặt giữa, đường chân trời thành phố mờ phía sau, chữ nằm bên "
-             "trái. Mọi hình khác trong bộ đều phải hợp tông với hình này."),
+            ("assets/volvo-s90-goc-cao-tren-nen-sang.webp",
+             "Volvo S90 nhìn từ góc cao trên nền sáng",
+             "Góc cao",
+             "Nhìn chéo xuống để thấy nóc và cửa sổ trời. Góc này ít dùng trong quảng cáo xe nhưng "
+             "hợp với khung vuông của mạng xã hội."),
             ("assets/volvo-s90-goc-ben-hoang-hon.webp",
              "Volvo S90 nhìn ngang trên nền phẳng phản chiếu lúc hoàng hôn",
              "Góc ngang",
@@ -774,16 +774,15 @@ NEW_PROJECTS = [
              "Dưới cầu vượt",
              "Trời nhiều mây, mặt đường rộng. Cảnh này để dành cho phần chữ dài, vì nửa trên khung hình "
              "gần như trống."),
-            ("assets/volvo-s90-goc-cao-tren-nen-sang.webp",
-             "Volvo S90 nhìn từ góc cao trên nền sáng",
-             "Góc cao",
-             "Nhìn chéo xuống để thấy nóc và cửa sổ trời. Góc này ít dùng trong quảng cáo xe nhưng "
-             "hợp với khung vuông của mạng xã hội."),
             ("assets/volvo-s90-nhin-tu-tren-xuong.webp",
              "Volvo S90 nhìn thẳng từ trên xuống khi đang chạy",
              "Từ trên xuống",
              "Nhìn thẳng từ trên, đường kẻ làn kéo thành vệt. Cảnh kết, và cũng là cảnh duy nhất trong "
              "bộ có cảm giác tốc độ."),
+            ("assets/volvo-s90-key-visual-elegance-evolved.webp",
+             "Bối cảnh thành phố dựng 3D cho bộ hình Volvo S90, nhìn từ trên cao",
+             "Bối cảnh thành phố",
+             "Phố dựng 3D nhìn từ trên cao, dùng làm nền cho các cảnh xe chạy."),
         ],
         "process_h": "Cách làm",
         "proc_title": "Bốn bước",
