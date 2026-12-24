@@ -763,3 +763,6 @@ body .lxnav{view-transition-name:lxnav;}
 @keyframes lxPgOut{to{opacity:0;transform:translateY(-10px);}}
 @keyframes lxPgIn{from{opacity:0;transform:translateY(14px);}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none;}}
+/* Mobile: chan tran ngang toan site, cot luoi khong bi noi dung day rong */
+html,body{overflow-x:clip;}
+@media (max-width:860px){.lc-hero{grid-template-columns:minmax(0,1fr) !important;}.lc-hero>*{min-width:0;}}
