@@ -484,7 +484,7 @@ def hero():
 <header class="hero" id="hero">
   <video class="hero-media" id="hero-v" muted loop playsinline preload="none"
          poster="assets/hero-poster-1600.webp" aria-hidden="true"
-         data-d="assets/hero-d.mp4" data-m="assets/hero-m.mp4"></video>
+         data-s="assets/hero-scan.mp4"></video>
   <div class="hero-in">
     <h1 class="hero-h"><img class="hero-w" src="assets/lxam-studio-wordmark.webp" alt="LXAM Studio" width="1800" height="502" fetchpriority="high"><span class="hero-s"><span>Studio visual 3D <b>&amp; khoá học Blender</b></span><span>Việt Nam</span></span></h1>
     <nav class="doors" aria-label="Chọn lối vào">
@@ -2037,16 +2037,7 @@ def page(body_html, title=TITLE, desc=DESC, url=URL, faq=False, home=True):
     d.addEventListener('click',function(e){{ if(e.target.tagName==='A'){{ d.classList.remove('open'); b.textContent='\\u2261'; document.body.style.overflow=''; }} }});
   }}
 
-  // video nen hero: chon mot nguon theo man hinh, chi tai mot lan
-  var v=document.getElementById('hero-v');
-  if(v){{
-    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var save=navigator.connection&&navigator.connection.saveData;
-    if(!calm&&!save){{
-      v.src=(window.innerWidth<700)?v.dataset.m:v.dataset.d;
-      v.play&&v.play().catch(function(){{}});
-    }}
-  }}
+  // nen hero ve bang ASCII tu showreel: assets/lx-hero-scan.js
 
 
   // slider du an: cuon ngang bang scroll-snap, the giua phong to theo khoang cach
@@ -2128,6 +2119,7 @@ def page(body_html, title=TITLE, desc=DESC, url=URL, faq=False, home=True):
 }})();
 </script>
 <script src="assets/lx-ui.js?v=h1" defer></script>
+<script src="assets/lx-hero-scan.js?v=1" defer></script>
 </body></html>
 """
     out = head + body + foot
