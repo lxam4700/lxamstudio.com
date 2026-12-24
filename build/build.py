@@ -539,7 +539,9 @@ POSTS = [
         "tag": "Tài liệu",
         "date": "2026-12-19",
         "date_vn": "19/12/2026",
-        "read": "10 phút đọc",
+        "updated": "2026-12-24",
+        "updated_vn": "24/12/2026",
+        "read": "11 phút đọc",
         "thumb": "assets/blog-thumb-giao-trinh-blender-tieng-viet.webp",
         "faq": [
             ("Giáo trình Blender tiếng Việt nào đang đáng đọc nhất?",
@@ -577,8 +579,8 @@ POSTS = [
 <p>Điểm chung của ba nhóm đầu là chúng mô tả phần mềm. Nhóm thứ tư cố gắng mô tả nghề. Khác biệt đó quan trọng hơn vẻ ngoài của file PDF rất nhiều, vì thứ làm người tự học kẹt lại không phải là thiếu thông tin về nút bấm, mà là không biết nên học cái gì trước cái gì.</p>
 
 <figure>
-  <img src="assets/cam-nang-trang-03.webp" alt="Trang mục lục cẩm nang Blender của LXAM Studio, chia chín phần theo thứ tự kỹ năng từ nền tảng tới render" loading="lazy" width="1240" height="1754">
-  <figcaption><strong>Mục lục xếp theo thứ tự kỹ năng, không theo thứ tự menu.</strong> Nhìn một trang mục lục là đủ biết cuốn sách thuộc nhóm nào: nhóm mô tả phần mềm xếp chương theo tên công cụ, nhóm mô tả nghề xếp chương theo thứ bạn cần biết trước.</figcaption>
+  <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-01.webp" alt="Sơ đồ xếp bốn nhóm giáo trình Blender tiếng Việt trên trục từ mô tả phần mềm tới mô tả nghề, kèm chỗ hụt của từng nhóm" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Bốn nhóm xếp theo mức độ gần với nghề.</strong> Chỗ hụt ghi ở đáy mỗi ô mới là thứ đáng nhớ: nhóm 3 không thiếu kiến thức, nó thiếu người chịu trách nhiệm khi nội dung sai, nên bạn không bao giờ biết chỗ nào trong file đó đang dạy sai mình.</figcaption>
 </figure>
 
 <h2>Vì sao phần lớn tài liệu tiếng Việt trôi nổi đã lỗi thời</h2>
@@ -592,19 +594,13 @@ POSTS = [
 <p><strong style="color:#fff;">Mốc ba, bản 4.2.</strong> EEVEE được thay bằng thế hệ mới. Phần render thời gian thực trong tài liệu cũ gần như phải đọc lại từ đầu, vì cách xử lý bóng đổ, khúc xạ và ánh sáng gián tiếp đã khác.</p>
 
 <figure>
-  <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-01.webp" alt="Sơ đồ ba mốc phiên bản Blender 2.8, 4.0 và 4.2 cùng phần nội dung tài liệu bị lỗi thời ở mỗi mốc" loading="lazy" width="1600" height="680">
-  <figcaption><strong>Ba mốc và dấu hiệu nhận ra chúng ngay trong sách.</strong> Mẹo nhanh khi cầm một file PDF lạ: mở phần vật liệu ra trước. Còn ô Subsurface Color nghĩa là cuốn đó viết trước bản 4.0, và bạn sẽ mất thêm vài buổi chỉ để dò lại bảng thông số.</figcaption>
+  <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-02.webp" alt="Dòng thời gian ba mốc phiên bản Blender 2.8, 4.0 và 4.2 với phần nội dung sách cũ chết ở từng mốc và danh sách phần không đổi" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Ba mốc, và dấu hiệu nhận ra ngay trong sách.</strong> Dòng dưới cùng là phần đáng giữ lại của tài liệu cũ: topology, bố cục ba đèn và quy trình giao file không đổi theo phiên bản, nên một cuốn 2019 vẫn đáng đọc nếu bạn chỉ lấy đúng những phần đó.</figcaption>
 </figure>
 
 <blockquote><p>Nguyên tắc thì sống lâu, nút bấm thì không. Một cuốn giáo trình tốt dành phần lớn số trang cho nguyên tắc, và chỉ dùng nút bấm để minh hoạ.</p></blockquote>
 
 <p>Điều này không có nghĩa tài liệu cũ là rác. Phần nói về topology, về bố cục ba đèn, về cách đọc tham chiếu, về quy trình từ brief tới file giao khách gần như không đổi theo phiên bản. Nhưng với người mới, tỉ lệ thời gian mất vào việc tìm lại giao diện quá lớn, nên vẫn nên bắt đầu bằng một tài liệu viết cho 4.x.</p>
-
-<figure>
-  <img src="assets/basic-trang-08.webp" alt="Trang chương bốn giáo trình Blender cơ bản của LXAM, sơ đồ ba trục toạ độ và ba phím G, R, S" loading="lazy" width="1240" height="1754">
-  <figcaption><strong>Ba trục và ba phép biến đổi, phần gần như không đổi từ bản 2.8 tới nay.</strong> Những trang kiểu này trong một cuốn sách cũ vẫn đọc được bình thường. Thứ bạn phải tự đối chiếu lại là các trang chụp màn hình bảng thông số, không phải các trang vẽ sơ đồ.</figcaption>
-</figure>
-
 
 <h2>Bảy câu hỏi nên đặt cho một cuốn giáo trình trước khi đọc</h2>
 
@@ -621,31 +617,28 @@ POSTS = [
 </ul>
 
 <figure>
-  <img src="assets/basic-trang-17.webp" alt="Trang bài tập dựng cốc cà phê trong giáo trình Blender cơ bản của LXAM, kèm danh sách tự chấm bốn tiêu chí" loading="lazy" width="1240" height="1754">
-  <figcaption><strong>Một bài tập đạt chuẩn trông như thế này: có các bước, và có phần tự chấm.</strong> Khác biệt nằm ở bốn ô tích cuối trang. Không có chúng, bạn làm xong sẽ không biết mình đã đạt hay chưa, và đó là lúc người tự học bắt đầu sửa lòng vòng.</figcaption>
+  <img src="assets/basic-trang-09.webp" alt="Trang bài tập 01 trong giáo trình Blender cơ bản của LXAM, dựng một góc bàn làm việc bằng khối hộp, kèm khung tự chấm bốn tiêu chí" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Câu hỏi thứ ba nhìn vào đây là ra ngay.</strong> Khung Tự chấm ở nửa dưới trang mới là thứ phân biệt bài tập thật với lời đề nghị làm thử: có tiêu chí thì bạn biết lúc nào được đi tiếp, không có thì bạn sẽ sửa mãi một bài rồi chán.</figcaption>
 </figure>
 
 <p>Một cuốn đạt năm trên bảy câu là đã dùng tốt. Nếu một cuốn trượt cả câu đầu và câu thứ ba, tức là không rõ phiên bản và không có bài tập, bạn nên bỏ qua dù nó dày bao nhiêu trang.</p>
 
-<figure>
-  <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-02.webp" alt="Bảng bảy câu hỏi kiểm tra một cuốn giáo trình Blender trước khi đọc, kèm ngưỡng năm trên bảy" loading="lazy" width="1600" height="720">
-  <figcaption><strong>Bản rút gọn để chấm tại chỗ.</strong> Chụp lại màn hình này để trong điện thoại. Chấm một cuốn mất chưa tới năm phút, và riêng hai câu viền cam đủ để loại phần lớn file PDF đang được chia lại trong các nhóm.</figcaption>
-</figure>
-
 <h2>Bên trong giáo trình Blender tiếng Việt của LXAM</h2>
 
-<p>Chúng tôi phát miễn phí hai cuốn, chia theo trình độ. Người chưa từng mở Blender bắt đầu ở cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, dày 35 trang, 15 chương, kèm lộ trình sáu tuần và bảng phím tắt in ra dán cạnh màn hình. Đi hết cuốn đó thì sang bản <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> dày 112 trang, cũng là một file PDF đọc offline, viết theo Blender 4.x. Nội dung chia chín phần, 28 chương và 14 bài tập bắt buộc, xếp theo thứ tự kỹ năng chứ không theo thứ tự menu: nền tảng và tư duy 3D trước, rồi modeling sản phẩm, UV và texturing, ánh sáng, render, hậu kỳ, chuyển động, và phần cuối nói về chuyện chuyển từ người biết dùng phần mềm sang người kiếm được tiền bằng nghề.</p>
+<p>Chúng tôi phát miễn phí hai cuốn, chia theo trình độ. Người chưa từng mở Blender bắt đầu ở cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, dày 35 trang, 15 chương, kèm lộ trình sáu tuần và bảng phím tắt in ra dán cạnh màn hình, và cũng có mười trang <a href="doc-thu-giao-trinh-blender-co-ban.html">đọc thử giáo trình Blender cơ bản</a> xem thẳng trên web. Đi hết cuốn đó thì sang bản <a href="cam-nang.html">giáo trình Blender tiếng Việt</a> dày 112 trang, cũng là một file PDF đọc offline, viết theo Blender 4.x. Nội dung chia chín phần, 28 chương và 14 bài tập bắt buộc, xếp theo thứ tự kỹ năng chứ không theo thứ tự menu: nền tảng và tư duy 3D trước, rồi modeling sản phẩm, UV và texturing, ánh sáng, render, hậu kỳ, chuyển động, và phần cuối nói về chuyện chuyển từ người biết dùng phần mềm sang người kiếm được tiền bằng nghề.</p>
 
-<figure>
-  <img src="assets/cam-nang-trang-11.webp" alt="Trang tổng quan lộ trình chín phần trong cẩm nang Blender của LXAM Studio, kèm thời lượng và cấp độ đạt được" loading="lazy" width="1240" height="1754">
-  <figcaption><strong>Chín phần, kèm thời lượng và cấp độ tương ứng.</strong> Con số sáu tháng ở đây là thời gian tối thiểu khi có lộ trình và làm đủ bài tập, không phải thời gian trung bình. Người tự học hoàn toàn một mình thường mất lâu hơn nhiều.</figcaption>
-</figure>
-
-<p>Hai thứ chúng tôi cố làm khác so với tài liệu thông thường. Thứ nhất, mỗi phần đều gắn với ảnh của dự án đã giao cho khách, kể cả những chỗ phải làm lại, để bạn thấy tiêu chuẩn thật trông ra sao chứ không phải một quả donut. Thứ hai, có một bản đồ năng lực sáu cấp để bạn tự định vị mình đang ở đâu, vì phần lớn người tự học không biết mình đang thiếu gì.</p>
+<p>Hai thứ chúng tôi cố làm khác so với tài liệu thông thường. Thứ nhất, mỗi phần đều gắn với ảnh của dự án đã giao cho khách, kể cả những chỗ phải làm lại, để bạn thấy tiêu chuẩn thật trông ra sao chứ không phải một quả donut.</p>
 
 <figure>
   <img src="assets/vplas-exploded-view-blender.jpg" alt="Cảnh exploded view tách rời các chi tiết sản phẩm VPLAS dựng trong Blender" loading="lazy" width="1600" height="900">
-  <figcaption><strong>Một cảnh exploded view trong dự án VPLAS của LXAM Studio.</strong> Các bước mổ xẻ kiểu này là ví dụ được dùng xuyên suốt phần modeling và render, vì nó buộc người học phải sạch cả lưới lẫn ánh sáng cùng lúc, không giấu được chỗ nào.</figcaption>
+  <figcaption><strong>Một cảnh exploded view trong dự án VPLAS đã giao cho khách.</strong> Cảnh tách rời là bài khó chịu nhất trong cuốn nâng cao, vì mỗi chi tiết bay ra đều lộ mặt trong, chỗ nào lưới ẩu hay thiếu vát mép là thấy ngay khi đèn quét qua.</figcaption>
+</figure>
+
+<p>Thứ hai, có một bản đồ năng lực sáu cấp để bạn tự định vị mình đang ở đâu, vì phần lớn người tự học không biết mình đang thiếu gì.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-09.webp" alt="Trang bản đồ năng lực trong cẩm nang Blender của LXAM với các cấp chưa bắt đầu, người dùng, thợ và artist kèm dấu hiệu nhận biết" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bản đồ năng lực đặt ở đầu cuốn nâng cao, trước cả chương một.</strong> Thứ đáng đọc là dòng Dấu hiệu in nghiêng dưới mỗi cấp. Phần lớn người tự học nhận ra mình đang ở cấp 1 chứ không phải cấp 2 như vẫn tưởng, và đó là lý do họ mãi không qua được vòng gửi hồ sơ.</figcaption>
 </figure>
 
 <p>Phần nào cũng có chỗ yếu, nên nói luôn. Cuốn này nặng về mảng sản phẩm và hình thương mại, không dạy nhân vật, không dạy game asset, phần animation chỉ đủ cho một shot quảng cáo chứ không phải phim. Nếu bạn muốn đi hướng nhân vật, nó không phải tài liệu cho bạn.</p>
@@ -654,7 +647,13 @@ POSTS = [
 
 <h2>Đọc một cuốn giáo trình thế nào để không bỏ cuộc</h2>
 
-<p>Đây là phần ít tài liệu nào nói tới, dù nó quyết định kết quả nhiều hơn cả nội dung sách.</p>
+<p>Đây là phần ít tài liệu nào nói tới, dù nó quyết định kết quả nhiều hơn cả nội dung sách. Nhịp dùng được với phần lớn người đi làm chỉ gồm ba việc lặp lại mỗi tuần.</p>
+
+<ul>
+<li>Một chương đọc, không hơn, kể cả khi đang hứng.</li>
+<li>Một buổi ngồi làm lại đúng chương đó trong Blender, không mở sách ra chép.</li>
+<li>Một bài tập tự chấm theo tiêu chí có sẵn, chấm xong thì đi tiếp dù chưa ưng.</li>
+</ul>
 
 <h3>Đừng đọc quá một chương trước khi mở phần mềm</h3>
 
@@ -665,17 +664,27 @@ POSTS = [
 <p>Thay vì dựng lại đúng vật trong sách, hãy lấy một món trên bàn: hộp sữa, cái tai nghe, cái điều khiển. Dựng theo đúng kỹ thuật của chương vừa đọc. Cách này buộc bạn phải tự quyết định thay vì chép theo, và nó cũng cho bạn một bộ ảnh riêng để sau này đưa vào hồ sơ.</p>
 
 <figure>
-  <img src="assets/insta360-gimbal-hoc-vien-loc.jpg" alt="Bài dựng một chiếc gimbal camera cầm tay của học viên LXAM, nửa trái render hoàn chỉnh nửa phải hiện lưới" loading="lazy" width="1600" height="900">
-  <figcaption><strong>Bài của một học viên, dựng lại đúng món đồ đang để trên bàn mình.</strong> Nửa phải để lộ lưới là cách tự kiểm tra rẻ nhất. Phần lớn bài nhìn ổn khi render nhưng hỏng khi bật lưới lên, và lỗi đó chỉ lộ ra khi bạn dựng vật thật có kích thước thật.</figcaption>
+  <img src="assets/basic-trang-17.webp" alt="Trang bài tập 02 dựng một chiếc cốc cà phê trong giáo trình Blender cơ bản của LXAM, sáu bước thao tác và khung tự chấm" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bài tập cốc cà phê, trang 17 cuốn cơ bản.</strong> Để ý dòng tự chấm thứ hai: miệng cốc phải có độ dày. Người mới hay để miệng cốc mỏng bằng không, và đó là lỗi khiến một bài trông giả ngay cả khi ánh sáng đã đẹp.</figcaption>
 </figure>
 
 <h3>Chốt thời gian cho mỗi phần, và chấp nhận bài chưa đẹp</h3>
+
+<figure>
+  <img src="assets/cam-nang-trang-11.webp" alt="Trang lộ trình chín phần trong cẩm nang Blender của LXAM, bảng ghi thời lượng và cấp đạt được cho từng phần" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bảng thời lượng cho từng phần, trang 11 cuốn nâng cao.</strong> Con số đáng chú ý nằm ở dưới bảng: khoảng cách giữa sáu tháng có lộ trình và hai mươi tư tháng tự mò không nằm ở tài nguyên, nó nằm ở chỗ có ai chốt hạn cho bạn hay không.</figcaption>
+</figure>
 
 <p>Người tự học hay kẹt ở chỗ sửa mãi một bài vì thấy chưa giống ảnh trong sách. Đặt hạn cho mỗi bài tập, hết hạn thì cất đi và đi tiếp. Quay lại bài đó sau hai tháng, bạn sẽ tự nhìn ra chỗ sai mà hôm nay chưa thấy. Thứ tự và cách chia giờ cho từng mức quỹ thời gian được viết kỹ trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, dùng chung được với bất kỳ cuốn giáo trình nào.</p>
 
 <h2>Khi nào giáo trình hết tác dụng</h2>
 
 <p>Tài liệu giải quyết được hai thứ: thứ tự học và tiêu chuẩn để bạn tự chấm bài. Nó không giải quyết được thứ thứ ba, là nhìn vào file của riêng bạn và nói chỗ nào sai. Dấu hiệu bạn đã chạm trần của việc đọc sách thường rất rõ: bạn dựng xong một món, thấy nó không ổn, nhưng không nói được là do tỉ lệ, do lưới, do vật liệu hay do ánh sáng.</p>
+
+<figure>
+  <img src="assets/minh-hoa-giao-trinh-blender-tieng-viet-03.webp" alt="Bảng bốn nghi can khi hình render không ổn gồm tỉ lệ, lưới, vật liệu và ánh sáng, mỗi nghi can kèm dấu hiệu và một phép thử" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Bốn nghi can và phép thử tự chạy được cho từng cái.</strong> Phép thử số ba là cái đáng làm trước nhất: thay cả cảnh bằng vật liệu xám trung tính, nếu hình vẫn kỳ thì vấn đề nằm ở lưới hoặc ánh sáng chứ không phải ở vật liệu, và bạn vừa loại được một nghi can trong năm phút.</figcaption>
+</figure>
 
 <p>Tới lúc đó có hai đường. Một là tìm người xem bài, dù chỉ vài buổi. Hai là vào một lớp có lộ trình, nếu bạn thấy mình cần nhịp ép từ bên ngoài. Nếu còn phân vân chưa biết mình thuộc nhóm nào, cách rẻ nhất là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> để xem cách người khác sửa bài của bạn có đáng tiền với bạn hay không, trước khi tính tới học phí. Các hệ dài hơn cùng mức phí hiện hành nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
 
@@ -926,7 +935,7 @@ POSTS = [
 
 <p>Nếu bạn vẫn chưa chắc nên chọn hệ nào, trang <a href="khoa-hoc.html">khoá học 3D Blender</a> liệt kê các hệ đào tạo kèm thời lượng được kèm của từng thẻ, đọc qua là hình dung được nhịp học. Muốn so sánh chi phí trước thì xem cách bóc tách <a href="blog-hoc-phi-khoa-hoc-blender.html">học phí khoá học Blender</a> theo số lần được chữa bài, con số đó nói nhiều hơn tổng học phí.</p>
 
-<p>Người mới hoàn toàn và còn phân vân giữa các lựa chọn nên đọc thêm <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a>, bài đó so sánh các kiểu lớp đang có trên thị trường. Còn nếu bạn chỉ cần một bảng tra cứu để dùng khi làm bài, tải <a href="cam-nang.html">cẩm nang Blender</a> là đủ cho cả tháng đầu.</p>
+<p>Muốn có sẵn một tài liệu đi kèm trong tháng đầu thì xem bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a>, trong đó có bảy câu hỏi nên đặt cho một cuốn sách trước khi đọc. Người mới hoàn toàn và còn phân vân giữa các lựa chọn nên đọc thêm <a href="blog-khoa-hoc-blender-3d-cho-nguoi-moi.html">khoá học Blender 3D cho người mới</a>, bài đó so sánh các kiểu lớp đang có trên thị trường. Còn nếu bạn chỉ cần một bảng tra cứu để dùng khi làm bài, tải <a href="cam-nang.html">cẩm nang Blender</a> là đủ cho cả tháng đầu.</p>
 
 <hr class="hr">
 
@@ -3625,7 +3634,7 @@ POSTS = [
 
 <h2>Chọn phần mềm trong năm phút</h2>
 
-<p>Nếu bạn bắt đầu từ con số 0 và tự trả tiền cho mọi thứ, chọn Blender. Phần chọn tài liệu đi kèm, và cách loại nhanh những cuốn đã lỗi thời theo phiên bản, nằm ở bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a>. Miễn phí, chạy được trên máy phổ thông, làm được cả model, dựng cảnh, ánh sáng, hoạt hình và hậu kỳ trong một chỗ. Khi đi làm cần phần mềm khác, bạn học thêm trong vài tuần vì nguyên lý giống nhau.</p>
+<p>Nếu bạn bắt đầu từ con số 0 và tự trả tiền cho mọi thứ, chọn Blender. Miễn phí, chạy được trên máy phổ thông, làm được cả model, dựng cảnh, ánh sáng, hoạt hình và hậu kỳ trong một chỗ. Khi đi làm cần phần mềm khác, bạn học thêm trong vài tuần vì nguyên lý giống nhau.</p>
 
 <p>Máy móc cũng vậy, đừng nâng cấp vội. Chúng tôi đã viết riêng về <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> và khi nào máy thật sự là thứ đang cản bạn. Nếu vẫn đang cân nhắc giữa các công cụ, bài <a href="blog-blender-hay-3dsmax-c4d.html">so sánh Blender với 3ds Max và C4D</a> nói rõ phần kỹ năng nào chuyển được giữa chúng.</p>
 
@@ -3791,7 +3800,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Nếu muốn đi theo lộ trình có người chữa bài, xem <a href="khoa-hoc.html">khoá học Blender 3D</a> của LXAM Academy với hai hệ và mốc kiểm tra từng tuần. Muốn tự học trước thì tải <a href="cam-nang.html">cẩm nang miễn phí</a> rồi quay lại danh sách kiểm tra bảy câu sau tám tuần nữa.</p>
+<p>Nếu muốn đi theo lộ trình có người chữa bài, xem <a href="khoa-hoc.html">khoá học Blender 3D</a> của LXAM Academy với hai hệ và mốc kiểm tra từng tuần. Muốn tự học trước thì tải <a href="cam-nang.html">cẩm nang miễn phí</a> rồi quay lại danh sách kiểm tra bảy câu sau tám tuần nữa. Trước khi bỏ vài chục giờ vào một cuốn sách bất kỳ, nên đọc bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a> để biết cách chấm tuổi một tài liệu theo phiên bản Blender mà nó viết cho.</p>
 """,
     },
     {
@@ -7783,7 +7792,7 @@ POSTS = [
   <li>Khoá đó có nói thẳng phần nào nó không dạy không, hay hứa đủ thứ trong một video ba mươi phút.</li>
 </ul>
 
-<p>Mục cuối là mục lọc nhanh nhất. Tài liệu tử tế luôn ghi rõ nó dừng ở đâu. Bảy câu hỏi dùng để chấm một cuốn trước khi bỏ thời gian vào nó nằm ở bài <a href="blog-giao-trinh-blender-tieng-viet.html">giáo trình Blender tiếng Việt</a>. Thứ hứa biến bạn thành người làm nghề sau một buổi thì thường chỉ bán được đúng cái tiêu đề.</p>
+<p>Mục cuối là mục lọc nhanh nhất. Tài liệu tử tế luôn ghi rõ nó dừng ở đâu. Thứ hứa biến bạn thành người làm nghề sau một buổi thì thường chỉ bán được đúng cái tiêu đề.</p>
 
 <h2>Khoá học Blender miễn phí có đáng theo không</h2>
 
