@@ -23,6 +23,7 @@
 
   var E = 'cubic-bezier(.2,.7,.2,1)';
   var css = [
+    'html,body{overflow-x:clip;}',
     '.lxl{position:relative;display:block;z-index:2;}',
     '.lxl>.hero-w{visibility:hidden;}',
     '.lxl-p{position:absolute;inset:0;background:url(' + JSON.stringify(img.currentSrc || img.src) + ') 0 0/100% 100% no-repeat;',
@@ -43,7 +44,7 @@
     '.lxl-s i,.lxl-s b{opacity:0;transform:translateY(-110%);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease;}',
     '.lxl-s b{transition-delay:.06s;}',
     '.lxl-s.show i,.lxl-s.show b{opacity:1;transform:none;}',
-    '@media (max-width:760px){.lxl-s{width:100%;top:104%;}}',
+    '@media (max-width:760px){.lxl-s{width:100%;top:auto;bottom:100%;padding-bottom:16px;}.lxl-s i,.lxl-s b{transform:translateY(-60%);}}',
     '@media (prefers-reduced-motion:reduce){.lxl-g,.lxl-p,.lxl-dim,.lxl-s i,.lxl-s b{transition:none;}}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -180,7 +181,7 @@
     z.style.clipPath = z.style.webkitClipPath = c.clip;
     z.setAttribute('aria-hidden', 'true');
     z.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { show(i); track(e); } });
-    z.addEventListener('click', function () { cur === i ? hide() : show(i); });
+    z.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { cur === i ? hide() : show(i); } });
     wrap.appendChild(z);
   });
   wrap.addEventListener('pointermove', track);
