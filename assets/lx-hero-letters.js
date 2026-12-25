@@ -30,7 +30,7 @@
     'transition:opacity .6s ' + E + ',filter .6s ' + E + ';filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));}',
     '.lxl.on .lxl-p{opacity:.16;filter:blur(1.2px);}',
     '.lxl.on .lxl-p.is{opacity:1;filter:none;}',
-    '.lxl-g{position:absolute;left:-25%;top:-55%;width:150%;height:210%;pointer-events:none;opacity:0;',
+    '.lxl-g{position:absolute;left:-25%;top:-140%;width:150%;height:295%;pointer-events:none;opacity:0;',
     'mix-blend-mode:screen;transition:opacity .7s ' + E + ';}',
     '.lxl.on .lxl-g{opacity:1;}',
     '.lxl-dim{position:fixed;inset:0;z-index:9000;pointer-events:none;background:rgba(0,0,0,.5);opacity:0;',
@@ -108,9 +108,45 @@
       warm: layer(2.2 * s, 'rgb(255,150,70)'),
       cool: layer(2.2 * s, 'rgb(150,195,255)'),
       b1: layer(5 * s), b2: layer(16 * s), b3: layer(42 * s, 'rgb(255,236,220)'),
-      tmp: mk(cw, ch)
+      tmp: mk(cw, ch),
+      r1: rays(lw, lh, 11), r2: rays(lw, lh, 37)
     };
     return SP[i];
+  }
+
+  // God light: chum tia sang mo toa len tu sau chu. Hai ban ngau nhien khac nhau, hoa qua lai cho tia tu doi.
+  function rnd(seed) { var x = seed; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+  function rays(lw, lh, seed) {
+    var R = rnd(seed), RW = Math.ceil(lw * 3.2), RH = Math.ceil(lh * 3.4), c = mk(RW, RH), x = c.getContext('2d');
+    var ox = RW / 2, oy = RH * 0.8;
+    x.filter = 'blur(' + Math.max(2, lw * 0.025).toFixed(1) + 'px)';
+    x.globalCompositeOperation = 'lighter';
+    for (var n = 0; n < 44; n++) {
+      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.9, sp = 0.006 + R() * 0.04, len = RH * (0.55 + R() * 0.42);
+      var gr = x.createRadialGradient(ox, oy, 0, ox, oy, len);
+      var al = 0.03 + R() * 0.08;
+      gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.45, 'rgba(255,226,190,' + (al * 0.5) + ')');
+      gr.addColorStop(1, 'rgba(255,220,180,0)');
+      x.fillStyle = gr; x.beginPath(); x.moveTo(ox, oy);
+      x.lineTo(ox + Math.cos(a - sp) * len, oy + Math.sin(a - sp) * len);
+      x.lineTo(ox + Math.cos(a + sp) * len, oy + Math.sin(a + sp) * len); x.closePath(); x.fill();
+    }
+    c.ox = ox; c.oy = oy; return c;
+  }
+  // Hat bui sang troi lo lung trong vung sang, nhap nhay theo nhip rieng tung hat
+  var dust = [], dustFor = -1;
+  function seedDust(S) {
+    dust = [];
+    for (var n = 0; n < 70; n++) dust.push(spawn(S, true));
+  }
+  function spawn(S, any) {
+    var W = S.lw * 2.4, H = S.lh * 2.6;
+    return {
+      x: (Math.random() - 0.5) * W, y: any ? -Math.random() * H + S.lh * 0.6 : S.lh * 0.6 + Math.random() * S.lh * 0.2,
+      vx: (Math.random() - 0.5) * 0.12, vy: -(0.04 + Math.random() * 0.16),
+      r: 0.5 + Math.random() * Math.random() * 1.8, ph: Math.random() * 6.28, f: 0.8 + Math.random() * 2.6,
+      W: W, H: H
+    };
   }
 
   var cur = -1, t, raf = 0, mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now();
@@ -118,14 +154,14 @@
     raf = 0; if (cur < 0) return;
     var S = sprites(cur); if (!S) return;
     var w = wrap.clientWidth, h = wrap.clientHeight, k = w / IW;
-    var GW = w * 1.5, GH = h * 2.1;
+    var GW = w * 1.5, GH = h * 2.95;
     if (gl.width !== Math.round(GW) || gl.height !== Math.round(GH)) { gl.width = Math.round(GW); gl.height = Math.round(GH); }
     // muot theo chuot
     mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
     var tt = (now - t0) / 1000;
     // nhip tho rieng: hai song cham chong len nhau, bien do nho
     var p = reduce ? 1 : 0.86 + 0.1 * Math.sin(tt * 2.1) + 0.04 * Math.sin(tt * 3.7 + 1.3);
-    var ox = w * 0.25 + COLS[cur].bx[0] * k - S.pad, oy = h * 0.55 - S.pad;
+    var ox = w * 0.25 + COLS[cur].bx[0] * k - S.pad, oy = h * 1.4 - S.pad;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, gl.width, gl.height);
     g.globalCompositeOperation = 'lighter';
     // quang loang lon, troi theo chuot
@@ -145,6 +181,27 @@
     rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
     tc.fillStyle = rg; tc.fillRect(0, 0, S.cw, S.ch);
     g.globalAlpha = 0.6 * p; g.drawImage(S.tmp, ox, oy);
+    // god light: hai lop tia hoa qua lai, nghieng nhe theo chuot
+    var cxL = ox + S.pad + S.lw / 2, cyL = oy + S.pad + S.lh * 0.78;
+    var mixr = 0.5 + 0.5 * Math.sin(tt * 0.45) * Math.sin(tt * 0.27 + 0.8);
+    var fl = reduce ? 1 : 0.88 + 0.12 * Math.sin(tt * 5.3) * Math.sin(tt * 1.7 + 2.1);   // lap loe nhe nhu anh sang qua suong
+    g.save(); g.translate(cxL + mx * S.lw * 0.05, cyL); g.rotate(mx * 0.06 + Math.sin(tt * 0.3) * 0.015);
+    g.globalAlpha = 0.5 * p * fl * mixr; g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
+    g.globalAlpha = 0.5 * p * fl * (1 - mixr); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
+    g.restore();
+    // hat bui sang
+    if (dustFor !== cur) { seedDust(S); dustFor = cur; }
+    for (var q = 0; q < dust.length; q++) {
+      var o = dust[q];
+      if (!reduce) { o.x += o.vx + Math.sin(tt * 0.7 + o.ph) * 0.05; o.y += o.vy; }
+      if (o.y < -o.H + S.lh * 0.6 || Math.abs(o.x) > o.W / 2) { dust[q] = o = spawn(S, false); }
+      var fall = Math.max(0, 1 - Math.hypot(o.x / (o.W * 0.5), (o.y - S.lh * 0.1) / (o.H * 0.55)));
+      var tw = 0.5 + 0.5 * Math.sin(tt * o.f + o.ph), al = (0.12 + 0.88 * tw * tw * tw) * fall * 0.9 * p;
+      if (al < 0.02) continue;
+      g.globalAlpha = al; g.fillStyle = '#fff3e4';
+      g.beginPath(); g.arc(cxL + o.x, cyL - S.lh * 0.28 + o.y, o.r, 0, 6.2832); g.fill();
+      g.globalAlpha = al * 0.18; g.beginPath(); g.arc(cxL + o.x, cyL - S.lh * 0.28 + o.y, o.r * 3.2, 0, 6.2832); g.fill();
+    }
     // loi chu
     g.globalAlpha = 0.9; g.drawImage(S.core, ox, oy);
     placeHole();
