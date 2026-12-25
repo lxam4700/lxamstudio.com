@@ -33,9 +33,11 @@
     '.lxl-g{position:absolute;left:-25%;top:-55%;width:150%;height:210%;pointer-events:none;opacity:0;',
     'mix-blend-mode:screen;transition:opacity .7s ' + E + ';}',
     '.lxl.on .lxl-g{opacity:1;}',
-    '.lxl-dim{position:fixed;inset:0;z-index:9000;pointer-events:none;background:rgba(0,0,0,.42);opacity:0;',
+    '.lxl-dim{position:fixed;inset:0;z-index:9000;pointer-events:none;background:rgba(0,0,0,.5);opacity:0;',
     'transition:opacity .8s ' + E + ';}',
     '.lxl-dim.on{opacity:1;}',
+    '.lxl-lift>*:not(.hero-h),.lxl-lift .hero-s{transition:opacity .8s ' + E + ';}',
+    '.lxl-lift.lxl-up>*:not(.hero-h),.lxl-lift.lxl-up .hero-s{opacity:.4;}',
     '.lxl-s{position:absolute;left:0;top:74.5%;width:48%;pointer-events:none;overflow:hidden;',
     'font-family:"Google Sans","Be Vietnam Pro",system-ui,sans-serif;color:#ece4db;}',
     '.lxl-s i{display:block;font-style:normal;font-weight:600;font-size:clamp(9px,.72vw,11px);',
@@ -55,11 +57,14 @@
   // Lop toi cho ca trang, chua mot vung elip mem quanh logo
   var dim = document.createElement('div'); dim.className = 'lxl-dim'; dim.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dim);
-  function placeHole() {
-    var r = wrap.getBoundingClientRect();
-    var m = 'radial-gradient(ellipse ' + Math.round(r.width * 1.0) + 'px ' + Math.round(r.height * 1.3) + 'px at ' +
-      Math.round(r.left + r.width / 2) + 'px ' + Math.round(r.top + r.height * 0.45) + 'px,transparent 52%,#000 100%)';
-    dim.style.webkitMaskImage = dim.style.maskImage = m;
+  // Nang khoi hero len tren lop toi de chi logo sang, phan con lai cua trang toi di
+  var lift = wrap.closest('.hero-in') || wrap.parentNode, liftT;
+  lift.classList.add('lxl-lift');
+  function placeHole() {}
+  function raise(on) {
+    clearTimeout(liftT);
+    if (on) { lift.style.position = lift.style.position || ''; lift.style.zIndex = '9001'; lift.classList.add('lxl-up'); }
+    else { lift.classList.remove('lxl-up'); liftT = setTimeout(function () { if (cur < 0) lift.style.zIndex = ''; }, 850); }
   }
 
   var parts = COLS.map(function (c, i) {
@@ -151,7 +156,7 @@
     if (i === cur) return;
     clearTimeout(t);
     parts.forEach(function (p, j) { p.classList.toggle('is', j === i); });
-    wrap.classList.add('on'); placeHole(); dim.classList.add('on');
+    wrap.classList.add('on'); raise(true); dim.classList.add('on');
     var go = function () {
       tagEl.textContent = COLS[i].tag; lineEl.textContent = COLS[i].line;
       void sl.offsetWidth; sl.classList.add('show');
@@ -161,7 +166,7 @@
   }
   function hide() {
     clearTimeout(t); cur = -1;
-    wrap.classList.remove('on'); sl.classList.remove('show'); dim.classList.remove('on');
+    wrap.classList.remove('on'); sl.classList.remove('show'); dim.classList.remove('on'); raise(false);
     parts.forEach(function (p) { p.classList.remove('is'); });
   }
   function track(e) {
