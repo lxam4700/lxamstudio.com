@@ -1671,8 +1671,8 @@ POSTS = [
         "tag": "Nghề",
         "date": "2026-11-20",
         "date_vn": "20/11/2026",
-        "updated": "2026-12-15",
-        "updated_vn": "15/12/2026",
+        "updated": "2026-12-25",
+        "updated_vn": "25/12/2026",
         "read": "14 phút đọc",
         "thumb": "assets/blog-thumb-nghe-3d-artist-luong-bao-nhieu.webp?v=2",
         "faq": [
@@ -1716,6 +1716,11 @@ POSTS = [
 
 <p>Nhắc lại cho rõ: đây là ước lượng, không phải khảo sát, và khoảng để rộng vì thực tế nó rộng. Một junior ở studio quảng cáo lớn tại TPHCM và một junior in-house cho nhãn hàng nhỏ ở tỉnh có thể chênh gần hai lần ở cùng mức năng lực. Mô tả từng vị trí và portfolio tương ứng nằm trong trang <a href="nghe-nghiep.html">cơ hội nghề nghiệp với 3D</a>.</p>
 
+<figure>
+  <img src="assets/mercedes-g63-khung-gam-va-doi-ky-thuat.webp" alt="Render khung gầm Mercedes G63 cùng đội kỹ thuật trong xưởng, dựng bằng Blender" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Một shot kỹ thuật trong dự án Mercedes G63 của LXAM Studio.</strong> Dạng hình này là ví dụ cho phần trả cao hơn trong bảng trên: nó cần đọc được bản vẽ, dựng đúng cấu tạo và giữ được độ sạch khi nhìn gần, ba thứ làm số người nhận được việc hẹp lại rất nhanh.</figcaption>
+</figure>
+
 <h2>Vì sao các con số lương 3D trên mạng lệch nhau quá xa</h2>
 
 <p>Tra vài bài về lương ngành này, bạn sẽ thấy từ sáu triệu tới sáu mươi triệu cho cùng một chức danh. Ba lý do, và không lý do nào là có ai nói dối.</p>
@@ -1735,19 +1740,35 @@ POSTS = [
 <h3>Bạn có kiểm soát được ánh sáng hay không</h3>
 <p>Đây là ranh giới rõ nhất giữa junior và mid. Dựng hình là kỹ năng học được trong vài tháng. Biết vì sao khung hình này trông đắt và khung hình kia trông rẻ là thứ mất lâu hơn, và là thứ khách trả tiền. Nếu bạn đang ở đúng chỗ này, phần so sánh hai cỗ máy kết xuất trong bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a> là chỗ nên đọc trước khi mua thêm khoá học.</p>
 
+<p>Dấu hiệu nhận ra người đã qua mốc này rất cụ thể: họ đặt một nguồn sáng rồi nói được nó đang làm gì cho khung hình, thay vì bật thêm đèn cho tới khi hết tối. Trong hình dưới, gần như toàn bộ cảm giác đắt tiền đến từ một dải sáng chạy dọc sườn xe và một mảng hắt nền phía sau.</p>
+
+<figure>
+  <img src="assets/aston-dbx-goc-ben-dai-sang.webp" alt="Key visual Aston Martin DBX với dải sáng chạy dọc sườn xe, dựng bằng Blender tại LXAM Studio" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Một dải sáng dài quyết định cả khung hình.</strong> Vệt highlight chạy dọc sườn xe chính là thứ vẽ ra đường thân; bỏ nó đi thì chiếc xe vẫn đúng hình nhưng hết sang. Người mới thường mất hai tới ba buổi chỉ để chỉnh độ dài và chỗ gãy của riêng vệt này.</figcaption>
+</figure>
+
 <h3>Bạn làm được chất liệu khó tới đâu</h3>
 <p>Kim loại xước, nhựa trong, chất lỏng, vải. Mỗi chất liệu khó bạn làm được tử tế là một nhóm khách hàng bạn nhận được việc từ họ. Người chỉ làm được bề mặt nhựa mờ sẽ luôn cạnh tranh với số đông và luôn bị ép giá.</p>
+
+<p>Cách tự chấm nhanh: mở một khung hình của bạn ra và đếm xem có bao nhiêu chất liệu khác loại đứng cạnh nhau mà vẫn phân biệt được. Một cụm đèn xe là bài kiểm tra gọn nhất, vì nó ép bạn làm kính trong, viền crôm, sơn nhũ và nhựa đen trong cùng một khung.</p>
+
+<figure>
+  <img src="assets/volvo-s90-cum-den-truoc-thor-hammer.webp" alt="Cận cảnh cụm đèn trước Volvo S90 với kính trong, viền crôm và sơn nhũ, render bằng Blender" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Bốn chất liệu trong một cụm đèn.</strong> Kính trong có vân thấu, viền crôm bắt ánh trời, sơn nhũ hiện hạt kim loại và nhựa đen hút sáng. Chỗ người mới lộ nhanh nhất là viền crôm: để nó phản xạ nguyên bầu trời là khung hình ra ngay cảm giác đồ nhựa.</figcaption>
+</figure>
 
 <h3>Bộ hình của bạn cho thấy kết quả hay cho thấy nỗ lực</h3>
 <p>Phần lớn portfolio bị loại không phải vì xấu mà vì không trả lời được câu hỏi bạn giỏi cái gì. Mười lăm hình mỗi hình một kiểu nói rằng bạn đang học, ba bộ hình cùng một chuẩn nói rằng bạn làm được. Tiêu chí cụ thể nằm trong bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a>.</p>
 
-<h3>Bạn có chạy nổi một vòng duyệt với khách hay không</h3>
-<p>Thứ này ít ai nói mà lại là lý do tăng lương nhanh nhất. Người đọc được brief, chốt góc máy sớm và sống sót qua ba vòng sửa thì đáng giá hơn người render đẹp hơn chút ít nhưng cần ai đó đứng giữa. Chuỗi việc đó nằm trong bài <a href="blog-quy-trinh-mot-shot-tvc.html">dựng TVC 3D</a>.</p>
+<p>Phép thử nhanh: đưa bộ hình cho một người không làm 3D và hỏi họ đoán bạn nhận được loại việc gì. Nếu họ kể ra một nhóm sản phẩm thì bộ hình đang nói về kết quả, còn nếu họ chỉ nói trông khó làm thì nó mới đang nói về nỗ lực.</p>
 
 <figure>
-  <img src="assets/mercedes-g63-khung-gam-va-doi-ky-thuat.webp" alt="Render khung gầm Mercedes G63 cùng đội kỹ thuật trong xưởng, dựng bằng Blender" loading="lazy" width="1800" height="1013">
-  <figcaption><strong>Một shot kỹ thuật trong dự án Mercedes G63 của LXAM Studio.</strong> Dạng hình này là ví dụ cho phần trả cao hơn trong bảng trên: nó cần đọc được bản vẽ, dựng đúng cấu tạo và giữ được độ sạch khi nhìn gần, ba thứ làm số người nhận được việc hẹp lại rất nhanh.</figcaption>
+  <img src="assets/minh-hoa-nghe-3d-artist-luong-bao-nhieu-01.webp" alt="So sánh ảnh chụp lưới trong viewport Blender và khung hình cuối của cùng một mẫu xe, bài học viên LXAM" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Cùng một file, hai cách trình bày.</strong> Ảnh lưới nên nằm ở trang chi tiết dự án, không nên là hình đầu tiên người tuyển nhìn thấy. Chỉ đổi thứ tự hai hình này thôi cũng đã đổi hẳn kết quả của vòng lọc đầu tiên.</figcaption>
 </figure>
+
+<h3>Bạn có chạy nổi một vòng duyệt với khách hay không</h3>
+<p>Thứ này ít ai nói mà lại là lý do tăng lương nhanh nhất. Người đọc được brief, chốt góc máy sớm và sống sót qua ba vòng sửa thì đáng giá hơn người render đẹp hơn chút ít nhưng cần ai đó đứng giữa. Chuỗi việc đó nằm trong bài <a href="blog-quy-trinh-mot-shot-tvc.html">dựng TVC 3D</a>.</p>
 
 <h2>Làm thuê hay freelance: hai cách tính tiền khác nhau</h2>
 
@@ -1758,6 +1779,11 @@ POSTS = [
 <p>Freelance, bạn bán kết quả. Giá theo shot nghe cao hơn nhiều, nhưng bạn phải trừ đi tháng trống việc, thời gian báo giá và sửa ngoài phạm vi, tiền máy và tiền tự lo bảo hiểm. Theo ước lượng của chúng tôi, một người freelance cần giá gấp khoảng hai lần mức lương giờ tương đương mới thật sự bằng nhau về thu nhập năm. Phần chuẩn bị trước khi bước vào nhánh này, từ bộ kỹ năng tối thiểu tới cách báo giá, nằm ở bài <a href="blog-hoc-blender-de-lam-freelancer.html">học Blender để làm freelancer</a>.</p>
 
 <p>Cách tính an toàn là lấy thu nhập cả mười hai tháng chia đều, chứ không lấy tháng tốt nhất. Nếu bạn đang định nhận việc ngoài, phần cách chúng tôi bóc một yêu cầu thành báo giá nằm trong trang <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a>, đọc để biết khách thường hỏi gì trước khi chốt.</p>
+
+<figure>
+  <img src="assets/minh-hoa-nghe-3d-artist-luong-bao-nhieu-02.webp" alt="Biểu đồ minh hoạ dạng thu nhập mười hai tháng của người đi làm công ty và người làm freelance 3D" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Vấn đề của freelance không nằm ở đỉnh mà nằm ở đáy.</strong> Tháng cao nhất là con số người ta hay đem đi khoe, nhưng thứ quyết định bạn trụ được hay không là hai tháng thấp nhất và khoảng cách giữa chúng. Chưa có quỹ dự phòng ba tháng thì nhánh này rủi ro hơn bảng lương khá nhiều.</figcaption>
+</figure>
 
 <h2>Nghề 3D artist lương bao nhiêu khi làm ở tỉnh khác hoặc làm từ xa</h2>
 
@@ -1782,6 +1808,11 @@ POSTS = [
 
 <p>Phần không bị ép giá là phần phải khớp với một vật có thật: đúng tỉ lệ sản phẩm, đúng logo, đúng chất liệu mà nhãn hàng duyệt, sửa được theo ghi chú của khách ở vòng ba mà không làm lại từ đầu. Chỗ đó AI chưa làm thay được, vì sai một li là cả shot bị trả về.</p>
 
+<figure>
+  <img src="assets/jhm-chu-thich-lo-vua.webp" alt="Render móc treo JHM với chú thích chỉ vào lỗ vữa, dựng theo bản vẽ kỹ thuật bằng Blender" loading="lazy" width="1800" height="1012">
+  <figcaption><strong>Dạng hình AI chưa thay được.</strong> Mỗi lỗ và mỗi mép gấp trên chiếc móc treo này phải khớp bản vẽ kỹ thuật của khách, còn đường chú thích phải chỉ đúng vào chi tiết có thật. Sai một chi tiết là cả bộ hình bị trả về, nên phần này vẫn có người trả tiền để ai đó chịu trách nhiệm.</figcaption>
+</figure>
+
 <blockquote>Ép giá rơi vào phần việc ai làm cũng được. Thứ giữ giá là khả năng chịu trách nhiệm cho một kết quả phải đúng.</blockquote>
 
 <p>Nên câu trả lời thực tế: AI không kéo lương cả nghề xuống, nó kéo giãn khoảng cách giữa hai nhóm. Cách phản ứng khôn ngoan không phải tránh né mà là đưa nó vào quy trình để làm nhanh hơn phần nháp, rồi dồn thời gian tiết kiệm được vào phần duyệt. Chúng tôi viết chi tiết cách ghép trong bài <a href="blog-ai-ket-hop-3d-quy-trinh-lam-hinh.html">AI kết hợp 3D trong quy trình làm hình</a>.</p>
@@ -1799,7 +1830,14 @@ POSTS = [
 <li>Dọn portfolio mỗi quý, bỏ bớt bài cũ yếu hơn bài mới nhất.</li>
 </ul>
 
+<figure>
+  <img src="assets/minh-hoa-nghe-3d-artist-luong-bao-nhieu-03.webp" alt="Sơ đồ sáu bước theo thứ tự nên làm trong mười hai tháng đầu của người học 3D" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Thứ tự quan trọng hơn số lượng.</strong> Làm đúng hai bước đầu trong sáu tháng vẫn hơn chạm vào cả sáu bước một cách hời hợt. Bước 05, viết lại quy trình của chính mình, chỉ tốn một buổi nhưng là bước tiết kiệm nhiều giờ nhất ở các dự án sau.</figcaption>
+</figure>
+
 <p>Việc đầu danh sách là việc bị bỏ qua nhiều nhất. Nếu bạn chưa chắc một shot hoàn chỉnh trông thế nào, bài <a href="blog-portfolio-3d-can-co-gi.html">portfolio 3D cần có gì</a> liệt kê đủ thành phần, và bạn có thể <a href="hoc-thu.html">học thử bài giới thiệu miễn phí</a> để xem chuẩn nộp bài của chúng tôi trước khi quyết định học ở đâu.</p>
+
+<p>Nếu bạn đang ở tháng đầu và chưa biết luyện gì trước, cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> LXAM phát miễn phí có sẵn lộ trình sáu tuần và hai bài tập bắt buộc, đủ để lấp đúng bước 01 ở trên. Muốn so thêm nguồn khác thì bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a> chấm giúp bạn cái nào còn dùng được với bản Blender hiện tại.</p>
 
 <h2>Danh sách kiểm tra trước khi tin một con số lương</h2>
 
@@ -3941,7 +3979,7 @@ POSTS = [
         "updated": "2026-12-01",
         "updated_vn": "01/12/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-blender-3d-cho-nguoi-moi.webp",
         "faq": [
             ("Khoá học Blender 3D cho người mới nên kéo dài bao lâu?",
              "Tám tới mười hai tuần cho phần nền là hợp lý, với điều kiện tuần nào cũng có bài nộp và được sửa. Ngắn hơn thường chỉ kịp dạy nút bấm. Dài hơn mà không có bài nộp thì độ dài cũng không giúp được gì."),
@@ -4126,7 +4164,7 @@ POSTS = [
         "date": "2026-09-30",
         "date_vn": "30/09/2026",
         "read": "9 phút đọc",
-        "thumb": "assets/aston-dbx-goc-ben-dai-sang.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-render.webp",
         "faq": [
             ("Khoá học render khác khoá học modeling 3D ở chỗ nào?",
              "Modeling dạy bạn tạo ra hình khối đúng. Render dạy bạn quyết định ánh sáng, vật liệu, góc máy và hậu kỳ để hình khối đó trông thật. Hai kỹ năng rời nhau, và người giỏi dựng hình vẫn có thể ra ảnh nhìn rẻ tiền nếu chưa học phần này."),
@@ -4272,7 +4310,7 @@ POSTS = [
         "date": "2026-09-30",
         "date_vn": "30/09/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/vplas-render-san-pham-blender.jpg",
+        "thumb": "assets/blog-thumb-khoa-hoc-3d-blender.webp",
         "faq": [
             ("Khoá học 3D Blender có cần biết vẽ không?",
              "Không, với mảng sản phẩm, hard-surface và kiến trúc. Vẽ tay chỉ thành lợi thế rõ rệt khi bạn làm nhân vật hoặc tạo hình sáng tạo. Phần lớn công việc thương mại ở Việt Nam hiện nay không đòi hỏi kỹ năng đó."),
