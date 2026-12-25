@@ -119,13 +119,13 @@
   function rays(lw, lh, seed) {
     var R = rnd(seed), RW = Math.ceil(lw * 2.6), RH = Math.ceil(lh * 2.6), c = mk(RW, RH), x = c.getContext('2d');
     var ox = RW / 2, oy = RH * 0.85, rad = Math.min(ox, oy) * 0.96;
-    x.filter = 'blur(' + Math.max(3, lw * 0.045).toFixed(1) + 'px)';
+    x.filter = 'blur(' + Math.max(3, lw * 0.035).toFixed(1) + 'px)';
     x.globalCompositeOperation = 'lighter';
     for (var n = 0; n < 34; n++) {
-      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.62, sp = 0.012 + R() * 0.05, len = rad * (0.45 + R() * 0.45);
+      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.62, sp = 0.012 + R() * 0.045, len = rad * (0.5 + R() * 0.5);
       var gr = x.createRadialGradient(ox, oy, 0, ox, oy, len);
-      var al = 0.07 + R() * 0.13;
-      gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.4, 'rgba(255,226,190,' + (al * 0.45) + ')');
+      var al = 0.4 + R() * 0.6;
+      gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.6, 'rgba(255,226,190,' + (al * 0.55) + ')');
       gr.addColorStop(1, 'rgba(255,220,180,0)');
       x.fillStyle = gr; x.beginPath(); x.moveTo(ox, oy);
       x.lineTo(ox + Math.cos(a - sp) * len, oy + Math.sin(a - sp) * len);
@@ -134,7 +134,7 @@
     // mat na tron mem: moi tia tan dan truoc khi cham mep, khong con vet cat
     x.filter = 'none'; x.globalCompositeOperation = 'destination-in';
     var m = x.createRadialGradient(ox, oy, 0, ox, oy, rad);
-    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.55, 'rgba(0,0,0,.6)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.7, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = m; x.fillRect(0, 0, RW, RH);
     c.ox = ox; c.oy = oy; return c;
   }
@@ -191,8 +191,8 @@
     var mixr = 0.5 + 0.5 * Math.sin(tt * 0.45) * Math.sin(tt * 0.27 + 0.8);
     var fl = reduce ? 1 : 0.88 + 0.12 * Math.sin(tt * 5.3) * Math.sin(tt * 1.7 + 2.1);   // lap loe nhe nhu anh sang qua suong
     g.save(); g.translate(cxL + mx * S.lw * 0.05, cyL); g.rotate(mx * 0.06 + Math.sin(tt * 0.3) * 0.015);
-    g.globalAlpha = 0.32 * p * fl * (0.35 + 0.65 * mixr); g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
-    g.globalAlpha = 0.32 * p * fl * (0.35 + 0.65 * (1 - mixr)); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
+    g.globalAlpha = 0.55 * p * fl * (0.35 + 0.65 * mixr); g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
+    g.globalAlpha = 0.55 * p * fl * (0.35 + 0.65 * (1 - mixr)); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
     g.restore();
     // hat bui sang
     for (var q = 0; q < 0; q++) {   // bo hat bui sang
