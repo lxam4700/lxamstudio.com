@@ -117,20 +117,25 @@
   // God light: chum tia sang mo toa len tu sau chu. Hai ban ngau nhien khac nhau, hoa qua lai cho tia tu doi.
   function rnd(seed) { var x = seed; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
   function rays(lw, lh, seed) {
-    var R = rnd(seed), RW = Math.ceil(lw * 3.2), RH = Math.ceil(lh * 3.4), c = mk(RW, RH), x = c.getContext('2d');
-    var ox = RW / 2, oy = RH * 0.8;
-    x.filter = 'blur(' + Math.max(2, lw * 0.025).toFixed(1) + 'px)';
+    var R = rnd(seed), RW = Math.ceil(lw * 2.6), RH = Math.ceil(lh * 2.6), c = mk(RW, RH), x = c.getContext('2d');
+    var ox = RW / 2, oy = RH * 0.85, rad = Math.min(ox, oy) * 0.96;
+    x.filter = 'blur(' + Math.max(3, lw * 0.045).toFixed(1) + 'px)';
     x.globalCompositeOperation = 'lighter';
-    for (var n = 0; n < 44; n++) {
-      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.9, sp = 0.008 + R() * 0.05, len = RH * (0.55 + R() * 0.42);
+    for (var n = 0; n < 34; n++) {
+      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.62, sp = 0.012 + R() * 0.05, len = rad * (0.45 + R() * 0.45);
       var gr = x.createRadialGradient(ox, oy, 0, ox, oy, len);
-      var al = 0.07 + R() * 0.15;
-      gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.45, 'rgba(255,226,190,' + (al * 0.5) + ')');
+      var al = 0.07 + R() * 0.13;
+      gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.4, 'rgba(255,226,190,' + (al * 0.45) + ')');
       gr.addColorStop(1, 'rgba(255,220,180,0)');
       x.fillStyle = gr; x.beginPath(); x.moveTo(ox, oy);
       x.lineTo(ox + Math.cos(a - sp) * len, oy + Math.sin(a - sp) * len);
       x.lineTo(ox + Math.cos(a + sp) * len, oy + Math.sin(a + sp) * len); x.closePath(); x.fill();
     }
+    // mat na tron mem: moi tia tan dan truoc khi cham mep, khong con vet cat
+    x.filter = 'none'; x.globalCompositeOperation = 'destination-in';
+    var m = x.createRadialGradient(ox, oy, 0, ox, oy, rad);
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.55, 'rgba(0,0,0,.6)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = m; x.fillRect(0, 0, RW, RH);
     c.ox = ox; c.oy = oy; return c;
   }
   // Hat bui sang troi lo lung trong vung sang, nhap nhay theo nhip rieng tung hat
