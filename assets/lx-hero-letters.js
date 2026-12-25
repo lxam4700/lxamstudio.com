@@ -186,12 +186,11 @@
     var mixr = 0.5 + 0.5 * Math.sin(tt * 0.45) * Math.sin(tt * 0.27 + 0.8);
     var fl = reduce ? 1 : 0.88 + 0.12 * Math.sin(tt * 5.3) * Math.sin(tt * 1.7 + 2.1);   // lap loe nhe nhu anh sang qua suong
     g.save(); g.translate(cxL + mx * S.lw * 0.05, cyL); g.rotate(mx * 0.06 + Math.sin(tt * 0.3) * 0.015);
-    g.globalAlpha = Math.min(1, 0.95 * p * fl * mixr + 0.25); g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
-    g.globalAlpha = Math.min(1, 0.95 * p * fl * (1 - mixr) + 0.25); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
+    g.globalAlpha = 0.32 * p * fl * (0.35 + 0.65 * mixr); g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
+    g.globalAlpha = 0.32 * p * fl * (0.35 + 0.65 * (1 - mixr)); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
     g.restore();
     // hat bui sang
-    if (dustFor !== cur) { seedDust(S); dustFor = cur; }
-    for (var q = 0; q < dust.length; q++) {
+    for (var q = 0; q < 0; q++) {   // bo hat bui sang
       var o = dust[q];
       if (!reduce) { o.x += o.vx + Math.sin(tt * 0.7 + o.ph) * 0.05; o.y += o.vy; }
       if (o.y < -o.H + S.lh * 0.6 || Math.abs(o.x) > o.W / 2) { dust[q] = o = spawn(S, false); }
