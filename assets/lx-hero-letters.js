@@ -122,9 +122,9 @@
     x.filter = 'blur(' + Math.max(2, lw * 0.025).toFixed(1) + 'px)';
     x.globalCompositeOperation = 'lighter';
     for (var n = 0; n < 44; n++) {
-      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.9, sp = 0.006 + R() * 0.04, len = RH * (0.55 + R() * 0.42);
+      var a = -Math.PI / 2 + (R() - 0.5) * Math.PI * 0.9, sp = 0.008 + R() * 0.05, len = RH * (0.55 + R() * 0.42);
       var gr = x.createRadialGradient(ox, oy, 0, ox, oy, len);
-      var al = 0.03 + R() * 0.08;
+      var al = 0.07 + R() * 0.15;
       gr.addColorStop(0, 'rgba(255,232,200,' + al + ')'); gr.addColorStop(0.45, 'rgba(255,226,190,' + (al * 0.5) + ')');
       gr.addColorStop(1, 'rgba(255,220,180,0)');
       x.fillStyle = gr; x.beginPath(); x.moveTo(ox, oy);
@@ -137,14 +137,14 @@
   var dust = [], dustFor = -1;
   function seedDust(S) {
     dust = [];
-    for (var n = 0; n < 70; n++) dust.push(spawn(S, true));
+    for (var n = 0; n < 90; n++) dust.push(spawn(S, true));
   }
   function spawn(S, any) {
     var W = S.lw * 2.4, H = S.lh * 2.6;
     return {
       x: (Math.random() - 0.5) * W, y: any ? -Math.random() * H + S.lh * 0.6 : S.lh * 0.6 + Math.random() * S.lh * 0.2,
       vx: (Math.random() - 0.5) * 0.12, vy: -(0.04 + Math.random() * 0.16),
-      r: 0.5 + Math.random() * Math.random() * 1.8, ph: Math.random() * 6.28, f: 0.8 + Math.random() * 2.6,
+      r: 0.7 + Math.random() * Math.random() * 2.2, ph: Math.random() * 6.28, f: 0.8 + Math.random() * 2.6,
       W: W, H: H
     };
   }
@@ -186,8 +186,8 @@
     var mixr = 0.5 + 0.5 * Math.sin(tt * 0.45) * Math.sin(tt * 0.27 + 0.8);
     var fl = reduce ? 1 : 0.88 + 0.12 * Math.sin(tt * 5.3) * Math.sin(tt * 1.7 + 2.1);   // lap loe nhe nhu anh sang qua suong
     g.save(); g.translate(cxL + mx * S.lw * 0.05, cyL); g.rotate(mx * 0.06 + Math.sin(tt * 0.3) * 0.015);
-    g.globalAlpha = 0.5 * p * fl * mixr; g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
-    g.globalAlpha = 0.5 * p * fl * (1 - mixr); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
+    g.globalAlpha = Math.min(1, 0.95 * p * fl * mixr + 0.25); g.drawImage(S.r1, -S.r1.ox, -S.r1.oy);
+    g.globalAlpha = Math.min(1, 0.95 * p * fl * (1 - mixr) + 0.25); g.drawImage(S.r2, -S.r2.ox, -S.r2.oy);
     g.restore();
     // hat bui sang
     if (dustFor !== cur) { seedDust(S); dustFor = cur; }
@@ -196,11 +196,11 @@
       if (!reduce) { o.x += o.vx + Math.sin(tt * 0.7 + o.ph) * 0.05; o.y += o.vy; }
       if (o.y < -o.H + S.lh * 0.6 || Math.abs(o.x) > o.W / 2) { dust[q] = o = spawn(S, false); }
       var fall = Math.max(0, 1 - Math.hypot(o.x / (o.W * 0.5), (o.y - S.lh * 0.1) / (o.H * 0.55)));
-      var tw = 0.5 + 0.5 * Math.sin(tt * o.f + o.ph), al = (0.12 + 0.88 * tw * tw * tw) * fall * 0.9 * p;
+      var tw = 0.5 + 0.5 * Math.sin(tt * o.f + o.ph), al = (0.12 + 0.88 * tw * tw * tw) * fall * 1.0 * p;
       if (al < 0.02) continue;
       g.globalAlpha = al; g.fillStyle = '#fff3e4';
       g.beginPath(); g.arc(cxL + o.x, cyL - S.lh * 0.28 + o.y, o.r, 0, 6.2832); g.fill();
-      g.globalAlpha = al * 0.18; g.beginPath(); g.arc(cxL + o.x, cyL - S.lh * 0.28 + o.y, o.r * 3.2, 0, 6.2832); g.fill();
+      g.globalAlpha = al * 0.25; g.beginPath(); g.arc(cxL + o.x, cyL - S.lh * 0.28 + o.y, o.r * 3.2, 0, 6.2832); g.fill();
     }
     // loi chu
     g.globalAlpha = 0.9; g.drawImage(S.core, ox, oy);
