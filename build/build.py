@@ -6037,7 +6037,7 @@ POSTS = [
         "date": "2026-10-29",
         "date_vn": "29/10/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/chivas18-chai-bo-ba.webp",
+        "thumb": "assets/blog-thumb-dich-vu-render-3d-san-pham.webp",
         "faq": [
             ('Dịch vụ render 3D sản phẩm cần tôi gửi những gì?',
              'Tối thiểu là bản vẽ kỹ thuật hoặc file CAD, ảnh chụp mẫu thật ở nhiều mặt, mã màu và thông tin vật liệu, file nhãn ở dạng vector, và một câu nói rõ ảnh sẽ dùng ở đâu. Thiếu bản vẽ thì vẫn làm được từ ảnh chụp kèm số đo, nhưng thời gian dài hơn và sai số tỉ lệ cao hơn đáng kể.'),
@@ -6206,7 +6206,7 @@ POSTS = [
         "date": "2026-10-30",
         "date_vn": "30/10/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/chivas18-vcca-toan-canh-khoi-trung-tam.webp",
+        "thumb": "assets/blog-thumb-phoi-canh-su-kien-3d.webp",
         "faq": [
             ('Phối cảnh sự kiện 3D khác gì bản vẽ 2D của đơn vị thi công?',
              'Bản vẽ 2D trả lời câu hỏi kích thước và vị trí, phối cảnh 3D trả lời câu hỏi người đứng trong đó nhìn thấy gì. Hai thứ không thay thế nhau. Bản vẽ kỹ thuật vẫn là tài liệu để thi công và để bóc khối lượng, còn phối cảnh là tài liệu để duyệt ý tưởng, để thuyết trình với nhà tài trợ và để làm hình truyền thông trước ngày khai mạc.'),
@@ -6373,7 +6373,7 @@ POSTS = [
         "date": "2026-11-02",
         "date_vn": "02/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/vplas-chinh-dien-full.webp",
+        "thumb": "assets/blog-thumb-bao-gia-dung-3d-san-pham.webp",
         "faq": [
             ('Báo giá dựng 3D sản phẩm thường tính theo hình hay theo sản phẩm?',
              'Phổ biến nhất là tính theo hai phần cộng lại: một phần cho việc dựng món hàng, trả một lần vì mô hình dùng lại được cho mọi góc, và một phần cho từng hình giao. Vì vậy ảnh thứ nhất luôn đắt nhất và ảnh thứ năm rẻ hơn nhiều. Một báo giá chỉ đưa một con số gọn cho cả gói thì bạn nên hỏi tách hai phần này ra.'),
