@@ -202,6 +202,7 @@ ABOUT_BODY = """
         <p class="eyebrow">Founder</p>
         <h2 class="founder-name" aria-label="Lê Xuân Anh Minh"><span>Lê Xuân</span> <span>Anh Minh</span></h2>
         <p class="ab-role">Founder &amp; Creative Director, LXAM Studio<br>Multimedia Director, tập đoàn trang sức KHP</p>
+        <a class="lxcta-ghost" href="nha-sang-lap.html" style="display:inline-flex;margin:4px 0 18px">Xem hồ sơ nhà sáng lập →</a>
         <blockquote class="ab-say">Bạn không đang làm 3D. Bạn là đấng tạo hoá trong ngôi đền tâm trí của chính mình.</blockquote>
         <ol class="ab-tl">
           <li><b>Lớp 11</b><span>Hạng 40 trên 41</span></li>

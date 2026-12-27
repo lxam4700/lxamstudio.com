@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
  ('index','Trang chủ'),('khoa-hoc','Khoá học và thẻ hội viên'),('lo-trinh','Lộ trình'),
  ('lo-trinh-3d-automotive','Hệ 3D Automotive'),('lo-trinh-3d-ai','Hệ 3D × A.I'),
- ('dich-vu','Dịch vụ studio'),('ve-chung-toi','Về chúng tôi'),('hoc-thu','Học thử'),
+ ('dich-vu','Dịch vụ studio'),('ve-chung-toi','Về chúng tôi'),('nha-sang-lap','Nhà sáng lập'),('hoc-thu','Học thử'),
  ('vao-hoc','Vào học'),('hoc-vien','Khu học viên'),('cam-nang','Cẩm nang miễn phí'),
  ('dieu-khoan','Điều khoản'),('nghe-nghiep','Cơ hội nghề nghiệp'),
  ('du-an-event','Dự án Event'),('du-an-automotive','Dự án Automotive'),
