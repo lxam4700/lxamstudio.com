@@ -487,16 +487,6 @@ def hero():
          data-d="assets/hero-d.mp4" data-m="assets/hero-m.mp4"></video>
   <div class="hero-in">
     <h1 class="hero-h"><img class="hero-w" src="assets/lxam-studio-wordmark.webp" alt="LXAM Studio" width="1800" height="502" fetchpriority="high"><span class="hero-s"><span>Studio visual 3D <b>&amp; khoá học Blender</b></span><span>Việt Nam</span></span></h1>
-    <nav class="doors" aria-label="Chọn lối vào">
-      <a class="door" href="dich-vu.html#goi">
-        <span class="door-k">Cho doanh nghiệp</span>
-        <span class="door-t">Thuê studio <i>→</i></span>
-      </a>
-      <a class="door" href="#khoahoc">
-        <span class="door-k">Cho học viên</span>
-        <span class="door-t">Học Blender 3D <i>→</i></span>
-      </a>
-    </nav>
   </div>
 </header>"""
 
