@@ -5869,7 +5869,7 @@ POSTS = [
         "date": "2026-10-28",
         "date_vn": "28/10/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/chivas18-phoi-canh-tong-the-man-led.webp",
+        "thumb": "assets/blog-thumb-studio-3d-chon-the-nao.webp",
         "faq": [
             ('Studio 3D là gì, nói ngắn gọn?',
              'Studio 3D là đơn vị làm ra hình ảnh và video bằng phần mềm ba chiều thay cho việc chụp hoặc quay thật. Đầu ra thường là ảnh sản phẩm độ phân giải cao, phim quảng cáo ngắn, phối cảnh sự kiện và triển lãm, hoặc key visual cho một chiến dịch. Đầu vào là bản vẽ kỹ thuật, mẫu thật, ảnh tham chiếu và một brief nói rõ hình sẽ dùng ở đâu.'),
@@ -6531,7 +6531,7 @@ POSTS = [
         "date": "2026-11-04",
         "date_vn": "04/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/locphuc-10-nam-toan-canh-san-khau.webp",
+        "thumb": "assets/blog-thumb-studio-3d-tai-viet-nam.webp",
         "faq": [
             ('Thuê studio 3D tại Việt Nam có rẻ hơn thuê nước ngoài không?',
              'Thường là rẻ hơn ở cùng một khối lượng, nhưng đó không phải lý do chính nên chọn. Lý do chính là cùng múi giờ, cùng ngôn ngữ và khả năng cầm được sản phẩm mẫu thật. Khoảng chênh lệch giá là ước lượng theo thị trường và thay đổi theo từng loại việc, nên đừng lấy nó làm căn cứ duy nhất để quyết định.'),
@@ -6682,7 +6682,7 @@ POSTS = [
         "date": "2026-11-06",
         "date_vn": "06/11/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/aston-dbx-goc-cao-key-visual.webp",
+        "thumb": "assets/blog-thumb-thue-studio-3d-lam-key-visual.webp",
         "faq": [
             ('Thuê studio 3D làm key visual mất bao lâu?',
              'Với một key visual sản phẩm có bố cục rõ từ đầu, khoảng một tới hai tuần là mức thường gặp, tính từ lúc chốt brief tới lúc giao bản cắt nhiều tỉ lệ. Con số này là ước lượng theo kinh nghiệm và phụ thuộc nhiều nhất vào tốc độ duyệt của phía bạn, không phải vào thời gian render. Nếu cảnh phức tạp, có nhiều sản phẩm trong khung hoặc cần dựng cả không gian xung quanh thì nên tính thêm một tuần.'),
