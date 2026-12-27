@@ -11,7 +11,7 @@ DESC = 'Lê Xuân Anh Minh (LXAM): 3D Visual Artist và Art Director, nhà sáng
 EXP = [
   ('Multimedia Director', '4/2025 đến nay', 'Lộc Phúc Fine Jewelry / KHP',
    'Định hướng hình ảnh và điều phối sản xuất nội dung cho khối Marketing. Từ 2026 phụ trách thêm bộ phận Production, giám sát key visual chiến dịch, POSM, nội dung social và ấn phẩm in cho kênh phân phối PNJ và thị trường xuất&nbsp;khẩu.'),
-  ('Founder', 'Hiện tại', 'LXAM Studio',
+  ('Founder', '2019 đến nay', 'LXAM Studio',
    'Thực hiện TVC 3D, CGI sản phẩm và animation kỹ thuật cho thương hiệu. Xây dựng chương trình đào tạo Blender kèm cặp từ Basic đến Master&nbsp;Class.'),
   ('3D Artist', '3/2024 đến 3/2025', 'SQUARE Communication',
    'Phát triển phối cảnh 3D cho sự kiện và activation của Pernod Ricard (Chivas) và Unilever (P/S Krypton Launching Stunt, triển lãm&nbsp;Axe).'),
@@ -144,7 +144,7 @@ html = f'''<!DOCTYPE html>
       </div>
       <div>
         <div class="fd-label fd-en">Profile</div>
-        <p class="fd-profile">Tôi làm nghệ thuật thị giác 3D với một niềm tin: hình ảnh chỉ thật sự có giá trị khi chạm được vào cảm xúc con người. Nền tảng Thiết kế công nghiệp cho tôi tư duy về hình khối, tỷ lệ và công năng. 3D là ngôn ngữ để tôi kiến tạo hình ảnh cao cấp cho ô tô, trang sức và trải nghiệm thương hiệu, nơi ánh sáng và chất liệu được đẩy đến độ chính xác&nbsp;tuyệt&nbsp;đối.</p>
+        <p class="fd-profile">Nghệ thuật thị giác không đến từ những điều cao siêu, mà bắt nguồn từ sự thấu hiểu những yếu tố căn bản nhất. Tư duy Industrial Design là nền tảng của việc kiến tạo hình khối, tỷ lệ, công năng và trải nghiệm. Thông qua ngôn ngữ 3D, những nguyên lý ấy được chuyển hóa thành hình ảnh, nơi ánh sáng, chất liệu và thẩm mỹ hòa quyện để tạo nên giá trị vượt khỏi thị giác, chạm đến cảm xúc con&nbsp;người.</p>
       </div>
     </div>
   </section>
