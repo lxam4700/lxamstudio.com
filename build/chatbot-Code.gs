@@ -6,7 +6,7 @@
  *
  * Thuộc tính tuỳ chọn:
  *   MODEL            Claude: mặc định claude-haiku-5-5
- *   GEMINI_MODEL     Gemini: mặc định gemini-flash-latest
+ *   GEMINI_MODEL     Gemini: mặc định gemini-flash-latest,gemini-flash-lite-latest (thử lần lượt)
  *   DAILY_USER_LIMIT số tin mỗi người mỗi ngày, mặc định 60
  *   DAILY_TOTAL_LIMIT tổng số tin toàn web mỗi ngày, mặc định 1500
  *   ALERT_EMAIL      email nhận báo khách mới, mặc định email chủ dự án
@@ -136,19 +136,30 @@ function ask_(system, msgs) {
       .map(function (c) { return c.text; }).join('\n').trim();
   }
   if (geminiKey) {
-    var model = prop_('GEMINI_MODEL') || 'gemini-flash-latest';
-    var g = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-goog-api-key': geminiKey },
-      payload: JSON.stringify({
-        systemInstruction: { parts: [{ text: system + '\n\n' + kb }] },
-        contents: msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
-        generationConfig: { maxOutputTokens: 900, temperature: 0.6 }
-      })
+    var models = (prop_('GEMINI_MODEL') || 'gemini-flash-latest,gemini-flash-lite-latest').split(',');
+    var body = JSON.stringify({
+      systemInstruction: { parts: [{ text: system + '\n\n' + kb }] },
+      contents: msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
+      generationConfig: { maxOutputTokens: 900, temperature: 0.6 }
     });
-    if (g.getResponseCode() !== 200) throw new Error('gemini ' + g.getResponseCode() + ' ' + g.getContentText());
-    var cand = (JSON.parse(g.getContentText()).candidates || [])[0];
-    return ((cand && cand.content && cand.content.parts) || []).map(function (p) { return p.text || ''; }).join('').trim();
+    var lastErr = '';
+    for (var a = 0; a < models.length * 2; a++) {
+      var model = models[a % models.length].trim();
+      var g = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { 'x-goog-api-key': geminiKey }, payload: body
+      });
+      var code = g.getResponseCode();
+      if (code === 200) {
+        var cand = (JSON.parse(g.getContentText()).candidates || [])[0];
+        var out = ((cand && cand.content && cand.content.parts) || []).map(function (p) { return p.text || ''; }).join('').trim();
+        if (out) return out;
+      }
+      lastErr = 'gemini ' + model + ' ' + code + ' ' + g.getContentText().slice(0, 300);
+      if (code !== 503 && code !== 429 && code !== 500 && code !== 404) break;
+      Utilities.sleep(700 * (a + 1));
+    }
+    throw new Error(lastErr);
   }
   return '';
 }
