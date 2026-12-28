@@ -214,7 +214,7 @@
     var c = navigator.connection; if (c && c.saveData) return;
     try { var cv = document.createElement('canvas'); if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) return; } catch (e) { return; }
     var base = root ? root.replace(/assets\/lx\.css.*$/, '') : new URL('./', location.href).href;
-    var go = function () { import(base + 'assets/mascot/lx-mascot.js?v=1').catch(function () {}); };
+    var go = function () { import(base + 'assets/mascot/lx-mascot.js?v=2').catch(function () {}); };
     var later = function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(go); }, 1200); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   })();
