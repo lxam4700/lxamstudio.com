@@ -6,7 +6,7 @@
  *
  * Thuộc tính tuỳ chọn:
  *   MODEL            Claude: mặc định claude-haiku-5-5
- *   GEMINI_MODEL     Gemini: mặc định gemini-flash-lite-latest, dự phòng gemini-flash-latest
+ *   GEMINI_MODEL     Gemini: mặc định gemini-flash-lite-latest (lỗi thì thử lại 1 lần)
  *   DAILY_USER_LIMIT số tin mỗi người mỗi ngày, mặc định 60
  *   DAILY_TOTAL_LIMIT tổng số tin toàn web mỗi ngày, mặc định 1500
  *   ALERT_EMAIL      email nhận báo khách mới, mặc định email chủ dự án
@@ -140,13 +140,13 @@ function ask_(system, msgs) {
       .map(function (c) { return c.text; }).join('\n').trim();
   }
   if (geminiKey) {
-    var models = (prop_('GEMINI_MODEL') || 'gemini-flash-lite-latest,gemini-flash-latest').split(',');
+    var models = (prop_('GEMINI_MODEL') || 'gemini-flash-lite-latest,gemini-flash-lite-latest').split(',');
     var contents = msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; });
     var t0 = Date.now(), lastErr = '';
     for (var a = 0; a < models.length; a++) {
       if (Date.now() - t0 > 9000) break;           // quá hạn thì thôi, báo khách bận chứ không bắt chờ
       var model = models[a].trim();
-      var cfg = { maxOutputTokens: 900, temperature: 0.6 };
+      var cfg = { maxOutputTokens: 600, temperature: 0.6 };
       if (/2\.5/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };   // tắt chế độ suy nghĩ cho nhanh
       var g = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'post', contentType: 'application/json', muteHttpExceptions: true,
