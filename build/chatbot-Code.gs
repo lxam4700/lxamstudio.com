@@ -6,7 +6,7 @@
  *
  * Thuộc tính tuỳ chọn:
  *   MODEL            Claude: mặc định claude-haiku-5-5
- *   GEMINI_MODEL     Gemini: mặc định gemini-flash-latest,gemini-flash-lite-latest (thử lần lượt)
+ *   GEMINI_MODEL     Gemini: mặc định gemini-flash-lite-latest, dự phòng gemini-flash-latest
  *   DAILY_USER_LIMIT số tin mỗi người mỗi ngày, mặc định 60
  *   DAILY_TOTAL_LIMIT tổng số tin toàn web mỗi ngày, mặc định 1500
  *   ALERT_EMAIL      email nhận báo khách mới, mặc định email chủ dự án
@@ -84,7 +84,8 @@ function login_(b) {
 
 /* ---------- Trò chuyện ---------- */
 function chat_(b) {
-  var user = checkToken_(b.token);
+  var T = Date.now(), tl = []; var mark = function (n) { tl.push(n + ' ' + (Date.now() - T)); };
+  var user = checkToken_(b.token); mark('token');
   if (!user) return { ok: false, relogin: true, error: 'Phiên trò chuyện đã hết, bạn đăng nhập lại giúp mình nhé.' };
 
   var msgs = (b.messages || []).slice(-14).map(function (m) {
@@ -99,6 +100,7 @@ function chat_(b) {
   if (!bump_('all_' + day, Number(prop_('DAILY_TOTAL_LIMIT') || 1500)))
     return { ok: false, error: 'Trợ lý đang quá tải. Bạn gọi 0942 890 363 hoặc nhắn fanpage LXAM Studio nhé.' };
 
+  mark('limit');
   var reply;
   try { reply = ask_(SYSTEM_PROMPT + '\n\nTên khách: ' + user.name, msgs); }
   catch (err) {
@@ -109,12 +111,13 @@ function chat_(b) {
     return { ok: false, error: busyMsg };
   }
   if (!reply) return { ok: false, error: 'Trợ lý chưa được kích hoạt.' };
+  mark('ai');
 
   try {
     sheet_('Lịch sử chat', ['Thời gian', 'Tên', 'Số điện thoại', 'Khách hỏi', 'Trợ lý trả lời'])
       .appendRow([new Date(), user.name, "'" + user.phone, msgs[msgs.length - 1].content, reply]);
   } catch (err) { console.warn('log', err); }
-
+  mark('log'); console.log('TIMING ' + tl.join(' | '));
   return { ok: true, reply: reply };
 }
 
@@ -137,11 +140,11 @@ function ask_(system, msgs) {
       .map(function (c) { return c.text; }).join('\n').trim();
   }
   if (geminiKey) {
-    var models = (prop_('GEMINI_MODEL') || 'gemini-2.5-flash-lite,gemini-2.5-flash,gemini-flash-lite-latest').split(',');
+    var models = (prop_('GEMINI_MODEL') || 'gemini-flash-lite-latest,gemini-flash-latest').split(',');
     var contents = msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; });
     var t0 = Date.now(), lastErr = '';
     for (var a = 0; a < models.length; a++) {
-      if (Date.now() - t0 > 22000) break;           // quá hạn thì thôi, báo khách bận chứ không bắt chờ
+      if (Date.now() - t0 > 9000) break;           // quá hạn thì thôi, báo khách bận chứ không bắt chờ
       var model = models[a].trim();
       var cfg = { maxOutputTokens: 900, temperature: 0.6 };
       if (/2\.5/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };   // tắt chế độ suy nghĩ cho nhanh
@@ -154,7 +157,7 @@ function ask_(system, msgs) {
       if (code === 200) {
         var cand = (JSON.parse(g.getContentText()).candidates || [])[0];
         var out = ((cand && cand.content && cand.content.parts) || []).map(function (p) { return p.text || ''; }).join('').trim();
-        if (out) return out;
+        if (out) { console.log('AI ' + model + ' ' + (Date.now() - t0) + 'ms'); return out; }
       }
       lastErr = 'gemini ' + model + ' ' + code + ' ' + g.getContentText().slice(0, 300);
       console.warn(lastErr);
@@ -241,6 +244,11 @@ function testLatency() {
     });
     Logger.log('LAT ' + m + ' ' + r.getResponseCode() + ' ' + (Date.now() - t) + 'ms');
   });
+}
+
+function testChat() {
+  var r = chat_({ token: '02c9fe2409234cae9c28ddefbceee0e4', messages: [{ role: 'user', content: 'Học phí thẻ Silver bao nhiêu?' }] });
+  Logger.log(JSON.stringify(r).slice(0, 200));
 }
 
 function testSetup() {
