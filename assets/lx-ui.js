@@ -970,6 +970,6 @@
   if (window.__lxChatLoader) return; window.__lxChatLoader = 1;
   var link = document.querySelector('link[href*="assets/lx.css"]');
   var base = link ? link.href.replace(/assets\/lx\.css.*$/, '') : '/';
-  function go() { var s = document.createElement('script'); s.src = base + 'assets/lx-chat.js?v=2'; s.defer = true; document.body.appendChild(s); }
+  function go() { var s = document.createElement('script'); s.src = base + 'assets/lx-chat.js?v=3'; s.defer = true; document.body.appendChild(s); }
   if (document.readyState === 'complete') setTimeout(go, 1200); else window.addEventListener('load', function () { setTimeout(go, 1200); });
 })();

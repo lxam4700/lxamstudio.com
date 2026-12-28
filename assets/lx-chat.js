@@ -221,8 +221,10 @@
 
   function api(payload) {
     if (!ENDPOINT) return demo(payload);
-    return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json(); });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var tm = ctl && setTimeout(function () { ctl.abort(); }, 40000);
+    return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(tm); return r.json(); }, function (e) { clearTimeout(tm); throw e; });
   }
   function demo(p) {
     return new Promise(function (res) {
