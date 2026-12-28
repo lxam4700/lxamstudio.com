@@ -275,6 +275,139 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "bai-tap-blender-co-loi-giai",
+        "title": "Bài tập Blender có lời giải: cách tự chấm",
+        "desc": "Bài tập Blender có lời giải: vì sao file blend mẫu ít tác dụng, bốn bước tự chấm trong mười lăm phút và tiêu chí cho từng bài trong giáo trình LXAM.",
+        "tag": "Tài liệu",
+        "date": "2026-12-28",
+        "date_vn": "28/12/2026",
+        "read": "10 phút đọc",
+        "thumb": "assets/blog-thumb-bai-tap-blender-co-loi-giai.webp",
+        "faq": [
+            ("Bài tập Blender có lời giải thì tải file blend mẫu ở đâu?",
+             "Bạn tìm được khá nhiều file mẫu trên các nhóm, nhưng phần lớn lưu từ bản Blender cũ và mở ra sẽ lệch vật liệu. Quan trọng hơn, file mẫu chỉ cho bạn thấy đích, không cho biết người làm đã quyết định gì ở từng bước. Thứ dùng được hơn là bảng tiêu chí đi kèm đề bài, loại ghi rõ cái gì phải đạt thì mới được đi tiếp. Hai cuốn giáo trình LXAM phát miễn phí đều in sẵn khung tự chấm ngay dưới mỗi bài tập."),
+            ("Tự chấm bài tập Blender mất bao lâu là hợp lý?",
+             "Khoảng mười lăm phút cho một bài ở mức người mới. Hai phút đo lại kích thước, năm phút nhìn lưới, ba phút tắt vật liệu để xem dáng, năm phút đặt ảnh tham chiếu cạnh render ở cùng góc. Ngồi lâu hơn thường là đang sửa chứ không còn là chấm, mà sửa thì nên để sang buổi sau với đầu óc mới."),
+            ("Làm bài tập Blender bao nhiêu lần là đủ?",
+             "Một bài nên làm lại ít nhất hai lần, cách nhau vài ngày. Lần đầu bạn vừa làm vừa tra, lần hai mới biết mình thật sự nhớ được gì. Người học buổi tối thường cần ba tới bốn giờ cho lần đầu và dưới một tiếng cho lần hai. Nếu lần hai vẫn phải tra lại từng bước thì đó là tín hiệu nên chậm lại chứ không phải nên đổi bài khó hơn."),
+            ("Không có ảnh tham chiếu thì chấm bài kiểu gì?",
+             "Lấy vật thật trên bàn làm tham chiếu. Cái cốc, cái điều khiển, cái hộp bút đều có đủ mọi thứ cần kiểm tra: tỉ lệ, đường bo, cách bề mặt bắt sáng. Bạn xoay được nó trong tay, điều mà ảnh trên mạng không cho bạn. Chụp một tấm bằng điện thoại ở đúng góc camera trong Blender rồi đặt cạnh render, sai chỗ nào lộ ra ngay."),
+            ("Tự chấm mãi vẫn thấy bài chưa ổn mà không biết vì sao thì làm gì?",
+             "Đó là lúc bảng tự chấm hết tác dụng và bạn cần một người nhìn file. Dấu hiệu khá rõ: bạn đã qua hết các mục trong bảng, hình vẫn thấy sai ở đâu đó nhưng không gọi tên được. Rẻ nhất là học thử một bài để có người xem bài trực tiếp, sau đó mới tính tới chuyện đi một khoá dài."),
+        ],
+        "body": """
+<p class="lead">Bài tập Blender có lời giải là thứ gần như ai tự học cũng đi tìm, thường là đi tìm một file blend mẫu để mở ra đối chiếu. Tin không vui là mở file mẫu ra bạn chỉ thấy kết quả, không thấy đường đi. Thứ sửa được bài của bạn là bộ tiêu chí chấm đi kèm đề bài, cộng bốn bước kiểm tra mất chừng mười lăm phút. Bài này đưa đủ cả hai, kèm lịch sáu tuần cho hai bài tập đầu tiên.</p>
+
+<h2>Vì sao file lời giải ít tác dụng hơn bạn tưởng</h2>
+
+<p>Một đề bài 3D gần như luôn có nhiều cách làm đúng. Cùng một chiếc cốc, người dùng Solidify, người dựng dày bằng tay, người đi bằng Subdivision, và cả ba file đều cho ra hình xem được. Nên khi bạn mở file mẫu và thấy lưới khác lưới của mình, bạn không biết mình sai hay chỉ là làm cách khác.</p>
+
+<p>Thêm một chuyện thực tế: file mẫu không ghi lại thứ tự thao tác, trong khi phần lớn lỗi của người mới nằm đúng ở thứ tự, như bo mép trước khi chốt tỉ lệ hay gán vật liệu trước khi sửa lưới.</p>
+
+<p>Thứ thay thế được file lời giải là một khung tiêu chí ngắn, viết dưới dạng câu hỏi có hoặc không. Hai cuốn giáo trình LXAM phát miễn phí đều in khung đó ngay dưới mỗi đề bài, gọi là mục Tự chấm.</p>
+
+<figure>
+  <img src="assets/basic-trang-09.webp" alt="Trang bài tập 01 trong giáo trình Blender cơ bản của LXAM, dựng góc bàn làm việc bằng khối hộp, có khung tự chấm bốn dòng" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bốn dòng dưới mục Tự chấm quan trọng hơn năm bước phía trên.</strong> Bước thì ai viết cũng giống nhau, còn tiêu chí mới là thứ cho bạn biết lúc nào được phép đi tiếp, thay vì ngồi sửa mãi một bài rồi chán.</figcaption>
+</figure>
+
+<h2>Bốn bước tự chấm thay cho một lời giải</h2>
+
+<p>Bốn bước dưới đây dùng được cho mọi bài tập, từ cái cốc tới một món sản phẩm thương mại. Thứ tự quan trọng: đo trước, nhìn lưới sau, và chỉ xem màu ở bước cuối.</p>
+
+<figure>
+  <img src="assets/minh-hoa-bai-tap-blender-co-loi-giai-01.webp" alt="Bảng bốn bước tự chấm một bài tập Blender với phím bấm, tiêu chí đạt và lỗi hay gặp cho từng bước" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Dòng Hay sai ở mỗi thẻ là phần đáng đọc kỹ.</strong> Riêng chuyện quên bấm Ctrl A sau khi kéo scale đã gây ra phần lớn các ca bo mép ra kết quả méo, và người mới gần như không bao giờ nghĩ tới nó khi đi tìm nguyên nhân.</figcaption>
+</figure>
+
+<p>Bước đo lại hay bị bỏ qua nhất vì nó không vui, nhưng một vật sai kích thước làm hỏng mọi thứ phía sau: ánh sáng trải ra sai, và bạn ngồi chỉnh đèn hàng giờ cho một nguyên nhân nằm ở chỗ khác. Bước nhìn lưới thì làm ở chế độ Wireframe, xoay quanh vật một vòng, tìm chỗ tam giác dồn cục ở mép cong vì đó là nơi bóng sẽ loang lổ khi render.</p>
+
+<h2>Hai bài tập trong giáo trình Blender cơ bản và tiêu chí của từng bài</h2>
+
+<p>Cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> dày 35 trang và chỉ có hai bài tập. Ít, nhưng cố tình ít: hai bài đó gom đủ các thao tác của tháng đầu, và mỗi bài có tiêu chí riêng.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Bài tập</th><th>Rèn kỹ năng gì</th><th>Tiêu chí tự chấm</th><th>Giờ máy ước lượng</th></tr></thead>
+<tbody>
+<tr><td>Bài 01, góc bàn làm việc bằng khối hộp</td><td>Điều hướng khung nhìn, di chuyển, xoay, phóng to thu nhỏ, đặt camera</td><td>Mọi vật đúng tỉ lệ đo bằng mét, không vật nào còn Scale khác 1, mỗi vật có tên riêng trong Outliner</td><td>3 tới 4 giờ</td></tr>
+<tr><td>Bài 02, chiếc cốc cà phê</td><td>Extrude, Inset, Loop Cut, Bevel, Solidify, Subdivision và nối tay cầm bằng Bridge</td><td>Cốc cao 9 tới 10 cm, miệng cốc có đường bo, tay cầm liền thân, không vệt bóng loang khi xoay quanh</td><td>4 tới 6 giờ</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Để ý cách viết tiêu chí: không có chữ đẹp, không có chữ chuyên nghiệp, chỉ toàn thứ đo được hoặc nhìn thấy được. Một tiêu chí mà hai người chấm ra hai kết quả khác nhau thì không phải tiêu chí.</p>
+
+<figure>
+  <img src="assets/basic-trang-17.webp" alt="Trang bài tập 02 dựng chiếc cốc cà phê trong giáo trình Blender cơ bản, sáu bước thao tác và bốn tiêu chí tự chấm" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Tiêu chí cốc cao 9 tới 10 cm có lý do của nó.</strong> Đó là cỡ cốc thật trên bàn bạn, và khi vật đúng cỡ thật thì ánh sáng trong Blender mới hành xử giống đời, đây là chỗ người tự học hay tắc mà không biết tại sao.</figcaption>
+</figure>
+
+<p>Mười trang đầu đăng sẵn ở <a href="doc-thu-giao-trinh-blender-co-ban.html">trang đọc thử giáo trình cơ bản</a>, xem thẳng trên web. Còn phân vân chọn tài liệu nào thì đọc bài <a href="blog-sach-hoc-blender-tieng-viet.html">sách học Blender tiếng Việt</a>.</p>
+
+<h2>Ba chỗ người mới chấm sai nhất</h2>
+
+<p>Chấm sai ở đây không phải là chấm nhẹ tay. Thường là chấm nhầm chỗ: ngồi sửa thứ không gây ra vấn đề.</p>
+
+<p><strong style="color:#fff;">Một, chấm màu trước khi chấm dáng.</strong> Vật liệu đẹp che được rất nhiều lỗi hình khối, nên nếu bạn chỉ nhìn bản có màu thì sẽ bỏ qua chỗ sai thật. Luôn tắt vật liệu, về chế độ Solid, rồi mới kết luận.</p>
+
+<p><strong style="color:#fff;">Hai, bỏ qua kích thước thật.</strong> Render trông như đồ nhựa đồ chơi gần như luôn là lỗi scale chứ không phải lỗi vật liệu.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-14.webp" alt="Trang cẩm nang Blender của LXAM nói về lỗi scale sai làm render trông như đồ nhựa và phần color management với AgX" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Khung Điểm tắc màu cam đánh dấu chỗ đa số người tự học dừng lại.</strong> Trong cẩm nang, các khung này nằm rải trong cả 28 chương, và chúng đáng đọc trước cả phần nội dung chính khi bạn đang bí ở một bài tập.</figcaption>
+</figure>
+
+<p><strong style="color:#fff;">Ba, chấm ánh sáng khi chưa đủ ba đèn.</strong> Hình trông phẳng thường không phải do đèn yếu mà do thiếu đèn viền, nên vật dính vào nền. Bật từng đèn một và render thử sau mỗi đèn, bạn sẽ biết đèn nào đang gây ra vấn đề.</p>
+
+<figure>
+  <img src="assets/basic-trang-24.webp" alt="Trang chương ánh sáng ba điểm trong giáo trình cơ bản, sơ đồ nhìn từ trên xuống với đèn key, fill và rim" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Sơ đồ nhìn từ trên xuống dễ chấm hơn mọi ảnh render.</strong> Vẽ lại sơ đồ đèn của chính bạn trong ba mươi giây, thiếu đèn nào lộ ra ngay, nhanh hơn nhiều so với ngồi kéo thông số từng đèn.</figcaption>
+</figure>
+
+<p>Năm lỗi ánh sáng hay gặp nhất, kèm cách sửa từng lỗi, nằm ở bài <a href="blog-5-loi-lighting.html">năm lỗi lighting</a>.</p>
+
+<blockquote><p>Chấm bài không phải để cho điểm. Chấm bài là để gọi tên được chỗ sai. Gọi tên được rồi thì việc sửa thường chỉ còn là chuyện thời gian.</p></blockquote>
+
+<h2>Mười bốn bài tập của cuốn nâng cao chấm theo chuẩn giao khách</h2>
+
+<p>Khi hai bài cơ bản đã qua, tiêu chí cần đổi. Cuốn <a href="cam-nang.html">cẩm nang Blender từ cơ bản tới nâng cao</a> dày 112 trang, 28 chương, 14 bài tập bắt buộc, và tiêu chí của nó viết theo thứ mà một studio kiểm trước khi giao file cho khách: tên vật rõ ràng, scale đã chốt, UV không chồng, render ra đúng tỉ lệ khung đã thống nhất.</p>
+
+<figure>
+  <img src="assets/insta360-gimbal-hoc-vien-loc.jpg" alt="Bài của học viên Lộc, gimbal Insta360 dựng lại trong Blender, nửa trái là bản render nửa phải là lưới" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Bài của học viên Lộc, cắt đôi để tự chấm.</strong> Cách trình bày nửa render nửa lưới này nên thành thói quen khi bạn nộp bài: người xem chỉ ra được chỗ sai nhanh hơn nhiều, và bạn cũng tự thấy mật độ lưới của mình có đều hay không.</figcaption>
+</figure>
+
+<p>Mười một trang của cuốn này đăng ở <a href="doc-thu-cam-nang-blender.html">trang đọc thử cẩm nang</a>. So sánh giữa các định dạng tài liệu nằm ở bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>, còn thứ tự học trước sau thì xem <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>.</p>
+
+<h2>Lịch sáu tuần cho hai bài tập đầu tiên</h2>
+
+<p>Làm bài tập đều quan trọng hơn làm bài tập khó. Lịch dưới đây tính cho người đi làm, mỗi tuần ba tới bốn giờ ngồi máy, và mỗi tuần nộp cho chính mình một lần.</p>
+
+<figure>
+  <img src="assets/minh-hoa-bai-tap-blender-co-loi-giai-02.webp" alt="Bảng lịch sáu tuần làm hai bài tập Blender, mỗi tuần một việc, tiêu chí phải đạt và số giờ máy" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Tuần 2 và tuần 4 là hai tuần làm lại.</strong> Nghe như mất thời gian, nhưng lần làm lại mới cho biết bạn nhớ được bao nhiêu, và nó thường chỉ tốn một phần ba thời gian lần đầu.</figcaption>
+</figure>
+
+<p>Vài quy ước giúp lịch này chạy được:</p>
+
+<ul>
+<li>Hết giờ của tuần thì dừng, kể cả khi bài chưa ưng. Ghi chỗ chưa ưng vào một file riêng rồi đi tiếp.</li>
+<li>Chấm xong mới được mở bài mới. Chấm trước khi quên, tốt nhất là ngay cuối buổi.</li>
+<li>Lưu mỗi tuần một file riêng, đặt tên theo tuần, và giữ lại cả bản xấu. Ảnh trước và sau của cùng một bài nói được nhiều hơn bạn nghĩ.</li>
+<li>Mỗi tuần chọn đúng một thứ để làm tốt hơn tuần trước, không sửa tất cả cùng lúc.</li>
+</ul>
+
+<p>Nếu bạn còn đang loay hoay ở bước dựng hình, bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling 3D từ đâu</a> nói kỹ hơn về thứ tự kỹ năng trong giai đoạn này.</p>
+
+<h2>Khi nào nên nhờ người chấm thay vì tự chấm</h2>
+
+<p>Bảng tự chấm bắt được lỗi đo đếm được: tỉ lệ, scale, lưới, thiếu đèn. Nó không bắt được thứ thuộc về cảm nhận, như bố cục chưa thuyết phục hay chất liệu đúng thông số mà vẫn thấy giả. Dấu hiệu để chuyển sang nhờ người xem bài khá rõ: bạn đã qua hết mọi mục trong bảng, hình vẫn thấy sai ở đâu đó, và bạn không gọi tên được chỗ sai. Lúc đó thêm mười lần tự chấm nữa cũng không ra. Cách rẻ nhất là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> để có người mở file của bạn ra xem, còn các hệ học dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
+
+<p>Tóm lại, bài tập Blender có lời giải không nằm ở một file blend tải về, mà nằm ở bốn bước tự chấm và một bảng tiêu chí viết bằng những thứ đo được. Bắt đầu bằng hai bài trong <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, đi đủ sáu tuần, rồi mới tính tới 14 bài trong cuốn nâng cao.</p>
+""",
+    },
+    {
         "slug": "sach-hoc-blender-tieng-viet",
         "title": "Sách học Blender tiếng Việt: nhìn mục lục là biết",
         "desc": "Sách học Blender tiếng Việt nào dạy được bạn thật: cách đọc mục lục trong mười phút, bốn dấu hiệu của một cuốn nghiêm túc và lúc nào sách hết tác dụng.",
@@ -388,7 +521,7 @@ POSTS = [
 <ul>
 <li>Chọn một cuốn làm đường chính. Đọc song song ba cuốn thì bạn luôn thấy mình đang thiếu thứ gì đó.</li>
 <li>Không đọc quá một chương trước khi mở phần mềm. Đọc hết 112 trang trong hai tối cho cảm giác đã học rất nhiều, tuần sau mở máy ra thì trống rỗng.</li>
-<li>Làm bài tập bằng vật thật trước mặt bạn. Cái cốc trên bàn tốt hơn mọi ảnh tham chiếu trên mạng, vì bạn xoay được nó.</li>
+<li>Làm bài tập bằng vật thật trước mặt bạn. Cái cốc trên bàn tốt hơn mọi ảnh tham chiếu trên mạng, vì bạn xoay được nó. Chấm xong theo bốn bước trong bài <a href="blog-bai-tap-blender-co-loi-giai.html">bài tập Blender có lời giải</a> rồi mới sang bài kế.</li>
 <li>Chốt thời gian cho mỗi phần và chấp nhận bài chưa đẹp. Hết hạn thì đi tiếp, quay lại sửa sau.</li>
 <li>Ghi lại chỗ mình tắc vào một file riêng. Sau một tháng, danh sách đó chính là chương trình học cá nhân của bạn.</li>
 </ul>
@@ -729,7 +862,7 @@ POSTS = [
 
 <blockquote><p>Nguyên tắc thì sống lâu, nút bấm thì không. Một cuốn giáo trình tốt dành phần lớn số trang cho nguyên tắc, và chỉ dùng nút bấm để minh hoạ.</p></blockquote>
 
-<p>Cách kiểm tra một cuốn ngay từ mục lục nằm trong bài <a href="blog-sach-hoc-blender-tieng-viet.html">sách học Blender tiếng Việt</a>. Điều này không có nghĩa tài liệu cũ là rác. Phần nói về topology, về bố cục ba đèn, về cách đọc tham chiếu, về quy trình từ brief tới file giao khách gần như không đổi theo phiên bản. Nhưng với người mới, tỉ lệ thời gian mất vào việc tìm lại giao diện quá lớn, nên vẫn nên bắt đầu bằng một tài liệu viết cho 4.x.</p>
+<p>Cách kiểm tra một cuốn ngay từ mục lục nằm trong bài <a href="blog-sach-hoc-blender-tieng-viet.html">sách học Blender tiếng Việt</a>, còn cách chấm bài sau khi làm xong thì xem <a href="blog-bai-tap-blender-co-loi-giai.html">bài tập Blender có lời giải</a>. Điều này không có nghĩa tài liệu cũ là rác. Phần nói về topology, về bố cục ba đèn, về cách đọc tham chiếu, về quy trình từ brief tới file giao khách gần như không đổi theo phiên bản. Nhưng với người mới, tỉ lệ thời gian mất vào việc tìm lại giao diện quá lớn, nên vẫn nên bắt đầu bằng một tài liệu viết cho 4.x.</p>
 
 <h2>Bảy câu hỏi nên đặt cho một cuốn giáo trình trước khi đọc</h2>
 
@@ -4466,7 +4599,7 @@ POSTS = [
         "updated": "2026-12-03",
         "updated_vn": "03/12/2026",
         "read": "12 phút đọc",
-        "thumb": "assets/vplas-ban-ve-kich-thuoc-3d.jpg",
+        "thumb": "assets/blog-thumb-khoa-hoc-modeling-3d.webp",
         "faq": [
             ("Khoá học modeling 3D có cần biết vẽ tay không?",
              "Không, với mảng sản phẩm và hard surface. Thứ cần là khả năng nhìn ra khối và đọc tỉ lệ, hai thứ này luyện bằng cách đo và dựng chứ không phải bằng bút chì. Vẽ tay chỉ thành lợi thế rõ khi bạn làm nhân vật hoặc tạo hình sáng tạo."),
@@ -4653,7 +4786,7 @@ POSTS = [
         "date": "2026-10-05",
         "date_vn": "05/10/2026",
         "read": "9 phút đọc",
-        "thumb": "assets/volvo-s90-goc-ben-hoang-hon.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-3d-tai-tphcm.webp",
         "faq": [
             ('Khoá học 3D tại TPHCM có bắt buộc phải học trực tiếp không?',
              'Không. Nhiều nơi, gồm cả LXAM Academy, dạy cả online và trực tiếp tại TPHCM với cùng nội dung. Điều cần hỏi là lớp online có chữa bài riêng hay chỉ phát video, vì đó mới là phần tạo ra khác biệt.'),
@@ -8335,7 +8468,7 @@ EXTRA_POSTS = [
         "date": "2026-09-10",
         "date_vn": "10/09/2026",
         "read": "9 phút đọc",
-        "thumb": "assets/vplas-chi-tiet-cong-sac-render.jpg",
+        "thumb": "assets/blog-thumb-render-nhanh-hon-blender-cycles.webp",
     },
     {
         "slug": "blender-hay-3dsmax-c4d",
@@ -8837,7 +8970,7 @@ def main():
           "du-an-khoa-cua-thong-minh.html", "du-an-jewelry.html", "du-an-locphuc-10-nam.html",
           "du-an-locphuc-bo-suu-tap.html", "du-an-hoc-vien.html",
           "du-an-ps-4d-chinh-phuc-vung-kho.html",
-          "nghe-nghiep.html", "ve-chung-toi.html", "blog.html", "dieu-khoan.html"]
+          "nghe-nghiep.html", "ve-chung-toi.html", "nha-sang-lap.html", "blog.html", "dieu-khoan.html"]
     urls = [""] + P9 + P8 + ["hoc-vien.html"] + ["blog-%s.html" % p["slug"] for p in POSTS] \
            + ["blog-%s.html" % p["slug"] for p in EXTRA_POSTS]
     # lastmod chi gan cho trang ma ta biet chac ngay doi: cac bai blog.

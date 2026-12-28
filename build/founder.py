@@ -5,8 +5,8 @@ src = open(os.path.join(ROOT, 've-chung-toi.html'), encoding='utf-8').read()
 nav = src[src.index('<nav class="lxnav">'):src.index('<main>')].replace(' class="is-active"', '')
 foot = src[src.index('<footer class="lxfooter">'):]
 
-TITLE = 'Lê Xuân Anh Minh, nhà sáng lập LXAM Studio | 3D Visual Artist & Art Director'
-DESC = 'Lê Xuân Anh Minh (LXAM): 3D Visual Artist và Art Director, nhà sáng lập LXAM Studio. Kinh nghiệm, kỹ năng và dự án tiêu biểu với Pernod Ricard, Unilever, Lộc Phúc.'
+TITLE = 'Lê Xuân Anh Minh, nhà sáng lập LXAM Studio'
+DESC = 'Lê Xuân Anh Minh (LXAM): 3D Visual Artist và Art Director, nhà sáng lập LXAM Studio. Kinh nghiệm, kỹ năng và dự án tiêu biểu cho thương hiệu lớn.'
 
 EXP = [
   ('Multimedia Director', '4/2025 đến nay', 'Lộc Phúc Fine Jewelry / KHP',
@@ -30,6 +30,16 @@ PROJ = [
 ]
 CLIENTS = ['Pernod Ricard', 'Chivas Regal', 'Unilever', 'Axe', 'P/S', 'Lộc Phúc Jewelry', 'KHP']
 
+def imgsize(f):
+    """Doc kich thuoc that cua anh de ghi dung width va height."""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, 'assets', f)) as im:
+            return im.size
+    except Exception:
+        return (1600, 900)
+
+
 def li(t): return f'<li>{t}</li>'
 exp_html = ''.join(f'''
       <article class="fd-job">
@@ -39,9 +49,9 @@ exp_html = ''.join(f'''
       </article>''' for t, d, c, p in EXP)
 proj_html = ''.join(f'''
       <a class="fd-pj" href="{u}">
-        <span class="fd-pj-img"><img src="assets/{f}" alt="{n}, dự án 3D của Lê Xuân Anh Minh" loading="lazy" decoding="async" style="object-position:{pos}"></span>
+        <span class="fd-pj-img"><img src="assets/{f}" alt="{n}, dự án 3D của Lê Xuân Anh Minh" loading="lazy" decoding="async" width="{w}" height="{h}" style="object-position:{pos}"></span>
         <span class="fd-pj-n">{n}</span><span class="fd-pj-t">{t}</span>
-      </a>''' for f, n, t, u, pos in PROJ)
+      </a>''' for (f, n, t, u, pos), (w, h) in ((p, imgsize(p[0])) for p in PROJ))
 
 CSS = '''
 <style>
