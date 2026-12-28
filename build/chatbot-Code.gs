@@ -137,18 +137,18 @@ function ask_(system, msgs) {
       .map(function (c) { return c.text; }).join('\n').trim();
   }
   if (geminiKey) {
-    var models = (prop_('GEMINI_MODEL') || 'gemini-flash-latest,gemini-flash-lite-latest').split(',');
-    var body = JSON.stringify({
-      systemInstruction: { parts: [{ text: system + '\n\n' + kb }] },
-      contents: msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
-      generationConfig: { maxOutputTokens: 900, temperature: 0.6 }
-    });
-    var lastErr = '';
-    for (var a = 0; a < models.length * 2; a++) {
-      var model = models[a % models.length].trim();
+    var models = (prop_('GEMINI_MODEL') || 'gemini-2.5-flash-lite,gemini-2.5-flash,gemini-flash-lite-latest').split(',');
+    var contents = msgs.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; });
+    var t0 = Date.now(), lastErr = '';
+    for (var a = 0; a < models.length; a++) {
+      if (Date.now() - t0 > 22000) break;           // quá hạn thì thôi, báo khách bận chứ không bắt chờ
+      var model = models[a].trim();
+      var cfg = { maxOutputTokens: 900, temperature: 0.6 };
+      if (/2\.5/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };   // tắt chế độ suy nghĩ cho nhanh
       var g = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        headers: { 'x-goog-api-key': geminiKey }, payload: body
+        headers: { 'x-goog-api-key': geminiKey },
+        payload: JSON.stringify({ systemInstruction: { parts: [{ text: system + '\n\n' + kb }] }, contents: contents, generationConfig: cfg })
       });
       var code = g.getResponseCode();
       if (code === 200) {
@@ -157,10 +157,9 @@ function ask_(system, msgs) {
         if (out) return out;
       }
       lastErr = 'gemini ' + model + ' ' + code + ' ' + g.getContentText().slice(0, 300);
-      if (code !== 503 && code !== 429 && code !== 500 && code !== 404) break;
-      Utilities.sleep(700 * (a + 1));
+      console.warn(lastErr);
     }
-    throw new Error(lastErr);
+    throw new Error(lastErr || 'timeout');
   }
   return '';
 }
@@ -229,6 +228,21 @@ function clean_(s, max) { return String(s || '').replace(/[\u0000-\u0008\u000b\u
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /** Chạy tay hàm này một lần trong trình soạn thảo để cấp quyền và kiểm tra khoá API. */
+// Đo thời gian trả lời của từng mẫu Gemini (chạy tay trong trình soạn Apps Script)
+function testLatency() {
+  var key = prop_('GEMINI_API_KEY'), kb = 'TÀI LIỆU WEBSITE LXAM STUDIO:\n\n' + kb_();
+  ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest'].forEach(function (m) {
+    var cfg = { maxOutputTokens: 400, temperature: 0.6 };
+    if (/2\.5/.test(m)) cfg.thinkingConfig = { thinkingBudget: 0 };
+    var t = Date.now();
+    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_PROMPT + '\n\n' + kb }] }, contents: [{ role: 'user', parts: [{ text: 'Học phí thẻ Silver bao nhiêu?' }] }], generationConfig: cfg })
+    });
+    Logger.log('LAT ' + m + ' ' + r.getResponseCode() + ' ' + (Date.now() - t) + 'ms');
+  });
+}
+
 function testSetup() {
   if (!prop_('ANTHROPIC_API_KEY') && !prop_('GEMINI_API_KEY'))
     throw new Error('Chưa có GEMINI_API_KEY hoặc ANTHROPIC_API_KEY trong Thuộc tính tập lệnh.');
