@@ -107,10 +107,13 @@
     wrap.classList.add('lxc-open'); wrap.classList.remove('lxc-unread');
     panel.setAttribute('aria-hidden', 'false'); teaser.classList.remove('on'); store.set('seen', 1);
     if (!main.firstChild) render();
+    emit('open');
     setTimeout(function () { var f = main.querySelector('input,textarea'); if (f && window.innerWidth > 520) f.focus(); }, 260);
     scroll();
   }
-  function close() { wrap.classList.remove('lxc-open'); panel.setAttribute('aria-hidden', 'true'); }
+  function close() { wrap.classList.remove('lxc-open'); panel.setAttribute('aria-hidden', 'true'); emit('close'); }
+  function emit(type) { try { window.dispatchEvent(new CustomEvent('lxchat', { detail: { type: type } })); } catch (e) {} }
+  window.LXChat = { open: open, close: close, toggle: function () { wrap.classList.contains('lxc-open') ? close() : open(); }, el: wrap };
   fab.addEventListener('click', function () { wrap.classList.contains('lxc-open') ? close() : open(); });
   $('.lxc-min').addEventListener('click', close);
   teaser.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') { teaser.classList.remove('on'); store.set('seen', 1); e.stopPropagation(); return; } open(); });
@@ -141,7 +144,7 @@
       api({ action: 'login', name: d.name, phone: d.phone, email: d.email, page: location.pathname }).then(function (r) {
         if (!r.ok) throw new Error(r.error);
         mem.token = r.token; mem.name = r.name; store.set('token', r.token); store.set('name', r.name);
-        renderChat();
+        renderChat(); emit('login');
       }).catch(function (x) { err.textContent = x.message || 'Không kết nối được, bạn thử lại nhé.'; btn.disabled = false; btn.textContent = 'Bắt đầu trò chuyện'; });
     });
   }
@@ -157,7 +160,8 @@
     bubble('assistant', hi, true);
     mem.msgs.forEach(function (m) { bubble(m.role, m.content); });
     if (!mem.msgs.length) chips(['Tư vấn khoá học cho mình', 'Học phí các thẻ hội viên', 'Mình mới bắt đầu, học được không?', 'Thuê studio làm TVC 3D']);
-    input.addEventListener('input', function () { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; send.disabled = !input.value.trim() || busy; });
+    var lastType = 0;
+    input.addEventListener('input', function () { var n = Date.now(); if (n - lastType > 1500) { lastType = n; emit('typing'); } input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; send.disabled = !input.value.trim() || busy; });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
     main.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
     scroll();
@@ -189,20 +193,31 @@
     mem.msgs.push({ role: 'user', content: text });
     var t = document.createElement('div'); t.className = 'lxc-row';
     t.innerHTML = '<div class="lxc-mav"><img alt="" src="' + LOGO + '"></div><div class="lxc-b lxc-typing"><i></i><i></i><i></i></div>';
-    body.appendChild(t); scroll();
+    body.appendChild(t); scroll(); emit('busy');
     api({ action: 'chat', token: mem.token, messages: mem.msgs.slice(-14) }).then(function (r) {
       t.remove();
       if (r.relogin) { mem.token = null; store.del('token'); mem.msgs.pop(); bubble('error', r.error); setTimeout(renderGate, 1600); return; }
-      if (!r.ok) { mem.msgs.pop(); bubble('error', r.error || 'Có lỗi, bạn thử lại nhé.'); return; }
+      if (!r.ok) { mem.msgs.pop(); bubble('error', r.error || 'Có lỗi, bạn thử lại nhé.'); emit('error'); return; }
       mem.msgs.push({ role: 'assistant', content: r.reply });
       mem.msgs = mem.msgs.slice(-30); store.set('msgs', mem.msgs);
-      bubble('assistant', r.reply);
+      bubble('assistant', r.reply); emit('reply');
       if (!wrap.classList.contains('lxc-open')) wrap.classList.add('lxc-unread');
     }).catch(function () {
       t.remove(); mem.msgs.pop();
-      bubble('error', 'Mạng đang chập chờn, tin chưa gửi được. Bạn thử lại hoặc gọi ' + HOTLINE + ' nhé.');
+      bubble('error', 'Mạng đang chập chờn, tin chưa gửi được. Bạn thử lại hoặc gọi ' + HOTLINE + ' nhé.'); emit('error');
     }).then(function () { busy = false; if (input) { send.disabled = !input.value.trim(); } });
   }
+
+  // trợ lý mascot 3D: nạp sau khi trang đã hiện, bỏ qua nếu máy không có WebGL hoặc đang tiết kiệm dữ liệu
+  (function loadMascot() {
+    if (/[?&]nomascot=1/.test(location.search)) return;
+    var c = navigator.connection; if (c && c.saveData) return;
+    try { var cv = document.createElement('canvas'); if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) return; } catch (e) { return; }
+    var base = root ? root.replace(/assets\/lx\.css.*$/, '') : new URL('./', location.href).href;
+    var go = function () { import(base + 'assets/mascot/lx-mascot.js?v=1').catch(function () {}); };
+    var later = function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(go); }, 1200); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  })();
 
   function api(payload) {
     if (!ENDPOINT) return demo(payload);
