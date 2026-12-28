@@ -10,13 +10,14 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- khung ở góc trang ---------- */
 const css = `
 .lxm{position:fixed;right:8px;bottom:0;z-index:9502;width:124px;height:150px;cursor:pointer;opacity:0;transform:translateY(16px);
-  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent;outline:none}
+  transition:opacity .5s ease,transform .7s cubic-bezier(.22,.9,.24,1);-webkit-tap-highlight-color:transparent;outline:none}
+.lxm.beside{z-index:9500}
 .lxm.on{opacity:1;transform:none}
 .lxm canvas{display:block;width:100%;height:100%}
 .lxm:after{content:"";position:absolute;left:28%;right:28%;bottom:9px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),rgba(0,0,0,0));z-index:-1}
 .lxm:focus-visible{outline:2px solid #ff7a1a;outline-offset:-4px;border-radius:16px}
 .lxc-has-mascot .lxc-fab{opacity:0;pointer-events:none}
-.lxc-has-mascot .lxc-panel{bottom:150px}
+.lxc-has-mascot .lxc-panel{bottom:24px}
 .lxc-has-mascot .lxc-teaser{bottom:150px;right:26px}
 @media (max-width:520px){.lxm{width:96px;height:116px;right:4px}.lxc-has-mascot .lxc-teaser{bottom:116px;right:14px}
   .lxc-has-mascot .lxc-panel{bottom:0}.lxm.hide-m{opacity:0;pointer-events:none}}
@@ -232,13 +233,26 @@ function setExpr(k, ms) {
   if (ms) back = setTimeout(() => setExpr(chatOpen ? 'focus' : 'idle'), ms);
 }
 const chat = () => window.LXChat;
+// khi khung chat mở: robot ló ra sát mép trái khung chat, ngang giữa chiều cao khung
+let beside = false;
+function place() {
+  const w = document.querySelector('.lxc'), p = w && w.querySelector('.lxc-panel');
+  if (!beside || !p || innerWidth <= 520) { box.classList.remove('beside'); box.style.transform = ''; return; }
+  const cs = getComputedStyle(p), pw = parseFloat(cs.width), ph = parseFloat(cs.height);
+  const pr = parseFloat(cs.right), pb = parseFloat(cs.bottom);
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  const left = innerWidth - pr - pw - bw * 0.46, top = innerHeight - pb - ph / 2 - bh * 0.62;
+  const baseL = innerWidth - 8 - bw, baseT = innerHeight - bh;
+  box.classList.add('beside'); box.style.transform = 'translate(' + (left - baseL) + 'px,' + (top - baseT) + 'px)';
+}
+addEventListener('resize', place);
 function toggle() { const c = chat(); if (c) c.toggle(); else setExpr('dizzy', 1600); }
 box.addEventListener('click', toggle);
 box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 addEventListener('lxchat', e => {
   const ty = e.detail && e.detail.type;
-  if (ty === 'open') { chatOpen = true; box.classList.add('hide-m'); setExpr('happy', 1600); }
-  else if (ty === 'close') { chatOpen = false; box.classList.remove('hide-m'); setExpr('wink', 1500); }
+  if (ty === 'open') { chatOpen = true; beside = true; place(); box.classList.add('hide-m'); setExpr('happy', 1600); }
+  else if (ty === 'close') { chatOpen = false; beside = false; place(); box.classList.remove('hide-m'); setExpr('wink', 1500); }
   else if (ty === 'busy') setExpr('thinking');
   else if (ty === 'reply') setExpr('happy', 2600);
   else if (ty === 'error') setExpr('sad', 2600);
@@ -277,7 +291,7 @@ function tick() {
   const tx = idle ? Math.sin(t * .45) * .4 : mouse.x, tyy = idle ? Math.sin(t * .31) * .15 : mouse.y;
   look.x += (tx - look.x) * .08; look.y += (tyy - look.y) * .08;
   const e = EXPR[target];
-  const yaw = look.x * 0.7, pitch = -look.y * 0.3 + (e.droop ? 0.2 : 0);
+  const yaw = look.x * 0.7 + (beside ? 0.22 : 0), pitch = -look.y * 0.3 + (e.droop ? 0.2 : 0);
   sp.vy += (yaw - sp.yaw) * 0.09; sp.vy *= 0.78; sp.yaw += sp.vy;
   sp.vp += (pitch - sp.pitch) * 0.09; sp.vp *= 0.78; sp.pitch += sp.vp;
   headPivot.rotation.y = sp.yaw; headPivot.rotation.x = sp.pitch; body.rotation.y = sp.yaw * 0.25;
