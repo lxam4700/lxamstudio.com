@@ -1,7 +1,7 @@
 /* LXAM Studio chat, khung chat kiểu Messenger theo nhận diện LXAM. */
 (function () {
   'use strict';
-  var ENDPOINT = ''; // URL web app Apps Script (…/exec). Để trống thì chỉ hiện khi có ?chatdemo=1
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyM6BKAxgfmuQnuYVQ8_OzUHZb2UC1MVrWGZ6Anc9Dll4ivmnqJwb-eWdIK89ufq2e2/exec';
   var DEMO = /[?&]chatdemo=1/.test(location.search);
   if (window.__lxChat || (!ENDPOINT && !DEMO)) return;
   window.__lxChat = 1;
@@ -99,7 +99,8 @@
   function fmt(s) {
     return esc(s)
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-      .replace(/(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[^"=>])(https?:\/\/[^\s<)"]+[^\s<).,;:!?"])/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
   }
 
   function open() {
