@@ -43,6 +43,10 @@
   '.lxc-hb{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#bdb3a9;cursor:pointer;font-size:18px;line-height:1;padding:0}.lxc-hb:hover{background:rgba(255,255,255,.07);color:#fff}' +
   '.lxc-body{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#333 transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
   '.lxc-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}.lxc-row.me{justify-content:flex-end}' +
+  '.lxc-tag{margin:6px 0 -2px 34px;font-size:11px;color:#ff9a4d;letter-spacing:.02em}' +
+  '.lxc-b.live{border-color:rgba(255,122,26,.35);background:rgba(255,122,26,.09)}' +
+  '.lxc-note a{color:#ff9a4d;text-decoration:underline;text-underline-offset:2px;cursor:pointer}' +
+  '.lxc-ttl span.on{color:#7ee0a0}' +
   '.lxc-mav{width:26px;height:26px;flex:none;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}.lxc-mav img{width:14px;height:14px}' +
   '.lxc-mav.hide{visibility:hidden}' +
   '.lxc-b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.5;color:#f2ebe4;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.06);' +
@@ -146,7 +150,7 @@
     wrap.classList.add('lxc-open'); wrap.classList.remove('lxc-unread'); fitVV();
     panel.setAttribute('aria-hidden', 'false'); teaser.classList.remove('on'); store.set('seen', 1);
     if (!main.firstChild) render();
-    emit('open');
+    emit('open'); poll(true);
     setTimeout(function () { var f = main.querySelector('input,textarea'); if (f && window.innerWidth > 520) f.focus(); }, 260);
     scroll(true);
   }
@@ -186,7 +190,7 @@
       api({ action: 'login', name: d.name, phone: d.phone, email: d.email, page: location.pathname }).then(function (r) {
         if (!r.ok) throw new Error(r.error);
         mem.token = r.token; mem.name = r.name; store.set('token', r.token); store.set('name', r.name);
-        renderChat(); emit('login');
+        renderChat(); emit('login'); poll(true);
       }).catch(function (x) { err.textContent = x.message || 'Không kết nối được, bạn thử lại nhé.'; btn.disabled = false; btn.textContent = 'Bắt đầu trò chuyện'; });
     });
   }
@@ -196,11 +200,12 @@
       '<div class="lxc-body" aria-live="polite"></div>' +
       '<div class="lxc-foot"><form class="lxc-bar"><textarea class="lxc-in" rows="1" placeholder="Nhắn cho LXAM…" maxlength="1500" aria-label="Tin nhắn"></textarea>' +
       '<button class="lxc-send" type="submit" aria-label="Gửi" disabled><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M231.4 44.34v0l-58.25 192a16 16 0 0 1-14.17 11.6c-.32 0-.63 0-.95 0a15.83 15.83 0 0 1-14.4-9.17l-37.23-78.6a4 4 0 0 1 .79-4.55l44.91-44.9a8 8 0 0 0-11.32-11.32l-44.91 44.9a4 4 0 0 1-4.55.79L12.71 107.4a16 16 0 0 1 2.48-29.89l192-58.25A16 16 0 0 1 231.4 44.34Z"/></svg></button></form>' +
-      '<div class="lxc-note">Trợ lý AI của LXAM Studio, đôi khi có thể nhầm. Việc quan trọng bạn gọi ' + HOTLINE + ' nhé.</div></div>';
+      '<div class="lxc-note">Trợ lý AI của LXAM Studio, đôi khi có thể nhầm. <a class="lxc-live">Nói chuyện trực tiếp với LXAM</a></div></div>';
     body = main.querySelector('.lxc-body'); input = main.querySelector('.lxc-in'); send = main.querySelector('.lxc-send');
     var hi = 'Chào ' + (mem.name ? mem.name.split(' ').slice(-1)[0] : 'bạn') + ', mình là trợ lý của LXAM Studio. Bạn đang quan tâm khoá học Blender, hay cần studio làm hình 3D cho thương hiệu?';
     bubble('assistant', hi, true);
-    mem.msgs.forEach(function (m) { bubble(m.role, m.content); });
+    mem.msgs.forEach(function (m) { bubble(m.admin ? 'admin' : m.role, m.content); });
+    main.querySelector('.lxc-live').addEventListener('click', askHuman);
     if (!mem.msgs.length) chips(['Tư vấn khoá học cho mình', 'Học phí các thẻ hội viên', 'Mình mới bắt đầu, học được không?', 'Thuê studio làm TVC 3D']);
     var lastType = 0;
     input.addEventListener('input', function () { var n = Date.now(); if (n - lastType > 1500) { lastType = n; emit('typing'); } input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; send.disabled = !input.value.trim() || busy; });
@@ -213,9 +218,10 @@
 
   var lastRole = null;
   function bubble(role, text, intro) {
+    if (role === 'admin' && lastRole !== 'admin') { var tg = document.createElement('div'); tg.className = 'lxc-tag'; tg.textContent = 'LXAM · trả lời trực tiếp'; body.appendChild(tg); lastRole = null; }
     var row = document.createElement('div');
     row.className = 'lxc-row' + (role === 'user' ? ' me' : '');
-    var b = '<div class="lxc-b' + (role === 'error' ? ' err' : '') + '">' + fmt(text) + '</div>';
+    var b = '<div class="lxc-b' + (role === 'error' ? ' err' : '') + (role === 'admin' ? ' live' : '') + '">' + fmt(text) + '</div>';
     if (role !== 'user') row.innerHTML = '<div class="lxc-mav"><img alt="" src="' + LOGO + '"></div>' + b; else row.innerHTML = b;
     if (role !== 'user' && lastRole !== null && lastRole !== 'user') { var prev = body.querySelectorAll('.lxc-row:not(.me) .lxc-mav'); if (prev.length) prev[prev.length - 1].classList.add('hide'); }
     body.appendChild(row); lastRole = role; scroll();
@@ -248,6 +254,7 @@
       t.remove();
       if (r.relogin) { mem.token = null; store.del('token'); mem.msgs.pop(); bubble('error', r.error); setTimeout(renderGate, 1600); return; }
       if (!r.ok) { mem.msgs.pop(); bubble('error', r.error || 'Có lỗi, bạn thử lại nhé.'); emit('error'); return; }
+      if (r.human) { setLive(true); store.set('msgs', mem.msgs); poll(true); return; }
       mem.msgs.push({ role: 'assistant', content: r.reply });
       mem.msgs = mem.msgs.slice(-30); store.set('msgs', mem.msgs);
       bubble('assistant', r.reply); emit('reply');
@@ -256,6 +263,47 @@
       t.remove(); mem.msgs.pop();
       bubble('error', 'Mạng đang chập chờn, tin chưa gửi được. Bạn thử lại hoặc gọi ' + HOTLINE + ' nhé.'); emit('error');
     }).then(function () { busy = false; if (input) { send.disabled = !input.value.trim(); } });
+  }
+
+  /* ---------- Nối trực tiếp: hỏi định kỳ xem LXAM có nhắn gì không ---------- */
+  var live = false, pollT = 0, polling = false;
+  function setLive(on) {
+    live = on;
+    var sp = panel.querySelector('.lxc-ttl span');
+    if (sp) { sp.textContent = on ? 'LXAM đang trực tiếp' : 'Thường trả lời ngay'; sp.classList.toggle('on', on); }
+  }
+  function poll(now) {
+    clearTimeout(pollT);
+    var opened = wrap.classList.contains('lxc-open');
+    if (!mem.token || (!opened && !live)) return;
+    pollT = setTimeout(function () {
+      if (polling || document.hidden) return poll();
+      polling = true;
+      api({ action: 'poll', token: mem.token }).then(function (r) {
+        if (!r || !r.ok) return;
+        (r.msgs || []).forEach(function (m) {
+          if (body) bubble('admin', m.text);
+          mem.msgs.push({ role: 'assistant', content: m.text, admin: 1 });
+        });
+        if (r.msgs && r.msgs.length) {
+          var ty = body && body.querySelector('.lxc-typing'); if (ty && !busy) ty.closest('.lxc-row').remove();
+          mem.msgs = mem.msgs.slice(-30); store.set('msgs', mem.msgs); emit('reply');
+          if (!wrap.classList.contains('lxc-open')) wrap.classList.add('lxc-unread');
+        }
+        setLive(!!r.human);
+      }).catch(function () {}).then(function () { polling = false; poll(); });
+    }, now ? 300 : (wrap.classList.contains('lxc-open') ? 3500 : 15000));
+  }
+  function askHuman() {
+    if (!mem.token || busy) return;
+    var ch = body && body.querySelector('.lxc-chips'); if (ch) ch.remove();
+    bubble('user', 'Mình muốn nói chuyện trực tiếp với LXAM');
+    busy = true;
+    api({ action: 'human', token: mem.token }).then(function (r) {
+      if (r && r.reply) { bubble('assistant', r.reply); mem.msgs.push({ role: 'assistant', content: r.reply }); store.set('msgs', mem.msgs); }
+      setLive(true); poll(true);
+    }).catch(function () { bubble('error', 'Mạng đang chập chờn, bạn gọi ' + HOTLINE + ' giúp mình nhé.'); })
+      .then(function () { busy = false; });
   }
 
   // trợ lý mascot 3D: nạp sau khi trang đã hiện, bỏ qua nếu máy không có WebGL hoặc đang tiết kiệm dữ liệu
