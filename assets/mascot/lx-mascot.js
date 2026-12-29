@@ -28,7 +28,8 @@ box.setAttribute('aria-label', 'Trợ lý LXAM Studio, bấm để chat');
 document.body.appendChild(box);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const MOBILE = matchMedia('(max-width:520px)').matches || matchMedia('(pointer:coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 box.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
@@ -241,7 +242,7 @@ function place() {
   const cs = getComputedStyle(p), pw = parseFloat(cs.width), ph = parseFloat(cs.height);
   const pr = parseFloat(cs.right), pb = parseFloat(cs.bottom);
   const bw = box.offsetWidth, bh = box.offsetHeight;
-  const left = innerWidth - pr - pw - bw * 0.46, top = innerHeight - pb - ph / 2 - bh * 0.62;
+  const left = innerWidth - pr - pw - bw * 0.84, top = innerHeight - pb - ph / 2 - bh * 0.62;
   const baseL = innerWidth - 8 - bw, baseT = innerHeight - bh;
   box.classList.add('beside'); box.style.transform = 'translate(' + (left - baseL) + 'px,' + (top - baseT) + 'px)';
 }
@@ -279,10 +280,12 @@ setInterval(() => {
 
 /* ---------- vòng lặp ---------- */
 const clock = new THREE.Clock(); const sp = { yaw: 0, pitch: 0, vy: 0, vp: 0 };
-let blinkVal = 0, frame = 0, ready = false;
+let blinkVal = 0, frame = 0, mfr = 0, ready = false;
 function tick() {
   requestAnimationFrame(tick);
   if (document.hidden || !ready) return;
+  if (innerWidth <= 520 && chatOpen) return;                      // điện thoại: chat mở toàn màn hình thì robot nghỉ, nhường máy cho khung chat
+  if (MOBILE && (mfr++ & 1)) return;                    // điện thoại: vẽ 30 hình/giây cho nhẹ máy
   const t = clock.getElapsedTime(), now = performance.now();
   mix = Math.min(1, mix + 0.08);
   if (now > nextBlink) { blink = 1; nextBlink = now + 2200 + Math.random() * 3200; }
