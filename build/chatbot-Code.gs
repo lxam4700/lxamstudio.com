@@ -181,7 +181,7 @@ function tgNotify_(user, token, html) {
       '\n' + html + '\n\n#k' + code_(token);
     var r = tg_('sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', disable_web_page_preview: true });
     if (r && r.ok) c.put('tgm_' + r.result.message_id, token, 21600);
-    c.put('sc_' + code_(token), token, 21600);
+    c.put('sc_' + code_(token), token, 21600); c.put('tg_lasttok', token, 21600);
     c.put('tg_active', '1', HUMAN_TTL);
   } catch (err) { console.warn('tg', err); }
 }
@@ -211,6 +211,7 @@ function tgPull_(force) {
       var rp = m.reply_to_message;
       var mm = rp && (rp.text || '').match(/#k([0-9a-f]{8})/);
       var tok = rp && (c.get('tgm_' + rp.message_id) || (mm ? tokenFromCode_(mm[1]) : null));
+      if (!tok && /^\/ai\b/i.test(m.text)) tok = c.get('tg_lasttok');   // /ai không kèm trả lời: áp dụng cho khách gần nhất
       if (!tok) {
         if (!/^\//.test(m.text)) tg_('sendMessage', { chat_id: chat, text: 'Bạn bấm giữ tin nhắn của khách rồi chọn Trả lời, mình mới biết gửi cho ai nhé.' });
         return;
@@ -243,6 +244,10 @@ function poll_(b) {
 function human_(b) {
   var user = checkToken_(b.token); if (!user) return { ok: false, relogin: true };
   if (!prop_('TG_CHAT')) return { ok: true, reply: 'Hiện mình chưa vào trực tiếp được. Bạn gọi 0942 890 363 hoặc nhắn fanpage facebook.com/lxamstudio, mình phản hồi sớm nhất nhé.' };
+  if (b.kind === 'mentor') {
+    tgNotify_(user, b.token, '⭐ <b>YÊU CẦU PRIVATE MENTOR 1:1</b>\nKhách bấm kết nối riêng với bạn. Trả lời vào tin này để nói chuyện trực tiếp.');
+    return { ok: true, reply: 'Mình nhận được yêu cầu Private Mentor 1:1 của bạn rồi. Chờ mình vài phút, mình vào trực tiếp ngay tại đây. Trong lúc đó bạn kể trước giúp mình: bạn đang ở đâu trên con đường 3D, và muốn đi tới đâu?' };
+  }
   tgNotify_(user, b.token, '🙋 <b>Khách muốn nói chuyện trực tiếp với bạn</b>');
   return { ok: true, reply: 'Mình nhận được rồi. Bạn chờ mình vài phút nhé, mình sẽ trả lời ngay trong khung chat này. Trong lúc đó bạn cứ nhắn điều bạn muốn hỏi.' };
 }
