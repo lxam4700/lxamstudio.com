@@ -2028,13 +2028,13 @@ POSTS = [
     },
     {
         "slug": "lo-trinh-tu-hoc-blender",
-        "title": "Lộ trình tự học Blender: 7 kỹ năng, đúng thứ tự",
-        "desc": "Lộ trình tự học Blender gồm bảy kỹ năng đúng thứ tự, kèm mốc thời gian ước lượng, cách chia giờ mỗi tuần và ba chỗ phần lớn người mới bỏ cuộc.",
+        "title": "Lộ trình tự học Blender: 7 bước đúng thứ tự cho người mới",
+        "desc": "Lộ trình tự học Blender cho người mới: bảy bước đúng thứ tự, mốc thời gian từng bước, cách chia giờ mỗi tuần và ba chỗ người tự học hay bỏ cuộc.",
         "tag": "Lộ trình",
         "date": "2026-09-07",
         "date_vn": "07/09/2026",
-        "updated": "2026-12-17",
-        "updated_vn": "17/12/2026",
+        "updated": "2026-12-29",
+        "updated_vn": "29/12/2026",
         "read": "14 phút đọc",
         "thumb": "assets/blog-thumb-lo-trinh-tu-hoc-blender.webp",
         "faq": [
@@ -2052,6 +2052,10 @@ POSTS = [
              "Thêm ba thứ: đọc được lớp sơn xe và phản chiếu nhiều tầng, dựng được chi tiết lắp ghép đúng khe hở, và biết set bối cảnh studio. Nền bảy bước đủ để bắt đầu, nhưng mảng này đòi độ sạch của lưới và độ kỷ luật của ánh sáng cao hơn mức một bài tập cá nhân cần."),
             ("Có nên học Blender song song với 3ds Max không?",
              "Không nên trong năm đầu. Hai phần mềm chia nhỏ thời gian luyện tập mà kỹ năng cốt lõi thì giống nhau. Học chắc một cái rồi chuyển sang cái kia sẽ nhanh hơn nhiều."),
+            ("Tự học Blender nên bắt đầu từ giáo trình nào?",
+             "Chọn một cuốn làm trục chính rồi coi video là phần bổ sung, thay vì nhặt mười nguồn cùng lúc. Người mới có thể dùng giáo trình Blender cơ bản của LXAM, 35 trang và 15 chương, trong đó có lộ trình sáu tuần, hai bài tập và bảng mười lỗi hay gặp. Qua được bước ba rồi thì chuyển sang cẩm nang Từ Basic lên Master, 112 trang và 14 bài tập. Cả hai đang phát miễn phí."),
+            ("Học Blender cơ bản bao lâu thì ra được tấm hình đầu tiên coi được?",
+             "Ước lượng từ người học quanh LXAM Studio: khoảng bốn tới sáu buổi, mỗi buổi hai giờ, là đủ để có một tấm render tĩnh đơn giản không còn lộ rõ lỗi người mới. Điều kiện là chỉ làm một vật thể nhỏ và dựng theo ảnh tham chiếu thật, chứ không dựng theo trí nhớ."),
         ],
         "body": """
 <p class="lead">Thứ tự đúng của một lộ trình tự học Blender là: modeling, vật liệu, ánh sáng, render, hard-surface, chuyển động, hậu kỳ. Học đảo thứ tự là lý do phổ biến nhất khiến người mới dừng lại ở tháng thứ ba, chứ không phải vì phần mềm khó. Dưới đây là đủ bảy bước, kèm mốc thời gian ước lượng và dấu hiệu để tự biết mình đã qua bước nào.</p>
@@ -2073,8 +2077,18 @@ POSTS = [
 <p>Nếu bạn đang phân vân nên bắt đầu dựng hình từ bài tập nào, phần đầu của bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a> có liệt kê thứ tự bài tập mà người mới nên đi qua, dùng được cả khi bạn tự học.</p>
 <p><strong style="color:#fff;">Dấu hiệu bạn đã qua bước này:</strong> nhìn một vật thể ngoài đời, bạn phác được trong đầu nó gồm mấy khối cơ bản và nối với nhau ra sao.</p>
 
+<figure>
+  <img src="assets/anh-tuan-sian-luoi-toan-than.webp" alt="Lưới đa giác toàn thân mẫu xe Lamborghini Sian dựng trong Blender, bài của học viên LXAM, các cụm chi tiết được tô màu khác nhau" loading="lazy" width="720" height="466">
+  <figcaption><strong>Lưới của một bài học viên đang ở bước một.</strong> Chỗ đáng nhìn không phải số đa giác mà là các vòng lưới có chạy theo chiều cong của thân xe hay không. Người mới thường nhìn hình trước và nhìn lưới sau, nên bài hỏng chỉ lộ ra lúc bật subdivision, khi sửa đã tốn gấp đôi.</figcaption>
+</figure>
+
 <h3>2. Materials: vật liệu</h3>
 <p>Vật liệu là nơi người mới hay đốt thời gian nhất mà thu về ít nhất, vì họ chỉnh nó dưới ánh sáng sai. Học đủ để hiểu ba thông số thật sự quan trọng là base color, roughness và metallic, rồi đi tiếp. Phần còn lại quay lại sau khi biết lighting.</p>
+
+<figure>
+  <img src="assets/mercedes-g63-lop-va-mam-xe.webp" alt="Cận cảnh lốp và mâm xe Mercedes G63 dựng bằng Blender, cao su nhám nằm cạnh vành kim loại đánh bóng và ống xả crôm" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Một khung hình chứa đủ hai thái cực của roughness.</strong> Cao su nuốt gần hết ánh sáng, vành kim loại trả lại gần hết, và mắt người xem đọc được chênh lệch đó trước cả khi nhận ra đây là ảnh dựng. Mẹo tự kiểm tra: nếu mọi vật trong cảnh đều phản chiếu na ná nhau thì bạn đang chỉnh màu chứ chưa chỉnh chất liệu.</figcaption>
+</figure>
 <p><strong style="color:#fff;">Dấu hiệu bạn đã qua bước này:</strong> bạn phân biệt được khi nào một bề mặt trông sai vì sai thông số vật liệu, và khi nào nó sai vì thiếu một nguồn sáng để phản chiếu.</p>
 
 <h3>3. Lighting: ánh sáng</h3>
@@ -2088,6 +2102,11 @@ POSTS = [
 
 <h3>4. Rendering: kết xuất</h3>
 <p>Không phải học bấm nút render, mà học đọc kết quả: nhiễu đến từ đâu, vì sao cảnh này lâu bất thường, khi nào nên dùng Cycles và khi nào EEVEE là đủ. Hiểu render giúp bạn tiết kiệm hàng chục giờ chờ máy mỗi tháng.</p>
+
+<figure>
+  <img src="assets/mercedes-g63-canh-mo-trong-duong-ham.webp" alt="Cảnh Mercedes G63 đứng trong nhà chứa máy bay mù sương, dựng bằng Blender, ánh sáng xuyên qua lớp khói và hắt lên vòm mái kim loại" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Cảnh sương trong nhà chứa máy bay của dự án Mercedes G63.</strong> Lớp sương mới là thứ đắt nhất trong shot này, vì ánh sáng phải nảy nhiều lần trong khối khói trước khi tới camera nên nhiễu rất lâu tan. Gặp cảnh kiểu này, cách rẻ nhất gần như luôn là giảm mật độ khói, không phải tăng sample.</figcaption>
+</figure>
 <p>Đây cũng là bước đầu tiên mà cấu hình máy thật sự thành nút thắt. Trước đó bạn học được trên gần như mọi máy, nên đừng vội nâng cấp sớm; bài <a href="blog-cau-hinh-may-hoc-blender.html">cấu hình máy học Blender</a> có bảng tham khảo theo giai đoạn để bạn không mua thừa.</p>
 
 <h3>5. Hard-surface: bề mặt cứng</h3>
@@ -2101,6 +2120,11 @@ POSTS = [
 
 <h3>6. Animation: chuyển động</h3>
 <p>Chuyển động là ngôn ngữ riêng, không phải phần mở rộng của dựng hình. Timing, easing, và quan trọng nhất là biết khi nào <em>không</em> nên cho vật thể chuyển động. Một shot sản phẩm đứng yên với camera trôi chậm thường thuyết phục hơn một shot mọi thứ đều quay.</p>
+
+<figure>
+  <img src="assets/vplas-hieu-ung-plasma-blender.jpg" alt="Đầu kim của thiết bị VPlas phóng tia plasma màu tím trên nền đen, dựng và mô phỏng bằng Blender" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Shot plasma trong dự án VPlas.</strong> Trong cả khung hình chỉ có tia điện là động, thân máy và camera gần như bất động. Đây là bài tập tốt để bắt đầu bước sáu: chọn đúng một thứ được phép chuyển động rồi giữ nguyên phần còn lại, khó hơn nhiều so với cho mọi thứ cùng chạy.</figcaption>
+</figure>
 
 <h3>7. VFX và hậu kỳ</h3>
 <p>Bước cuối, và là bước dễ bị lạm dụng nhất. Hậu kỳ để nâng một shot đã tốt lên, không phải để cứu một shot hỏng. Nếu bạn thấy mình đang kéo curve rất nhiều để ảnh đỡ tệ, vấn đề nằm ở khâu ba hoặc khâu một.</p>
@@ -2145,6 +2169,30 @@ POSTS = [
 <p><strong style="color:#fff;">Kẹt vì học quá nhiều nguồn.</strong> Mỗi người dạy một quy trình khác nhau, và người mới chưa đủ nền để biết quy trình nào hợp với mình. Kết quả là bạn có mười cách làm nửa vời thay vì một cách làm được. Trong ba tháng đầu, chọn một nguồn và đi hết nó. Nếu bạn vẫn đang ở chặng đó, bài <a href="blog-hoc-do-hoa-3d-tu-con-so-0.html">học đồ hoạ 3D từ con số 0</a> chia đúng ba tháng ấy thành việc của từng tháng.</p>
 
 <p><strong style="color:#fff;">Kẹt vì không bao giờ hoàn thành bài.</strong> Bỏ dở ở phút thứ tám mươi là thói quen tốn kém nhất, vì mọi kỹ năng khó đều nằm ở hai mươi phần trăm cuối. Thà làm ba bài nhỏ xong hẳn còn hơn mười bài dang dở.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Chỗ kẹt</th><th>Dấu hiệu nhận ra sớm</th><th>Việc làm ngay trong tuần này</th></tr></thead>
+<tbody>
+<tr><td>Kẹt ở bước ba</td><td>Chỉnh đèn cả buổi mà không nói được mình đổi gì</td><td>Dựng lại một ảnh tham chiếu bằng đúng một đèn</td></tr>
+<tr><td>Học quá nhiều nguồn</td><td>Có ba cách làm cho cùng một việc, không cách nào xong</td><td>Chốt một nguồn chính, tạm bỏ qua phần còn lại</td></tr>
+<tr><td>Không hoàn thành bài</td><td>Thư mục đầy file dang dở, không file nào render cuối</td><td>Chọn một file cũ, làm tới ảnh cuối rồi mới mở bài mới</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Dùng một giáo trình làm bản đồ cho bảy bước</h2>
+
+<p>Cách chữa gọn nhất cho cái kẹt thứ hai là lấy một cuốn làm trục chính, rồi coi mọi video khác là phần bổ sung. Người tự học thường làm ngược lại: nhặt mười nguồn rồi mong chúng tự ghép thành lộ trình, trong khi mỗi nguồn lại dạy theo một thứ tự khác nhau.</p>
+
+<p>LXAM đang phát miễn phí hai cuốn, chia theo đúng chặng. Người mới nên lấy <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, dày 35 trang và 15 chương, trong đó có lộ trình sáu tuần, hai bài tập và bảng mười lỗi người mới hay gặp; nhận bằng cách nhắn chữ BASIC trên page. Muốn xem trước nội dung thì có <a href="doc-thu-giao-trinh-blender-co-ban.html">bản đọc thử 10 trang</a>. Ai đã qua bước ba thì cuốn hợp hơn là <a href="cam-nang.html">cẩm nang Từ Basic lên Master</a>, 112 trang với 14 bài tập, nhận bằng cách nhắn chữ CẨM NANG.</p>
+
+<figure>
+  <img src="assets/basic-trang-19.webp" alt="Trang chương Principled BSDF trong giáo trình Blender cơ bản của LXAM, sáu quả cầu chất liệu và bảng giải thích base color, metallic, roughness, IOR, transmission, emission" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Chương vật liệu trong giáo trình cơ bản.</strong> Đúng ba thông số mà bước hai cần nằm gọn trong một bảng kèm mẹo nhớ. Đây là kiểu trang nên in ra dán cạnh màn hình, vì lỗi phổ biến nhất ở bước hai là để metallic ở mức lưng chừng trong khi thông số này gần như luôn chỉ nên là 0 hoặc 1.</figcaption>
+</figure>
+
+<p>Một cuốn giáo trình không dạy nhanh hơn video, nhưng nó giữ thứ tự giúp bạn. Lúc bí, bạn mở mục lục ra là biết mình đang hổng chương nào, thay vì mở kênh gợi ý rồi lạc sang một kỹ thuật của bước năm trong khi bước hai còn chưa xong.</p>
 
 <h2>Chia giờ trong tuần sao cho không bỏ cuộc</h2>
 
@@ -2235,6 +2283,12 @@ POSTS = [
 
 <p class="faq-q">Có nên học Blender song song với 3ds Max không?</p>
 <p>Không nên trong năm đầu. Hai phần mềm chia nhỏ thời gian luyện tập mà kỹ năng cốt lõi thì giống nhau. Học chắc một cái rồi chuyển sang cái kia sẽ nhanh hơn nhiều.</p>
+
+<p class="faq-q">Tự học Blender nên bắt đầu từ giáo trình nào?</p>
+<p>Chọn một cuốn làm trục chính rồi coi video là phần bổ sung, thay vì nhặt mười nguồn cùng lúc. Người mới có thể dùng <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> của LXAM, 35 trang và 15 chương, trong đó có lộ trình sáu tuần, hai bài tập và bảng mười lỗi hay gặp. Qua được bước ba rồi thì chuyển sang cẩm nang Từ Basic lên Master, 112 trang và 14 bài tập. Cả hai đang phát miễn phí.</p>
+
+<p class="faq-q">Học Blender cơ bản bao lâu thì ra được tấm hình đầu tiên coi được?</p>
+<p>Ước lượng từ người học quanh LXAM Studio: khoảng bốn tới sáu buổi, mỗi buổi hai giờ, là đủ để có một tấm render tĩnh đơn giản không còn lộ rõ lỗi người mới. Điều kiện là chỉ làm một vật thể nhỏ và dựng theo ảnh tham chiếu thật, chứ không dựng theo trí nhớ.</p>
 
 <hr class="hr">
 
@@ -5393,7 +5447,7 @@ POSTS = [
         "date": "2026-10-14",
         "date_vn": "14/10/2026",
         "read": "10 phút đọc",
-        "thumb": "assets/insta360-gimbal-hoc-vien-loc.jpg",
+        "thumb": "assets/blog-thumb-gia-su-blender.webp",
         "faq": [
             ('Gia sư Blender và lớp học kèm nhóm nhỏ khác nhau thế nào?',
              'Gia sư là một người dạy cho một người, toàn bộ buổi xoay quanh file của bạn. Nhóm nhỏ vẫn chạy theo một giáo trình chung, bạn được chữa bài nhiều hơn lớp đông nhưng vẫn phải chờ lượt. Nếu bạn đang kẹt ở một khâu rất riêng thì gia sư kết thúc nhanh hơn, còn nếu bạn mới bắt đầu và cần nhịp thì nhóm nhỏ hợp hơn.'),
@@ -5701,7 +5755,7 @@ POSTS = [
         "date": "2026-10-23",
         "date_vn": "23/10/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/khoa-cua-thong-minh-render-blender.jpg",
+        "thumb": "assets/blog-thumb-hoc-kem-1-1-do-hoa.webp",
         "faq": [
             ('Học kèm 1 kèm 1 đồ hoạ khác học lớp nhóm ở điểm nào?',
              'Lớp nhóm chạy theo giáo trình cố định, bài tập giống nhau cho cả lớp, và bạn phải chờ lượt để được chữa bài. Kèm riêng chạy theo file của bạn: người dạy mở đúng file bạn đang kẹt, sửa ngay trong buổi và giao bài tiếp theo dựa trên lỗi vừa thấy. Đổi lại, kèm riêng hẹp về kiến thức nền và đắt hơn theo giờ.'),
@@ -8479,7 +8533,7 @@ EXTRA_POSTS = [
         "date": "2026-09-10",
         "date_vn": "10/09/2026",
         "read": "8 phút đọc",
-        "thumb": "assets/hero-poster.jpg",
+        "thumb": "assets/blog-thumb-blender-hay-3dsmax-c4d.webp",
     },
 ]
 
