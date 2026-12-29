@@ -54,7 +54,7 @@
   '.lxc-vip em{font-style:normal;color:#ff9a4d;font-size:15px}.lxc-vip svg{width:14px;height:14px;color:#ff9a4d;flex:none}' +
   '.lxc-mc{margin:6px 0 4px 34px;padding:16px 16px 14px;border-radius:18px;border:1px solid rgba(255,122,26,.4);' +
   'background:radial-gradient(120% 140% at 100% 0%,rgba(255,122,26,.20),rgba(255,122,26,0) 60%),rgba(255,255,255,.04);animation:lxcIn .3s ease}' +
-  '.lxc-mc small{display:block;color:#ff9a4d;font-size:10.5px;letter-spacing:.14em;margin-bottom:6px}' +
+  '.lxc-mc small{display:block;color:#ff9a4d;font-size:12px;letter-spacing:.02em;margin-bottom:6px}' +
   '.lxc-mc h4{color:#fff;font-size:17px;line-height:1.15;margin:0 0 8px}' +
   '.lxc-mc p{color:#d6ccc2;font-size:13.5px;line-height:1.55;margin:0 0 12px}' +
   '.lxc-mc ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.lxc-mc li{color:#bdb3a9;font-size:12.5px;line-height:1.45;padding-left:16px;position:relative}' +
@@ -118,7 +118,7 @@
       '<div class="lxc-ttl"><b>LXAM Studio</b><span>Thường trả lời ngay</span></div>' +
 
       '<button class="lxc-hb lxc-min" type="button" aria-label="Thu nhỏ">–</button></div>' +
-      '<button class="lxc-vip" type="button" aria-label="Kết nối Private Mentor 1:1 với LXAM"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76 22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08 59 4.76a16.46 16.46 0 0 1 9.37 28.86Z"/></svg><b>PRIVATE MENTOR 1:1</b><i>Kết nối riêng với LXAM</i><em>→</em></button>' +
+      '<button class="lxc-vip" type="button" aria-label="Kết nối Private Mentor 1:1 với LXAM"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76 22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08 59 4.76a16.46 16.46 0 0 1 9.37 28.86Z"/></svg><b>Private Mentor 1:1</b><i>Kết nối riêng với LXAM</i><em>→</em></button>' +
       '<div class="lxc-main" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>' +
     '</div>' +
     '<button class="lxc-fab" type="button" aria-label="Mở khung chat LXAM Studio"><img alt="" src="' + LOGO + '"><span class="lxc-x">✕</span><span class="lxc-dot"></span></button>';
@@ -325,7 +325,7 @@
     var old = body.querySelector('.lxc-mc'); if (old) { old.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     var ch = body.querySelector('.lxc-chips'); if (ch) ch.remove();
     var c = document.createElement('div'); c.className = 'lxc-mc';
-    c.innerHTML = '<small>RIÊNG TƯ · 1 KÈM 1</small><h4>PRIVATE MENTOR</h4>' +
+    c.innerHTML = '<small>Riêng tư · 1 kèm 1</small><h4>Private Mentor</h4>' +
       '<p>Nói chuyện thẳng với LXAM, không qua trợ lý, không kịch bản. Mình sẽ nhìn vào đúng chỗ bạn đang đứng và chỉ bước tiếp theo nên đi.</p>' +
       '<ul><li>Xem nhanh bài hoặc portfolio bạn đang có</li><li>Vạch lộ trình riêng theo mục tiêu và thời gian của bạn</li><li>Trả lời thật lòng: hợp thì học, chưa hợp mình cũng nói thẳng</li></ul>' +
       '<button type="button">Kết nối với LXAM</button>';
