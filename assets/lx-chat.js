@@ -41,7 +41,7 @@
   '.lxc-av img{width:21px;height:21px}.lxc-av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#31c75b;border:2px solid #111}' +
   '.lxc-ttl{flex:1;min-width:0}.lxc-ttl b{display:block;color:#fff;font-size:15px;font-weight:500;letter-spacing:.01em}.lxc-ttl span{display:block;color:#9a8f84;font-size:12px;margin-top:1px}' +
   '.lxc-hb{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#bdb3a9;cursor:pointer;font-size:18px;line-height:1;padding:0}.lxc-hb:hover{background:rgba(255,255,255,.07);color:#fff}' +
-  '.lxc-body{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#333 transparent}' +
+  '.lxc-body{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#333 transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
   '.lxc-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}.lxc-row.me{justify-content:flex-end}' +
   '.lxc-mav{width:26px;height:26px;flex:none;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}.lxc-mav img{width:14px;height:14px}' +
   '.lxc-mav.hide{visibility:hidden}' +
@@ -50,7 +50,8 @@
   '.lxc-b a{color:#ff9a4d;text-decoration:underline;text-underline-offset:2px}.lxc-b b{color:#fff;font-weight:500}' +
   '.me .lxc-b{background:linear-gradient(135deg,#ff8a2a,#e8420f);border-color:transparent;color:#fff}.me .lxc-b a{color:#fff}' +
   '.lxc-b.err{background:rgba(226,45,15,.12);border-color:rgba(226,45,15,.35)}' +
-  '@keyframes lxcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}' +
+  '@keyframes lxcIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}' +
+  '.lxc-b{transform-origin:bottom left}.me .lxc-b{transform-origin:bottom right}' +
   '.lxc-typing{display:inline-flex;gap:4px;padding:12px 14px}.lxc-typing i{width:7px;height:7px;border-radius:50%;background:#9a8f84;animation:lxcDot 1.2s infinite}' +
   '.lxc-typing i:nth-child(2){animation-delay:.15s}.lxc-typing i:nth-child(3){animation-delay:.3s}' +
   '@keyframes lxcDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
@@ -72,8 +73,17 @@
   '.lxc-go{margin-top:6px;height:46px;border-radius:12px;border:1px solid rgba(255,122,26,.7);background:rgba(255,122,26,.88);color:#111;font-size:15px;font-weight:500;cursor:pointer}' +
   '.lxc-go:disabled{opacity:.5;cursor:default}.lxc-gerr{min-height:18px;color:#ff8a6a;font-size:12.5px}' +
   '.lxc-priv{font-size:11.5px;color:#8b8178;line-height:1.5}' +
-  '@media (max-width:520px){.lxc-panel{right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}' +
-  '.lxc-open .lxc-fab{display:none}.lxc-fab{right:16px;bottom:16px}.lxc-teaser{right:16px;bottom:86px}.lxc-in{font-size:16px}}' +
+  '@media (max-width:520px){' +
+  // điện thoại: khung chat bám đúng phần màn hình còn thấy được (kể cả khi bàn phím bật), trượt lên như app nhắn tin
+  '.lxc-panel{left:0;right:0;top:0;bottom:auto;width:100%;height:var(--lxc-vh,100dvh);border-radius:0;border:0;opacity:1;background:#0c0c0c;' +
+  'backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transform:translate3d(0,105%,0);transition:none;will-change:transform;contain:layout paint}' +
+  '.lxc-open .lxc-panel{transform:translate3d(0,var(--lxc-vt,0px),0)}' +
+  '.lxc-anim .lxc-panel{transition:transform .36s cubic-bezier(.32,.72,0,1)}' +
+  '.lxc-head{padding-top:calc(12px + env(safe-area-inset-top))}' +
+  '.lxc-foot{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.lxc-kb .lxc-foot{padding-bottom:8px}.lxc-kb .lxc-note{display:none}' +
+  '.lxc-b{font-size:15px}.lxc-in,.lxc-gate input{font-size:16px}' +
+  '.lxc-open .lxc-fab{display:none}.lxc-fab{right:16px;bottom:16px}.lxc-teaser{right:16px;bottom:86px}}' +
+  'html.lxc-lock,html.lxc-lock body{overflow:hidden;overscroll-behavior:none}' +
   '@media (prefers-reduced-motion:reduce){.lxc-panel,.lxc-fab,.lxc-teaser,.lxc-b{transition:none;animation:none}}';
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -103,15 +113,47 @@
       .replace(/(^|[^"=>])(https?:\/\/[^\s<)"]+[^\s<).,;:!?"])/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
   }
 
+  var isM = function () { return window.innerWidth <= 520; };
+  var lockY = 0, animT;
+  function anim() { wrap.classList.add('lxc-anim'); clearTimeout(animT); animT = setTimeout(function () { wrap.classList.remove('lxc-anim'); }, 420); }
+  function lock(on) {
+    var b = document.body, h = document.documentElement;
+    if (on) {
+      lockY = window.scrollY || 0; h.classList.add('lxc-lock');
+      b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%';
+    } else if (h.classList.contains('lxc-lock')) {
+      h.classList.remove('lxc-lock'); b.style.position = b.style.top = b.style.left = b.style.right = b.style.width = '';
+      window.scrollTo(0, lockY);
+    }
+  }
+  var vvRaf = 0;
+  function fitVV() {
+    vvRaf = 0;
+    var v = window.visualViewport;
+    if (!isM() || !v || !wrap.classList.contains('lxc-open')) return;
+    var nearBottom = body && body.scrollHeight - body.scrollTop - body.clientHeight < 80;
+    panel.style.setProperty('--lxc-vh', Math.round(v.height) + 'px');
+    panel.style.setProperty('--lxc-vt', Math.round(v.offsetTop) + 'px');
+    wrap.classList.toggle('lxc-kb', v.height < window.innerHeight * 0.78);
+    if (nearBottom) body.scrollTop = body.scrollHeight;
+  }
+  function onVV() { if (!vvRaf) vvRaf = requestAnimationFrame(fitVV); }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', onVV); visualViewport.addEventListener('scroll', onVV); }
+  window.addEventListener('orientationchange', function () { setTimeout(onVV, 300); });
+
   function open() {
-    wrap.classList.add('lxc-open'); wrap.classList.remove('lxc-unread');
+    if (isM()) { anim(); lock(true); }
+    wrap.classList.add('lxc-open'); wrap.classList.remove('lxc-unread'); fitVV();
     panel.setAttribute('aria-hidden', 'false'); teaser.classList.remove('on'); store.set('seen', 1);
     if (!main.firstChild) render();
     emit('open');
     setTimeout(function () { var f = main.querySelector('input,textarea'); if (f && window.innerWidth > 520) f.focus(); }, 260);
-    scroll();
+    scroll(true);
   }
-  function close() { wrap.classList.remove('lxc-open'); panel.setAttribute('aria-hidden', 'true'); emit('close'); }
+  function close() {
+    if (isM()) { anim(); var f = document.activeElement; if (f && f.blur && panel.contains(f)) f.blur(); }
+    wrap.classList.remove('lxc-open', 'lxc-kb'); panel.setAttribute('aria-hidden', 'true'); lock(false); emit('close');
+  }
   function emit(type) { try { window.dispatchEvent(new CustomEvent('lxchat', { detail: { type: type } })); } catch (e) {} }
   window.LXChat = { open: open, close: close, toggle: function () { wrap.classList.contains('lxc-open') ? close() : open(); }, el: wrap };
   fab.addEventListener('click', function () { wrap.classList.contains('lxc-open') ? close() : open(); });
@@ -164,7 +206,9 @@
     input.addEventListener('input', function () { var n = Date.now(); if (n - lastType > 1500) { lastType = n; emit('typing'); } input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; send.disabled = !input.value.trim() || busy; });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
     main.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
-    scroll();
+    ['mousedown', 'touchstart', 'pointerdown'].forEach(function (ev) { send.addEventListener(ev, function (e) { if (document.activeElement === input) e.preventDefault(); }, { passive: false }); });
+    send.addEventListener('touchend', function (e) { if (!send.disabled) { e.preventDefault(); submit(); } }, { passive: false });
+    scroll(true);
   }
 
   var lastRole = null;
@@ -182,7 +226,13 @@
     list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lxc-chip'; b.textContent = t; b.onclick = function () { c.remove(); submit(t); }; c.appendChild(b); });
     body.appendChild(c); scroll();
   }
-  function scroll() { if (body) requestAnimationFrame(function () { body.scrollTop = body.scrollHeight; }); }
+  function scroll(instant) {
+    if (!body) return;
+    requestAnimationFrame(function () {
+      if (instant === true || !body.scrollTo) { body.scrollTop = body.scrollHeight; return; }
+      body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+    });
+  }
 
   function submit(preset) {
     var text = (preset || input.value).trim();
@@ -214,7 +264,7 @@
     var c = navigator.connection; if (c && c.saveData) return;
     try { var cv = document.createElement('canvas'); if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) return; } catch (e) { return; }
     var base = root ? root.replace(/assets\/lx\.css.*$/, '') : new URL('./', location.href).href;
-    var go = function () { import(base + 'assets/mascot/lx-mascot.js?v=2').catch(function () {}); };
+    var go = function () { import(base + 'assets/mascot/lx-mascot.js?v=3').catch(function () {}); };
     var later = function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(go); }, 1200); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   })();
