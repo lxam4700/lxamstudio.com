@@ -67,6 +67,8 @@ function doPost(e) {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.action === 'login') return json_(login_(body));
     if (body.action === 'chat') return json_(chat_(body));
+    if (body.action === 'poll') return json_(poll_(body));
+    if (body.action === 'human') return json_(human_(body));
     return json_({ ok: false, error: 'Yêu cầu không hợp lệ.' });
   } catch (err) {
     console.error(err);
@@ -95,6 +97,7 @@ function login_(b) {
       '\n\nXem toàn bộ trong Google Sheet "LXAM Chatbot".');
   } catch (err) { console.warn('mail', err); }
 
+  tgNotify_({ name: name, phone: phone }, token, '🆕 <b>Khách mới vào chat</b>\nEmail: ' + esc_(email || '-') + '\nTrang: ' + esc_(b.page || '-'));
   return { ok: true, token: token, name: name };
 }
 
@@ -117,6 +120,12 @@ function chat_(b) {
     return { ok: false, error: 'Trợ lý đang quá tải. Bạn gọi 0942 890 363 hoặc nhắn fanpage LXAM Studio nhé.' };
 
   mark('limit');
+  var said = msgs[msgs.length - 1].content;
+  if (isHuman_(b.token)) {
+    tgNotify_(user, b.token, '💬 ' + esc_(said));
+    logChat_(user, said, '(LXAM trả lời trực tiếp)');
+    return { ok: true, human: true };
+  }
   var reply;
   try { reply = ask_(SYSTEM_PROMPT + '\n\nTên khách: ' + user.name, msgs); }
   catch (err) {
@@ -137,13 +146,122 @@ function chat_(b) {
   });
   mark('ai');
 
-  try {
-    sheet_('Lịch sử chat', ['Thời gian', 'Tên', 'Số điện thoại', 'Khách hỏi', 'Trợ lý trả lời'])
-      .appendRow([new Date(), user.name, "'" + user.phone, msgs[msgs.length - 1].content, reply]);
-  } catch (err) { console.warn('log', err); }
+  logChat_(user, said, reply);
+  tgNotify_(user, b.token, '💬 ' + esc_(said) + '\n\n🤖 <i>' + esc_(reply.slice(0, 1500)) + '</i>');
   mark('log'); console.log('TIMING ' + tl.join(' | '));
   return { ok: true, reply: reply };
 }
+
+function logChat_(user, said, reply) {
+  try {
+    sheet_('Lịch sử chat', ['Thời gian', 'Tên', 'Số điện thoại', 'Khách hỏi', 'Trợ lý trả lời'])
+      .appendRow([new Date(), user.name, "'" + user.phone, said, reply]);
+  } catch (err) { console.warn('log', err); }
+}
+
+/* ---------- Nối trực tiếp với LXAM qua Telegram ---------- */
+// Khách nhắn trên web: bot Telegram báo về máy LXAM. LXAM bấm "Trả lời" vào tin đó là câu trả lời hiện trong khung chat của khách.
+// Khi LXAM đã nhảy vào, AI im với khách đó 30 phút. Trả lời /ai vào tin của khách để AI tiếp tục.
+var HUMAN_TTL = 1800;
+function tg_(method, payload) {
+  var tk = prop_('TELEGRAM_TOKEN'); if (!tk) return null;
+  var r = UrlFetchApp.fetch('https://api.telegram.org/bot' + tk + '/' + method, {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(payload || {})
+  });
+  try { return JSON.parse(r.getContentText()); } catch (e) { return null; }
+}
+function esc_(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function code_(token) { return String(token).slice(0, 8); }
+function isHuman_(token) { return !!CacheService.getScriptCache().get('hm_' + token); }
+function tgNotify_(user, token, html) {
+  try {
+    var chat = prop_('TG_CHAT'); if (!chat || !prop_('TELEGRAM_TOKEN')) return;
+    var c = CacheService.getScriptCache();
+    var text = '<b>' + esc_(user.name) + '</b> · ' + esc_(user.phone) + (isHuman_(token) ? ' · <i>đang nói với bạn</i>' : '') +
+      '\n' + html + '\n\n#k' + code_(token);
+    var r = tg_('sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', disable_web_page_preview: true });
+    if (r && r.ok) c.put('tgm_' + r.result.message_id, token, 21600);
+    c.put('sc_' + code_(token), token, 21600);
+    c.put('tg_active', '1', HUMAN_TTL);
+  } catch (err) { console.warn('tg', err); }
+}
+function tokenFromCode_(code) {
+  var c = CacheService.getScriptCache(), t = c.get('sc_' + code); if (t) return t;
+  var sh = sheet_('Khách chat', ['Thời gian', 'Tên', 'Số điện thoại', 'Email', 'Token', 'Trang', 'Số tin']);
+  var cell = sh.getRange('E:E').createTextFinder(code).findNext();
+  return cell ? String(cell.getValue()) : null;
+}
+// Lấy tin LXAM trả lời từ Telegram, chia vào hộp thư của từng khách
+function tgPull_(force) {
+  if (!prop_('TELEGRAM_TOKEN') || !prop_('TG_CHAT')) return;
+  var c = CacheService.getScriptCache();
+  if (!force && !c.get('tg_active')) return;
+  if (!force && c.get('tg_last')) return;
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(200)) return;
+  try {
+    c.put('tg_last', '1', 3);
+    var props = PropertiesService.getScriptProperties();
+    var off = Number(props.getProperty('TG_OFFSET') || 0);
+    var r = tg_('getUpdates', { offset: off, timeout: 0, allowed_updates: ['message'] });
+    if (!r || !r.ok) return;
+    var chat = String(prop_('TG_CHAT'));
+    r.result.forEach(function (u) {
+      off = Math.max(off, u.update_id + 1);
+      var m = u.message; if (!m || String(m.chat.id) !== chat || !m.text) return;
+      var rp = m.reply_to_message;
+      var mm = rp && (rp.text || '').match(/#k([0-9a-f]{8})/);
+      var tok = rp && (c.get('tgm_' + rp.message_id) || (mm ? tokenFromCode_(mm[1]) : null));
+      if (!tok) {
+        if (!/^\//.test(m.text)) tg_('sendMessage', { chat_id: chat, text: 'Bạn bấm giữ tin nhắn của khách rồi chọn Trả lời, mình mới biết gửi cho ai nhé.' });
+        return;
+      }
+      if (/^\/ai\b/i.test(m.text)) {
+        c.remove('hm_' + tok);
+        tg_('sendMessage', { chat_id: chat, text: 'Đã để trợ lý AI tiếp tục với khách này.', reply_to_message_id: m.message_id });
+        return;
+      }
+      var box = JSON.parse(c.get('ib_' + tok) || '[]'); box.push({ text: m.text.slice(0, 2000), t: Date.now() });
+      c.put('ib_' + tok, JSON.stringify(box.slice(-20)), 21600);
+      c.put('hm_' + tok, '1', HUMAN_TTL); c.put('tg_active', '1', HUMAN_TTL);
+      try {
+        var user = checkToken_(tok) || { name: '?', phone: '' };
+        logChat_(user, '(LXAM nhắn)', m.text);
+      } catch (e) {}
+    });
+    props.setProperty('TG_OFFSET', String(off));
+  } finally { lock.releaseLock(); }
+}
+// Trang web hỏi định kỳ: có tin LXAM nhắn cho khách không
+function poll_(b) {
+  var user = checkToken_(b.token); if (!user) return { ok: false, relogin: true };
+  tgPull_(false);
+  var c = CacheService.getScriptCache(), key = 'ib_' + b.token;
+  var box = JSON.parse(c.get(key) || '[]'); if (box.length) c.remove(key);
+  return { ok: true, msgs: box, human: isHuman_(b.token), live: !!c.get('tg_active') };
+}
+// Khách bấm "Nói chuyện trực tiếp"
+function human_(b) {
+  var user = checkToken_(b.token); if (!user) return { ok: false, relogin: true };
+  if (!prop_('TG_CHAT')) return { ok: true, reply: 'Hiện mình chưa vào trực tiếp được. Bạn gọi 0942 890 363 hoặc nhắn fanpage facebook.com/lxamstudio, mình phản hồi sớm nhất nhé.' };
+  tgNotify_(user, b.token, '🙋 <b>Khách muốn nói chuyện trực tiếp với bạn</b>');
+  return { ok: true, reply: 'Mình nhận được rồi. Bạn chờ mình vài phút nhé, mình sẽ trả lời ngay trong khung chat này. Trong lúc đó bạn cứ nhắn điều bạn muốn hỏi.' };
+}
+// Chạy tay một lần sau khi điền TELEGRAM_TOKEN: tìm tài khoản Telegram đã bấm Start với bot
+function tgSetup() {
+  tg_('deleteWebhook', {});
+  var r = tg_('getUpdates', { timeout: 0 });
+  if (!r || !r.ok) { Logger.log('Chưa đọc được bot, kiểm tra TELEGRAM_TOKEN: ' + JSON.stringify(r)); return; }
+  var starts = r.result.filter(function (u) { return u.message && u.message.chat && u.message.chat.type === 'private'; });
+  if (!starts.length) { Logger.log('Chưa thấy ai bấm Start với bot. Mở bot trong Telegram, bấm Start rồi chạy lại.'); return; }
+  var m = starts[starts.length - 1].message;
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('TG_CHAT', String(m.chat.id));
+  props.setProperty('TG_OFFSET', String(r.result[r.result.length - 1].update_id + 1));
+  tg_('sendMessage', { chat_id: m.chat.id, text: 'Đã nối xong với chat trên lxamstudio.com. Khách nhắn gì mình sẽ báo về đây. Bạn bấm giữ tin của khách, chọn Trả lời là câu của bạn hiện ngay trên web. Trả lời /ai vào tin của khách để trợ lý AI tiếp tục.' });
+  Logger.log('TG_CHAT = ' + m.chat.id + ' (' + (m.chat.first_name || '') + ')');
+}
+// Trình kích hoạt mỗi phút (tuỳ chọn): kéo tin trả lời kể cả khi không có khách nào đang mở chat
+function tgCron() { tgPull_(true); }
 
 /* ---------- Gọi mô hình AI ---------- */
 function ask_(system, msgs) {
