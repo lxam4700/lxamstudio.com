@@ -17,7 +17,9 @@
   };
   var mem = { token: store.get('token'), name: store.get('name'), msgs: store.get('msgs') || [] };
 
+  var BASE = root ? root.replace(/assets\/lx\.css.*$/, '') : '';
   var css = '' +
+  '@font-face{font-family:"LXBason";font-display:swap;src:url(' + BASE + 'assets/bason.woff2) format("woff2")}' +
   '.lxc,.lxc *{box-sizing:border-box;margin:0;letter-spacing:normal;text-transform:none;font-family:"Google Sans","Be Vietnam Pro",system-ui,sans-serif}' +
   '.lxc-fab{position:fixed;right:22px;bottom:22px;z-index:9500;width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,122,26,.55);' +
   'background:rgba(18,18,18,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);cursor:pointer;display:grid;place-items:center;' +
@@ -44,9 +46,24 @@
   '.lxc-body{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#333 transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
   '.lxc-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}.lxc-row.me{justify-content:flex-end}' +
   '.lxc-tag{margin:6px 0 -2px 34px;font-size:11px;color:#ff9a4d;letter-spacing:.02em}' +
+  '.lxc-vip{display:flex;align-items:center;gap:8px;width:100%;padding:9px 16px;border:0;border-bottom:1px solid rgba(255,122,26,.25);cursor:pointer;text-align:left;color:#fff;' +
+  'background:linear-gradient(90deg,rgba(255,138,42,.20),rgba(232,66,15,.06));transition:background .2s}' +
+  '.lxc-vip:hover{background:linear-gradient(90deg,rgba(255,138,42,.32),rgba(232,66,15,.12))}' +
+  '.lxc .lxc-vip b,.lxc .lxc-mc h4{font-family:"LXBason","Google Sans",sans-serif;font-weight:400;letter-spacing:.06em}' +
+  '.lxc-vip b{font-size:11.5px;white-space:nowrap}.lxc-vip i{flex:1;min-width:0;font-style:normal;font-size:12px;color:#ffb27a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+  '.lxc-vip em{font-style:normal;color:#ff9a4d;font-size:15px}.lxc-vip svg{width:14px;height:14px;color:#ff9a4d;flex:none}' +
+  '.lxc-mc{margin:6px 0 4px 34px;padding:16px 16px 14px;border-radius:18px;border:1px solid rgba(255,122,26,.4);' +
+  'background:radial-gradient(120% 140% at 100% 0%,rgba(255,122,26,.20),rgba(255,122,26,0) 60%),rgba(255,255,255,.04);animation:lxcIn .3s ease}' +
+  '.lxc-mc small{display:block;color:#ff9a4d;font-size:10.5px;letter-spacing:.14em;margin-bottom:6px}' +
+  '.lxc-mc h4{color:#fff;font-size:17px;line-height:1.15;margin:0 0 8px}' +
+  '.lxc-mc p{color:#d6ccc2;font-size:13.5px;line-height:1.55;margin:0 0 12px}' +
+  '.lxc-mc ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.lxc-mc li{color:#bdb3a9;font-size:12.5px;line-height:1.45;padding-left:16px;position:relative}' +
+  '.lxc-mc li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:#ff7a1a}' +
+  '.lxc-mc button{width:100%;height:42px;border-radius:12px;border:0;background:linear-gradient(135deg,#ff8a2a,#e8420f);color:#fff;font-size:14.5px;font-weight:500;cursor:pointer}' +
+  '.lxc-mc button:disabled{opacity:.55;cursor:default}' +
   '.lxc-b.live{border-color:rgba(255,122,26,.35);background:rgba(255,122,26,.09)}' +
   '.lxc-note a{color:#ff9a4d;text-decoration:underline;text-underline-offset:2px;cursor:pointer}' +
-  '.lxc-ttl span.on{color:#7ee0a0}' +
+  '.lxc-ttl span.on{color:#7ee0a0}.lxc-ttl b,.lxc-ttl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
   '.lxc-mav{width:26px;height:26px;flex:none;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}.lxc-mav img{width:14px;height:14px}' +
   '.lxc-mav.hide{visibility:hidden}' +
   '.lxc-b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.5;color:#f2ebe4;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.06);' +
@@ -99,7 +116,9 @@
     '<div class="lxc-panel" role="dialog" aria-label="Chat với LXAM Studio" aria-hidden="true">' +
       '<div class="lxc-head"><div class="lxc-av"><img alt="" src="' + LOGO + '"></div>' +
       '<div class="lxc-ttl"><b>LXAM Studio</b><span>Thường trả lời ngay</span></div>' +
+
       '<button class="lxc-hb lxc-min" type="button" aria-label="Thu nhỏ">–</button></div>' +
+      '<button class="lxc-vip" type="button" aria-label="Kết nối Private Mentor 1:1 với LXAM"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76 22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08 59 4.76a16.46 16.46 0 0 1 9.37 28.86Z"/></svg><b>PRIVATE MENTOR 1:1</b><i>Kết nối riêng với LXAM</i><em>→</em></button>' +
       '<div class="lxc-main" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>' +
     '</div>' +
     '<button class="lxc-fab" type="button" aria-label="Mở khung chat LXAM Studio"><img alt="" src="' + LOGO + '"><span class="lxc-x">✕</span><span class="lxc-dot"></span></button>';
@@ -162,6 +181,11 @@
   window.LXChat = { open: open, close: close, toggle: function () { wrap.classList.contains('lxc-open') ? close() : open(); }, el: wrap };
   fab.addEventListener('click', function () { wrap.classList.contains('lxc-open') ? close() : open(); });
   $('.lxc-min').addEventListener('click', close);
+  $('.lxc-vip').addEventListener('click', function () {
+    if (!wrap.classList.contains('lxc-open')) open();
+    if (!mem.token) { wantMentor = true; return; }
+    mentorCard();
+  });
   teaser.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') { teaser.classList.remove('on'); store.set('seen', 1); e.stopPropagation(); return; } open(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('lxc-open')) close(); });
   if (!store.get('seen')) setTimeout(function () { if (!wrap.classList.contains('lxc-open')) { teaser.classList.add('on'); wrap.classList.add('lxc-unread'); } }, 7000);
@@ -191,6 +215,7 @@
         if (!r.ok) throw new Error(r.error);
         mem.token = r.token; mem.name = r.name; store.set('token', r.token); store.set('name', r.name);
         renderChat(); emit('login'); poll(true);
+        if (wantMentor) { wantMentor = false; mentorCard(); }
       }).catch(function (x) { err.textContent = x.message || 'Không kết nối được, bạn thử lại nhé.'; btn.disabled = false; btn.textContent = 'Bắt đầu trò chuyện'; });
     });
   }
@@ -200,12 +225,12 @@
       '<div class="lxc-body" aria-live="polite"></div>' +
       '<div class="lxc-foot"><form class="lxc-bar"><textarea class="lxc-in" rows="1" placeholder="Nhắn cho LXAM…" maxlength="1500" aria-label="Tin nhắn"></textarea>' +
       '<button class="lxc-send" type="submit" aria-label="Gửi" disabled><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M231.4 44.34v0l-58.25 192a16 16 0 0 1-14.17 11.6c-.32 0-.63 0-.95 0a15.83 15.83 0 0 1-14.4-9.17l-37.23-78.6a4 4 0 0 1 .79-4.55l44.91-44.9a8 8 0 0 0-11.32-11.32l-44.91 44.9a4 4 0 0 1-4.55.79L12.71 107.4a16 16 0 0 1 2.48-29.89l192-58.25A16 16 0 0 1 231.4 44.34Z"/></svg></button></form>' +
-      '<div class="lxc-note">Trợ lý AI của LXAM Studio, đôi khi có thể nhầm. <a class="lxc-live">Nói chuyện trực tiếp với LXAM</a></div></div>';
+      '<div class="lxc-note">Trợ lý AI của LXAM Studio, đôi khi có thể nhầm. <a class="lxc-live">Kết nối Private Mentor 1:1</a></div></div>';
     body = main.querySelector('.lxc-body'); input = main.querySelector('.lxc-in'); send = main.querySelector('.lxc-send');
     var hi = 'Chào ' + (mem.name ? mem.name.split(' ').slice(-1)[0] : 'bạn') + ', mình là trợ lý của LXAM Studio. Bạn đang quan tâm khoá học Blender, hay cần studio làm hình 3D cho thương hiệu?';
     bubble('assistant', hi, true);
     mem.msgs.forEach(function (m) { bubble(m.admin ? 'admin' : m.role, m.content); });
-    main.querySelector('.lxc-live').addEventListener('click', askHuman);
+    main.querySelector('.lxc-live').addEventListener('click', mentorCard);
     if (!mem.msgs.length) chips(['Tư vấn khoá học cho mình', 'Học phí các thẻ hội viên', 'Mình mới bắt đầu, học được không?', 'Thuê studio làm TVC 3D']);
     var lastType = 0;
     input.addEventListener('input', function () { var n = Date.now(); if (n - lastType > 1500) { lastType = n; emit('typing'); } input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; send.disabled = !input.value.trim() || busy; });
@@ -218,7 +243,7 @@
 
   var lastRole = null;
   function bubble(role, text, intro) {
-    if (role === 'admin' && lastRole !== 'admin') { var tg = document.createElement('div'); tg.className = 'lxc-tag'; tg.textContent = 'LXAM · trả lời trực tiếp'; body.appendChild(tg); lastRole = null; }
+    if (role === 'admin' && lastRole !== 'admin') { var tg = document.createElement('div'); tg.className = 'lxc-tag'; tg.textContent = 'LXAM · Private Mentor'; body.appendChild(tg); lastRole = null; }
     var row = document.createElement('div');
     row.className = 'lxc-row' + (role === 'user' ? ' me' : '');
     var b = '<div class="lxc-b' + (role === 'error' ? ' err' : '') + (role === 'admin' ? ' live' : '') + '">' + fmt(text) + '</div>';
@@ -270,7 +295,7 @@
   function setLive(on) {
     live = on;
     var sp = panel.querySelector('.lxc-ttl span');
-    if (sp) { sp.textContent = on ? 'LXAM đang trực tiếp' : 'Thường trả lời ngay'; sp.classList.toggle('on', on); }
+    if (sp) { sp.textContent = on ? 'Private Mentor · LXAM đang trực tiếp' : 'Thường trả lời ngay'; sp.classList.toggle('on', on); }
   }
   function poll(now) {
     clearTimeout(pollT);
@@ -294,12 +319,26 @@
       }).catch(function () {}).then(function () { polling = false; poll(); });
     }, now ? 300 : (wrap.classList.contains('lxc-open') ? 3500 : 15000));
   }
-  function askHuman() {
+  var wantMentor = false;
+  function mentorCard() {
+    if (!body) return;
+    var old = body.querySelector('.lxc-mc'); if (old) { old.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var ch = body.querySelector('.lxc-chips'); if (ch) ch.remove();
+    var c = document.createElement('div'); c.className = 'lxc-mc';
+    c.innerHTML = '<small>RIÊNG TƯ · 1 KÈM 1</small><h4>PRIVATE MENTOR</h4>' +
+      '<p>Nói chuyện thẳng với LXAM, không qua trợ lý, không kịch bản. Mình sẽ nhìn vào đúng chỗ bạn đang đứng và chỉ bước tiếp theo nên đi.</p>' +
+      '<ul><li>Xem nhanh bài hoặc portfolio bạn đang có</li><li>Vạch lộ trình riêng theo mục tiêu và thời gian của bạn</li><li>Trả lời thật lòng: hợp thì học, chưa hợp mình cũng nói thẳng</li></ul>' +
+      '<button type="button">Kết nối với LXAM</button>';
+    c.querySelector('button').onclick = function () { this.disabled = true; this.textContent = 'Đang kết nối…'; askHuman('mentor', c); };
+    body.appendChild(c); scroll();
+  }
+  function askHuman(kind, card) {
     if (!mem.token || busy) return;
     var ch = body && body.querySelector('.lxc-chips'); if (ch) ch.remove();
-    bubble('user', 'Mình muốn nói chuyện trực tiếp với LXAM');
+    bubble('user', kind === 'mentor' ? 'Mình muốn kết nối Private Mentor 1:1 với LXAM' : 'Mình muốn nói chuyện trực tiếp với LXAM');
     busy = true;
-    api({ action: 'human', token: mem.token }).then(function (r) {
+    api({ action: 'human', kind: kind || '', token: mem.token }).then(function (r) {
+      if (card) { var b = card.querySelector('button'); b.textContent = 'Đã gửi yêu cầu kết nối'; }
       if (r && r.reply) { bubble('assistant', r.reply); mem.msgs.push({ role: 'assistant', content: r.reply }); store.set('msgs', mem.msgs); }
       setLive(true); poll(true);
     }).catch(function () { bubble('error', 'Mạng đang chập chờn, bạn gọi ' + HOTLINE + ' giúp mình nhé.'); })
