@@ -121,13 +121,14 @@ function chat_(b) {
 
   mark('limit');
   var said = msgs[msgs.length - 1].content;
+  CacheService.getScriptCache().put('lastq_' + b.token, said.slice(0, 1500), 21600);
   if (isHuman_(b.token)) {
     tgNotify_(user, b.token, '💬 ' + esc_(said));
     logChat_(user, said, '(LXAM trả lời trực tiếp)');
     return { ok: true, human: true };
   }
   var reply;
-  try { reply = ask_(SYSTEM_PROMPT + '\n\nTên khách: ' + user.name, msgs); }
+  try { reply = ask_(SYSTEM_PROMPT + examples_() + '\n\nTên khách: ' + user.name, msgs); }
   catch (err) {
     console.error(err);
     var busyMsg = /429|RESOURCE_EXHAUSTED|quota/i.test(String(err)) ?
@@ -157,6 +158,32 @@ function logChat_(user, said, reply) {
     sheet_('Lịch sử chat', ['Thời gian', 'Tên', 'Số điện thoại', 'Khách hỏi', 'Trợ lý trả lời'])
       .appendRow([new Date(), user.name, "'" + user.phone, said, reply]);
   } catch (err) { console.warn('log', err); }
+}
+
+/* ---------- Học dần cách LXAM trả lời khách ---------- */
+// Mỗi câu LXAM trả lời qua Telegram được lưu thành mẫu trong tab "Mẫu LXAM".
+// Ghi "bỏ" ở cột Dùng để AI không học theo mẫu đó.
+var EX_HEAD = ['Thời gian', 'Khách', 'Khách hỏi', 'LXAM trả lời', 'Dùng'];
+function learn_(user, q, a) {
+  if (!a || a.length < 12 || /^\//.test(a) || /\[TEST\]/i.test(a + q)) return;
+  sheet_('Mẫu LXAM', EX_HEAD).appendRow([new Date(), user.name, q, a, 'dùng']);
+  CacheService.getScriptCache().remove('ex_cache');
+}
+function examples_() {
+  var c = CacheService.getScriptCache(), hit = c.get('ex_cache');
+  if (hit !== null) return hit;
+  var out = '';
+  try {
+    var sh = sheet_('Mẫu LXAM', EX_HEAD), n = sh.getLastRow();
+    if (n > 1) {
+      var rows = sh.getRange(Math.max(2, n - 60), 1, Math.min(61, n - 1), 5).getValues()
+        .filter(function (r) { return r[2] && r[3] && String(r[4]).trim().toLowerCase() !== 'bỏ'; }).slice(-8);
+      if (rows.length) out = '\n\nCÁCH LXAM TỰ TRẢ LỜI KHÁCH GẦN ĐÂY (học giọng văn, độ dài, cách dẫn dắt; không chép nguyên văn, không lấy số liệu từ đây nếu tài liệu nói khác)\n' +
+        rows.map(function (r) { return 'Khách: ' + String(r[2]).slice(0, 300) + '\nLXAM: ' + String(r[3]).slice(0, 600); }).join('\n---\n');
+    }
+  } catch (e) { console.warn('examples', e); }
+  c.put('ex_cache', out, 600);
+  return out;
 }
 
 /* ---------- Nối trực tiếp với LXAM qua Telegram ---------- */
@@ -227,7 +254,8 @@ function tgPull_(force) {
       try {
         var user = checkToken_(tok) || { name: '?', phone: '' };
         logChat_(user, '(LXAM nhắn)', m.text);
-      } catch (e) {}
+        learn_(user, c.get('lastq_' + tok) || '', m.text);
+      } catch (e) { console.warn('learn', e); }
     });
     props.setProperty('TG_OFFSET', String(off));
   } finally { lock.releaseLock(); }
