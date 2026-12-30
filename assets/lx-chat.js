@@ -94,9 +94,48 @@
   '.lxc-go{margin-top:6px;height:46px;border-radius:12px;border:1px solid rgba(255,122,26,.7);background:rgba(255,122,26,.88);color:#111;font-size:15px;font-weight:500;cursor:pointer}' +
   '.lxc-go:disabled{opacity:.5;cursor:default}.lxc-gerr{min-height:18px;color:#ff8a6a;font-size:12.5px}' +
   '.lxc-priv{font-size:11.5px;color:#8b8178;line-height:1.5}' +
+  // ===== Bố cục kiểu widget hiện đại, tone đen cam LXAM =====
+  '.lxc-panel{background:#141210;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #2a2622;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,122,26,.06);border-radius:22px}' +
+  '.lxc-head{background:#171513;border-bottom:1px solid #26221e;padding:13px 12px 12px 14px}' +
+  '.lxc-av{background:linear-gradient(135deg,#ff9a4f,#ff6a10);border:0;box-shadow:0 2px 10px rgba(255,122,26,.35)}.lxc-av:after{border-color:#171513}' +
+  '.lxc-ttl b{color:#fff;font-weight:600}.lxc-ttl span{color:#9a8f84}.lxc-ttl span.on{color:#5fd68a}' +
+  '.lxc-hb{color:#a89d92}.lxc-hb:hover{background:#24201c;color:#fff}' +
+  '.lxc-body{background:#0f0e0d;scrollbar-color:#2e2a26 transparent;gap:7px}' +
+  '.lxc-mav{background:linear-gradient(135deg,#ff9a4f,#ff6a10);border:0}' +
+  '.lxc-b{color:#f2ebe4;background:#1e1b18;border:1px solid #2a2622;box-shadow:none;border-radius:18px;font-size:14.5px}' +
+  '.lxc-b a{color:#ff9a4d}.lxc-b b{color:#fff;font-weight:600}' +
+  '.me .lxc-b{background:linear-gradient(135deg,#ff9a4f,#ff6a10);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(255,122,26,.22)}.me .lxc-b b{color:#fff}' +
+  '.lxc-b.err{background:rgba(226,45,15,.12);border-color:rgba(226,45,15,.35);color:#ffb3a3}' +
+  '.lxc-b.live{background:#24170e;border-color:rgba(255,122,26,.4)}' +
+  '.lxc-tag{color:#ff9a4d;font-weight:500}' +
+  '.lxc-typing i{background:#7a6f65}' +
+  '.lxc-chip{border:1px solid rgba(255,122,26,.45);background:#1a1714;color:#ffb27a}.lxc-chip:hover{background:#2a1c11;color:#fff}' +
+  '.lxc-vip{background:linear-gradient(90deg,#2a1a0e,#171513);border-bottom:1px solid #2e2218;color:#fff}.lxc-vip:hover{background:linear-gradient(90deg,#3a2210,#1c1814)}' +
+  '.lxc-vip b{color:#ff9a4d}.lxc-vip i{color:#c9b8a8}.lxc-vip em,.lxc-vip svg{color:#ff7a1a}' +
+  '.lxc-mc{background:radial-gradient(120% 140% at 100% 0%,rgba(255,122,26,.22),rgba(255,122,26,0) 60%),#1a1714;border:1px solid rgba(255,122,26,.4);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+  '.lxc-mc small{color:#ff9a4d}.lxc-mc h4{color:#fff}.lxc-mc p{color:#d6ccc2}.lxc-mc li{color:#b8ada2}' +
+  '.lxc-mc button{background:linear-gradient(135deg,#ff9a4f,#ff6a10);box-shadow:0 4px 14px rgba(255,122,26,.3)}' +
+  '.lxc-foot{background:#171513;border-top:1px solid #26221e;padding:10px 12px 10px}' +
+  '.lxc-in{background:#1e1b18;border:1px solid #2e2a26;color:#fff;border-radius:22px;padding:10px 16px}.lxc-in::placeholder{color:#857a70}' +
+  '.lxc-in:focus{border-color:rgba(255,122,26,.65);box-shadow:0 0 0 3px rgba(255,122,26,.14)}' +
+  '.lxc-send{background:linear-gradient(135deg,#ff9a4f,#ff6a10);color:#fff;box-shadow:0 2px 10px rgba(255,122,26,.35)}.lxc-send:disabled{background:#25211d;color:#6f655c;box-shadow:none;opacity:1}' +
+  '.lxc-note{margin:9px 4px 0;padding:7px 12px;border:1px solid #2a2622;border-radius:14px;background:#1a1714;color:#9a8f84;font-size:11.5px}' +
+  '.lxc-note a{color:#ff9a4d;font-weight:500}' +
+  '.lxc-gate{background:#141210}.lxc-gate h3{color:#fff;font-weight:600}.lxc-gate p{color:#bdb3a9}.lxc-gate label{color:#d6ccc2}' +
+  '.lxc-gate input{background:#1e1b18;border:1px solid #34302b;color:#fff}.lxc-gate input:focus{border-color:rgba(255,122,26,.7);box-shadow:0 0 0 3px rgba(255,122,26,.14)}' +
+  '.lxc-go{background:linear-gradient(135deg,#ff9a4f,#ff6a10);border:0;color:#fff;box-shadow:0 4px 14px rgba(255,122,26,.3)}' +
+  '.lxc-gerr{color:#ff8a6a}.lxc-priv{color:#8b8178}' +
+  '.lxc-teaser{background:#1a1714;color:#f2ebe4;border:1px solid #2e2a26;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none}' +
+  '.lxc-teaser b{color:#ff9a4d;font-weight:600}.lxc-teaser button{background:#1a1714;border:1px solid #34302b;color:#a89d92}' +
+  '.lxc-fab{background:linear-gradient(135deg,#ff9a4f,#ff6a10);border:0;box-shadow:0 8px 24px rgba(255,122,26,.35)}.lxc-fab .lxc-x{color:#fff}.lxc-dot{border-color:#141210}' +
+  // điện thoại: thanh "Đăng ký" dưới đáy đang hiện thì đẩy nút chat, robot và lời chào lên trên nó, nút lên đầu trang dời sang trái
+  '@media (max-width:520px){body:has(.lxui-bar.on) .lxc-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}' +
+  'body:has(.lxui-bar.on) .lxm{bottom:calc(60px + env(safe-area-inset-bottom,0px))}.lxm{transition:opacity .5s ease,transform .7s cubic-bezier(.22,.9,.24,1),bottom .35s ease}' +
+  'body:has(.lxui-bar.on) .lxc-teaser{bottom:calc(178px + env(safe-area-inset-bottom,0px))!important}' +
+  'body:has(.lxc) .lxui-top{right:auto!important;left:14px!important}}' +
   '@media (max-width:520px){' +
   // điện thoại: khung chat bám đúng phần màn hình còn thấy được (kể cả khi bàn phím bật), trượt lên như app nhắn tin
-  '.lxc-panel{left:0;right:0;top:0;bottom:auto;width:100%;height:var(--lxc-vh,100dvh);border-radius:0;border:0;opacity:1;background:#0c0c0c;' +
+  '.lxc-panel{left:0;right:0;top:0;bottom:auto;width:100%;height:var(--lxc-vh,100dvh);border-radius:0;border:0;opacity:1;background:#141210;' +
   'backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transform:translate3d(0,105%,0);transition:none;will-change:transform;contain:layout paint}' +
   '.lxc-open .lxc-panel{transform:translate3d(0,var(--lxc-vt,0px),0)}' +
   '.lxc-anim .lxc-panel{transition:transform .36s cubic-bezier(.32,.72,0,1)}' +
@@ -112,7 +151,7 @@
   var wrap = document.createElement('div');
   wrap.className = 'lxc';
   wrap.innerHTML =
-    '<div class="lxc-teaser" role="button" tabindex="0"><button type="button" aria-label="Ẩn">✕</button>Chào bạn, mình là trợ lý của <b>LXAM Studio</b>. Cần tư vấn khoá học hay dự án 3D cứ nhắn mình nhé.</div>' +
+    '<div class="lxc-teaser" role="button" tabindex="0"><button type="button" aria-label="Ẩn">✕</button>Hi b, mình là <b>LXAM</b> nè. Đang tính học 3D hay cần làm dự án thì cứ nhắn mình nha.</div>' +
     '<div class="lxc-panel" role="dialog" aria-label="Chat với LXAM Studio" aria-hidden="true">' +
       '<div class="lxc-head"><div class="lxc-av"><img alt="" src="' + LOGO + '"></div>' +
       '<div class="lxc-ttl"><b>LXAM Studio</b><span>Thường trả lời ngay</span></div>' +
