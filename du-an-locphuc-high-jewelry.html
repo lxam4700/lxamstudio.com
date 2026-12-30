@@ -56,9 +56,9 @@ a{color:inherit}
 .l-vom img,.l-la img{display:block;width:100%;height:auto}
 .l-la{inset:0;animation:frameIn 2.8s .2s var(--e) both}
 .l-la img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(46% 38% at 50% 34%,rgba(40,34,22,.42),rgba(40,34,22,0) 70%),linear-gradient(180deg,rgba(20,17,12,.25),rgba(20,17,12,0) 30%,rgba(20,17,12,0) 72%,rgba(20,17,12,.65) 100%)}
+.veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(52% 44% at 50% 46%,rgba(40,34,22,.30),rgba(40,34,22,0) 72%),radial-gradient(120% 90% at 50% 50%,rgba(20,17,12,0) 55%,rgba(20,17,12,.55) 100%),linear-gradient(180deg,rgba(20,17,12,.2),rgba(20,17,12,0) 25%,rgba(20,17,12,0) 75%,rgba(20,17,12,.7) 100%)}
 .hero .l-bg{z-index:0}.hero .l-vom{z-index:1}.hero .flies{z-index:2}.hero .l-la{z-index:4}
-.title{position:absolute;z-index:5;left:0;right:0;top:clamp(110px,17vh,190px);text-align:center;text-shadow:0 2px 24px rgba(25,20,12,.45)}
+.title{position:absolute;z-index:5;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;text-shadow:0 2px 24px rgba(25,20,12,.45)}
 .title .small{display:block;color:var(--ivory2)}
 .title h1{margin:14px 0 0;font-weight:400;line-height:.9}
 .hero-sig{width:min(84vw,980px);margin:0 auto}
@@ -99,7 +99,7 @@ a{color:inherit}
 @keyframes p1{to{transform:translateY(18vh) scale(1.04)}}
 @keyframes p2{to{transform:translateY(10vh)}}
 @keyframes p3{to{transform:translateY(-6vh) scale(1.08)}}
-@keyframes p4{to{transform:translateY(-14vh);opacity:0}}
+@keyframes p4{to{transform:translateY(-70%);opacity:0}}
 
 /* lời dẫn */
 .intro{position:relative;padding:clamp(90px,13vw,180px) 24px clamp(70px,9vw,120px);text-align:center;background:var(--ink)}
@@ -171,7 +171,7 @@ a{color:inherit}
 .end.in p{transition-delay:.3s}.end.in .btns{transition-delay:.5s}
 
 /* một tông màu cho toàn bộ lớp trang trí: giấy ngà và nhung nâu rêu */
-.l-la img,.l-vom img,.bf img,.burst img{filter:url(#tone-paper) drop-shadow(0 8px 12px rgba(20,16,8,.3))}
+.bf img,.burst img{filter:url(#tone-paper) drop-shadow(0 8px 12px rgba(20,16,8,.3))}
 .curtain .cl:before,.curtain .cr:before,.curtain .cv img{filter:url(#tone-velvet)}
 .l-bg{filter:saturate(.55) sepia(.18) brightness(.92)}
 /* rèm mở đầu */
@@ -223,9 +223,6 @@ a{color:inherit}
   .l-vom{width:118vw}
   .l-bg{background-image:url(assets/hj-son-dau-sang-m.webp)}
   .num{display:none}
-  .l-la img{object-position:50% 100%}
-  .l-vom{width:150vw;bottom:-1%}
-  .title{top:clamp(96px,14vh,150px)}
   .ch{padding-top:70px;padding-bottom:70px}
   .intro{padding-top:80px;padding-bottom:50px}
   .top .back span{display:none}
@@ -263,10 +260,8 @@ a{color:inherit}
 
 <section class="hero" aria-label="The Renaissance Garden">
   <div class="layer l-bg px k1" role="img" aria-label="Bầu trời và tán cây trong một bức tranh sơn dầu cổ"></div>
-  <div class="layer l-vom px k2"><img src="assets/hj-giay-vom.webp" alt="" width="2752" height="1116" fetchpriority="high"></div>
   <div class="flies" id="flies" aria-hidden="true"></div>
   <div class="veil"></div>
-  <div class="layer l-la px k3"><img src="assets/hj-giay-la.webp" alt="" width="2752" height="1536"></div>
   <span class="num a">2</span><span class="num b">0</span><span class="num c">2</span><span class="num d">6</span>
   <div class="title px k4">
     <span class="small roman split" data-delay="600">Lộc Phúc · High Jewelry</span>
@@ -434,11 +429,12 @@ a{color:inherit}
   var pf=document.createElement('div'); pf.className='flies page'; pf.setAttribute('aria-hidden','true');
   document.querySelector('.garden').appendChild(pf); pf.style.position='absolute'; pf.style.inset='0'; pf.style.zIndex='2';
   flock(pf,innerWidth<700?1:3,true);
-  // rê chuột: các lớp giấy lệch nhẹ (chỉ máy có chuột)
+  // rê chuột: tranh nền lệch nhẹ (chỉ máy có chuột)
   if(matchMedia('(pointer:fine)').matches){
-    var hero=document.querySelector('.hero'), vom=hero.querySelector('.l-vom img'), la=hero.querySelector('.l-la img'), tx=0,ty=0,cx=0,cy=0,raf=0;
+    var hero=document.querySelector('.hero'), bg=hero.querySelector('.l-bg'), tx=0,ty=0,cx=0,cy=0,raf=0;
+    bg.style.translate='0 0';
     hero.addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);if(!raf)raf=requestAnimationFrame(step)});
-    function step(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;vom.style.transform='translate('+(cx*-14)+'px,'+(cy*-8)+'px)';la.style.transform='translate('+(cx*26)+'px,'+(cy*14)+'px) scale(1.03)';raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0}
+    function step(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;bg.style.translate=(cx*-18)+'px '+(cy*-10)+'px';raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0}
   }
 })();
 </script>
