@@ -155,10 +155,11 @@ a{color:inherit}
 .lock .rule i{display:block;width:clamp(60px,10vw,150px);height:1px;background:rgba(243,238,226,.45)}
 .lock .script{display:block;font-size:clamp(34px,3.6vw,52px);margin-top:16px;color:var(--ivory)}
 .end p{margin:26px auto 0;max-width:520px;font-size:19px;line-height:1.55;color:var(--ivory2)}
-.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
-.btn{display:inline-block;padding:16px 32px;border:1px solid rgba(243,238,226,.6);text-decoration:none;font-family:'Lux',serif;font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;transition:background .5s ease,color .5s ease,border-color .5s ease}
-.btn:hover,.btn.fill{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
-.btn.fill:hover{background:transparent;color:var(--ivory)}
+.btns{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:40px}
+.btn{position:relative;display:inline-grid;place-items:center;width:min(300px,82vw);aspect-ratio:900/214;padding:0 40px;text-decoration:none;font-family:'Lux',serif;font-weight:600;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:#2b2519;background:url(assets/hj-nut-ivory.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transition:transform .5s var(--e),filter .5s var(--e)}
+.btn.olive{color:#f3eee2;background-image:url(assets/hj-nut-olive.webp)}
+.btn:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 24px rgba(0,0,0,.55)) brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.98)}
 .foot{padding:26px clamp(18px,4vw,52px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:14px;color:#8f8575;border-top:1px solid rgba(201,173,124,.15);background:var(--ink)}
 .foot a{text-decoration:none}
 .end .lock,.end p,.end .btns{opacity:0;transform:translateY(24px);transition:opacity 1.4s var(--e),transform 1.4s var(--e)}
@@ -275,8 +276,8 @@ a{color:inherit}
     </div>
     <p>Key visual dựng 3D cho trang sức cao cấp: ánh sáng, chất đá và câu chuyện của từng bộ.</p>
     <div class="btns">
-      <a class="btn fill" href="dich-vu.html">Đặt dự án</a>
-      <a class="btn" href="du-an-jewelry.html">Dự án trang sức khác</a>
+      <a class="btn" href="dich-vu.html">Đặt dự án</a>
+      <a class="btn olive" href="du-an-jewelry.html">Dự án trang sức</a>
     </div>
   </div>
 </section>
