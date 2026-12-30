@@ -81,7 +81,7 @@ a{color:inherit}
 @keyframes flap{0%,30%{transform:perspective(300px) rotateY(0) rotate(-2deg)}100%{transform:perspective(300px) rotateY(54deg) rotate(2deg)}}
 @keyframes fly{0%{opacity:0;transform:translate(var(--x0),var(--y0)) rotate(var(--r0))}7%{opacity:1}50%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1))}93%{opacity:1}100%{opacity:0;transform:translate(var(--x2),var(--y2)) rotate(var(--r2))}}
 
-@keyframes bgIn{from{transform:scale(1.14);filter:saturate(.7) brightness(.8)}to{transform:scale(1);filter:none}}
+@keyframes bgIn{from{transform:scale(1.14);filter:saturate(.4) sepia(.18) brightness(.7)}to{transform:scale(1);filter:saturate(.55) sepia(.18) brightness(.92)}}
 @keyframes rise{from{opacity:0;transform:translate(-50%,70px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes frameIn{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
 @keyframes write{to{clip-path:inset(0 0 0 0)}}
@@ -170,6 +170,10 @@ a{color:inherit}
 .end.in .lock,.end.in p,.end.in .btns{opacity:1;transform:none}
 .end.in p{transition-delay:.3s}.end.in .btns{transition-delay:.5s}
 
+/* một tông màu cho toàn bộ lớp trang trí: giấy ngà và nhung nâu rêu */
+.l-la img,.l-vom img,.bf img,.burst img{filter:url(#tone-paper) drop-shadow(0 8px 12px rgba(20,16,8,.3))}
+.curtain .cl:before,.curtain .cr:before,.curtain .cv img{filter:url(#tone-velvet)}
+.l-bg{filter:saturate(.55) sepia(.18) brightness(.92)}
 /* rèm mở đầu */
 .curtain{display:none}
 .js .curtain{display:block;position:fixed;inset:0;z-index:100;pointer-events:auto;cursor:pointer;background:radial-gradient(60% 60% at 50% 45%,rgba(40,34,22,0) 0,rgba(10,8,5,.6) 100%)}
@@ -181,8 +185,8 @@ a{color:inherit}
 .curtain .cv{position:absolute;left:-2%;right:-2%;top:0;z-index:3}
 .curtain .cv img{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;object-position:top}
 .curtain .cw{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;pointer-events:none}
-.curtain .cw span{display:block;font-size:12px;letter-spacing:.5em;color:#f6ecd2;text-shadow:0 2px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6);opacity:0;animation:fade 1.2s .3s ease forwards}
-.curtain .cw img{display:block;width:92px;height:auto;margin:16px auto 0;opacity:0;filter:sepia(.25) drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:fade 1.2s .5s ease forwards}
+.curtain .cw span{display:block;font-size:12px;letter-spacing:.5em;color:#f6ecd2;text-shadow:0 2px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6);opacity:0;animation:fade .8s .1s ease forwards}
+.curtain .cw img{display:block;width:92px;height:auto;margin:16px auto 0;opacity:0;filter:sepia(.25) drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:fade .9s .25s ease forwards}
 .curtain.open{pointer-events:none;background:transparent;transition:background 1.2s ease}
 .curtain.open .cw{opacity:0;transition:opacity .5s ease}
 .curtain.open .cl{transform:translateX(-102%) scaleX(.55) skewY(-1.5deg);transition:transform 2.4s cubic-bezier(.65,0,.2,1)}
@@ -235,6 +239,16 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="tone-paper" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".30 .55 .15 0 0  .30 .55 .15 0 0  .30 .55 .15 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues=".11 .38 .69 .93"/><feFuncG type="table" tableValues=".11 .37 .66 .90"/><feFuncB type="table" tableValues=".08 .29 .55 .81"/></feComponentTransfer>
+  </filter>
+  <filter id="tone-velvet" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".30 .55 .15 0 0  .30 .55 .15 0 0  .30 .55 .15 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues=".04 .14 .33 .62"/><feFuncG type="table" tableValues=".04 .13 .30 .57"/><feFuncB type="table" tableValues=".03 .10 .22 .44"/></feComponentTransfer>
+  </filter>
+</svg>
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="cl"></div>
   <div class="cr"></div>
@@ -382,9 +396,9 @@ a{color:inherit}
     if(reduce){ cur.remove(); cur=null; ready(); }
     else{
       cur.addEventListener('click',openCurtain);
-      var imgs=cur.querySelectorAll('img'), left=imgs.length, go=function(){ setTimeout(openCurtain,1300) };
+      var imgs=cur.querySelectorAll('img'), left=imgs.length, go=function(){ setTimeout(openCurtain,1900) };
       imgs.forEach(function(im){ if(im.complete) { if(--left===0) go() } else im.addEventListener('load',function(){ if(--left===0) go() },{once:true}) });
-      setTimeout(openCurtain,4000);
+      setTimeout(openCurtain,4500);
     }
   } else ready();
   // chữ viết tay: đo chữ, đặt khung SVG vừa khít, tính độ dài nét
