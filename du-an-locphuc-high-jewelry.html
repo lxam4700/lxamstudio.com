@@ -13,8 +13,7 @@
 <link rel="icon" href="assets/logo-lxam.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" as="image" href="assets/hj-rem.webp">
-<link rel="preload" as="image" href="assets/hj-son-dau-sang.webp" media="(min-width:900px)">
-<link rel="preload" as="image" href="assets/hj-son-dau-sang-m.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="assets/hj-tranh-dai.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/pinyon-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/cinzel-latin-400.woff2" crossorigin>
 <style>
@@ -233,6 +232,75 @@ a{color:inherit}
   .title h1 .script{clip-path:none}
   .bf{display:none}
 }
+
+/* ===== cả trang là một bức tranh: tranh dài cuộn theo trang, nội dung đặt lên như thiệp giấy ===== */
+:root{--ink:#2b2a1f;--ink2:#5b5644;--paper:#efe9dc;--line2:rgba(60,55,38,.22)}
+html{background:#cfc8b4}body{background:transparent}
+body{color:var(--ink)}
+.mural{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#cfc8b4}
+.mural-in{--h:max(calc(100vw * 1.7778),260vh);position:absolute;left:50%;top:0;height:var(--h);width:calc(var(--h) * .5625);margin-left:calc(var(--h) * -.28125);background:url(assets/hj-tranh-dai.webp) center top/100% 100% no-repeat;filter:saturate(.62) sepia(.14) brightness(.97);will-change:transform}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+  .mural-in{animation:pan linear both;animation-timeline:scroll(root)}
+}}
+@keyframes pan{to{transform:translateY(calc(100vh - var(--h)))}}
+.mural:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,rgba(239,233,220,0) 50%,rgba(60,52,34,.28) 100%)}
+.hero{background:transparent}
+.hero .l-bg{display:none}
+.l-tree{position:absolute;top:0;height:100%;width:56%;z-index:4;pointer-events:none;background-repeat:no-repeat;background-size:auto 100%;filter:saturate(.62) sepia(.14) brightness(.97) drop-shadow(0 18px 24px rgba(40,32,18,.25))}
+.l-tree.t1{left:0;background-image:url(assets/hj-cay-trai.webp);background-position:left top;animation:treeL 2.6s .2s var(--e) both}
+.l-tree.t2{right:0;background-image:url(assets/hj-cay-phai.webp);background-position:right top;animation:treeR 2.6s .35s var(--e) both}
+@keyframes treeL{from{transform:translateX(-14%) scale(1.06);opacity:0}to{transform:none;opacity:1}}
+@keyframes treeR{from{transform:translateX(14%) scale(1.06);opacity:0}to{transform:none;opacity:1}}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+  .l-tree.t1{animation:treeL 2.6s .2s var(--e) both,outL linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100vh}
+  .l-tree.t2{animation:treeR 2.6s .35s var(--e) both,outR linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100vh}
+}}
+@keyframes outL{to{transform:translateX(-22%) scale(1.12)}}
+@keyframes outR{to{transform:translateX(22%) scale(1.12)}}
+.veil{background:radial-gradient(46% 40% at 50% 50%,rgba(239,233,220,.0),rgba(239,233,220,0) 70%),linear-gradient(180deg,rgba(207,200,180,0) 70%,rgba(207,200,180,.0) 100%)}
+.title{text-shadow:0 0 22px rgba(239,233,220,.75),0 0 2px rgba(239,233,220,.6)}
+.title .small,.title .rule{color:#4a4433}.title h1 .roman{color:var(--ink)}
+.hero .sig text{fill:var(--ink);stroke:var(--ink)}
+.title .rule i{background:#7a6a45}
+.num{color:var(--ink);text-shadow:0 0 14px rgba(239,233,220,.8)}
+.top:not(.solid){color:var(--ink)}.top:not(.solid) .mark img{filter:invert(1) brightness(.25)}
+.top.solid{background:rgba(239,233,220,.82);border-color:var(--line2);color:var(--ink)}
+.top.solid .mark img{filter:invert(1) brightness(.25)}
+.intro{background:transparent}
+.intro .script{color:var(--ink)}
+.intro p{color:var(--ink)}
+.intro cite{color:#7a6a45}
+.intro>*{position:relative}
+.intro:before{content:"";position:absolute;left:50%;top:50%;width:min(900px,96vw);height:120%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(239,233,220,.82),rgba(239,233,220,.55) 55%,rgba(239,233,220,0));pointer-events:none}
+.garden-bg{display:none}
+.txt{background:rgba(242,237,226,.9);padding:clamp(28px,3.4vw,52px);box-shadow:0 30px 60px -30px rgba(40,32,18,.45),0 0 0 1px rgba(122,106,69,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.txt:before{content:"";position:absolute;inset:8px;border:1px solid rgba(122,106,69,.28);pointer-events:none}
+.tag{color:#7a6a45}
+.sig text{fill:var(--ink);stroke:var(--ink)}
+.poem p{color:var(--ink)}
+.poem p.en{color:var(--ink2)}
+.poem cite{color:#7a6a45}
+.idea{color:var(--ink2);border-top-color:var(--line2)}
+.mat{background:#f4efe3;box-shadow:0 2px 0 rgba(255,255,255,.5) inset,0 40px 70px -30px rgba(40,32,18,.55),0 0 0 1px rgba(122,106,69,.3)}
+.atelier{background:rgba(242,237,226,.9);box-shadow:0 30px 70px -30px rgba(40,32,18,.45),0 0 0 1px rgba(122,106,69,.18);margin-top:clamp(60px,8vw,120px);margin-bottom:clamp(60px,8vw,120px);padding-top:clamp(60px,7vw,100px)}
+.atelier header .script,.svc b{color:var(--ink)}
+.atelier header .roman,.svc span em{color:#7a6a45}
+.svc span{color:var(--ink2)}
+.svc,.svc:last-of-type{border-color:var(--line2)}
+/* chân trang: giấy lanh, logo dập nổi */
+.end{min-height:auto;padding:clamp(100px,12vw,170px) 24px clamp(80px,9vw,130px);background:#e8e1d1;color:var(--ink)}
+.end:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .31 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .31 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(207,200,180,1) 0%,rgba(232,225,209,0) 18%)}
+.end-bg{display:none}
+.lock .s1{color:#6e6040;letter-spacing:.42em;font-size:clamp(16px,1.6vw,22px)}
+.lock .logo{filter:invert(1) brightness(.86) sepia(.25) drop-shadow(0 1px 0 rgba(255,255,255,.85)) drop-shadow(0 -1px 0 rgba(60,50,30,.35));opacity:.85;width:clamp(96px,10vw,150px)}
+.lock .rule{color:#6e6040}.lock .rule i{background:rgba(110,96,64,.4)}
+.lock .script{color:#6e6040;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.end p{color:var(--ink2)}
+.btn{color:#f1ead8}
+.btn:before{background-image:url(assets/hj-nut-olive.webp);filter:saturate(.7) sepia(.2) brightness(.92) drop-shadow(0 10px 18px rgba(40,32,18,.35))}
+.btn:hover:before{filter:saturate(.75) sepia(.15) brightness(1) drop-shadow(0 16px 24px rgba(40,32,18,.4))}
+.foot{background:#e8e1d1;color:#7a6e58;border-top-color:var(--line2)}
+@media (max-width:900px){.l-tree{width:80%}.l-tree.t1{background-position:right top}.l-tree.t2{background-position:left top}.txt{padding:26px 22px}}
 </style>
 </head>
 <body>
@@ -246,6 +314,7 @@ a{color:inherit}
     <feComponentTransfer><feFuncR type="table" tableValues=".04 .14 .33 .62"/><feFuncG type="table" tableValues=".04 .13 .30 .57"/><feFuncB type="table" tableValues=".03 .10 .22 .44"/></feComponentTransfer>
   </filter>
 </svg>
+<div class="mural" aria-hidden="true"><div class="mural-in"></div></div>
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="cl"></div>
   <div class="cr"></div>
@@ -259,7 +328,8 @@ a{color:inherit}
 </header>
 
 <section class="hero" aria-label="The Renaissance Garden">
-  <div class="layer l-bg px k1" role="img" aria-label="Bầu trời và tán cây trong một bức tranh sơn dầu cổ"></div>
+  <div class="layer l-bg px k1"></div>
+  <div class="l-tree t1" aria-hidden="true"></div><div class="l-tree t2" aria-hidden="true"></div>
   <div class="flies" id="flies" aria-hidden="true"></div>
   <div class="veil"></div>
   <span class="num a">2</span><span class="num b">0</span><span class="num c">2</span><span class="num d">6</span>
@@ -431,10 +501,10 @@ a{color:inherit}
   flock(pf,innerWidth<700?1:3,true);
   // rê chuột: tranh nền lệch nhẹ (chỉ máy có chuột)
   if(matchMedia('(pointer:fine)').matches){
-    var hero=document.querySelector('.hero'), bg=hero.querySelector('.l-bg'), tx=0,ty=0,cx=0,cy=0,raf=0;
+    var hero=document.querySelector('.hero'), bg=hero.querySelector('.title'), tx=0,ty=0,cx=0,cy=0,raf=0;
     bg.style.translate='0 0';
     hero.addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);if(!raf)raf=requestAnimationFrame(step)});
-    function step(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;bg.style.translate=(cx*-18)+'px '+(cy*-10)+'px';raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0}
+    function step(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;bg.style.translate=(cx*10)+'px '+(cy*6)+'px';raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0}
   }
 })();
 </script>
