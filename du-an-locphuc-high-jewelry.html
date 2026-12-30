@@ -11,6 +11,8 @@
 <meta property="og:image" content="https://lxamstudio.com/assets/hj-son-dau-sang-m.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo-lxam.png">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" as="image" href="assets/hj-rem.webp">
 <link rel="preload" as="image" href="assets/hj-son-dau-sang.webp" media="(min-width:900px)">
 <link rel="preload" as="image" href="assets/hj-son-dau-sang-m.webp" media="(max-width:899px)">
 <link rel="preload" as="font" type="font/woff2" href="assets/pinyon-latin.woff2" crossorigin>
@@ -168,7 +170,49 @@ a{color:inherit}
 .end.in .lock,.end.in p,.end.in .btns{opacity:1;transform:none}
 .end.in p{transition-delay:.3s}.end.in .btns{transition-delay:.5s}
 
+/* rèm mở đầu */
+.curtain{display:none}
+.js .curtain{display:block;position:fixed;inset:0;z-index:100;pointer-events:auto;cursor:pointer;background:radial-gradient(60% 60% at 50% 45%,rgba(40,34,22,0) 0,rgba(10,8,5,.6) 100%)}
+.curtain .cl,.curtain .cr{position:absolute;top:0;bottom:0;width:54%;overflow:hidden}
+.curtain .cl{left:0;transform-origin:0 50%}.curtain .cr{right:0;transform-origin:100% 50%}
+.curtain .cl,.curtain .cr{filter:drop-shadow(0 0 30px rgba(0,0,0,.55))}
+.curtain .cl:before,.curtain .cr:before{content:"";position:absolute;inset:0;background:url(assets/hj-rem.webp) center/100% 100% no-repeat}
+.curtain .cr:before{transform:scaleX(-1)}
+.curtain .cv{position:absolute;left:-2%;right:-2%;top:0;z-index:3}
+.curtain .cv img{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;object-position:top}
+.curtain .cw{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;pointer-events:none}
+.curtain .cw span{display:block;font-size:12px;letter-spacing:.5em;color:#f6ecd2;text-shadow:0 2px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6);opacity:0;animation:fade 1.2s .3s ease forwards}
+.curtain .cw img{display:block;width:92px;height:auto;margin:16px auto 0;opacity:0;filter:sepia(.25) drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:fade 1.2s .5s ease forwards}
+.curtain.open{pointer-events:none;background:transparent;transition:background 1.2s ease}
+.curtain.open .cw{opacity:0;transition:opacity .5s ease}
+.curtain.open .cl{transform:translateX(-102%) scaleX(.55) skewY(-1.5deg);transition:transform 2.4s cubic-bezier(.65,0,.2,1)}
+.curtain.open .cr{transform:translateX(102%) scaleX(.55) skewY(1.5deg);transition:transform 2.4s cubic-bezier(.65,0,.2,1)}
+.curtain.open .cv{transform:translateY(-104%);transition:transform 1.8s .7s cubic-bezier(.65,0,.2,1)}
+.burst{position:fixed;left:50%;top:50%;z-index:101;width:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);pointer-events:none;animation:out var(--t) cubic-bezier(.2,.6,.3,1) var(--dl) forwards;opacity:0}
+.burst i{display:block;animation:flap var(--f) ease-in-out infinite alternate}
+.burst img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+@keyframes out{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}12%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1) rotate(var(--br))}}
+.js .hero,.js .hero *{animation-play-state:paused}
+.ready .hero,.ready .hero *{animation-play-state:running}
+
+/* nhận đặt */
+.atelier{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:clamp(90px,12vw,170px) clamp(20px,5vw,72px) clamp(40px,6vw,80px)}
+.atelier header{text-align:center;margin-bottom:clamp(40px,6vw,70px)}
+.atelier header .script{display:block;font-size:clamp(56px,7vw,100px);line-height:1;color:var(--ivory)}
+.atelier header .roman{display:block;margin-top:10px;font-size:12px;letter-spacing:.5em;color:var(--gold)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(26px,3.4vw,40px) 0;border-top:1px solid rgba(201,173,124,.22);text-decoration:none;transition:padding-left .6s var(--e)}
+.svc:last-of-type{border-bottom:1px solid rgba(201,173,124,.22)}
+.svc b{font-family:'Pinyon',serif;font-weight:400;font-size:clamp(38px,4.2vw,60px);line-height:1.15;color:var(--ivory)}
+.svc span{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ivory2)}
+.svc span em{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.svc:hover{padding-left:14px}
+.svc,.atelier header{opacity:0;transform:translateY(24px);transition:opacity 1.3s var(--e),transform 1.3s var(--e),padding-left .6s var(--e)}
+.atelier.in .svc,.atelier.in header{opacity:1;transform:none}
+.atelier.in .svc:nth-of-type(2){transition-delay:.15s}.atelier.in .svc:nth-of-type(3){transition-delay:.3s}
+
 @media (max-width:900px){
+  .svc{grid-template-columns:1fr;gap:8px;text-align:center}
+  .curtain .cl,.curtain .cr{width:56%}
   .ch,.ch.rev{grid-template-columns:1fr;text-align:center;gap:34px}
   .ch.rev .art{order:0}
   .sig,.poem,.idea{margin-left:auto;margin-right:auto}
@@ -191,6 +235,12 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="cl"></div>
+  <div class="cr"></div>
+  <div class="cv"><img src="assets/hj-rem-tren.webp" alt=""></div>
+  <div class="cw"><div><span class="roman">LXAM Studio giới thiệu</span><img src="assets/logo-mark.png" alt="" width="256" height="256"></div></div>
+</div>
 
 <header class="top" id="top">
   <a class="back" href="du-an-locphuc-bo-suu-tap.html">← <span>Toàn bộ dự án Lộc Phúc</span></a>
@@ -267,6 +317,13 @@ a{color:inherit}
   </article>
 </div>
 
+<section class="atelier" id="atelier">
+  <header><span class="script">Atelier</span><span class="roman">Nhận đặt</span></header>
+  <a class="svc" href="du-an-jewelry.html"><b>Trang sức cao cấp</b><span>Key visual, ảnh sản phẩm và phim ngắn cho từng bộ sưu tập.<em>Xem dự án</em></span></a>
+  <a class="svc" href="dich-vu.html"><b>Phối cảnh tiệc cưới</b><span>Dựng 3D sân khấu, cổng hoa và bàn tiệc, để cô dâu chú rể nhìn thấy ngày cưới trước khi nó đến.<em>Đặt lịch tư vấn</em></span></a>
+  <a class="svc" href="du-an-event.html"><b>Sự kiện &amp; trưng bày</b><span>Phối cảnh gian hàng, triển lãm và không gian thương hiệu.<em>Xem dự án</em></span></a>
+</section>
+
 <section class="end" id="end">
   <div class="end-bg" aria-hidden="true"></div>
   <div>
@@ -300,6 +357,36 @@ a{color:inherit}
       s.textContent=c===' '?'\u00a0':c; s.style.animationDelay=(base+i*55)+'ms'; el.appendChild(s);
     });
   });
+  // rèm mở đầu, bướm bay ra từ khe rèm
+  var fontsOk=false, opened=false, cur=document.getElementById('curtain');
+  function ready(){ if(opened) return; opened=true; document.documentElement.classList.add('ready'); if(fontsOk) document.querySelector('.hero').classList.add('go'); }
+  function openCurtain(){
+    if(!cur||cur.classList.contains('open')) return;
+    cur.classList.add('open');
+    if(!reduce){
+      var n=innerWidth<700?7:11;
+      for(var i=0;i<n;i++){
+        var b=document.createElement('span'); b.className='burst';
+        var ang=(-160+Math.random()*140)*Math.PI/180, dist=(innerWidth<700?.5:.42)*Math.max(innerWidth,innerHeight)*(.6+Math.random()*.6);
+        var w=(innerWidth<700?34:48)+Math.random()*(innerWidth<700?22:38);
+        b.style.cssText='--w:'+w.toFixed(0)+'px;--bx:'+(Math.cos(ang)*dist).toFixed(0)+'px;--by:'+(Math.sin(ang)*dist*.8).toFixed(0)+'px;--br:'+(-30+Math.random()*60).toFixed(0)+'deg;--t:'+(2.6+Math.random()*1.4).toFixed(2)+'s;--dl:'+(.25+Math.random()*.6).toFixed(2)+'s;--f:'+(.18+Math.random()*.14).toFixed(2)+'s';
+        var im=new Image(); im.src='assets/hj-buom-'+((i%6)+1)+'.webp'; im.alt=''; if(Math.cos(ang)<0) im.style.transform='scaleX(-1)';
+        var wr=document.createElement('i'); wr.appendChild(im); b.appendChild(wr); document.body.appendChild(b);
+        (function(el){setTimeout(function(){el.remove()},5200)})(b);
+      }
+    }
+    setTimeout(ready,900);
+    setTimeout(function(){cur.remove()},3400);
+  }
+  if(cur){
+    if(reduce){ cur.remove(); cur=null; ready(); }
+    else{
+      cur.addEventListener('click',openCurtain);
+      var imgs=cur.querySelectorAll('img'), left=imgs.length, go=function(){ setTimeout(openCurtain,1300) };
+      imgs.forEach(function(im){ if(im.complete) { if(--left===0) go() } else im.addEventListener('load',function(){ if(--left===0) go() },{once:true}) });
+      setTimeout(openCurtain,4000);
+    }
+  } else ready();
   // chữ viết tay: đo chữ, đặt khung SVG vừa khít, tính độ dài nét
   function sizeSig(svg){
     var t=svg.querySelector('text'); t.setAttribute('x',0); t.setAttribute('y',0);
@@ -307,13 +394,13 @@ a{color:inherit}
     svg.setAttribute('viewBox',(b.x-pad)+' '+(b.y-pad)+' '+(b.width+pad*2)+' '+(b.height+pad*2));
     svg.style.setProperty('--len',Math.round((b.width+b.height)*7));
   }
-  (document.fonts?Promise.all([document.fonts.load('200px Pinyon','Renaissance'),document.fonts.load('200px Pinyon','BlossaCascaraFloraSolaraSkya')]).then(function(){return document.fonts.ready}):Promise.resolve()).then(function(){document.querySelectorAll('.sig').forEach(sizeSig);document.querySelector('.hero').classList.add('go')});
+  (document.fonts?Promise.all([document.fonts.load('200px Pinyon','Renaissance'),document.fonts.load('200px Pinyon','BlossaCascaraFloraSolaraSkya')]).then(function(){return document.fonts.ready}):Promise.resolve()).then(function(){document.querySelectorAll('.sig').forEach(sizeSig);fontsOk=true;if(opened)document.querySelector('.hero').classList.add('go')});
   // thanh trên đổi nền khi rời mở đầu
   var top=document.getElementById('top');
   new IntersectionObserver(function(e){top.classList.toggle('solid',!e[0].isIntersecting)},{rootMargin:'-90px 0px 0px 0px'}).observe(document.querySelector('.hero'));
   // hiện dần từng bộ
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.22});
-  document.querySelectorAll('.ch,.end').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('.ch,.end,.atelier').forEach(function(el){io.observe(el)});
   if(reduce) return;
   // bướm giấy
   function flock(box,n,fixed){
