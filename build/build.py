@@ -275,6 +275,149 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+        "slug": "giao-trinh-modeling-trong-blender",
+        "title": "Giáo trình modeling trong Blender: học thứ tự nào",
+        "desc": "Giáo trình modeling trong Blender nên xếp theo thứ tự nào, năm lệnh đủ dùng cho tháng đầu và cách tự chấm một cái lưới trước khi đi tiếp sang bước mới.",
+        "tag": "Tài liệu",
+        "date": "2026-12-30",
+        "date_vn": "30/12/2026",
+        "read": "12 phút đọc",
+        "thumb": "assets/blog-thumb-giao-trinh-modeling-trong-blender.webp",
+        "faq": [
+            ("Giáo trình modeling trong Blender nên học bao lâu là xong phần nền?",
+             "Khoảng bốn tới sáu tuần nếu bạn ngồi đều mười tới mười lăm giờ mỗi tuần và làm đủ bài tập. Lộ trình trong cẩm nang của LXAM xếp modeling sản phẩm vào phần hai, đúng khoảng thời gian đó. Con số này là mức tối thiểu cho người có người chỉ lỗi, không phải mức trung bình của người tự mò hoàn toàn."),
+            ("Học modeling nên bắt đầu bằng hard surface hay organic?",
+             "Hard surface, tức là đồ vật có mặt phẳng và cạnh rõ như cốc, loa, khoá cửa. Lý do rất thực tế: bạn đo được nó, so sánh được với vật thật trên bàn, và biết ngay mình sai ở đâu. Organic như nhân vật hay sinh vật không có mốc để tự chấm, người mới làm xong thường chỉ thấy nó hơi kỳ mà không nói được kỳ ở chỗ nào."),
+            ("Có cần học hết modifier trong Blender không?",
+             "Không. Tháng đầu chỉ cần Mirror, Solidify, Bevel, Subdivision Surface và Boolean là đủ dựng phần lớn đồ dùng quanh nhà. Danh sách modifier trong Blender dài hơn bốn mươi mục, nhưng số modifier bạn dùng hằng ngày ở việc thật thường dừng ở khoảng bảy tám cái."),
+            ("Lưới toàn tứ giác có bắt buộc không?",
+             "Bắt buộc ở những chỗ bị biến dạng hoặc bị subdivision, không bắt buộc ở mặt phẳng. Một mặt bên phẳng lì thì tam giác hay ngũ giác nằm đó cũng không ai thấy. Vấn đề chỉ xuất hiện khi bạn bo mép hoặc chia nhỏ lưới, lúc đó mấy cạnh thừa sẽ kéo bề mặt thành vệt lõm. Người mới nên tập thói quen tứ giác trước, rồi tự nới ra khi đã biết chỗ nào được phép."),
+            ("Dựng xong rồi mà nhìn vẫn giả, lỗi thường nằm ở đâu?",
+             "Ba chỗ theo thứ tự hay gặp. Một là không có mép bo, cạnh sắc như lưỡi dao nên không bắt được vệt sáng, mà ngoài đời không vật nào có cạnh tuyệt đối sắc. Hai là sai tỉ lệ vì dựng không theo kích thước thật. Ba là thiếu chi tiết sản xuất như khe hở giữa hai mảnh vỏ, lỗ vít, đường ghép khuôn."),
+        ],
+        "body": """
+<p class="lead">Giáo trình modeling trong Blender đáng đọc là cuốn xếp được thứ tự cho bạn: khối thô trước, chi tiết sau, bo mép gần cuối. Phần lớn người mới làm ngược lại, bật Subdivision ngay từ khối hộp đầu tiên rồi mắc kẹt với một cái lưới không sửa nổi. Bài này nói rõ thứ tự đó, năm lệnh đủ dùng cho tháng đầu, và cách tự chấm một cái lưới trước khi đi tiếp.</p>
+
+<p>LXAM phát miễn phí hai cuốn tài liệu và cả hai đều có phần modeling, nên ảnh trong bài chụp thẳng từ file thật. Muốn xem trước cách chúng tôi chọn giữa các nguồn khác nhau thì đọc bài <a href="blog-tai-lieu-hoc-blender-pdf.html">tài liệu học Blender PDF</a>.</p>
+
+<h2>Giáo trình modeling trong Blender nên xếp theo thứ tự nào</h2>
+
+<p>Modeling không phải một kỹ năng, nó là năm giai đoạn nối nhau. Cuốn nào gộp cả năm vào một chương rồi dạy lệnh theo bảng chữ cái thì bạn sẽ học thuộc được lệnh mà vẫn không dựng nổi một món đồ hoàn chỉnh.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Giai đoạn</th><th>Việc phải làm</th><th>Thời lượng hợp lý</th><th>Dấu hiệu được đi tiếp</th></tr></thead>
+<tbody>
+<tr><td>01. Khối thô</td><td>Dựng bằng hộp và trụ, chốt tỉ lệ tổng thể</td><td>10 tới 15 phần trăm thời gian</td><td>Nhìn bóng đen đã nhận ra món đồ</td></tr>
+<tr><td>02. Khối chính</td><td>Chia mảng, tách vỏ, đặt đường ghép</td><td>30 phần trăm</td><td>Các mảng khớp nhau, không chồng lấn</td></tr>
+<tr><td>03. Mép và chuyển tiếp</td><td>Bevel, kiểm soát vòng cạnh giữ dáng</td><td>25 phần trăm</td><td>Xoay quanh không thấy vệt bóng loang</td></tr>
+<tr><td>04. Chi tiết nhỏ</td><td>Lỗ vít, khe thoát, nút bấm, logo chìm</td><td>20 phần trăm</td><td>Zoom gần vẫn còn thứ để nhìn</td></tr>
+<tr><td>05. Dọn file</td><td>Chốt scale, đặt tên, kiểm tra pháp tuyến</td><td>10 phần trăm</td><td>Người khác mở file hiểu ngay</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Tỉ lệ thời gian ở cột ba là ước lượng từ cách chúng tôi làm dự án sản phẩm, không phải con số cố định. Điều đáng chú ý là giai đoạn 03 và 04 chiếm gần một nửa, trong khi phần lớn tutorial trên mạng dừng lại ngay sau giai đoạn 02.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-11.webp" alt="Trang lộ trình chín phần trong cẩm nang Blender của LXAM Studio, dòng phần hai là modeling sản phẩm kéo dài bốn tới sáu tuần" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Modeling nằm ở phần hai trong lộ trình chín phần của cuốn nâng cao.</strong> Để ý cột cấp đạt: hết phần hai bạn mới lên cấp 2, nghĩa là bốn tới sáu tuần đó chưa bao gồm vật liệu và ánh sáng, nhiều người tính nhầm nên thấy mình chậm.</figcaption>
+</figure>
+
+<h2>Giai đoạn một là khối hộp, không phải chi tiết</h2>
+
+<p>Ở studio, việc đầu tiên khi nhận một dự án là dựng khối thô để chốt bố cục và tỉ lệ với khách. Người ta gọi là blockout. Nó xấu, nó vuông, và nó tiết kiệm cho bạn hàng chục giờ sửa về sau.</p>
+
+<p>Người mới bỏ qua bước này vì nó không cho cảm giác đang tiến bộ. Kết quả thường thấy: dựng xong cái tay cầm rất đẹp rồi mới phát hiện thân máy sai tỉ lệ, và sửa thân máy thì tay cầm hỏng theo.</p>
+
+<figure>
+  <img src="assets/basic-trang-09.webp" alt="Trang bài tập dựng góc bàn làm việc chỉ bằng khối hộp trong giáo trình Blender cơ bản của LXAM, kèm bảng tự chấm bốn mục" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bài tập đầu tiên của cuốn cơ bản cố tình không cho bạn dùng lệnh modeling nào.</strong> Chỉ thêm khối rồi sắp xếp, mục tiêu là luyện tay điều hướng, và bài này thường ngốn của người mới hai buổi chứ không phải một.</figcaption>
+</figure>
+
+<p>Bài tập đó nằm trong <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a>, nhận file bằng cách nhắn chữ BASIC trên page. Chưa muốn nhắn thì xem mười trang ở <a href="doc-thu-giao-trinh-blender-co-ban.html">trang đọc thử giáo trình cơ bản</a>.</p>
+
+<h2>Model theo kích thước thật là nguyên tắc không có ngoại lệ</h2>
+
+<p>Đây là dòng đậm nhất trong chương một cuốn nâng cao, và cũng là lỗi khiến nhiều render trông như đồ nhựa đồ chơi mà người làm không hiểu vì sao.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-14.webp" alt="Trang cẩm nang Blender ghi nguyên tắc vàng model theo kích thước thật và phần giải thích view transform AgX" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Khung cảnh báo ở đầu trang chỉ đúng một điểm tắc.</strong> Vật dựng quá to làm ánh sáng trải ra quá đều, mất hết tương phản vi mô, và đó là thứ mắt người dùng để nhận ra vật liệu thật hay giả.</figcaption>
+</figure>
+
+<p>Cách làm đơn giản tới mức dễ bị coi thường: trước khi dựng, đo món đồ thật bằng thước, hoặc tra kích thước trên trang bán hàng, rồi ghi hai ba con số ra giấy. Ở dự án thật chúng tôi vẽ hẳn bản kích thước và gửi khách duyệt trước khi dựng chi tiết.</p>
+
+<figure>
+  <img src="assets/vplas-ban-ve-kich-thuoc-3d.jpg" alt="Render bút plasma VPlas kèm chú thích kích thước thật 2,9 cm chiều ngang và 17,4 cm chiều cao, dự án LXAM Studio" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Bản kích thước của dự án VPlas, chốt trước khi dựng chi tiết.</strong> Hai con số này còn quyết định cả khâu sau: với vật dài 17 cm, ống kính 85 mm cho tỉ lệ đúng hơn hẳn ống 35 mm, vốn làm phình phần đầu bút.</figcaption>
+</figure>
+
+<h2>Năm lệnh đủ cho tháng đầu</h2>
+
+<p>Blender có hàng trăm lệnh trong Edit Mode. Một cuốn giáo trình modeling tử tế không liệt kê hết, nó chọn ra nhóm nhỏ đủ để bạn dựng được thứ gì đó rồi mới mở rộng dần.</p>
+
+<figure>
+  <img src="assets/basic-trang-17.webp" alt="Trang bài tập dựng cốc cà phê trong giáo trình Blender cơ bản, liệt kê các bước dùng Solidify, Loop Cut, Inset, Extrude và Bridge" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bài tập cốc cà phê gom đúng nhóm lệnh nền vào một món đồ.</strong> Bước năm là chỗ người mới hay bỏ cuộc: nối tay cầm vào thân bằng Bridge, làm sai thì chỗ nối hiện ra một đường gân lạ khi bật Shade Smooth.</figcaption>
+</figure>
+
+<p>Nhóm lệnh đó, kèm thứ tự nên tập:</p>
+
+<ul>
+<li>Extrude để kéo mặt thành khối, lệnh dùng nhiều nhất trong mọi buổi làm.</li>
+<li>Inset để thu một mặt vào trong, chuẩn bị chỗ cho nút bấm và khe hở.</li>
+<li>Loop Cut để thêm vòng cạnh, dùng để giữ dáng chứ không phải để thêm cho nhiều.</li>
+<li>Bevel để bo mép, bắt đầu bằng hai đoạn, đừng vội kéo lên năm sáu đoạn.</li>
+<li>Subdivision Surface để làm mượt, bật sau cùng và luôn kiểm tra lại dáng khi bật.</li>
+</ul>
+
+<p>Danh sách kiểm tra trước khi coi một món là xong:</p>
+
+<ul>
+<li>Bấm Ctrl A chốt Scale, bảng N phải hiện scale bằng 1 ở cả ba trục.</li>
+<li>Bật Face Orientation, toàn bộ bề mặt phải xanh, không có mảng đỏ.</li>
+<li>Xoay đủ một vòng ở Shade Smooth, không có vệt bóng loang lổ.</li>
+<li>Không mặt nào bị chồng lên nhau gây nhiễu khi render.</li>
+<li>Đặt tên từng vật trong Outliner, đừng để Cube.001 tới Cube.047.</li>
+</ul>
+
+<h2>Đọc lưới của người khác, phần nhiều giáo trình bỏ qua</h2>
+
+<p>Dựng được là một chuyện, nhìn ra lưới nào tốt lưới nào tệ là chuyện khác, và kỹ năng thứ hai mới quyết định bạn tiến nhanh hay chậm. Cách tập rẻ nhất là mở file của người khác, bật chế độ wireframe và đi theo từng dòng cạnh.</p>
+
+<figure>
+  <img src="assets/anh-tuan-sian-luoi-goc-truoc.webp" alt="Ảnh chụp viewport Blender hiện lưới tứ giác của mẫu xe Lamborghini Sián, bài tập của học viên LXAM Academy" loading="lazy" width="720" height="532">
+  <figcaption><strong>Lưới của một bài học viên, nhìn từ góc trước ba phần tư.</strong> Chỗ đáng học không phải mật độ lưới mà là cách các vòng cạnh ôm theo đường gân thân xe, vì cạnh chạy đúng hướng thì vệt sáng mới liền một dải.</figcaption>
+</figure>
+
+<p>Ba câu hỏi tự đặt mỗi lần mở một cái lưới lạ: vòng cạnh có chạy theo hình dáng hay cắt ngang nó, chỗ nào có thêm cạnh thì vì lý do gì, và nếu bỏ đi một phần ba số cạnh thì dáng có đổi không.</p>
+
+<blockquote><p>Lưới đẹp không phải lưới nhiều cạnh. Là lưới mà mỗi cạnh có một lý do để nằm ở đó.</p></blockquote>
+
+<p>Thiếu người chỉ ra lý do đó thì việc đọc lưới rất dễ thành đoán mò. Muốn bắt đầu từ con số không theo đúng thứ tự thì đọc thêm bài <a href="blog-hoc-modeling-3d-tu-dau.html">học modeling từ đâu</a>.</p>
+
+<h2>Món phức tạp thì chia cụm, đừng dựng một khối liền</h2>
+
+<p>Người mới hay cố dựng cả món đồ bằng một mesh duy nhất vì nghĩ như vậy mới chuyên nghiệp. Thực tế ở hình sản phẩm thì ngược lại: vật thật được lắp từ nhiều mảnh, nên model cũng nên chia theo đúng các mảnh đó.</p>
+
+<figure>
+  <img src="assets/vplas-exploded-view-blender.jpg" alt="Cảnh tách rời các cụm chi tiết bút plasma VPlas gồm vỏ trên, bo mạch, pin và đầu kim, dựng bằng Blender" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Cảnh tách rời của VPlas, mỗi cụm là một object riêng.</strong> Chia như vậy còn có lợi ở khâu sau: đổi vật liệu từng cụm trong ba mươi giây, thay vì phải chọn lại mặt trong Edit Mode mỗi lần khách đổi ý.</figcaption>
+</figure>
+
+<p>Chia cụm cũng giúp bạn dựng được chi tiết sản xuất, thứ làm hình trông thật nhanh nhất: khe hở giữa hai mảnh vỏ, lỗ vít, đường ghép khuôn. Phần này được viết kỹ trong <a href="cam-nang.html">tài liệu học Blender tiếng Việt nâng cao</a>, nhận bằng cách nhắn chữ CẨM NANG trên page, hoặc xem trước mười một trang ở <a href="doc-thu-cam-nang-blender.html">trang đọc thử cẩm nang</a>.</p>
+
+<h2>Chỗ một giáo trình modeling dừng lại</h2>
+
+<p>Sách chỉ ra được thứ tự và tiêu chuẩn. Thứ sách không làm được là mở file của bạn lên và nói cạnh nào thừa. Dấu hiệu bạn chạm trần của việc tự đọc rất rõ: dựng xong, thấy không ổn, nhưng không chỉ ra được là do tỉ lệ, do lưới hay do mép bo.</p>
+
+<p>Lúc đó cách rẻ nhất là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> để có người xem lưới giúp. Các hệ dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>, còn nếu bạn muốn so sánh các lựa chọn học modeling trước đã thì đọc bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a>.</p>
+
+<p>Còn chưa dựng món nào xong thì đừng vội tìm cuốn giáo trình modeling trong Blender thứ hai. Lấy một cuốn, đi hết năm giai đoạn ở bảng trên với đúng một món đồ trên bàn bạn. Một món làm tới nơi dạy bạn nhiều hơn mười món bỏ dở.</p>
+""",
+    },
+    {
         "slug": "bai-tap-blender-co-loi-giai",
         "title": "Bài tập Blender có lời giải: cách tự chấm",
         "desc": "Bài tập Blender có lời giải: vì sao file blend mẫu ít tác dụng, bốn bước tự chấm trong mười lăm phút và tiêu chí cho từng bài trong giáo trình LXAM.",
@@ -757,7 +900,7 @@ POSTS = [
 
 <p>Nếu quỹ thời gian của bạn khác, cách chia giờ cho từng mức được viết kỹ hơn trong bài <a href="blog-lo-trinh-tu-hoc-blender.html">lộ trình tự học Blender</a>, dùng chung được với bất kỳ cuốn giáo trình nào.</p>
 
-<p>Chưa biết nên lấy file ở đâu cho an toàn thì xem bài <a href="blog-tai-giao-trinh-blender-mien-phi.html">tải giáo trình Blender miễn phí</a>, trong đó có bốn thứ nên kiểm tra ngay sau khi tải.</p>
+<p>Chưa biết nên lấy file ở đâu cho an toàn thì xem bài <a href="blog-tai-giao-trinh-blender-mien-phi.html">tải giáo trình Blender miễn phí</a>, trong đó có bốn thứ nên kiểm tra ngay sau khi tải. Riêng phần dựng hình, thứ tự học được tách riêng ở bài <a href="blog-giao-trinh-modeling-trong-blender.html">giáo trình modeling trong Blender</a>.</p>
 
 <h2>Đọc file PDF thế nào để kiến thức ở lại</h2>
 
@@ -4829,7 +4972,7 @@ POSTS = [
 
 <p>Với người nhắm mảng xe, phần dựng hình chỉ là chặng đầu và yêu cầu về bề mặt sẽ cao hơn hẳn, chi tiết trong bài <a href="blog-khoa-hoc-3d-automotive.html">khoá học 3D automotive</a>.</p>
 
-<p>Nếu bạn đã xác định được mình đang ở giai đoạn nào trong ba giai đoạn phía trên, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>, trong đó ghi rõ bài nộp từng tuần và cách sửa bài. Còn nếu muốn tự kiểm tra trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và dựng hết phần bài tập trong đó. Làm xong bạn sẽ tự biết mình cần một khoá học modeling 3D, hay chỉ cần ngồi vào bàn đều hơn.</p>
+<p>Nếu bạn đã xác định được mình đang ở giai đoạn nào trong ba giai đoạn phía trên, xem trước hai hệ đào tạo ở trang <a href="khoa-hoc.html">khoá học Blender 3D</a>, trong đó ghi rõ bài nộp từng tuần và cách sửa bài. Còn nếu muốn tự kiểm tra trước khi quyết định, tải <a href="cam-nang.html">cẩm nang miễn phí</a> và dựng hết phần bài tập trong đó, đối chiếu với thứ tự học trong bài <a href="blog-giao-trinh-modeling-trong-blender.html">giáo trình modeling trong Blender</a>. Làm xong bạn sẽ tự biết mình cần một khoá học modeling 3D, hay chỉ cần ngồi vào bàn đều hơn.</p>
 """,
     },
     {
@@ -5292,7 +5435,7 @@ POSTS = [
     "date": "2026-10-12",
     "date_vn": "12/10/2026",
     "read": "10 phút đọc",
-    "thumb": "assets/khoa-cua-thong-minh-tach-roi-linh-kien.webp",
+    "thumb": "assets/blog-thumb-khoa-hoc-dung-hinh-san-pham.webp",
     "faq": [
         ("Khoá học dựng hình sản phẩm có cần biết phần mềm CAD không?",
          "Không bắt buộc. Phần lớn việc thương mại bắt đầu từ ảnh chụp, bản vẽ kích thước hoặc mẫu thật, và bạn dựng lại trong Blender. Biết mở được file bước từ bên kỹ thuật là lợi thế, nhưng đó là kỹ năng thêm chứ không phải điều kiện vào nghề."),
@@ -5595,7 +5738,7 @@ POSTS = [
         "date": "2026-10-21",
         "date_vn": "21/10/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/khoa-cua-thong-minh-lap-tren-cua-thuc-te.webp",
+        "thumb": "assets/blog-thumb-kem-1-1-lam-portfolio-3d.webp",
         "faq": [
             ('Kèm 1 kèm 1 làm portfolio 3D khác lớp học 3D thường ở đâu?',
              'Lớp thường dạy kỹ năng theo giáo trình, bài tập là bài tập chung của lớp. Kèm riêng theo hồ sơ lấy đích đến là bộ món bạn sẽ đem đi xin việc, nên mọi buổi đều xoay quanh một món cụ thể trong bộ đó. Hệ quả là bạn học ít kỹ thuật hơn nhưng ra sản phẩm hoàn chỉnh nhanh hơn.'),
@@ -5902,7 +6045,7 @@ POSTS = [
         "date": "2026-10-26",
         "date_vn": "26/10/2026",
         "read": "11 phút đọc",
-        "thumb": "assets/jhm-chi-tiet-lo-bat.webp",
+        "thumb": "assets/blog-thumb-kem-rieng-dung-hinh-san-pham.webp",
         "faq": [
             ('Kèm riêng dựng hình sản phẩm khác lớp nhóm ở điểm nào?',
              'Lớp nhóm dạy theo giáo trình chung, ai cũng dựng cùng một mẫu tập. Kèm riêng lấy chính sản phẩm bạn cần dựng làm bài học, nên mỗi buổi đều mở file của bạn và sửa trực tiếp trên đó. Đổi lại, kèm riêng hẹp hơn về kiến thức: người kèm chỉ dạy phần mà món đang dựng cần tới.'),
@@ -7192,7 +7335,7 @@ POSTS = [
 
 <hr class="hr">
 
-<p>Nếu bạn đang ở bước bốn và bí ở một món cụ thể, gửi cho chúng tôi ảnh mô hình kèm món hàng thật, chúng tôi nói thẳng chỗ khối đang sai và nên sửa theo thứ tự nào. Muốn đi theo lộ trình có người sửa bài thì xem <a href="blog-khoa-hoc-dung-hinh-san-pham.html">khoá học dựng hình sản phẩm</a>, còn hai hệ học và đầu ra từng giai đoạn nằm ở trang <a href="khoa-hoc.html">khoá học 3D tại LXAM</a>.</p>
+<p>Nếu bạn đang ở bước bốn và bí ở một món cụ thể, gửi cho chúng tôi ảnh mô hình kèm món hàng thật, chúng tôi nói thẳng chỗ khối đang sai và nên sửa theo thứ tự nào. Muốn đi theo lộ trình có người sửa bài thì xem <a href="blog-khoa-hoc-dung-hinh-san-pham.html">khoá học dựng hình sản phẩm</a>, còn hai hệ học và đầu ra từng giai đoạn nằm ở trang <a href="khoa-hoc.html">khoá học 3D tại LXAM</a>. Muốn một cuốn xếp sẵn thứ tự năm giai đoạn thì đọc bài <a href="blog-giao-trinh-modeling-trong-blender.html">giáo trình modeling trong Blender</a>.</p>
 """,
     },
     {
