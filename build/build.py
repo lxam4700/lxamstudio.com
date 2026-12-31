@@ -17,7 +17,7 @@ NAV_ITEMS = [
     ("du-an-hoc-vien.html", "Bài học viên", "duanhocvien"),
     ("hoc-vien.html", "Khu học viên", "hocvien"),
     ("index.html#lienhe", "Liên hệ", "lienhe"),
-    ("khoa-hoc.html", "Khóa học", "khoahoc"),
+    ("khoa-hoc.html", "Khoá học", "khoahoc"),
     ("nghe-nghiep.html", "Cơ hội nghề nghiệp", "nghenghiep"),
 ]
 
@@ -203,7 +203,7 @@ ABOUT_BODY = """
         <h2 class="founder-name" aria-label="Lê Xuân Anh Minh"><span>Lê Xuân</span> <span>Anh Minh</span></h2>
         <p class="ab-role">Founder &amp; Creative Director, LXAM Studio<br>Multimedia Director, tập đoàn trang sức KHP</p>
         <a class="lxcta-ghost" href="nha-sang-lap.html" style="display:inline-flex;margin:4px 0 18px">Xem hồ sơ nhà sáng lập →</a>
-        <blockquote class="ab-say">Bạn không đang làm 3D. Bạn là đấng tạo hoá trong ngôi đền tâm trí của chính mình.</blockquote>
+        <blockquote class="ab-say">Làm 3D là xây lại ngôi đền tâm trí của chính mình, từng khối một.</blockquote>
         <ol class="ab-tl">
           <li><b>Lớp 11</b><span>Hạng 40 trên 41</span></li>
           <li><b>2018</b><span>7 điểm Văn, đậu Kiến trúc</span></li>
@@ -268,6 +268,14 @@ ABOUT_BODY = """
 </main>
 """
 
+
+ABOUT_CSS = """
+<style>
+/* Hai ô số nhỏ dưới About us: cùng font số với 10 và 100 phía trên */
+.lxbig-mini .stat{font-family:'LXNum','Unbounded',sans-serif;font-weight:400;font-size:clamp(46px,5.4vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 14px;color:#ff7a1a}
+.lxbig-mini .stat .lxr i,.lxbig-mini .stat .lxr-s{background:linear-gradient(100deg,#ffb06a 0%,#ff7a1a 50%,#d4540f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lxbig-mini .card{padding:clamp(24px,2.4vw,34px)}
+</style>"""
 
 ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "Về LXAM Studio", "description": "Studio visual 3D và đào tạo Blender tại Việt Nam", "url": "https://lxamstudio.com/ve-chung-toi.html", "inLanguage": "vi-VN", "mainEntity": {"@id": "https://lxamstudio.com/ve-chung-toi.html#founder"}}, {"@type": "Person", "@id": "https://lxamstudio.com/ve-chung-toi.html#founder", "name": "Lê Xuân Anh Minh", "alternateName": "LXAM", "jobTitle": ["Founder & Creative Director", "Multimedia Director"], "description": "Founder LXAM Studio, studio visual 3D tại Việt Nam. Làm TVC, render sản phẩm, phối cảnh sự kiện và đào tạo Blender 1 kèm 1.", "knowsAbout": ["Blender", "3D modeling", "Lighting", "Rendering", "TVC 3D", "Phối cảnh sự kiện 3D"], "url": "https://lxamstudio.com/ve-chung-toi.html#founder", "worksFor": {"@type": "Organization", "name": "LXAM Studio", "url": "https://lxamstudio.com/"}}, {"@type": "Organization", "name": "LXAM Studio", "url": "https://lxamstudio.com/", "founder": {"@id": "https://lxamstudio.com/ve-chung-toi.html#founder"}}]}</script>"""
 
@@ -2449,8 +2457,8 @@ POSTS = [
         "tag": "Kỹ thuật",
         "date": "2026-09-07",
         "date_vn": "07/09/2026",
-        "updated": "2026-10-13",
-        "updated_vn": "13/10/2026",
+        "updated": "2026-12-31",
+        "updated_vn": "31/12/2026",
         "read": "11 phút đọc",
         "thumb": "assets/blog-thumb-5-loi-lighting.webp",
         "faq": [
@@ -2492,6 +2500,11 @@ POSTS = [
 
 <p>Một cách kiểm tra nhanh: xoay HDRI đi chín mươi độ. Nếu ảnh gần như không đổi, nghĩa là bạn đang không có nguồn chính nào cả, chỉ có ánh sáng môi trường.</p>
 
+<figure>
+  <img src="assets/mclaren-765lt-goc-thap-hoang-hon.webp" alt="Hai chiếc McLaren 765LT render bằng Blender trên mặt nước phẳng lúc hoàng hôn, sườn xe có một dải sáng chạy dọc từ nguồn nằm thấp bên phải" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Dự án McLaren 765LT của LXAM Studio.</strong> Môi trường hoàng hôn chỉ lo phần không khí, còn cái dải sáng chạy dọc sườn xe là của một nguồn chính đặt thấp bên phải. Bỏ nguồn đó đi, hai chiếc xe sẽ tụt xuống thành hai mảng màu dán lên nền trời. Người mới hay dừng ngay trước bước thêm nguồn này vì ảnh lúc đó đã trông tạm ổn.</figcaption>
+</figure>
+
 <h2>Lỗi 2: đèn quá nhỏ so với vật thể</h2>
 
 <p>Đây là lỗi âm thầm nhất. Nguồn sáng nhỏ tạo bóng đổ sắc cạnh và highlight nhỏ như đầu kim, thứ ngoài đời chỉ xuất hiện dưới nắng gắt hoặc đèn flash trần. Sản phẩm chụp studio luôn dùng nguồn lớn, vì nguồn lớn cho chuyển sáng mềm dọc theo bề mặt cong, và chính cái chuyển đó nói cho mắt người biết vật thể làm bằng gì.</p>
@@ -2499,6 +2512,11 @@ POSTS = [
 <p><strong style="color:#fff;">Sửa:</strong> phóng area light của bạn to lên. To hơn nữa. Quy tắc thô: nguồn chính nên lớn ít nhất bằng vật thể, thường là gấp hai đến ba lần.</p>
 
 <blockquote><p>Nếu highlight trên bề mặt kim loại của bạn là một chấm nhỏ thay vì một vệt dài, đèn của bạn đang quá nhỏ.</p></blockquote>
+
+<figure>
+  <img src="assets/volvo-s90-cum-den-truoc-thor-hammer.webp" alt="Cận cảnh cụm đèn trước Volvo S90 render bằng Blender, mảng sáng trải dài và mềm dọc theo nắp capo cong thay vì đọng thành một chấm" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Cụm đèn trước Volvo S90 trong dự án của LXAM Studio.</strong> Nhìn chỗ nắp capo cong lên: mảng sáng trải dài cả gang tay rồi tắt dần, đó là dấu vết của một nguồn rộng đặt gần. Mẹo đo nhanh khi dựng: nếu phải zoom vào mới thấy highlight, đèn đang nhỏ hơn mức cần ít nhất một nửa.</figcaption>
+</figure>
 
 <p>Đi kèm kích thước là khoảng cách. Đèn lớn đặt xa sẽ hành xử như đèn nhỏ. Khi muốn chuyển sáng mềm hơn mà không đổi cường độ cảm nhận, kéo đèn lại gần và hạ power, thay vì phóng to mãi.</p>
 
@@ -2525,11 +2543,21 @@ POSTS = [
 
 <p><strong style="color:#fff;">Sửa:</strong> tắt hết đèn phụ, chỉ để nguồn chính. Nhìn kỹ. Rồi thêm lại từng đèn một, mỗi lần tự hỏi đèn này đang giải quyết vấn đề gì. Đèn nào không trả lời được thì xoá.</p>
 
+<figure>
+  <img src="assets/axehibition-khoi-dau-nguoi-khoi-suong.webp" alt="Phối cảnh 3D sảnh triển lãm Axehibition, khối đầu người đặt giữa làn sương tím, hai bên gian hàng chìm trong tối chỉ còn vài quầng đèn" loading="lazy" width="1800" height="1200">
+  <figcaption><strong>Phối cảnh sảnh triển lãm Axehibition do LXAM Studio dựng.</strong> Hơn một nửa khung hình ở đây gần như đen, và đó là lý do khối đầu người ở giữa hút mắt ngay. Thử tưởng tượng kéo sáng hai bên lên cho thấy rõ gian hàng: cảnh sẽ đọc như một nhà kho. Khi làm phối cảnh sự kiện, phần khó nhất thường là thuyết phục chính mình để yên những mảng tối đó.</figcaption>
+</figure>
+
 <p>Một ví dụ đi ngược cả bốn lỗi trên: <a href="du-an-volvo-s90.html">bộ hình Volvo S90 dựng và render bằng Blender</a>, đèn lớn, có vật để phản chiếu, và vùng tối được giữ nguyên thay vì kéo sáng cho đều.</p>
 
 <h2>Lỗi 5: chỉnh màu ở hậu kỳ để cứu ánh sáng sai</h2>
 
 <p>Kéo contrast và saturation trong Compositor cho tới khi ảnh đỡ tệ là dấu hiệu bạn đang vá triệu chứng. Hậu kỳ nên là bước tinh chỉnh cuối, không phải bước cứu hộ. Nếu bạn phải kéo mạnh tay, quay lại sửa đèn, nhanh hơn nhiều.</p>
+
+<figure>
+  <img src="assets/minh-hoa-5-loi-lighting-01.webp" alt="Sơ đồ LXAM so sánh hai cách xử lý một bản render phẳng, bên trái kéo tương phản ở hậu kỳ, bên phải thêm một nguồn sáng chính rồi render lại" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Hai đường đi từ cùng một bản render phẳng.</strong> Chỗ người mới hay vấp là bước kéo tương phản cho cảm giác tiến bộ ngay lập tức, nên rất khó bỏ. Cách tự bắt mình: nếu phải kéo quá hai nấc trên bất kỳ thanh nào, đóng Compositor lại và quay về cửa sổ đặt đèn.</figcaption>
+</figure>
 
 <p>Có một ngoại lệ đáng nói: khi ánh sáng đã đúng, hậu kỳ nhẹ lại rất hiệu quả, và đó cũng là lúc nên nghĩ tới thời gian render. Các cách cắt thời gian mà không làm hình xấu đi nằm trong bài <a href="blog-render-nhanh-hon-blender-cycles.html">render nhanh hơn trong Blender Cycles</a>. Và nếu cảnh sẽ có khách duyệt, nên đọc thêm <a href="blog-quy-trinh-mot-shot-tvc.html">quy trình dựng TVC 3D một shot sản phẩm</a> để biết lúc nào chốt ánh sáng là an toàn, lúc nào còn phải chờ duyệt bố cục.</p>
 
@@ -2546,6 +2574,11 @@ POSTS = [
 </tbody>
 </table>
 
+<figure>
+  <img src="assets/minh-hoa-5-loi-lighting-02.webp" alt="Sơ đồ mặt bằng LXAM vẽ ba kiểu setup đèn nhìn từ trên xuống, gồm một đèn lớn cộng mặt hắt, bộ ba key fill rim, và HDRI cộng một đèn nhấn" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Cùng một vật thể, ba cách vây đèn quanh nó.</strong> Thứ sơ đồ này nói mà bảng ở trên không nói được là khoảng cách: trong kiểu đầu, mặt hắt phải đặt sát vật thể hơn bạn tưởng, thường chỉ cách một tới hai lần bề ngang của vật. Đặt xa ra một chút là mất gần hết tác dụng.</figcaption>
+</figure>
+
 <p>Khi chưa chắc, chọn dòng đầu. Một đèn lớn với ba bốn mặt hắt sạch sẽ hầu như luôn cho kết quả đọc được, và nó cũng là nền để hiểu hai kiểu còn lại. Đây cũng là cách chúng tôi dựng phần lớn shot trong <a href="dich-vu.html">dịch vụ render 3D sản phẩm</a>.</p>
 
 <h2>Cách tự kiểm tra trong ba mươi giây</h2>
@@ -2553,6 +2586,11 @@ POSTS = [
 <p>Đổi toàn bộ vật liệu trong cảnh sang một chất xám trung tính rồi render nháp. Nếu ảnh xám đó đã đọc được hình khối và có chiều sâu, ánh sáng của bạn ổn, phần còn lại là chuyện vật liệu. Nếu ảnh xám trông phẳng và nhạt, không vật liệu nào cứu được nó.</p>
 
 <p>Bài kiểm tra này tôi dùng cho gần như mọi shot, và nó bắt lỗi sớm hơn bất kỳ thứ gì khác. Lý do nó hiệu quả: khi còn màu và texture, mắt bạn bị lừa bởi chi tiết đẹp và bỏ qua việc hình khối đang phẳng.</p>
+
+<figure>
+  <img src="assets/minh-hoa-5-loi-lighting-03.webp" alt="Sơ đồ LXAM bốn bước làm bài kiểm tra ảnh xám trong Blender, kèm hai ô so sánh bản xám phẳng một tông và bản xám đã có chuyển sáng tối" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Bốn bước và hai kết quả có thể xảy ra.</strong> Bước hay bị bỏ qua là số một: nhiều người chỉ tắt texture chứ không override material, nên màu gốc vẫn còn và mắt lại bị đánh lừa lần nữa. Trong Blender, chỗ cần dùng là Material Override trong tab View Layer.</figcaption>
+</figure>
 
 <p>Làm thêm một bước nữa thì tốt: thu ảnh xám xuống bằng con tem rồi nhìn. Ở kích thước đó chỉ còn mảng sáng và mảng tối. Nếu không phân biệt được vật thể với nền, ánh sáng chưa xong, dù zoom vào vẫn thấy đẹp.</p>
 
@@ -2581,6 +2619,13 @@ POSTS = [
 <p>Khung này cố tình không có phần học thêm phần mềm hay add-on mới. Phần khó của ánh sáng là thói quen đọc ảnh, và thói quen đó chỉ hình thành khi làm lại cùng một việc với điều kiện khác nhau. Bộ bảng tra cứu đi kèm nằm trong <a href="cam-nang.html">cẩm nang Blender</a>, trong đó có checklist lighting và quy trình render dùng khi làm việc thật.</p>
 
 <p>Một cách luyện mắt rẻ tiền là xem người có nghề dựng đèn ở cảnh thật thay vì ở cảnh dạy. Bài <a href="blog-kho-hau-truong-overgrown-blender-studio.html">học Blender qua nhật ký sản xuất</a> chỉ cách chọn đúng khâu ánh sáng trong kho hậu trường của Blender Studio và bóc một shot ra để đối chiếu với checklist ở trên.</p>
+
+<figure>
+  <img src="assets/porsche-911-tren-nen-asphalt-uot.webp" alt="Porsche 911 render bằng Blender đỗ trên nền asphalt ướt, thân xe hứng một nguồn sáng rộng còn mặt đường quanh xe giữ nguyên mảng tối" loading="lazy" width="1800" height="1800">
+  <figcaption><strong>Đích đến sau tám tuần, lấy từ dự án Porsche 911 của LXAM Studio.</strong> Shot này gói cả năm lỗi vào một chỗ: một nguồn chính rộng, nền ướt làm vật phản chiếu, mảng tối được để yên. Ước lượng của chúng tôi là phần đặt đèn chiếm khoảng một phần ba thời gian của cả shot, nhiều hơn khâu dựng hình.</figcaption>
+</figure>
+
+<p>Muốn có bản in để vừa làm vừa tra, phần ánh sáng trong <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> đi kèm bảng phím tắt và bảng mười lỗi người mới hay gặp, hợp với ai mới bắt đầu. Nếu bạn muốn thử nhịp dạy trước khi quyết định, bài giới thiệu trong trang <a href="hoc-thu.html">học thử Blender miễn phí</a> mở sẵn, không cần đăng ký.</p>
 
 <p>Năm lỗi trên đều sửa được một mình. Thứ khó tự sửa là thói quen đọc ảnh, và đó là phần một <a href="blog-khoa-hoc-render.html">khoá học render</a> có người nhận xét từng vòng làm tốt hơn hẳn video hướng dẫn. Nếu bạn muốn học cả khâu dựng hình trước đó, hai hệ trong trang <a href="khoa-hoc.html">khoá học 3D Blender</a> đi theo đúng thứ tự modeling, vật liệu, rồi ánh sáng.</p>
 
@@ -5135,7 +5180,7 @@ POSTS = [
         "date": "2026-10-07",
         "date_vn": "07/10/2026",
         "read": "9 phút đọc",
-        "thumb": "assets/jhm-chu-thich-lo-vua.webp",
+        "thumb": "assets/blog-thumb-hoc-phi-khoa-hoc-blender.webp",
         "faq": [
             ('Học phí khoá học Blender khoảng bao nhiêu là hợp lý?',
              'Không có mức chung, vì một khoá phát video và một khoá chữa bài hằng tuần là hai sản phẩm khác nhau. Thay vì tìm mức hợp lý, hãy lấy tổng học phí chia cho số lần bài của bạn được chữa riêng, rồi so các báo giá bằng con số đó.'),
@@ -5283,7 +5328,7 @@ POSTS = [
         "date": "2026-10-09",
         "date_vn": "09/10/2026",
         "read": "9 phút đọc",
-        "thumb": "assets/vplas-lot-xac.webp",
+        "thumb": "assets/blog-thumb-khoa-hoc-3d-online.webp",
         "faq": [
             ('Khoá học 3D online có hiệu quả bằng học trực tiếp không?',
              'Hiệu quả tương đương nếu khoá đó có người chữa bài riêng và có hạn nộp. Nếu chỉ là thư viện video, hiệu quả thấp hơn rõ rệt, không phải vì nội dung kém mà vì phần lớn người học dừng lại trước khi hết khoá.'),
@@ -8728,7 +8773,7 @@ DIEUKHOAN_BODY = """
 
       <p>Điều khoản áp dụng cho cả ba gói ở hai hệ đào tạo: Tự học có chữa bài, Lớp 8 tuần và Kèm riêng 1 kèm 1. Xem nội dung và học phí từng gói ở trang <a href="lo-trinh.html">lộ trình và học phí</a>.</p>
 
-      <h2>1. Bảo hành trọn đời và takecare trọn đời</h2>
+      <h2>1. Bảo hành trọn đời và chăm sóc sau khoá trọn đời</h2>
 
       <ul>
         <li><strong>Bảo hành kiến thức trọn đời.</strong> Học viên được học lại bất kỳ phần nào trong lộ trình đã đăng ký, không tính thêm học phí, kể cả khi phần đó đã được cập nhật nội dung mới.</li>
@@ -8948,7 +8993,7 @@ HOCVIEN_BODY = """
 
   <section id="hoc-thu">
     <div class="wrap">
-      <div class="shd"><div class="n"><span><b>01</b> / Học thử</span><span>LXAM Studio</span></div><h2>Xem trước buổi giới thiệu</h2></div>
+      <div class="shd"><div class="n"><span>Học thử</span><span>LXAM Studio</span></div><h2>Xem trước buổi giới thiệu</h2></div>
       <div class="ls">
         <a class="lc" href="hoc-thu.html?bai=00"><span class="th"><img class="art sharp" src="assets/card-mercedes-g63.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#140c06" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="tg">Học thử</span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">00</span>Giới thiệu khoá học</span></a>
         <a class="lc off" href="vao-hoc.html" aria-label="Bài 01 đang khoá, nhập mã để mở"><span class="th off"><img class="art" src="assets/thumb-bai-01.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span class="lg"><img src="assets/logo-lxam.png" alt="" width="18" height="18"><span><b>LXAM</b><i>ACADEMY</i></span></span></span><span class="tt"><span class="num">01</span>Giới thiệu về Blender và không gian làm việc<em>Đã khoá</em></span></a>
@@ -8962,7 +9007,7 @@ HOCVIEN_BODY = """
   </section>
 
   <section>
-    <div class="wrap"><div class="shd"><div class="n"><span><b>02</b> / Bài tiêu biểu</span><span>LXAM Studio</span></div><h2>Học xong bạn sẽ làm được</h2></div></div>
+    <div class="wrap"><div class="shd"><div class="n"><span>Bài tiêu biểu</span><span>LXAM Studio</span></div><h2>Học xong bạn sẽ làm được</h2></div></div>
     <div class="mqw"><div class="mq"><figure><img src="assets/hydran-porsche-dan-dau-duong-dua.webp" alt="Hydran · Porsche dẫn đầu đường đua" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Porsche dẫn đầu đường đua</figcaption></figure><figure><img src="assets/slide-mclaren.webp" alt="McLaren 765LT · Key visual" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>McLaren 765LT · Key visual</figcaption></figure><figure><img src="assets/hydran-mu-bao-hiem-va-may-bang-tu.webp" alt="Hydran · Mũ bảo hiểm và máy băng" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Mũ bảo hiểm và máy băng</figcaption></figure><figure><img src="assets/slide-porsche-911.webp" alt="Porsche 911 · Key visual pit lane" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Porsche 911 · Key visual pit lane</figcaption></figure><figure><img src="assets/hydran-den-xuat-phat-duong-dua.webp" alt="Hydran · Đèn xuất phát" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Đèn xuất phát</figcaption></figure><figure><img src="assets/hydran-vach-dich-nhin-tu-tren.webp" alt="Hydran · Vạch đích nhìn từ trên" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Vạch đích nhìn từ trên</figcaption></figure><figure><img src="assets/hydran-goc-phong-anh-tu-lieu.webp" alt="Hydran · Căn phòng tư liệu" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Căn phòng tư liệu</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-porsche-dan-dau-duong-dua.webp" alt="Hydran · Porsche dẫn đầu đường đua" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Porsche dẫn đầu đường đua</figcaption></figure><figure aria-hidden="true"><img src="assets/slide-mclaren.webp" alt="McLaren 765LT · Key visual" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>McLaren 765LT · Key visual</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-mu-bao-hiem-va-may-bang-tu.webp" alt="Hydran · Mũ bảo hiểm và máy băng" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Mũ bảo hiểm và máy băng</figcaption></figure><figure aria-hidden="true"><img src="assets/slide-porsche-911.webp" alt="Porsche 911 · Key visual pit lane" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Porsche 911 · Key visual pit lane</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-den-xuat-phat-duong-dua.webp" alt="Hydran · Đèn xuất phát" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Đèn xuất phát</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-vach-dich-nhin-tu-tren.webp" alt="Hydran · Vạch đích nhìn từ trên" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Vạch đích nhìn từ trên</figcaption></figure><figure aria-hidden="true"><img src="assets/hydran-goc-phong-anh-tu-lieu.webp" alt="Hydran · Căn phòng tư liệu" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Hydran · Căn phòng tư liệu</figcaption></figure></div></div>
   </section>
 
@@ -9101,6 +9146,7 @@ def main():
                "about",
                canonical="ve-chung-toi.html",
                og_image="assets/a26a7e39.jpg",
+               extra_css=ABOUT_CSS,
                jsonld=ABOUT_LD)
           + ABOUT_BODY + FOOTER)
 
@@ -9139,7 +9185,7 @@ def main():
 
     write("dieu-khoan.html",
           head("Điều khoản học phí và bảo lưu | LXAM Academy",
-               "Điều khoản học phí LXAM Academy: bảo hành kiến thức trọn đời, takecare trọn đời, quy định bảo lưu lộ trình và mốc xoá ưu đãi khi ngừng đóng học phí.",
+               "Điều khoản học phí LXAM Academy: bảo hành kiến thức trọn đời, chăm sóc sau khoá trọn đời, quy định bảo lưu lộ trình và mốc xoá ưu đãi khi ngừng đóng học phí.",
                "khoahoc",
                canonical="dieu-khoan.html",
                jsonld=jsonld_simple("WebPage", "Điều khoản học phí, bảo lưu và bảo hành",
@@ -9165,7 +9211,7 @@ def main():
           "du-an-mclaren-765lt.html", "du-an-aston-martin-dbx.html", "du-an-volvo-s90.html",
           "du-an-san-pham.html", "du-an-vplas.html", "du-an-jhm-masonry-hanger.html",
           "du-an-khoa-cua-thong-minh.html", "du-an-jewelry.html", "du-an-locphuc-10-nam.html",
-          "du-an-locphuc-bo-suu-tap.html", "du-an-hoc-vien.html",
+          "du-an-locphuc-bo-suu-tap.html", "du-an-locphuc-high-jewelry.html", "du-an-hoc-vien.html",
           "du-an-ps-4d-chinh-phuc-vung-kho.html",
           "nghe-nghiep.html", "ve-chung-toi.html", "nha-sang-lap.html", "blog.html", "dieu-khoan.html"]
     urls = [""] + P9 + P8 + ["hoc-vien.html"] + ["blog-%s.html" % p["slug"] for p in POSTS] \
