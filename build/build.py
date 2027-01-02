@@ -283,6 +283,151 @@ ABOUT_LD = """<script type="application/ld+json">{"@context": "https://schema.or
 # ---------------------------------------------------------------- BLOG POSTS
 POSTS = [
     {
+
+    "slug": "giao-trinh-lighting-va-render-trong-blender",
+    "title": "Giáo trình lighting và render trong Blender",
+    "desc": "Giáo trình lighting và render trong Blender nên dạy theo thứ tự nào, bảng so sánh Cycles với Eevee và cách tự soát một bản render trước khi gửi đi.",
+    "tag": "Tài liệu",
+    "date": "2027-01-01",
+    "date_vn": "01/01/2027",
+    "read": "11 phút đọc",
+    "thumb": "assets/blog-thumb-giao-trinh-lighting-va-render-trong-blender.webp",
+    "faq": [
+        ("Giáo trình lighting và render trong Blender nên học sau bước nào?",
+         "Sau khi bạn dựng xong vài món đồ và đã làm được vật liệu cơ bản. Lộ trình trong cẩm nang của LXAM xếp ánh sáng và dựng cảnh vào phần năm, ngay sau shading và vật liệu. Lý do rất thực tế: đèn chỉ bộc lộ được bề mặt, nên nếu vật liệu còn sai thì thêm đèn chỉ làm cái sai sáng rõ hơn."),
+        ("Học lighting mất bao lâu thì đủ dùng cho việc thật?",
+         "Khoảng bốn tới sáu tuần nếu bạn ngồi đều mười tới mười lăm giờ mỗi tuần, theo lộ trình chín phần trong cẩm nang. Đây là mức tối thiểu của người có chỗ hỏi, không phải mức trung bình của người tự mò. Phần render và tối ưu đi sau đó thường gọn hơn nhiều, khoảng hai tuần."),
+        ("Nên học Cycles hay Eevee trước?",
+         "Cycles trước, vì nó tính ánh sáng gần với vật lý nên dạy bạn thói quen đặt đèn đúng. Eevee cho hình nhanh hơn nhưng phải bù bằng một loạt thiết lập tay, và người mới rất dễ tưởng mình đặt đèn sai trong khi thật ra chỉ là chưa bật đủ tuỳ chọn. Học Cycles xong chuyển sang Eevee thì dễ, ngược lại thì không."),
+        ("Render xong thấy hình bị nhiễu hạt, lỗi nằm ở đâu?",
+         "Ba chỗ hay gặp theo thứ tự. Một là nguồn sáng quá nhỏ so với cảnh, ánh sáng càng nhỏ thì bóng càng gắt và càng nhiều hạt. Hai là số mẫu quá thấp nhưng lại tắt khử nhiễu. Ba là cảnh có mặt kính hoặc kim loại phản chiếu lẫn nhau nhiều lần, lúc đó tăng mẫu không hiệu quả bằng việc giảm số lần phản chiếu trong phần Light Paths."),
+        ("Giáo trình miễn phí của LXAM có dạy phần lighting không?",
+         "Có, ở hai mức khác nhau. Cuốn cơ bản 35 trang có chương 13 về ánh sáng ba điểm, đủ để bạn chụp một món đồ trên bàn cho ra hồn. Cuốn nâng cao 112 trang dành hẳn phần năm cho ánh sáng và dựng cảnh, phần sáu cho render và tối ưu, kèm bài tập bắt buộc."),
+    ],
+    "body": """
+<p class="lead">Một giáo trình lighting và render trong Blender làm đúng việc của nó sẽ dạy bạn ba đèn trước, HDRI sau, và chỉ bàn tới số mẫu render ở chương gần cuối. Phần lớn nội dung trôi nổi làm ngược: mở đầu bằng bảng thiết lập Cycles, trong khi thứ quyết định tấm hình của bạn là vị trí cây đèn chính. Bài này nói rõ thứ tự đó và cách tự soát một bản render trước khi gửi đi.</p>
+
+<p>Ảnh trong bài lấy từ dự án thật của studio và từ hai cuốn tài liệu LXAM đang phát miễn phí, nên bạn nhìn được kết quả chứ không chỉ đọc lý thuyết. Nếu bạn còn đang ở bước dựng hình thì đọc trước bài <a href="blog-giao-trinh-modeling-trong-blender.html">giáo trình modeling trong Blender</a>.</p>
+
+<h2>Giáo trình lighting và render trong Blender nên xếp theo thứ tự nào</h2>
+
+<p>Ánh sáng và render là hai việc khác nhau, nhưng rất nhiều tài liệu gộp chung thành một chương gọi là render rồi dạy lẫn lộn. Tách ra thì thứ tự hợp lý nhìn rất rõ.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Bước</th><th>Việc phải làm</th><th>Thời lượng hợp lý</th><th>Dấu hiệu được đi tiếp</th></tr></thead>
+<tbody>
+<tr><td>01. Một đèn</td><td>Đặt đúng một đèn chính, chỉnh góc và kích thước</td><td>Một tuần</td><td>Bóng đổ nhìn tự nhiên, không bẹt</td></tr>
+<tr><td>02. Ba đèn</td><td>Thêm đèn phụ và đèn viền, cân tỉ lệ sáng</td><td>Một tuần</td><td>Vật tách khỏi nền mà không cháy</td></tr>
+<tr><td>03. Môi trường</td><td>HDRI, ánh sáng cửa sổ, ánh sáng hắt từ mặt sàn</td><td>Một tới hai tuần</td><td>Cảnh có hướng sáng thống nhất</td></tr>
+<tr><td>04. Vật phát sáng</td><td>Emission, đèn neon, màn LED trong cảnh</td><td>Một tuần</td><td>Chữ sáng không bị nhoè mất nét</td></tr>
+<tr><td>05. Render</td><td>Chọn engine, số mẫu, khử nhiễu, xuất file</td><td>Hai tuần</td><td>Hình sạch hạt trong thời gian chấp nhận được</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Các mốc thời gian ở cột ba là ước lượng theo cách chúng tôi kèm học viên, không phải con số cố định. Điều đáng chú ý là render chỉ chiếm bước cuối, trong khi nó là thứ người mới tìm đọc đầu tiên.</p>
+
+<figure>
+  <img src="assets/cam-nang-trang-11.webp" alt="Trang lộ trình chín phần trong cẩm nang Blender của LXAM Studio, phần năm là ánh sáng và dựng cảnh, phần sáu là render và tối ưu" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Ánh sáng nằm ở phần năm, render ở phần sáu trong lộ trình chín phần của cuốn nâng cao.</strong> Để ý chênh lệch thời lượng: bốn tới sáu tuần cho ánh sáng, chỉ hai tuần cho render. Người mới thường đảo ngược tỉ lệ này và đó là lý do hình vẫn xấu dù máy chạy cả đêm.</figcaption>
+</figure>
+
+<h2>Ba đèn học trước, HDRI học sau</h2>
+
+<p>Công thức ba đèn cũ hơn máy tính, và nó vẫn là chương đầu tiên của mọi giáo trình lighting tử tế. Không phải vì nó đẹp nhất, mà vì nó là công thức duy nhất bạn kiểm soát được từng biến một.</p>
+
+<p>HDRI thì ngược lại. Một file bầu trời cho ánh sáng đẹp ngay trong ba giây, nhưng tới lúc khách bảo đổi hướng sáng thì bạn chỉ biết xoay cả bầu trời và cầu may.</p>
+
+<figure>
+  <img src="assets/basic-trang-24.webp" alt="Chương 13 ánh sáng ba điểm trong giáo trình Blender cơ bản của LXAM, sơ đồ key light fill light rim light nhìn từ trên xuống" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Chương 13 của cuốn cơ bản đặt sơ đồ ba đèn nhìn từ trên xuống ngay cạnh kết quả.</strong> Mẹo nằm ở khung cuối trang và hay bị bỏ qua: bật từng đèn một rồi render thử sau mỗi đèn, vì bật cả ba rồi mới chỉnh thì bạn không biết đèn nào đang gây ra vấn đề.</figcaption>
+</figure>
+
+<p>Cuốn <a href="giao-trinh-blender-co-ban.html">giáo trình Blender cơ bản</a> dừng ở mức ba đèn cho một món đồ, vừa đủ cho tháng đầu. Bạn xem trước mười trang ở <a href="doc-thu-giao-trinh-blender-co-ban.html">trang đọc thử</a>, nhận bản đầy đủ bằng cách nhắn chữ BASIC trên page.</p>
+
+<h2>Đèn to cho bóng mềm, và bóng đổ cũng cần có hình</h2>
+
+<p>Quy tắc dễ nhớ nhất trong lighting: nguồn sáng càng to so với vật thì bóng càng mềm. Đèn điểm cho bóng cắt như dao, một mảng sáng rộng cho bóng tan dần. Đây là thứ giáo trình nào cũng nói nhưng ít cuốn bắt bạn làm thử bằng đúng một cảnh với ba cỡ đèn khác nhau.</p>
+
+<p>Thứ ít được dạy hơn là bóng đổ có hình. Một tán cây hay một khung cửa chớp đặt trước đèn sẽ in hình lên tường, làm cảnh có chiều sâu mà không cần thêm đồ đạc.</p>
+
+<figure>
+  <img src="assets/khoa-cua-thong-minh-render-blender.jpg" alt="Render khoá cửa thông minh của LXAM Studio, ánh sáng mềm qua rèm và bóng tán cây in trên mảng tường bên phải" loading="lazy" width="1600" height="900">
+  <figcaption><strong>Cảnh khoá cửa thông minh này chỉ có một nguồn sáng chính là khung cửa sổ sau lớp rèm.</strong> Mảng bóng tán cây bên phải là thứ tốn ít công nhất trong cả cảnh nhưng cứu được mảng tường trắng, và người mới thường quên mất rằng tường trống cũng cần được chiếu sáng có chủ ý.</figcaption>
+</figure>
+
+<h2>Đèn ngược và khói, chỗ giáo trình hay bỏ qua</h2>
+
+<p>Gần như mọi tài liệu cho người mới dừng ở ba đèn trong phòng chụp. Việc thật thì khác: phần lớn hình có sức nặng đều dùng đèn ngược, tức là nguồn sáng mạnh nhất nằm phía sau vật và hắt về phía máy quay.</p>
+
+<p>Đèn ngược bắt buộc đi kèm một thứ để ánh sáng bám vào, thường là khói mỏng hoặc bụi. Thiếu nó thì nền chỉ cháy trắng, còn có nó thì cả khối không khí trong cảnh hiện ra.</p>
+
+<figure>
+  <img src="assets/mercedes-g63-canh-mo-trong-duong-ham.webp" alt="Cảnh Mercedes G63 trong nhà chứa máy bay do LXAM Studio dựng, ánh sáng ngược từ cửa hầm và lớp khói mỏng tạo vệt sáng" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Toàn bộ cảnh này chỉ có một nguồn sáng thật là miệng hầm phía sau.</strong> Hai bóng người hai bên sống được là nhờ viền sáng, và lớp khói mỏng mới là thứ giữ cho nền không cháy thành một mảng trắng phẳng. Đây là bài tập nên để dành tới tuần thứ ba của phần ánh sáng.</figcaption>
+</figure>
+
+<p>Nếu bạn muốn xem những lỗi hay gặp nhất khi mới đặt đèn thì đọc bài <a href="blog-5-loi-lighting.html">năm lỗi lighting người mới hay mắc</a>, nó đi vào từng lỗi cụ thể kèm ảnh.</p>
+
+<h2>Vật phát sáng không phải là đèn</h2>
+
+<p>Chữ neon, màn LED, đèn hắt trong quầy trưng bày đều là vật có vật liệu Emission chứ không phải đối tượng đèn. Điểm khác biệt quan trọng: vật phát sáng xuất hiện trong khung hình, nên nó vừa chiếu sáng vừa phải đẹp khi nhìn thẳng.</p>
+
+<blockquote><p>Đèn bạn không nhìn thấy thì chỉnh thế nào cũng được. Đèn nằm trong khung hình thì nó là một món đồ, và món đồ thì phải dựng cho tử tế.</p></blockquote>
+
+<figure>
+  <img src="assets/chivas15-glorifier-logo-anh-sang.webp" alt="Glorifier Chivas XV do LXAM Studio dựng, phần chữ và viền logo dùng vật liệu phát sáng làm nguồn sáng chính trong cảnh" loading="lazy" width="1800" height="1013">
+  <figcaption><strong>Cả khối trưng bày này được chiếu sáng gần như hoàn toàn bằng chính phần chữ và viền phát sáng của nó.</strong> Chỗ người mới hay vấp là đẩy cường độ lên quá cao cho sáng, làm nét chữ nhoè mất, trong khi cách đúng là giữ cường độ vừa phải rồi bù bằng khâu hậu kỳ.</figcaption>
+</figure>
+
+<h2>Render: chọn Cycles hay Eevee</h2>
+
+<p>Đây là câu hỏi được tìm nhiều nhất trong cụm render, và câu trả lời thành thật là tuỳ việc chứ không có engine nào thắng tuyệt đối.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tiêu chí</th><th>Cycles</th><th>Eevee</th></tr></thead>
+<tbody>
+<tr><td>Cách tính sáng</td><td>Dò tia, gần vật lý</td><td>Dựng hình thời gian thực, xấp xỉ</td></tr>
+<tr><td>Thời gian một khung</td><td>Phút tới hàng chục phút</td><td>Thường dưới một phút</td></tr>
+<tr><td>Kính và kim loại</td><td>Đúng gần như không cần can thiệp</td><td>Phải thiết lập tay, dễ sai</td></tr>
+<tr><td>Hợp với</td><td>Hình tĩnh sản phẩm, hình gửi khách</td><td>Animation dài, bản duyệt nhanh</td></tr>
+<tr><td>Học trước</td><td>Nên</td><td>Sau khi đã quen Cycles</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Một cách làm tiết kiệm mà studio hay dùng: duyệt bố cục và nhịp bằng Eevee cho nhanh, chốt bản cuối bằng Cycles. Bài <a href="blog-hoc-render-cycles-va-eevee.html">học render Cycles và Eevee</a> đi sâu hơn vào từng thiết lập.</p>
+
+<figure>
+  <img src="assets/basic-trang-29.webp" alt="Bảng phím tắt cuối giáo trình Blender cơ bản của LXAM, cột render và khác có phím F12 render ảnh" loading="lazy" width="1240" height="1754">
+  <figcaption><strong>Bảng phím tắt cuối cuốn cơ bản gom cả cột render vào một trang in được.</strong> Hai phím đáng thuộc sớm nhất nằm ở cột phải: F12 để render và Ctrl Alt Numpad 0 để đặt camera đúng góc nhìn bạn đang thấy, thứ tự này tiết kiệm rất nhiều thao tác lặp.</figcaption>
+</figure>
+
+<h2>Danh sách kiểm tra trước khi gửi một bản render</h2>
+
+<p>Chạy qua danh sách này mất khoảng năm phút và nó chặn được phần lớn lần phải làm lại.</p>
+
+<ul>
+<li>Nhìn hình ở cỡ nhỏ trên điện thoại, chủ thể còn tách khỏi nền hay không.</li>
+<li>Vùng sáng nhất đã cháy trắng mất chi tiết chưa, vùng tối nhất có còn đọc được hình không.</li>
+<li>Hướng sáng của vật và hướng sáng của nền có thống nhất không.</li>
+<li>Bóng đổ có chạm đất không, vật bị bay lơ lửng là lỗi hay gặp nhất.</li>
+<li>Phóng to một trăm phần trăm ở vùng tối, còn hạt nhiễu thì tăng mẫu hoặc bật khử nhiễu.</li>
+<li>Xuất đúng độ phân giải và đúng hệ màu mà nơi nhận yêu cầu.</li>
+</ul>
+
+<h2>Chỗ một giáo trình lighting dừng lại</h2>
+
+<p>Sách chỉ ra được nguyên lý và thứ tự. Thứ sách không làm được là mở file của bạn lên và nói cây đèn phụ đang mạnh quá một phần ba. Dấu hiệu bạn chạm trần của việc tự đọc rất rõ: render ra thấy không ổn, nhưng không gọi tên được là do hướng đèn, do cường độ hay do vật liệu.</p>
+
+<p>Phần ánh sáng và dựng cảnh ở mức làm nghề nằm trong <a href="cam-nang.html">tài liệu học Blender tiếng Việt nâng cao</a>, nhận bằng cách nhắn chữ CẨM NANG trên page, hoặc xem trước mười một trang ở <a href="doc-thu-cam-nang-blender.html">trang đọc thử cẩm nang</a>. Muốn có người soi giúp một cảnh cụ thể thì <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> là cách rẻ nhất, còn các hệ dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>.</p>
+
+<p>Còn nếu bạn chưa render xong cảnh nào tới nơi tới chốn thì đừng vội tải cuốn giáo trình lighting thứ hai. Lấy đúng một món đồ trên bàn, đi hết năm bước ở bảng đầu bài. Một cảnh làm tới cùng dạy bạn nhiều hơn mười cảnh bỏ dở ở bước đặt đèn.</p>
+""",
+    },
+    {
         "slug": "giao-trinh-modeling-trong-blender",
         "title": "Giáo trình modeling trong Blender: học thứ tự nào",
         "desc": "Giáo trình modeling trong Blender nên xếp theo thứ tự nào, năm lệnh đủ dùng cho tháng đầu và cách tự chấm một cái lưới trước khi đi tiếp sang bước mới.",
@@ -421,6 +566,8 @@ POSTS = [
 <p>Sách chỉ ra được thứ tự và tiêu chuẩn. Thứ sách không làm được là mở file của bạn lên và nói cạnh nào thừa. Dấu hiệu bạn chạm trần của việc tự đọc rất rõ: dựng xong, thấy không ổn, nhưng không chỉ ra được là do tỉ lệ, do lưới hay do mép bo.</p>
 
 <p>Lúc đó cách rẻ nhất là <a href="hoc-thu.html">học thử một bài Blender miễn phí</a> để có người xem lưới giúp. Các hệ dài hơn nằm ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a>, còn nếu bạn muốn so sánh các lựa chọn học modeling trước đã thì đọc bài <a href="blog-khoa-hoc-modeling-3d.html">khoá học modeling 3D</a>.</p>
+
+<p>Dựng xong rồi thì bước kế tiếp là ánh sáng, xem bài <a href="blog-giao-trinh-lighting-va-render-trong-blender.html">giáo trình lighting và render trong Blender</a> để biết nên học đèn theo thứ tự nào.</p>
 
 <p>Còn chưa dựng món nào xong thì đừng vội tìm cuốn giáo trình modeling trong Blender thứ hai. Lấy một cuốn, đi hết năm giai đoạn ở bảng trên với đúng một món đồ trên bàn bạn. Một món làm tới nơi dạy bạn nhiều hơn mười món bỏ dở.</p>
 """,
@@ -2649,6 +2796,8 @@ POSTS = [
 <p>Thường là vật liệu hoặc bố cục, không phải đèn nữa. Làm bài kiểm tra ảnh xám ở trên: nếu ảnh xám đã có chiều sâu mà bản màu vẫn giả, lỗi nằm ở roughness và màu bề mặt.</p>
 
 <hr class="hr">
+
+<p>Muốn học đèn theo thứ tự thay vì sửa từng lỗi lẻ thì xem bài <a href="blog-giao-trinh-lighting-va-render-trong-blender.html">giáo trình lighting và render trong Blender</a>, nó xếp năm bước từ một đèn tới lúc xuất file.</p>
 
 <p>Nếu bạn đang mắc ở một shot cụ thể, cứ gửi ảnh render kèm ảnh chụp màn hình phần đặt đèn. Chúng tôi xem và nói thẳng lỗi nào đang ăn nhiều nhất, kể cả khi câu trả lời là bố cục chứ không phải ánh sáng. Không cần đăng ký gì.</p>
 """,
@@ -7849,6 +7998,8 @@ POSTS = [
 <p>Ước lượng từ người học quanh LXAM Studio: khoảng tám tới mười hai tuần nếu học đều vài buổi mỗi tuần và có người sửa bài, lâu hơn đáng kể nếu tự mò. Phần tốn thời gian không phải là các nút trong engine mà là học cách nhìn ra tấm hình của mình đang sai ở đâu.</p>
 
 <hr class="hr">
+
+<p>Chọn xong engine rồi thì phần còn lại là thứ tự học đèn, nằm ở bài <a href="blog-giao-trinh-lighting-va-render-trong-blender.html">giáo trình lighting và render trong Blender</a>.</p>
 
 <p>Nếu bạn muốn đi theo thứ tự có người chữa bài từng tuần thay vì tự so hai engine một mình, hai hệ ở trang <a href="khoa-hoc.html">khoá học 3D Blender</a> ghi rõ mỗi chặng bạn phải nộp được gì, và phần render nằm ở chặng <a href="blog-khoa-hoc-blender-nang-cao.html">khoá học Blender nâng cao</a>. Còn nếu bạn mới bắt đầu, tải <a href="cam-nang.html">cẩm nang Blender</a> và làm hết phần bài tập ánh sáng trong đó trước đã, vì mọi thứ trong bài này đều đứng trên nền đó.</p>
 """,
